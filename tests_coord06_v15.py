@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
-# SPDX-License-Identifier: AGPL-3.0-only
+# SPDX-License-Identifier: BUSL-1.1
 """Batterie M-COORD-06 v1.5 durcie (CANDIDATURE) — mission M-COORD-HARDENING-01 (issue #19).
 
 Tous les tests portent sur le MODULE REELLEMENT DISTRIBUE (imports reels de

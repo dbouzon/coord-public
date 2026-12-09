@@ -9,6 +9,6 @@ Les documents projet publics de COORD sont archivés sur Zenodo avec identifiant
 
 Les documents sont également consultables sur le site : <https://coord.anhydra.fr/projet/>
 
-Documents sous licence CC BY 4.0. Le logiciel COORD est publié sous AGPL-3.0 avec option commerciale : tout usage commercial requiert une licence privée (coordbycoord@gmail.com).
+Documents sous licence CC BY 4.0. Ce dépôt (code) est source-available sous **Business Source License 1.1** : tout usage en production ou commercial requiert une licence privée (coordbycoord@gmail.com) ; conversion automatique en AGPL-3.0 le 31/12/2030.
 
 Copyright © 2026 Denis Bouzon — ORCID [0009-0007-8894-8902](https://orcid.org/0009-0007-8894-8902)

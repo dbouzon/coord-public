@@ -45,16 +45,18 @@ La liste des DOI des documents projet est dans [`DOI.md`](DOI.md) :
 - v1.4 : référence opérationnelle.
 - v1.5 : candidate, en cours de réception, non activée.
 
-## Licence
+## Licence (en clair)
 
-Copyright © 2026 Denis Bouzon — ORCID [0009-0007-8894-8902](https://orcid.org/0009-0007-8894-8902)
+Ce dépôt est **source-available** sous la **Business Source License 1.1** (voir [`LICENSE`](LICENSE)) :
 
-Ce dépôt est publié sous **GNU AGPL-3.0** (voir [`LICENSE`](LICENSE)), **avec option commerciale** :
+- ✅ Vous pouvez **lire, étudier, évaluer et tester** le code (usage personnel et interne, hors production).
+- ❌ Vous ne pouvez **pas** l'utiliser en production ni en faire un usage commercial sans une **licence commerciale écrite** de l'auteur.
+- 📅 Le **31 décembre 2030**, ce code se convertit automatiquement en **AGPL-3.0**.
 
-> **Tout usage commercial de COORD requiert une licence privée.**
-
-Pour toute licence commerciale, partenariat ou question : **coordbycoord@gmail.com**
+**Toute licence commerciale, partenariat ou question : coordbycoord@gmail.com**
 
 ## English summary
 
-COORD is a multi-agent orchestration system under human governance: AI agents (Mistral, OpenAI, Google Gemini) work on missions with structured acceptance verdicts, while a human pilot alone decides on merges, activations and deployments. This public repository is a proof archive, not a runnable kit: it contains the v1.4 (operational reference) and v1.5 (candidate) Python engines, their test batteries, run scripts, a demo and the user guide. The production Go engine and front end are not published here. Project documents (investor deck and market studies, 5 languages) are archived on Zenodo: [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445), [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522). Licensed under **GNU AGPL-3.0 with a commercial option: any commercial use requires a private license** — contact: coordbycoord@gmail.com
+COORD is a multi-agent orchestration system under human governance: AI agents (Mistral, OpenAI, Google Gemini) work on missions with structured acceptance verdicts, while a human pilot alone decides on merges, activations and deployments. This public repository is a proof archive, not a runnable kit: it contains the v1.4 (operational reference) and v1.5 (candidate) Python engines, their test batteries, run scripts, a demo and the user guide. The production Go engine and front end are not published here. Project documents (investor deck and market studies, 5 languages) are archived on Zenodo: [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445), [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522).
+
+**License**: this repository is source-available under the **Business Source License 1.1** (`LICENSE`): you may read, study, evaluate and test the code for non-production purposes, but any production or commercial use requires a separate written commercial license (coordbycoord@gmail.com). On **2030-12-31** the code automatically converts to **AGPL-3.0**.

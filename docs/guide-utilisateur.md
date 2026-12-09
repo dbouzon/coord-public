@@ -2,7 +2,7 @@
 
 Copyright © 2026 Denis Bouzon
 ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: AGPL-3.0-or-later OR commercial (voir LICENSE ; tout usage commercial requiert une licence privée)
+SPDX-License-Identifier: BUSL-1.1
 
 ## À quoi sert COORD ?
 
