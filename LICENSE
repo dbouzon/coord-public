@@ -11,19 +11,19 @@ Licensed Work:        COORD — orchestration multi-agents sous gouvernance
                       Python orchestration engines v1.4 and v1.5, their test
                       batteries, run scripts, demo and user documentation,
                       and any subsequent versions published in this
-                      repository under this License.
+                      repository under this License. Each published release
+                      tag of this repository identifies the exact set of
+                      covered files (the repository content at that tag).
                       The Licensed Work is (c) 2026 Denis Bouzon.
-Additional Use Grant:  You may use the Licensed Work for the purposes of
-                      evaluation, study, review, personal experimentation and
-                      non-production internal testing. Nothing in this License
-                      grants any right of production use, commercial use, or
-                      provision of a service to third parties based on the
-                      Licensed Work, in whole or in part; any such use requires
-                      a separate written commercial license from the Licensor.
+Additional Use Grant:  None. Use of the Licensed Work is limited to
+                      non-production use as defined by the terms below.
+                      Any production use requires a separate written
+                      commercial license from the Licensor.
                       Contact: coordbycoord@gmail.com
 Change Date:          2030-12-31
-Change License:       GNU Affero General Public License v3.0 (AGPL-3.0) as
-                      published by the Free Software Foundation.
+Change License:       GNU Affero General Public License, version 3 only
+                      (AGPL-3.0-only), as published by the Free Software
+                      Foundation.
 
 For information about commercial licensing arrangements for the Licensed
 Work, please contact coordbycoord@gmail.com.
