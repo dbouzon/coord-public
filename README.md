@@ -56,7 +56,7 @@ Ce dépôt est **source-available** sous la **Business Source License 1.1** (voi
 - ✅ Vous pouvez **lire, étudier, copier, modifier et tester** le code pour un usage strictement **hors production**, dans un environnement de développement local isolé (y compris évaluation en entreprise).
 - ❌ Vous ne pouvez **pas**, sans licence commerciale écrite : l'utiliser **en production** (staging, pilote, pré-production et tout environnement orienté client ou générateur de revenus sont de la production) ; héberger, opérer ou démontrer un produit ou service pour un tiers, même gratuit ; développer, entraîner ou évaluer un produit concurrent.
 - 📅 Chaque version bascule en **AGPL-3.0 (version 3 only)** au bout de **4 ans** après sa première publication sous cette licence.
-- 📐 Périmètre : le contenu du dépôt à chaque tag publié. Les versions jusqu'à v1.0.0 incluse restent sous AGPL-3.0 pour les copies déjà obtenues. Le moteur Go de production et le front ne sont pas couverts (propriétaires).
+- 📐 Périmètre : le contenu du dépôt à chaque tag publié (les releases du dépôt, ex. v1.1.0, sont des tags d'archive qui publient les moteurs v1.4 et v1.5 ; le champ Licensed Work de la LICENSE désigne ces moteurs). Les versions jusqu'à v1.0.0 incluse restent sous AGPL-3.0 pour les copies déjà obtenues. Le moteur Go de production et le front ne sont pas couverts (propriétaires).
 - ⚖️ Droit applicable : droit français (tribunaux de Montpellier).
 
 **Toute licence commerciale, partenariat ou question : coordbycoord@gmail.com**
