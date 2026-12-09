@@ -2,6 +2,8 @@
 
 **Orchestration multi-agents sous gouvernance humaine.**
 
+> ⚠️ Ce dépôt est **source-visible, pas open source**. La Business Source License 1.1 ne concède aucun droit d'usage en production ni commercial. / This repository is **source-visible, not open source**. The Business Source License 1.1 does not grant any right to production or commercial use.
+
 COORD fait dialoguer des IA (Mistral, OpenAI, Google Gemini) avec des missions, des verdicts de réception et un pilote humain qui seul décide des fusions, activations et déploiements.
 
 Site et démonstration : <https://coord.anhydra.fr>
@@ -27,6 +29,8 @@ Ce dépôt public est une **archive de preuve** : il montre que le code existe e
 | `demo/demo_v15.py` | Démonstration |
 | `docs/guide-utilisateur.md` | Guide utilisateur |
 | `DOI.md` | Identifiants DOI des documents projet (Zenodo) |
+| `TRADEMARK.md` | Marque |
+| `PROVENANCE.md` | Preuves de paternité et d'antériorité |
 
 À noter, en toute transparence :
 
@@ -49,10 +53,11 @@ La liste des DOI des documents projet est dans [`DOI.md`](DOI.md) :
 
 Ce dépôt est **source-available** sous la **Business Source License 1.1** (voir [`LICENSE`](LICENSE)) :
 
-- ✅ Vous pouvez **lire, étudier, copier, modifier et tester** le code pour tout usage **hors production** (y compris évaluation en entreprise).
-- ❌ Vous ne pouvez **pas** l'utiliser **en production** sans une **licence commerciale écrite** de l'auteur (coordbycoord@gmail.com).
-- 📐 Le périmètre couvert est le **contenu du dépôt à chaque tag publié** (les versions v1.0.0 et antérieures déjà obtenues sous AGPL-3.0 conservent leurs droits).
-- 📅 Le **31 décembre 2030**, ce code se convertit automatiquement en **AGPL-3.0 (version 3 only)**.
+- ✅ Vous pouvez **lire, étudier, copier, modifier et tester** le code pour un usage strictement **hors production**, dans un environnement de développement local isolé (y compris évaluation en entreprise).
+- ❌ Vous ne pouvez **pas**, sans licence commerciale écrite : l'utiliser **en production** (staging, pilote, pré-production et tout environnement orienté client ou générateur de revenus sont de la production) ; héberger, opérer ou démontrer un produit ou service pour un tiers, même gratuit ; développer, entraîner ou évaluer un produit concurrent.
+- 📅 Chaque version bascule en **AGPL-3.0 (version 3 only)** au bout de **4 ans** après sa première publication sous cette licence.
+- 📐 Périmètre : le contenu du dépôt à chaque tag publié. Les versions jusqu'à v1.0.0 incluse restent sous AGPL-3.0 pour les copies déjà obtenues. Le moteur Go de production et le front ne sont pas couverts (propriétaires).
+- ⚖️ Droit applicable : droit français (tribunaux de Montpellier).
 
 **Toute licence commerciale, partenariat ou question : coordbycoord@gmail.com**
 
@@ -60,4 +65,4 @@ Ce dépôt est **source-available** sous la **Business Source License 1.1** (voi
 
 COORD is a multi-agent orchestration system under human governance: AI agents (Mistral, OpenAI, Google Gemini) work on missions with structured acceptance verdicts, while a human pilot alone decides on merges, activations and deployments. This public repository is a proof archive, not a runnable kit: it contains the v1.4 (operational reference) and v1.5 (candidate) Python engines, their test batteries, run scripts, a demo and the user guide. The production Go engine and front end are not published here. Project documents (investor deck and market studies, 5 languages) are archived on Zenodo: [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445), [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522).
 
-**License**: this repository is source-available under the **Business Source License 1.1** (`LICENSE`): non-production use (including corporate evaluation) is allowed, but any **production use requires a separate written commercial license** (coordbycoord@gmail.com). The covered scope is the repository content at each published release tag. On **2030-12-31** the code automatically converts to **AGPL-3.0-only**.
+**License**: this repository is **source-visible, not open source**: it is licensed under the **Business Source License 1.1** (`LICENSE`). Non-production use in a local, isolated development environment (including corporate evaluation) is allowed. Any production use, any hosting or demonstration of a product or service for third parties, and any use to develop a competing product require a separate written commercial license (coordbycoord@gmail.com). Each version converts to **AGPL-3.0-only** four years after its first publication under this License. Governing law: French law, courts of Montpellier, France.

@@ -2,6 +2,7 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
 # SPDX-License-Identifier: BUSL-1.1
+# Production or commercial use requires a separate written commercial license from the Licensor (see LICENSE).
 """Coord06 v1.5 (CANDIDATURE, NON ACTIVEE) — durcissement et conformite independante.
 
 Mission M-COORD-HARDENING-01 (issue #19), plan v2 accepte par critique

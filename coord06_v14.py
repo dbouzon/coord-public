@@ -2,6 +2,7 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
 # SPDX-License-Identifier: BUSL-1.1
+# Production or commercial use requires a separate written commercial license from the Licensor (see LICENSE).
 """Coord06 v1.4 (candidate, NON ACTIVEE) — extensions du protocole M-COORD-06.
 
 Module d'extension : importe coord06 (v1.1), coord06_v12 (v1.2 candidate) et

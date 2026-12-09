@@ -4,26 +4,37 @@ License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved.
 Parameters
 
 Licensor:             Denis Bouzon (ORCID 0009-0007-8894-8902)
-Licensed Work:        COORD — orchestration multi-agents sous gouvernance
-                      humaine (multi-agent orchestration under human
-                      governance), as published at
-                      https://github.com/dbouzon/coord-public — including the
-                      Python orchestration engines v1.4 and v1.5, their test
-                      batteries, run scripts, demo and user documentation,
-                      and any subsequent versions published in this
-                      repository under this License. Each published release
-                      tag of this repository identifies the exact set of
-                      covered files (the repository content at that tag).
+Licensed Work:        COORD, versions 1.4 and 1.5, as published in the
+                      repository https://github.com/dbouzon/coord-public at
+                      each tagged release, consisting of the Python
+                      orchestration engines, their test batteries, run
+                      scripts, demo and documentation contained in that
+                      repository at the tagged release. This License does not
+                      cover any other version, the Go production engine, the
+                      front-end, the COORD trademark or logos, or any private
+                      repository.
                       The Licensed Work is (c) 2026 Denis Bouzon.
-Additional Use Grant:  None. Use of the Licensed Work is limited to
-                      non-production use as defined by the terms below.
-                      Any production use requires a separate written
-                      commercial license from the Licensor.
-                      Contact: coordbycoord@gmail.com
-Change Date:          2030-12-31
-Change License:       GNU Affero General Public License, version 3 only
-                      (AGPL-3.0-only), as published by the Free Software
-                      Foundation.
+Additional Use Grant:  You may use the Licensed Work for evaluation, study,
+                      review, testing and personal experimentation, provided
+                      such use is strictly non-production and does not
+                      provide, directly or indirectly, a product or service
+                      to any third party. "Production" means any environment
+                      other than a local, isolated, single-user development
+                      environment; staging, pre-production, pilot,
+                      customer-facing and revenue-generating environments are
+                      production. Without a separate written commercial
+                      license from the Licensor, the Licensed Work may not
+                      be used: (i) in any production environment, even if
+                      labelled as a test, demo, POC, trial or evaluation;
+                      (ii) to host, operate, demonstrate or support a product
+                      or service for any third party, whether paid or free;
+                      (iii) to develop, train, fine-tune, benchmark or
+                      improve a competing product or service.
+                      Contact for commercial licensing: coordbycoord@gmail.com
+Change Date:          Four years from the date the specific version of the
+                      Licensed Work is first published under this License.
+Change License:       GNU Affero General Public License v3.0 only (AGPL-3.0
+                      only), as published by the Free Software Foundation.
 
 For information about commercial licensing arrangements for the Licensed
 Work, please contact coordbycoord@gmail.com.
@@ -72,3 +83,27 @@ AN "AS IS" BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS,
 EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
 TITLE.
+
+Additional Terms (annex to, and not a modification of, the Business Source
+License 1.1 text above)
+
+1. Non-retroactivity. Versions of this repository up to and including release
+   v1.0.0 were published under the GNU Affero General Public License v3.0
+   (AGPL-3.0) as originally published and remain so licensed for the copies
+   obtained under that license. Rights already acquired under AGPL-3.0 for
+   those versions are not revoked by this file. This Business Source License
+   1.1 applies to versions of this repository published after v1.0.0.
+
+2. Change License scope. The Change License applies only to the specific
+   version of the Licensed Work first published under this License whose
+   Change Date has occurred. It does not grant any right to later versions,
+   to the Go production engine, or to the front-end, which remain
+   proprietary. The Licensor may release later versions under different
+   terms.
+
+3. Patents. No patent license is granted by implication under this License,
+   except as strictly necessary to use the Licensed Work as expressly
+   permitted above.
+
+4. Governing law. This License is governed by French law. Any dispute shall
+   be submitted to the competent courts of Montpellier, France.
