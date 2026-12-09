@@ -28,6 +28,7 @@ Ce dépôt public est une **archive de preuve** : il montre que le code existe e
 | `run_v14.sh`, `run_v15.sh` | Scripts d'exécution |
 | `demo/demo_v15.py` | Démonstration |
 | `docs/guide-utilisateur.md` | Guide utilisateur |
+| `docs/revue-licence.md` | Dossier de validation de la licence (revue croisée des IA) |
 | `DOI.md` | Identifiants DOI des documents projet (Zenodo) |
 | `TRADEMARK.md` | Marque |
 | `PROVENANCE.md` | Preuves de paternité et d'antériorité |
