@@ -58,4 +58,3 @@ Pour toute licence commerciale, partenariat ou question : **coordbycoord@gmail.c
 ## English summary
 
 COORD is a multi-agent orchestration system under human governance: AI agents (Mistral, OpenAI, Google Gemini) work on missions with structured acceptance verdicts, while a human pilot alone decides on merges, activations and deployments. This public repository is a proof archive, not a runnable kit: it contains the v1.4 (operational reference) and v1.5 (candidate) Python engines, their test batteries, run scripts, a demo and the user guide. The production Go engine and front end are not published here. Project documents (investor deck and market studies, 5 languages) are archived on Zenodo: [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445), [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522). Licensed under **GNU AGPL-3.0 with a commercial option: any commercial use requires a private license** — contact: coordbycoord@gmail.com
-

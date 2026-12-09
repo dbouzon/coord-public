@@ -432,4 +432,3 @@ print("BILAN v1.5 durcie: PASS=%d FAIL=%d (tests UNITAIRES/INTEGRATION MOCKS ; "
       % (len(PASS), len(FAIL)))
 if FAIL:
     sys.exit(1)
-

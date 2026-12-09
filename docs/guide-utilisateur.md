@@ -73,4 +73,3 @@ python3 docs/conformite-v15/runner_conformite.py docs/conformite-v15
 - Les schémas d'échange : `schemas/*.schema.json`.
 - Le guide implémenteur : `docs/coord-guides.md`.
 - Les vecteurs publics : `docs/conformite-v15/`.
-

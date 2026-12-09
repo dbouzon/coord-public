@@ -634,4 +634,3 @@ def record_v15_from(mission, issue, sha_git, proofs, model_api, ts_utc,
     rec["durcissement"] = durcissement
     rec["controle_contexte"] = controle_contexte
     return rec
-

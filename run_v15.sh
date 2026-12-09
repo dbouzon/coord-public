@@ -7,4 +7,3 @@
 # run_v14.sh, run_robustness.sh (inchanges).
 cd "$(dirname "$0")"
 python3 tests_coord06_v15.py
-

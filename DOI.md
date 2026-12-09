@@ -12,4 +12,3 @@ Les documents sont également consultables sur le site : <https://coord.anhydra.
 Documents sous licence CC BY 4.0. Le logiciel COORD est publié sous AGPL-3.0 avec option commerciale : tout usage commercial requiert une licence privée (coordbycoord@gmail.com).
 
 Copyright © 2026 Denis Bouzon — ORCID [0009-0007-8894-8902](https://orcid.org/0009-0007-8894-8902)
-

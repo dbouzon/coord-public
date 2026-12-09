@@ -12,4 +12,3 @@ echo "== Batterie v1.4 candidate (continuite autonome, reprise, empreintes, fais
 python3 tests_coord06_v14.py
 echo
 echo "BATTERIE v1.4: OK (les batteries v1.0..v1.3 restent lancees par run.sh, run_v12.sh, run_v13.sh, inchangees)"
-

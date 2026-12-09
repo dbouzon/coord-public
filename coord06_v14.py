@@ -510,4 +510,3 @@ def record_v14_from(mission, issue, sha_git, proofs, model_api, ts_utc,
     rec["mesures"] = mesures
     rec["continuite"] = continuite
     return rec
-

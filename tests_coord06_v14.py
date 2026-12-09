@@ -301,4 +301,3 @@ print()
 print("BILAN v1.4: PASS=%d FAIL=%d BLOQUE=0 (tous ces tests sont UNITAIRES/MOCKS, aucun E2E reel ; v1.4 CANDIDATE non activee)" % (len(PASS), len(FAIL)))
 if FAIL:
     sys.exit(1)
-
