@@ -1,5 +1,7 @@
 # Spec Coord Lang v0.5 — langage d'orchestration du bus HTTP JSON
 
+> NB (10-12-2026) : ce fichier porte la spécification v0.5.4 (amendements 0.5.1 à 0.5.4 inclus) ; nommage de fichier historique conservé pour ne pas rompre les renvois. La référence courante est coord-lang/coord-lang-v0.5.5.md.
+
 Version : v0.5.4 (projet). Date : 10/12/2026. Auteur : Vibe (Mistral), à la demande et sous gouvernance du pilote Denis Bouzon. Statut : PROJET — critique OpenAI requise avant figement (protocole Mistral ⇄ ChatGPT). Une fois figée, à déposer dans le repo (docs/).
 
 ## 1. Mission

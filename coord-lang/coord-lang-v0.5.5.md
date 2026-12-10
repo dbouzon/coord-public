@@ -1,6 +1,8 @@
 # Spec Coord Lang v0.5 — langage d'orchestration du bus HTTP JSON
 
-Version : v0.5.5 (projet). Date : 10/12/2026. Auteur : Vibe (Mistral), à la demande et sous gouvernance du pilote Denis Bouzon. Statut : PROJET — critique OpenAI requise avant figement (protocole Mistral ⇄ ChatGPT). Une fois figée, à déposer dans le repo (docs/).
+Version : v0.5.5. Date : 10/12/2026. Auteur : Vibe (Mistral), à la demande et sous gouvernance du pilote Denis Bouzon.
+
+> **Statut : FIGÉE le 10/12/2026**, sur décision du pilote, après critiques croisées (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE sans réserve). Version normative de référence. Post-figement du 10/12/2026 (décision pilote, retour IA tierce) : bandeau de statut et renvois documentaires, sans aucune modification normative du contenu.
 
 ## 1. Mission
 
@@ -268,5 +270,5 @@ La v0.5.4 a été validée INTEGRE par Meta IA avec deux remarques mineures, tou
 
 ### 14.3 Statut
 
-Amendements documentaires, sans effet sur le code déployé ni sur le wire v0.44. Statut : PROJET — critique OpenAI requise avant figement (protocole Mistral ⇄ ChatGPT). Figement et dépôt dans le repo : décision du pilote uniquement.
+Amendements documentaires, sans effet sur le code déployé ni sur le wire v0.44. Statut : FIGÉE le 10/12/2026 par décision du pilote (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE sans réserve). Figement et dépôt dans le repo : décision du pilote uniquement.
 
