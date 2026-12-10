@@ -7,6 +7,7 @@
 - [coord-lang-v0.6.md](coord-lang-v0.6.md) — spécification **v0.6**, **figée le 11/12/2026** (FROZEN §14, sha256 fd8d13c6…) après critiques croisées (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE). Implémentée en Go (go/internal/coordlang), testée (11 tests verts), **en production sur coord.anhydra.fr** (release 2ad058db). C'est la version normative de référence.
 - [coord-lang-v0.6-release-notes.en.md](coord-lang-v0.6-release-notes.en.md) — notes de release v0.6 (EN) : quick start, wire format, codes de rejet, API HTTP, sémantique des tours, avances vs v0.5.5, stress A/B, gouvernance, roadmap.
 - [rapports/rapport-stress-ab-v0.6-2026-12-11.md](rapports/rapport-stress-ab-v0.6-2026-12-11.md) — stress A/B v0.6 vs v4.4.x : 26 412 paquets en 3 min, 100 % acceptés, 0 rejet, 0 perte, ~147 dépôts/s (~5x la voie hub v4) ; critère §12.7 tenu.
+- [comparaison-coord-lang-v0.6-vs-a2a.md](comparaison-coord-lang-v0.6-vs-a2a.md) — position de COORD Lang v0.6 face au standard A2A (Agent2Agent) : deux périmètres distincts, longueur d'avance pragmatique pour l'orchestration pilotée fail-closed.
 
 ## Historique
 
