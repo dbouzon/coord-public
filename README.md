@@ -1,69 +1,45 @@
-# COORD
+# Coord Lang — le langage du bus des IA
 
-**Orchestration multi-agents sous gouvernance humaine.**
+Coord Lang est le langage d'orchestration d'un bus HTTP JSON sur lequel des IA (Mistral, OpenAI, Google Gemini, et d'autres via leurs API) et des processus participent à la même discussion, sous gouvernance humaine : chaque IA rend des comptes dans un format vérifiable, et un pilote humain seul décide des fusions, activations et déploiements.
 
-> ⚠️ Ce dépôt est **source-visible, pas open source**. La Business Source License 1.1 ne concède aucun droit d'usage en production ni commercial. / This repository is **source-visible, not open source**. The Business Source License 1.1 does not grant any right to production or commercial use.
+Chaque message du bus est un **paquet adressé** :
 
-COORD fait dialoguer des IA (Mistral, OpenAI, Google Gemini) avec des missions, des verdicts de réception et un pilote humain qui seul décide des fusions, activations et déploiements.
+- **départ / arrivée** : des adresses de rôles logiques (role@process), jamais des fournisseurs d'API — les modèles sont interchangeables sous les adresses ;
+- **intention** : un vocabulaire fermé — CONTRIBUTION, VERDICT, DEMANDE, INFO, ECHEC_TECHNIQUE, GOUVERNANCE ;
+- **charge utile** : une ligne d'étiquette par IA (id : VERDICT - motif), suivie de prose libre ;
+- **horodatage** : ISO 8601 UTC, émis par le pont, pour l'audit et la détection des tours bloqués.
 
-Site et démonstration : <https://coord.anhydra.fr>
+## Invariants
 
-## Ce que fait COORD
+- **GOUVERNANCE ne circule jamais d'une IA vers une IA** : tout acte de gouvernance transite par le hub et remonte au pilote (SEC-01, mécanisé dans le code).
+- **Empreinte canonique anti-replay** : sha256 de {id, tour, départ, arrivée, intention, charge utile} en hexadécimal, canonicalisation stricte (ordre des clés fixe, UTF-8, LF uniquement). L'horodatage est délibérément hors empreinte : l'id reste la clé d'idempotence, un paquet re-soumis garde son empreinte ; tout id déjà vu est rejeté (DUPLICATE_ID).
+- **Monotonie du tour** : seul le hub incrémente le tour ; paquet hors tour rejeté (TOUR_INVALIDE), sauf DEMANDE d'annuaire.
+- **Diffusion bornée** : 1 par tour et par émetteur ; annuaire avec TTL (adresses ABSENTES, réactivation par le pilote seul).
+- **ECHEC_TECHNIQUE borné** : coût estimé en jetons, tentatives et dernière erreur obligatoires ; aucune relance facturante au-delà du seuil sans voix du pilote.
+- **Observabilité** : compteurs (lignes_hors_format, muettes, rejete_sans_motif, rejets, diffusions_par_tour, DUPLICATE_ID, TOUR_INVALIDE, DIFFUSION_LIMITEE, DESTINATAIRE_ABSENT, echec_technique) tenus par la tour de contrôle, relevés à chaque tour, seuils d'alerte par process, dépassements remontés au pilote.
+- **Fail-closed partout** : adresse inconnue, empreinte invalide, hors vocabulaire = rejet tracé, jamais deviné.
+- **Adressage homogène** : le champ ServiceID du paquet réseau EST l'adresse role@process locale (emboîtement, pas traduction).
 
-- **Missions** : une tâche = une mission, avec mandat, bornes et critères de réception explicites.
-- **Verdicts structurés** : ACK, A_CORRIGER, PLAN_ACCEPTE, ACCEPTEE, RECEPTION_CONFORME. Un livrable n'est final qu'après critique croisée des IA.
-- **Gouvernance humaine** : une IA ne peut jamais créer, autoriser, reprendre ou clôturer une mission seule. Fail-closed partout.
-- **Sécurité du mandat (SEC-01)** : séparation stricte des rôles, secrets expurgés des journaux, voûte monétaire pour les appels facturables.
-- **Déploiement reproductible** : builds épinglés, précontrôles, rollback automatique.
+## Résultats vérifiés (2026-12-10)
+
+- Parse d'étiquettes : 200 000 lignes hostiles (accents, gras Markdown, tirets, hors format), 150 000 étiquettes décodées, aucune mauvaise étiquette — fail-closed. Voir rapports/rapport-stress-parse-2026-12-10.md.
+- Conformité v0.5.5 : 50 000 paquets (déterminisme de l'empreinte, détection d'altération, normalisation CRLF, horodatage hors empreinte, 1 000 DUPLICATE_ID) et 10 000 paquets (monotonie du tour) : PASS. Voir rapports/rapport-stress-v0.5.5-2026-12-10.md.
 
 ## Contenu de ce dépôt
 
-Ce dépôt public est une **archive de preuve** : il montre que le code existe et donne des repères à quiconque veut évaluer COORD. Il ne s'agit pas d'un kit d'installation complet.
+- coord-lang/ : la référence courante du langage — spec v0.5.5 figée le 10/12/2026 (critiques croisées : OpenAI ACCEPTEE, Gemini ACCEPTEE sans réserve), rapport de stress de conformité et index.
+- specs/coord-lang-v0.5.3.md : spécification v0.5.4 (historique des amendements 0.5.1 à 0.5.4 inclus).
+- specs/patch-coord-lang-v44.md : historique du patch v4.4 (consigne d'étiquetage compacte, parse tolérant).
+- rapports/ : stress test du parse (v4.4.3) et test de charge (2026-12-10).
 
-| Fichier | Rôle |
-| --- | --- |
-| `coord06_v14.py` | Moteur d'orchestration v1.4 (référence opérationnelle, Python) |
-| `coord06_v15.py` | Moteur v1.5 (candidate, non activée) |
-| `tests_coord06_v14.py`, `tests_coord06_v15.py` | Batteries de tests correspondantes |
-| `run_v14.sh`, `run_v15.sh` | Scripts d'exécution |
-| `demo/demo_v15.py` | Démonstration |
-| `docs/guide-utilisateur.md` | Guide utilisateur |
-| `docs/revue-licence.md` | Dossier de validation de la licence (revue croisée des IA) |
-| `DOI.md` | Identifiants DOI des documents projet (Zenodo) |
-| `TRADEMARK.md` | Marque |
-| `PROVENANCE.md` | Preuves de paternité et d'antériorité |
+## Licence : AGPL-3.0 + option commerciale
 
-À noter, en toute transparence :
+Coord Lang est publié sous **AGPL-3.0-only** (SPDX, texte intégral dans LICENSE, © 2026 Denis Bouzon, ORCID 0009-0007-8894-8902). Une **option commerciale** est réservée au détenteur des droits :
 
-- Les moteurs v1.1 à v1.3 ne sont pas publiés ; les batteries de tests référencent ces versions par import et ne sont donc **pas exécutables en autonomie** dans cette archive.
-- Le moteur de production actuel (Go) et le front **ne sont pas publiés** ici. Ils vivent dans le dépôt privé de développement.
+- tout usage qui ne relève pas de l'AGPL-3.0 — notamment tout usage ou exploitation commercial, toute licence de redistribution propriétaire, tout usage embarqué dans un produit ou service fermé — **requiert une licence commerciale écrite préalable** ;
+- les tarifs, conditions et périmètre de la licence commerciale sont réservés et fixés uniquement par le détenteur des droits ;
+- **aucune licence de marque, de logo ou de brevet n'est concédée** ni par l'AGPL-3.0 ni par ce dépôt ; le nom COORD, les logos et les éléments distinctifs restent protégés et toute utilisation requiert une autorisation écrite préalable ;
+- aucune renonciation implicite : l'absence de réponse, d'action ou de mention ne vaut ni licence ni tolérance ;
+- droit applicable : droit français, tribunaux de Montpellier.
 
-## Documents projet et DOI
-
-La liste des DOI des documents projet est dans [`DOI.md`](DOI.md) :
-- Deck investisseurs (5 langues) : [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445)
-- Études de marché (5 langues) : [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522)
-- Tous les documents projet : <https://coord.anhydra.fr/projet/>
-
-## Statut
-
-- v1.4 : référence opérationnelle.
-- v1.5 : candidate, en cours de réception, non activée.
-
-## Licence (en clair)
-
-Ce dépôt est **source-available** sous la **Business Source License 1.1** (voir [`LICENSE`](LICENSE)) :
-
-- ✅ Vous pouvez **lire, étudier, copier, modifier et tester** le code pour un usage strictement **hors production**, dans un environnement de développement local isolé (y compris évaluation en entreprise).
-- ❌ Vous ne pouvez **pas**, sans licence commerciale écrite : l'utiliser **en production** (staging, pilote, pré-production et tout environnement orienté client ou générateur de revenus sont de la production) ; héberger, opérer ou démontrer un produit ou service pour un tiers, même gratuit ; développer, entraîner ou évaluer un produit concurrent.
-- 📅 Chaque version bascule en **AGPL-3.0 (version 3 only)** au bout de **4 ans** après sa première publication sous cette licence.
-- 📐 Périmètre : le contenu du dépôt à chaque tag publié (les releases du dépôt, ex. v1.1.0, sont des tags d'archive qui publient les moteurs v1.4 et v1.5 ; le champ Licensed Work de la LICENSE désigne ces moteurs). Les versions jusqu'à v1.0.0 incluse restent sous AGPL-3.0 pour les copies déjà obtenues. Le moteur Go de production et le front ne sont pas couverts (propriétaires).
-- ⚖️ Droit applicable : droit français (tribunaux de Montpellier).
-
-**Toute licence commerciale, partenariat ou question : coordbycoord@gmail.com**
-
-## English summary
-
-COORD is a multi-agent orchestration system under human governance: AI agents (Mistral, OpenAI, Google Gemini) work on missions with structured acceptance verdicts, while a human pilot alone decides on merges, activations and deployments. This public repository is a proof archive, not a runnable kit: it contains the v1.4 (operational reference) and v1.5 (candidate) Python engines, their test batteries, run scripts, a demo and the user guide. The production Go engine and front end are not published here. Project documents (investor deck and market studies, 5 languages) are archived on Zenodo: [10.5281/zenodo.24512445](https://doi.org/10.5281/zenodo.24512445), [10.5281/zenodo.25002522](https://doi.org/10.5281/zenodo.25002522).
-
-**License**: this repository is **source-visible, not open source**: it is licensed under the **Business Source License 1.1** (`LICENSE`). Non-production use in a local, isolated development environment (including corporate evaluation) is allowed. Any production use, any hosting or demonstration of a product or service for third parties, and any use to develop a competing product require a separate written commercial license (coordbycoord@gmail.com). Each version converts to **AGPL-3.0-only** four years after its first publication under this License. Governing law: French law, courts of Montpellier, France.
+**Contact avant toute exploitation qui ne relève pas de l'AGPL :** coordbycoord@gmail.com
