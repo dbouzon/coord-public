@@ -214,5 +214,3 @@ func TestRecette23ErreursSansFuite(t *testing.T) {
 		}
 	}
 }
-
-[exit 0]

@@ -422,5 +422,3 @@ Le développement ne modifie pas directement la spec v0.6 frozen, ne fusionne pa
 Un développeur externe authentifié peut envoyer `DEMANDE/hello`, recevoir en `INFO` une carte JSON paginable, comprendre qui est enregistré, connecté, périmé, injoignable, désactivé ou révoqué, connaître les capacités publiées et leurs sources, consulter l'historique autorisé, puis adresser un participant selon les droits du rail. Le tout fonctionne sans accès SQL et sans exposer de secret.
 
 La v0.7 ne peut passer de candidate à frozen qu'après réussite complète de la recette §11, mise à jour du registre §14, validation de la compatibilité COORD Net (§11 de v0.6) et décision du pilote.
-
-[exit 0]
