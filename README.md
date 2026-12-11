@@ -20,17 +20,22 @@ Chaque message du bus est un **paquet adressé** :
 - **Fail-closed partout** : adresse inconnue, empreinte invalide, hors vocabulaire = rejet tracé, jamais deviné.
 - **Adressage homogène** : le champ ServiceID du paquet réseau EST l'adresse role@process locale (emboîtement, pas traduction).
 
-## Résultats vérifiés (2026-12-10)
+## Résultats vérifiés
 
-- Parse d'étiquettes : 200 000 lignes hostiles (accents, gras Markdown, tirets, hors format), 150 000 étiquettes décodées, aucune mauvaise étiquette — fail-closed. Voir rapports/rapport-stress-parse-2026-12-10.md.
-- Conformité v0.5.5 : 50 000 paquets (déterminisme de l'empreinte, détection d'altération, normalisation CRLF, horodatage hors empreinte, 1 000 DUPLICATE_ID) et 10 000 paquets (monotonie du tour) : PASS. Voir rapports/rapport-stress-v0.5.5-2026-12-10.md.
+- Parse d'étiquettes (2026-12-10) : 200 000 lignes hostiles (accents, gras Markdown, tirets, hors format), 150 000 étiquettes décodées, aucune mauvaise étiquette — fail-closed. Voir rapports/rapport-stress-parse-2026-12-10.md.
+- Conformité v0.5.5 (2026-12-10) : 50 000 paquets (déterminisme de l'empreinte, détection d'altération, normalisation CRLF, horodatage hors empreinte, 1 000 DUPLICATE_ID) et 10 000 paquets (monotonie du tour) : PASS. Voir coord-lang/rapports/rapport-stress-v0.5.5-2026-12-10.md.
+- Stress A/B v0.6 (2026-12-11) : PASS en production coord.anhydra.fr (release 2ad058db). Voir coord-lang/rapports/rapport-stress-ab-v0.6-2026-12-11.md.
+- Annuaire v0.7 (2026-12-11) : 24 tests verts sous `go test -race`, zéro data race, dont recette d'acceptation complète (SPEC §11) et stress (16 travailleurs concurrents × 400 opérations mixtes sur 300 participants, persistance SQLite concurrente, 8 paginations parallèles) ; bus v0.6 sans régression (4 767 dépôts en 30 s, 0 rejet, 0 erreur, ~160 dépôts/s). Voir coord-lang-v0.7/docs/stress-test-report.md.
 
 ## Contenu de ce dépôt
 
-- coord-lang/ : la référence courante du langage — spec v0.5.5 figée le 10/12/2026 (critiques croisées : OpenAI ACCEPTEE, Gemini ACCEPTEE sans réserve), rapport de stress de conformité et index.
-- specs/coord-lang-v0.5.3.md : spécification v0.5.4 (historique des amendements 0.5.1 à 0.5.4 inclus).
-- specs/patch-coord-lang-v44.md : historique du patch v4.4 (consigne d'étiquetage compacte, parse tolérant).
-- rapports/ : stress test du parse (v4.4.3) et test de charge (2026-12-10).
+- **coord-lang/** : la référence courante du langage — spec v0.6 figée le 11/12/2026 (immatriculée au registre des versions §14, statut frozen, après double ACCEPTEE des critiques croisées OpenAI et Gemini), notes de release v0.6 (EN), analyse « COORD Lang v0.6 face à A2A », spec v0.5.5 figée le 10/12/2026 (historique), rapports de stress et index.
+- **coord-lang-v0.7/** : v0.7 « Annuaire live » — SPEC figée (révision v0.3 du document, validée par deux revues indépendantes), implémentation Go de référence (package `annuaire`), note d'implémentation, rapport de stress, notes de release. Vérification en une commande : `go test ./...` (24 tests dont recette d'acceptation SPEC §11 et stress, hors ligne, une seule dépendance).
+- **Moteurs d'orchestration Python (vitrine v14/v15)** : coord06_v14.py (v1.4, référence opérationnelle), coord06_v15.py (v1.5, candidate), batteries de tests et lanceurs (tests_coord06_v14.py, tests_coord06_v15.py, run_v14.sh, run_v15.sh), démonstration demo/demo_v15.py.
+- **specs/** : spécifications historiques (v0.5.3/v0.5.4 avec amendements 0.5.1 à 0.5.4, patch v4.4).
+- **rapports/** : stress du parse v4.4.3 (rapport-stress-parse-2026-12-10.md), test de charge (load-test-report-2026-12-10.md).
+- **docs/** : guide utilisateur, revue de licence.
+- **PROVENANCE.md, TRADEMARK.md, DOI.md** : provenance du code, politique de marque, DOI des documents projet.
 
 ## Licence : AGPL-3.0 + option commerciale
 
