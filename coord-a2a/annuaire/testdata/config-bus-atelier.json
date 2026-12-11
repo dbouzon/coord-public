@@ -1,0 +1,17 @@
+{
+  "db": "/tmp/coord-atelier/bus.db",
+  "addr": "127.0.0.1:8790",
+  "metrics_addr": "127.0.0.1:9790",
+  "requeue_sec": 30,
+  "production": false,
+  "versions": { "0.6": "frozen", "0.7": "draft" },
+  "processes": [
+    {
+      "nom": "atelier",
+      "adresses": ["agent@atelier", "coordinatrice@systeme"]
+    }
+  ],
+  "jetons": [
+    { "secret": "A_REMPLACER_PAR_LE_PILOTE", "departs": ["agent@atelier"] }
+  ]
+}
