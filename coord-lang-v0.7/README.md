@@ -135,6 +135,7 @@ Entry points (package `annuaire`):
 | `docs/coord-lang-v0.7.md` | Frozen SPEC (v0.3, French normative text, validated by two independent AI reviews) |
 | `annuaire/` | Reference implementation + tests (acceptance recipes of SPEC section 11, stress tests) |
 | `docs/stress-test-report.md` | Stress test report (concurrency, persistence, race detector, bus load) |
+| `docs/implementation.md` | Implementation notes: provenance, scope, how to verify the suite |
 | `docs/release-notes-v0.7.md` | Release notes |
 
 ## Test evidence
