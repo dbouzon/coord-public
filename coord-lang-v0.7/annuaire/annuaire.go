@@ -87,7 +87,7 @@ type ParticipantVue struct {
 type PageVue struct {
 	PageSize   int     `json:"page_size"`
 	NextCursor *string `json:"next_cursor"`
-	Complete  bool    `json:"complete"`
+	Complete   bool    `json:"complete"`
 }
 
 // Reponse : payload hello.result (§4.6).
