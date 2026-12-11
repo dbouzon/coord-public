@@ -91,7 +91,7 @@ func (a *Annuaire) nouveauCurseur(inst *instantane, offset int, now time.Time) s
 		instantane: inst.id,
 		offset:     offset,
 		requester:  inst.requester,
-		expire:    inst.expire,
+		expire:     inst.expire,
 	}
 	return token
 }
