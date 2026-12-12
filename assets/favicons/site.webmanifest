@@ -1,0 +1,12 @@
+{
+  "name": "Coord",
+  "short_name": "Coord",
+  "icons": [
+    { "src": "/assets/favicons/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/assets/favicons/icon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/favicons/icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "display": "standalone"
+}

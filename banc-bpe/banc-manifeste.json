@@ -1,0 +1,33 @@
+{
+  "banc": "banc-bpe",
+  "version": "1.0",
+  "date_utc": "2026-12-10T11:45:07Z",
+  "seuil_pct": 30.0,
+  "corpus": {
+    "repertoire": "corpus-public",
+    "ateliers": 12,
+    "fichiers": {
+      "atelier-01.json": "e63710977f514b0b38b75c06f8b95689c5ab64120bb6682c0dd07b306584daf4",
+      "atelier-02.json": "87359001db8fed3ea9ae727c5de76a3cbaef5a5f62c57775663b3445f58335ef",
+      "atelier-03.json": "a2fcd68b8ed7d2c11ed2043eebf36a4d852712e5578f03a2be3f7d75c1a128ce",
+      "atelier-04.json": "304a1b9af6ccc25264a4a6b6d375004444a05ba066e18512e5200ebd52ddd6e3",
+      "atelier-05.json": "2f0708d57ceb2b6ae00516fec1422ab585145b8d84fa89d29e17c418a45f402e",
+      "atelier-06.json": "a6813ee4af36abbf39622825356df7f4c7ced38ce68bfa0bcfbcca9f0438984b",
+      "atelier-07.json": "6f486a48c72f7b2384a1a0805397612f8624d1881567d35b8d316fd5390bd8c3",
+      "atelier-08.json": "102fd47771097b0ed37df481de3efc7eb7439421f219f221b15eb3a3d5471339",
+      "atelier-09.json": "ac56e2588e7125443c2f7b227a34f2dfb5e51d3caeea506eaf284aef874796cf",
+      "atelier-10.json": "92f7fc909d0325b84c5ee81d6bf55759774072efafa66950732a05de67d5bfe8",
+      "atelier-11.json": "9bc585b8b46a8b7e6577ae0787aa5029f89804d9f17a90f19c6dbd98517cca54",
+      "atelier-12.json": "160a753957176c7c5f12edf6685a99447cc1c0bc14985862959debd22d197861"
+    }
+  },
+  "script_banc": {
+    "banc_bpe.py": "7aeca77f68775a14d9933dbdf7ab0d43015666db99298797b93d32d877cbbf5c",
+    "mesure_bpe.py": "69020f453c83d39018ca015fcf67c69c2d1ba377efc905df34e6940ff1d75382"
+  },
+  "tokenizer_mistral": "8fde6dcab44aad1edbfea4b5f294ff2895d781794244d32697ee8f1ad0f8ddb0",
+  "bibliotheques": {
+    "tiktoken": "0.14.0",
+    "tokenizers": "0.23.3"
+  }
+}

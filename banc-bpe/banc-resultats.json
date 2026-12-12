@@ -1,0 +1,182 @@
+{
+  "verdict": "PASSE",
+  "seuil_pct": 30.0,
+  "tokenizers": {
+    "o200k_base (GPT-4o)": {
+      "gain_entree": {
+        "n": 12,
+        "min_pct": 61.9,
+        "max_pct": 68.4,
+        "moyenne_pct": 64.5,
+        "mediane_pct": 64.6,
+        "ecart_type_pct": 1.9
+      },
+      "gain_entree_ci95_pct": {
+        "lo": 63.5,
+        "hi": 65.6
+      },
+      "gain_total": {
+        "n": 12,
+        "min_pct": 52.7,
+        "max_pct": 60.5,
+        "moyenne_pct": 57.4,
+        "mediane_pct": 57.6,
+        "ecart_type_pct": 2.4
+      }
+    },
+    "cl100k_base (GPT-4/3.5)": {
+      "gain_entree": {
+        "n": 12,
+        "min_pct": 60.6,
+        "max_pct": 67.4,
+        "moyenne_pct": 63.3,
+        "mediane_pct": 63.4,
+        "ecart_type_pct": 1.9
+      },
+      "gain_entree_ci95_pct": {
+        "lo": 62.2,
+        "hi": 64.4
+      },
+      "gain_total": {
+        "n": 12,
+        "min_pct": 50.7,
+        "max_pct": 59.1,
+        "moyenne_pct": 55.7,
+        "mediane_pct": 55.9,
+        "ecart_type_pct": 2.5
+      }
+    },
+    "tekken (Mistral)": {
+      "gain_entree": {
+        "n": 12,
+        "min_pct": 59.0,
+        "max_pct": 65.1,
+        "moyenne_pct": 62.0,
+        "mediane_pct": 62.3,
+        "ecart_type_pct": 1.8
+      },
+      "gain_entree_ci95_pct": {
+        "lo": 60.9,
+        "hi": 63.0
+      },
+      "gain_total": {
+        "n": 12,
+        "min_pct": 49.4,
+        "max_pct": 58.0,
+        "moyenne_pct": 54.4,
+        "mediane_pct": 54.6,
+        "ecart_type_pct": 2.5
+      }
+    }
+  },
+  "ateliers": [
+    {
+      "fichier": "atelier-01.json",
+      "objectif": "Ameliorer cette spec de langage inter IA",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c",
+        "ia-d"
+      ]
+    },
+    {
+      "fichier": "atelier-02.json",
+      "objectif": "Concevoir le routage des paquets entre coordnodes",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c"
+      ]
+    },
+    {
+      "fichier": "atelier-03.json",
+      "objectif": "Rediger la doc de deploiement avec bascule atomique",
+      "ia": [
+        "ia-a",
+        "ia-b"
+      ]
+    },
+    {
+      "fichier": "atelier-04.json",
+      "objectif": "Critiquer le plan de recette du codec binaire CRC",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c",
+        "ia-d"
+      ]
+    },
+    {
+      "fichier": "atelier-05.json",
+      "objectif": "Structurer la table de resolution avec delai de grace",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c"
+      ]
+    },
+    {
+      "fichier": "atelier-06.json",
+      "objectif": "Modeliser le cout en jetons des ateliers multi-IA",
+      "ia": [
+        "ia-a",
+        "ia-b"
+      ]
+    },
+    {
+      "fichier": "atelier-07.json",
+      "objectif": "Proposer la sauvegarde incrementale du depot git",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c",
+        "ia-d"
+      ]
+    },
+    {
+      "fichier": "atelier-08.json",
+      "objectif": "Definir la securite du module d appels LLM facturables",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c"
+      ]
+    },
+    {
+      "fichier": "atelier-09.json",
+      "objectif": "Comparer JSON et CBOR pour les echanges inter-machines",
+      "ia": [
+        "ia-a",
+        "ia-b"
+      ]
+    },
+    {
+      "fichier": "atelier-10.json",
+      "objectif": "Rediger le cahier des charges du harnais de recette",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c",
+        "ia-d"
+      ]
+    },
+    {
+      "fichier": "atelier-11.json",
+      "objectif": "Ecrire la procedure d exploitation du serveur de prod",
+      "ia": [
+        "ia-a",
+        "ia-b",
+        "ia-c"
+      ]
+    },
+    {
+      "fichier": "atelier-12.json",
+      "objectif": "Ameliorer le protocole de gouvernance multi-agents",
+      "ia": [
+        "ia-a",
+        "ia-b"
+      ]
+    }
+  ]
+}

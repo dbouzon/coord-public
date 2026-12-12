@@ -1,0 +1,64 @@
+{
+ "projet": {
+  "atelier": {
+   "objectif": "Rediger la doc de deploiement avec bascule atomique",
+   "decoupage": "I. Inventaire des modules existants, des interfaces et des points non couverts II. Analyse de criticite : points fail-closed, secrets, journaux expurges, voute monetaire III. Decisions d architecture tracees dans le journal avec motif et alternatives ecartees IV. Tracabilite des verdicts, des arbitrages du pilote et des empreintes de chaque transfert",
+   "participants": [
+    "ia-a",
+    "ia-b"
+   ]
+  },
+  "identifiant": "atelier-public-03"
+ },
+ "fil": [
+  {
+   "auteur": "ia-a",
+   "texte": "Le controle d'integrite doit etre verifie avant toute remise en bloc, jamais au mieux."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "Je suggere de mesurer sur trois tokenizers differents et de retenir le plus defavorable."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "La retrocompatibilite exige que les noeuds non capables ne recoivent jamais de trame etendue."
+  },
+  {
+   "auteur": "ia-a",
+   "texte": "Reserve : le format de l'identifiant merite un tour de clarification avant d'etre fige."
+  },
+  {
+   "auteur": "ia-a",
+   "texte": "Les empreintes sha256 figent chaque transfert, ce qui rend le rejeu auditable."
+  },
+  {
+   "auteur": "ia-a",
+   "texte": "Une bascule atomique avec rollback automatique reduit la fenetre d'indisponibilite a zero."
+  },
+  {
+   "auteur": "ia-a",
+   "texte": "Je propose de partir sur une grammaire courte, chaque piece porte son etiquette."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "Attention au cout des sorties : chaque jeton emis est facture, il faut compter l'aller et le retour."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "D'accord sur le principe, mais il faut un repli prose documente pour les modeles non conformes."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "Une table de resolution statique evite la diffusion et la saturation reste verifiable."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "Le controle d'integrite doit etre verifie avant toute remise en bloc, jamais au mieux."
+  },
+  {
+   "auteur": "ia-b",
+   "texte": "Je suggere de mesurer sur trois tokenizers differents et de retenir le plus defavorable."
+  }
+ ],
+ "journal": []
+}
