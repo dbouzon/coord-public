@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/clrc6/enveloppe-locale.schema.json",
+  "title": "CLRC/6 - enveloppe locale",
+  "description": "Corps de trame du profil local (spec v6, section 4). Le codec Go reste autoritaire : tout champ hors liste blanche est rejete, sans reparation.",
+  "type": "object",
+  "properties": {
+    "m": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ],
+      "description": "mission_id ; null si aucune ; __NEW__ reserve a MISSION:DEC open (cote sidecar)."
+    },
+    "p": {
+      "type": "object",
+      "description": "charge utile, validee par payloads.schema.json selon l'opcode."
+    }
+  },
+  "required": ["m", "p"],
+  "additionalProperties": false
+}

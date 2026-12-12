@@ -48,6 +48,20 @@ jobs:
             exit 1
           fi
 
+  clrc6:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Batterie et concordance CLRC/6
+        run: bash run_clrc6.sh
+      - name: Schemas JSON 2020-12 du codec CLRC/6
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check jsonschema
+          python3 recette/clrc6/valider_schemas.py
+
   coord-lang-v07:
     runs-on: ubuntu-latest
     steps:
