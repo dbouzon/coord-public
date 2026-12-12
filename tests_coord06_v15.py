@@ -377,20 +377,25 @@ def blob_sha1(path):
     return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
 manifeste = json.load(open(os.path.join(ICI, "docs", "conformite-v15",
                                         "manifeste-historique-main.json"), encoding="utf-8"))
-racine = os.path.dirname(ICI)  # racine du depot
+# Depot migre depuis osnias-clearing/coord (4666b48) : fichiers a la racine.
 # La page publique et le README sont des ressources de presentation
 # evolutive (M1, #40 pour index.html ; extension validee par la decision
 # d'activation M-COORD-ACTIVATION-01, issue #44 : le README porte les statuts
 # de versions). Le manifeste historique reste intact ; seule cette exception
 # explicite est autorisee. La presence des fichiers reste obligatoire.
 presentation = {"coord/index.html", "coord/README.md"}
+# Divergence autorisee depuis 323d8b9 : passage en AGPL-3.0 (502b1b5,
+# decision du pilote) : texte de LICENSE et en-tetes SPDX des fichiers v1.4.
+# La presence des fichiers reste obligatoire ; le manifeste reste intact.
+agpl = {"coord/LICENSE", "coord/coord06_v14.py", "coord/tests_coord06_v14.py"}
 divergents = []
 for f in manifeste["fichiers"]:
     rel = f["chemin"].split("/", 1)[1]
-    chemin = os.path.join(racine, "coord", rel)
+    chemin = os.path.join(ICI, rel)
     if not os.path.isfile(chemin):
         divergents.append(f["chemin"])
-    elif f["chemin"] not in presentation and blob_sha1(chemin) != f["sha1"]:
+    elif (f["chemin"] not in presentation and f["chemin"] not in agpl
+          and blob_sha1(chemin) != f["sha1"]):
         divergents.append(f["chemin"])
 check("M1 non-regression : fichiers historiques inchanges contre main 323d8b9 "
       "(pages publiques evolutives index.html et README.md, presence obligatoire)",
