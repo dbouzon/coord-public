@@ -386,8 +386,15 @@ manifeste = json.load(open(os.path.join(ICI, "docs", "conformite-v15",
 presentation = {"coord/index.html", "coord/README.md"}
 # Divergence autorisee depuis 323d8b9 : passage en AGPL-3.0 (502b1b5,
 # decision du pilote) : texte de LICENSE et en-tetes SPDX des fichiers v1.4.
+# Extension (decision du pilote, 12/12/2026, alignement canonique) :
+# en-tetes SPDX AGPL-3.0-only des fichiers v1.0..v1.3 et de leurs batteries,
+# et save_record de coord06.py rendu reellement atomique (miroir H4 v1.5).
 # La presence des fichiers reste obligatoire ; le manifeste reste intact.
-agpl = {"coord/LICENSE", "coord/coord06_v14.py", "coord/tests_coord06_v14.py"}
+agpl = {"coord/LICENSE", "coord/coord06_v14.py", "coord/tests_coord06_v14.py",
+        "coord/coord06.py", "coord/coord06_v12.py", "coord/coord06_v13.py",
+        "coord/tests_coord06.py", "coord/tests_coord06_robustness.py",
+        "coord/tests_coord06_v11.py", "coord/tests_coord06_v12.py",
+        "coord/tests_coord06_v13.py"}
 divergents = []
 for f in manifeste["fichiers"]:
     rel = f["chemin"].split("/", 1)[1]

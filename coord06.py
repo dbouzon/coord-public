@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """Coord06 v1.1 — Module canonique du protocole M-COORD-06.
 
 Contient :
@@ -16,6 +16,7 @@ Python stdlib uniquement. Aucun secret ne doit figurer dans les champs.
 """
 import hashlib
 import json
+import os
 
 PROTOCOL_VERSION = "M-COORD-06 v1.1"
 
@@ -188,9 +189,16 @@ def is_stale_verdict(decision_fp, current_fp):
 
 
 def save_record(record, path):
-    """Persistance idempotente : ecriture atomique en JSON canonique."""
-    with open(path, "w", encoding="utf-8") as f:
+    """Persistance idempotente : ecriture atomique en JSON canonique.
+    Miroir du mecanisme H4 v1.5 : ecriture complete d'un fichier temporaire
+    (path + ".tmp"), fsync, puis renommage atomique (os.replace) ; une
+    interruption laisse l'enregistrement precedent intact."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write(canonical_json(record))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
 
 
 def load_record(path):
