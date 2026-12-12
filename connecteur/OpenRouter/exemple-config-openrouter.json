@@ -1,0 +1,21 @@
+{
+  "_commentaire": "Exemple SANS SECRET (OpenRouter, agregateur compatible OpenAI : +100 modeles via un seul endpoint, palier gratuit 50 req/jour). La cle API passe par COORD_CLE_OPENROUTER. Le modele EXACT est l'identifiant OpenRouter (ex. openai/gpt-6.2-astra) : verifier via GET /v1/models. Les tarifs dependent du modele route : renseigner la grille du modele choisi AVANT le mode REEL.",
+  "mode": "SIMULE",
+  "fournisseurs": [
+    {
+      "id": "openrouter",
+      "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+      "cle_env": "COORD_CLE_OPENROUTER",
+      "modele": "A_VERIFIER_PAR_LE_PILOTE",
+      "format": "openai",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 200,
+      "tarif_sortie_centimes_par_million": 1000,
+      "tarif_requete_centimes": 1,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    }
+  ]
+}

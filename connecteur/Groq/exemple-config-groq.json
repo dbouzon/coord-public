@@ -1,0 +1,21 @@
+{
+  "_commentaire": "Exemple SANS SECRET (Groq, format compatible OpenAI, inference ultra-rapide). La cle API passe par COORD_CLE_GROQ. AVANT TOUTE UTILISATION REELLE : verifier le modele EXACT (ex. Qwen, GPT-OSS 120B) via GET /v1/models et ajuster les tarifs sur la grille officielle groq.com.",
+  "mode": "SIMULE",
+  "fournisseurs": [
+    {
+      "id": "groq",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "cle_env": "COORD_CLE_GROQ",
+      "modele": "A_VERIFIER_PAR_LE_PILOTE",
+      "format": "openai",
+      "timeout_ms": 30000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 50,
+      "tarif_sortie_centimes_par_million": 79,
+      "tarif_requete_centimes": 1,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    }
+  ]
+}

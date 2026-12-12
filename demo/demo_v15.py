@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
-# SPDX-License-Identifier: BUSL-1.1
-# Production or commercial use requires a separate written commercial license from the Licensor (see LICENSE).
+# SPDX-License-Identifier: AGPL-3.0-only
 """Demonstration autonome COORD v1.5 durcie (mission M-COORD-HARDENING-01, issue #19).
 
 Scenario rejouable SANS service externe, SANS compte, SANS cle API :

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/contrats/coord.facade.v1/reponse.schema.json",
+  "title": "Reponse facade coord.facade.v1 (GET /demandes/{id}/reponse)",
+  "type": "object",
+  "required": ["request_id"],
+  "properties": {
+    "request_id": {"type": "string", "format": "uuid"},
+    "reponse": {"description": "Charge utile de reponse validee par T2"},
+    "code_echec": {"type": "string", "description": "Code stable LLM_TIMEOUT | LLM_RATE_LIMIT | LLM_INVALID_RESPONSE | LLM_INDETERMINE | LLM_ABANDONNE | DEMANDE_EXPIREE | QUOTA_DEPASSE | DESTINATION_SUSPENDUE | AUTRE"}
+  }
+}

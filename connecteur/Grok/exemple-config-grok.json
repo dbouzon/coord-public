@@ -1,0 +1,21 @@
+{
+  "_commentaire": "Exemple SANS SECRET (xAI Grok, format compatible OpenAI : aucune ligne de code necessaire, bloc fournisseur uniquement). La cle API passe par la variable d'environnement COORD_CLE_XAI. Mode REEL verrouille par le triple verrou. AVANT TOUTE UTILISATION REELLE : verifier le modele EXACT via GET /v1/models (MODELE_DIVERGENT sinon) et ajuster les tarifs sur la grille officielle x.ai.",
+  "mode": "SIMULE",
+  "fournisseurs": [
+    {
+      "id": "xai",
+      "endpoint": "https://api.x.ai/v1/chat/completions",
+      "cle_env": "COORD_CLE_XAI",
+      "modele": "A_VERIFIER_PAR_LE_PILOTE",
+      "format": "openai",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 200,
+      "tarif_sortie_centimes_par_million": 1000,
+      "tarif_requete_centimes": 1,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    }
+  ]
+}

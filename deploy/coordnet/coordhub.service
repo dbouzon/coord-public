@@ -1,0 +1,23 @@
+# /etc/systemd/system/coordhub.service — TEMPLATE DE MISE EN SERVICE (M-COORD-NET-03)
+# Activation reservee au pilote (commandes root). Le binaire coordhub
+# doit etre construit et depose avant activation (voir README).
+[Unit]
+Description=COORD hub coordnet (depot loopback, nceuds sortants)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=coord
+Group=coord
+WorkingDirectory=/srv/coord/private/coordhub
+EnvironmentFile=/srv/coord/private/config/coordhub.env
+ExecStart=/srv/coord/private/coordhub/coordhub -db /srv/coord/private/coordhub/hub.db -adresse 127.0.0.1:8791
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/coord/private/coordhub
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+{
+  "_commentaire": "Exemple SANS SECRET (Z.AI GLM, format compatible OpenAI). La cle API passe par COORD_CLE_ZAI. AVANT TOUTE UTILISATION REELLE : verifier l'endpoint exact (api.z.ai/api/paas/v4) et le modele EXACT (GLM 5.3) via GET /v1/models, et ajuster les tarifs sur la grille officielle z.ai.",
+  "mode": "SIMULE",
+  "fournisseurs": [
+    {
+      "id": "zai",
+      "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
+      "cle_env": "COORD_CLE_ZAI",
+      "modele": "A_VERIFIER_PAR_LE_PILOTE",
+      "format": "openai",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 100,
+      "tarif_sortie_centimes_par_million": 400,
+      "tarif_requete_centimes": 1,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    }
+  ]
+}

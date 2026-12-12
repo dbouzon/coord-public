@@ -1,0 +1,9 @@
+# Caddyfile — TEMPLATE : coordhub derriere Caddy en TLS (M-COORD-NET-03).
+# Le hub ecoute en loopback (127.0.0.1:8791) ; Caddy termine le TLS.
+# Activation reservee au pilote. Adapter le nom de domaine du hub.
+
+hub.coord.example {
+	reverse_proxy 127.0.0.1:8791
+	# Aucun autre service expose : le hub est la SEULE route coordnet.
+	encode zstd gzip
+}

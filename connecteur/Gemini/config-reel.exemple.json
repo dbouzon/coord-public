@@ -1,0 +1,32 @@
+{
+  "_commentaire": "Exemple SANS SECRET (M-COORD-A2A-GEMINI-01). La clé API ne figure JAMAIS dans ce fichier : elle est lue à l'appel dans la variable d'environnement cle_env (COORD_CLE_GEMINI). Ce bloc autorisation_pilote EST l'autorisation écrite du pilote : sans lui, aucun appel réel. Aucun appel n'est émis au seul démarrage du serveur (-reel).",
+  "mode": "REEL",
+  "autorisation_pilote": {
+    "pilote": "Denis Bouzon",
+    "fournisseurs": ["gemini"],
+    "plafond_centimes": 50,
+    "plafond_appels_par_fournisseur": 3,
+    "plafond_jetons_par_fournisseur": 20000,
+    "date": "AAAA-MM-JJ",
+    "objet": "qualification réelle de l'agent A2A Gemini (acte pilote par écrit)"
+  },
+  "fournisseurs": [
+    {
+      "id": "gemini",
+      "endpoint": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      "cle_env": "COORD_CLE_GEMINI",
+      "modele": "gemini-2.5-pro",
+      "profil": "gemini",
+      "raisonnement": "low",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 35,
+      "tarif_sortie_centimes_par_million": 280,
+      "tarif_requete_centimes": 1,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 4000
+    }
+  ],
+  "note_tarifs": "Tarifs et bornes DECLARÉS par le pilote (à ajuster selon la grille réelle du compte) : ils bornent l'enveloppe conservatrice réservée avant chaque appel (arrondis vers le haut, retraits comptés). Estimation LOCALE, pas une garantie du facturier."
+}

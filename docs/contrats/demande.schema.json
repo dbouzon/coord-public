@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/contrats/coord.facade.v1/demande.schema.json",
+  "title": "Demande facade coord.facade.v1 (POST /demandes)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["type_demande"],
+  "properties": {
+    "type_demande": {"type": "string", "minLength": 1, "maxLength": 64},
+    "charge": {"description": "Charge utile borne (<= 32 Ko), donnee non fiable", "maxLength": 32768},
+    "session_id": {"type": "string", "maxLength": 128, "description": "Identifiant de session, indicatif non authentifiant"}
+  },
+  "not": {"required": ["identite", "role", "tour", "destination", "paquet_id", "request_id"]}
+}
