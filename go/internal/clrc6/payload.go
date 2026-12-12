@@ -6,6 +6,7 @@ package clrc6
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"strings"
 )
 
@@ -223,6 +224,9 @@ func valListeChaines(brut json.RawMessage) error {
 		if !ok {
 			return ErrPayload
 		}
+		if s == "" {
+			return ErrPayload // chaine vide refusee
+		}
 		if strings.Contains(s, PlaceholderNext) || strings.Contains(s, PlaceholderSign) || strings.Contains(s, PlaceholderNew) || strings.Contains(s, PlaceholderCurrent) {
 			return ErrPayload
 		}
@@ -238,8 +242,8 @@ func valListeChaines(brut json.RawMessage) error {
 	if d, ok := tk.(json.Delim); !ok || d != ']' {
 		return ErrPayload
 	}
-	if _, err := dec.Token(); err == nil {
-		return ErrPayload // residu
+	if _, err := dec.Token(); err != io.EOF {
+		return ErrPayload // residu (token valide OU syntaxe invalide)
 	}
 	return nil
 }
