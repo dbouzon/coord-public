@@ -72,6 +72,9 @@ func TestEnveloppeLocaleRejets(t *testing.T) {
 		{`{"m":null,"p":{"t":"__NEXT__"}}`, ErrPayload},    // __NEXT__ dans p
 		{`{"m":null,"p":{"t":"__SIGN__"}}`, ErrPayload},    // __SIGN__ dans p
 		{`{"m":null,"p":{}} {}`, ErrPayload},               // residu
+		{`{"m":null,"p":{}} x`, ErrPayload},                // residu mal forme (revue P2)
+		{`{"m":null,"p":{}}garbage`, ErrPayload},           // residu colle (revue P2)
+		{`{"m":null,"p":{}} ]`, ErrPayload},                // residu ponctuation
 		{`{`, ErrPayload},                                  // JSON malforme
 		{`{"m":null,"p":1.5}`, ErrPayload},                 // p flottant (non objet)
 	}
