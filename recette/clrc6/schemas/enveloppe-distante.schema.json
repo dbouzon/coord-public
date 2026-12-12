@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/clrc6/enveloppe-distante.schema.json",
+  "title": "CLRC/6 - enveloppe distante",
+  "description": "Corps de trame du profil distant (spec v6, section 9). Le codec Go reste autoritaire ; la signature k est un HMAC-SHA-256 base64url que le schema ne verifie pas.",
+  "type": "object",
+  "properties": {
+    "m": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "null" }
+      ]
+    },
+    "p": {
+      "type": "object"
+    },
+    "v": {
+      "const": 6,
+      "description": "version d'enveloppe, figee a 6."
+    },
+    "s": {
+      "type": "string",
+      "description": "identite de session, fixee au premier message."
+    },
+    "i": {
+      "type": "string",
+      "description": "participant emetteur."
+    },
+    "q": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "sequence par direction, initiee a 1."
+    },
+    "k": {
+      "type": "string",
+      "description": "HMAC sortant/entrant, base64url ; jamais un secret transporte."
+    }
+  },
+  "required": ["m", "p", "v", "s", "i", "q", "k"],
+  "additionalProperties": false
+}

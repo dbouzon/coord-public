@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/clrc6/payloads.schema.json",
+  "title": "CLRC/6 - charges utiles par opcode",
+  "description": "Miroir strict du registre des schemas de payload.go (spec v6, section 6) : 12 opcodes, sous-types fermes, champs exacts, aucun champ additionnel. Le codec Go reste autoritaire (E_OPCODE / E_PAYLOAD) ; ce document sert de contrat lisible et de vecteur de conformite.",
+  "type": "object",
+  "$defs": {
+    "revision": {
+      "oneOf": [
+        { "type": "integer", "minimum": 1 },
+        { "const": "__CURRENT__" }
+      ]
+    },
+    "chaine": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!.*__CURRENT__)(?!.*__NEXT__)(?!.*__SIGN__)(?!.*__NEW__).*$",
+      "description": "chaine non vide sans placeholder (validerPlaceholder, spec v6 section 6)."
+    },
+    "f": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "pf": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+    "listeChaines": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "payloads-presence-obs": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": { "t": { "const": "hello" } },
+          "required": ["t"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "announce" },
+            "participant": { "$ref": "#/$defs/chaine" },
+            "capabilities": { "$ref": "#/$defs/listeChaines" }
+          },
+          "required": ["t", "participant", "capabilities"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": { "t": { "const": "withdraw" } },
+          "required": ["t"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloads-mission-dec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "open" },
+            "issue": { "$ref": "#/$defs/chaine" },
+            "objective": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "issue", "objective"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "close" },
+            "decision_ref": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "decision_ref"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "recv_ack" },
+            "verdict_id": { "$ref": "#/$defs/chaine" },
+            "f": { "$ref": "#/$defs/f" },
+            "pf": { "$ref": "#/$defs/pf" }
+          },
+          "required": ["t", "verdict_id", "f", "pf"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloads-plan-req": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "submit" },
+        "plan": { "$ref": "#/$defs/chaine" },
+        "parent_f": { "$ref": "#/$defs/f" },
+        "expected_state_rev": { "$ref": "#/$defs/revision" }
+      },
+      "required": ["t", "plan", "parent_f", "expected_state_rev"],
+      "additionalProperties": false
+    },
+    "payloads-crit-obs": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "open" },
+        "f": { "$ref": "#/$defs/f" }
+      },
+      "required": ["t", "f"],
+      "additionalProperties": false
+    },
+    "payloads-crit-dec": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "pass" },
+        "f": { "$ref": "#/$defs/f" },
+        "review_ref": { "$ref": "#/$defs/chaine" }
+      },
+      "required": ["t", "f", "review_ref"],
+      "additionalProperties": false
+    },
+    "payloads-crit-rej": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "reject" },
+        "f": { "$ref": "#/$defs/f" },
+        "reason_ref": { "$ref": "#/$defs/chaine" }
+      },
+      "required": ["t", "f", "reason_ref"],
+      "additionalProperties": false
+    },
+    "payloads-exec-dec": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "declare" },
+        "f": { "$ref": "#/$defs/f" },
+        "progress": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "expected_state_rev": { "$ref": "#/$defs/revision" }
+      },
+      "required": ["t", "f", "progress", "expected_state_rev"],
+      "additionalProperties": false
+    },
+    "payloads-evid-obs": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "submit" },
+        "f": { "$ref": "#/$defs/f" },
+        "evidence": { "$ref": "#/$defs/chaine" },
+        "expected_state_rev": { "$ref": "#/$defs/revision" }
+      },
+      "required": ["t", "f", "evidence", "expected_state_rev"],
+      "additionalProperties": false
+    },
+    "payloads-verd-dec": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "verdict_ok" },
+            "f": { "$ref": "#/$defs/f" },
+            "pf": { "$ref": "#/$defs/pf" },
+            "verdict_id": { "$ref": "#/$defs/chaine" },
+            "verdict_ref": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "f", "pf", "verdict_id", "verdict_ref"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "grant" },
+            "grant_id": { "$ref": "#/$defs/chaine" },
+            "f": { "$ref": "#/$defs/f" },
+            "pf": { "$ref": "#/$defs/pf" },
+            "amount_minor": { "type": "integer", "minimum": 1 },
+            "currency": { "const": "EUR" },
+            "scope": { "enum": ["call", "mission", "session"] },
+            "ttl_seconds": { "type": "integer", "minimum": 1 },
+            "policy_id": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "grant_id", "f", "pf", "amount_minor", "currency", "scope", "ttl_seconds", "policy_id"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloads-verd-rej": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "verdict_nok" },
+            "f": { "$ref": "#/$defs/f" },
+            "pf": { "$ref": "#/$defs/pf" },
+            "reason_ref": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "f", "pf", "reason_ref"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "deny" },
+            "grant_id": { "$ref": "#/$defs/chaine" },
+            "reason_ref": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "grant_id", "reason_ref"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "t": { "const": "abort" },
+            "reason_ref": { "$ref": "#/$defs/chaine" }
+          },
+          "required": ["t", "reason_ref"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payloads-err-rej": {
+      "type": "object",
+      "properties": {
+        "t": { "const": "reject" },
+        "ref": { "$ref": "#/$defs/chaine" }
+      },
+      "required": ["t", "ref"],
+      "additionalProperties": false
+    }
+  },
+  "oneOf": [
+    { "$ref": "#/$defs/payloads-presence-obs" },
+    { "$ref": "#/$defs/payloads-mission-dec" },
+    { "$ref": "#/$defs/payloads-plan-req" },
+    { "$ref": "#/$defs/payloads-crit-obs" },
+    { "$ref": "#/$defs/payloads-crit-dec" },
+    { "$ref": "#/$defs/payloads-crit-rej" },
+    { "$ref": "#/$defs/payloads-exec-dec" },
+    { "$ref": "#/$defs/payloads-evid-obs" },
+    { "$ref": "#/$defs/payloads-verd-dec" },
+    { "$ref": "#/$defs/payloads-verd-rej" },
+    { "$ref": "#/$defs/payloads-err-rej" }
+  ]
+}
