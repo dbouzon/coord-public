@@ -1,0 +1,64 @@
+{
+  "version": "coord.pont.registre-fournisseurs.v1",
+  "_commentaire": "Registre des engines IA raccordables au noyau du pont (M-COORD-BRIDGES-01 J1, amendement v0.2-bis) : toute inférence passe par le rail coord.llm.v1 (coord/llmbridge/). Ajouter un fournisseur = une entrée de configuration, AUCUN code (fail-closed : format inconnu refusé). AUCUN SECRET : cle_env désigne une variable d'environnement. Base : registre des 21 connecteurs (docs/inventaire-connecteurs.md + copies de travail). Qualifications réelles : Mistral #78, OpenAI #81 (via le rail). Extension M-COORD-RAIL-EXT-01 (02/12/2026) : rail ré-verifié et destinations étendues (openai/, mistral/, anthropic/, deepseek/ en plus de gemini/) ; qualifiés réels via le rail : openai, mistral, anthropic (claude-haiku-5-5), gemini (J2), deepseek (nouveau).",
+  "fournisseurs": [
+    {
+      "id": "openai",
+      "format": "openai",
+      "rail_modele": "openai/gpt-4o-mini",
+      "cle_env": "COORD_CLE_OPENAI",
+      "qualifie_reel": true,
+      "reference": "M-COORD-OPENAI-VPS-01 #81 (via rail), M-COORD-PONT-TOOLS-01 (sandbox, réception PLAN_CONFORME)",
+      "note": "Re-verifie via le rail le 02/12/2026 : PONG RAIL COORD exact, finish stop, jetons 18/6. ECART DOCUMENTE : l'echo model d'OpenAI renvoie l'alias DATE gpt-4o-mini-2024-07-18 alors que l'identite demandee est gpt-4o-mini ; le controle MODELE_DIVERGENT cote moteur doit tolerer l'alias date de la meme famille (decision D2 : la reponse du fournisseur est transmise telle quelle, jamais falsifiee). Test GO/NO-GO tool_calls via le rail requis avant tout usage tools reel (spec J1 section 5.1)."
+    },
+    {
+      "id": "mistral",
+      "format": "openai",
+      "profil": "stop-only",
+      "rail_modele": "mistral/mistral-small-latest",
+      "cle_env": "COORD_CLE_MISTRAL",
+      "qualifie_reel": true,
+      "reference": "M-COORD-MISTRAL-VPS-01 #78 (via rail)",
+      "note": "Re-verifie via le rail le 02/12/2026 : PONG RAIL COORD present, finish stop, jetons 26/121 ; ECART DOCUMENTE : sortie markdown bavarde (l'echo exact n'est pas garanti sur consigne courte), profil stop-only (D2) inchange. Test GO/NO-GO tool_calls via le rail requis avant tout usage tools reel (spec J1 section 5.1)."
+    },
+    {
+      "id": "anthropic",
+      "format": "anthropic",
+      "rail_modele": "anthropic/claude-haiku-5-5",
+      "cle_env": "COORD_CLE_ANTHROPIC",
+      "qualifie_reel": true,
+      "note": "J2 executee le 02/12/2026 via le rail : echo modele exact claude-haiku-5-5, finish stop, jetons 26/12. L'identite claude-sonnet-4-5 declaree initialement n a JAMAIS ete testee. La recette mission complete (critique de plan + reception, pilot/connecteurs/recette-anthropic-reelle.md) reste NON_EXECUTEE : cette qualification couvre le TRANSPORT rail uniquement. Test GO/NO-GO tool_calls via le rail requis avant tout usage tools reel (spec J1 section 5.1).",
+      "reference": "M-COORD-RAIL-EXT-01 recette reelle 02/12/2026 (via rail coord.llm.v1)"
+    },
+    {
+      "id": "gemini",
+      "format": "openai",
+      "profil": "gemini",
+      "rail_modele": "gemini/gemini-3.5-flash-lite",
+      "cle_env": "COORD_CLE_GEMINI",
+      "qualifie_reel": true,
+      "note": "J2 executee le 02/12/2026 sur le VPS (rail coord.llm.v1 deploye loopback 127.0.0.1:8788, LiteLLM 1.111.0) : echo modele OK, finish stop, jetons 10/5 ; preuves coord/connecteur/Gemini/recette-reelle-gemini-resultats.md"
+    },
+    {
+      "id": "deepseek",
+      "format": "openai",
+      "rail_modele": "deepseek/deepseek-flash",
+      "cle_env": "COORD_CLE_DEEPSEEK",
+      "qualifie_reel": true,
+      "reference": "M-COORD-RAIL-EXT-01 recette reelle 02/12/2026 (via rail coord.llm.v1)",
+      "note": "Qualifie via le rail le 02/12/2026 : PONG RAIL COORD exact, echo modele exact deepseek-flash, finish stop, jetons 41/62 (jetons de raisonnement comptes en sortie). Test GO/NO-GO tool_calls via le rail requis avant tout usage tools reel (spec J1 section 5.1)."
+    }
+  ],
+  "jeton_rail": {
+    "cle_env": "COORD_BRIDGE_JETON",
+    "note": "jeton du pont coord.llm.v1 (llmbridge), jamais en argument de ligne de commande"
+  },
+  "token_github": {
+    "fichier_confiance": ".github_key_ro (dépôt persistant) déployé vers $HOME/.github_key_ro (fs réel, 0600) par coord-pont -deployer-token",
+    "permissions": "Contents/Issues/Pull requests/Checks Read-only, seul repo dbouzon/coord",
+    "fail_closed": "permissions non conformes (0644, symlink, vide, absent) = tools gh_* ABSENTS"
+  },
+  "paires_par_rotation": {
+    "regle": "le pilote affecte un binôme d'engines par mission (directive 30/11/2026) ; le noyau est indifférent : chaque échange désigne son modèle via le registre"
+  }
+}
