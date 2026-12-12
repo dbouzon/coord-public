@@ -1,0 +1,49 @@
+{
+  "version": "coord.llm.v1",
+  "_commentaire": "Exemple SANS SECRET : chaque cle_env désigne une variable d'environnement. api_base des fournisseurs réels = qualification réelle DISTINCTE sous triple verrou (NON_EXÉCUTÉE dans M-COORD-LLMBRIDGE-01). Pour la CI, voir test_ci_sdk.py qui génère ses propres destinations loopback. Table active : ne garder que les destinations à clé VALIDE (SPEC-ARCH-HUB-01 §5) ; les autres sont retirées ou déclarées-fermées. Sections jetons/quotas/agreges : T0 (M-COORD-HUB-T0-01, #83) ; ignorées sans --registre, OBLIGATOIRES avec.",
+  "bornes": {
+    "corps_max_octets": 2097152,
+    "delai_backend_s": 60
+  },
+  "destinations": {
+    "gemini/": {
+      "api_base": "https://generativelanguage.googleapis.com/v1beta",
+      "cle_env": "COORD_CLE_GEMINI"
+    },
+    "mistral/": {
+      "api_base": "https://api.mistral.ai/v1",
+      "cle_env": "COORD_CLE_MISTRAL",
+      "prefixe_sdk": "mistral/"
+    }
+  },
+  "jetons": {
+    "t2": "COORD_T2_JETON",
+    "qualification": "COORD_QUALIF_JETON"
+  },
+  "quotas": {
+    "t2": {
+      "gemini/": {
+        "appels": 40,
+        "entree": 200000,
+        "sortie": 20000,
+        "concurrence": 1
+      }
+    },
+    "qualification": {
+      "gemini/": {
+        "appels": 10,
+        "entree": 20000,
+        "sortie": 10000,
+        "concurrence": 1
+      }
+    }
+  },
+  "agreges": {
+    "gemini/": {
+      "appels": 50,
+      "entree": 220000,
+      "sortie": 30000,
+      "indetermines": 5
+    }
+  }
+}
