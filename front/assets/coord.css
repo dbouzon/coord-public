@@ -1,0 +1,648 @@
+/* coord.css — feuille de réglages COORD (pilote 30/11, harmonisée 04/12/2026).
+ * Chargée APRÈS style.css (lien dans index.html, coquille unique) :
+ * ses règles priment sur les styles généraux.
+ *
+ * SOMMAIRE
+ *   1. Variables globales (typo LLM, palette claire/sombre)
+ *   2. Bandeau fixe (.entete)
+ *   3. États des connecteurs (actif / inactif)
+ *   4. Écran tarifs (page publique des prix)
+ *   5. Pages de création (.page-bar : chat inter-IA, document)
+ *   6. Page mission « Conversation entre IA » (.carte)
+ *   7. Journal du débat et livrable (missions document)
+ *   8. Rendu LLM chat & markdown (base zéro-dépendance)
+ */
+
+/* ==========================================================================
+   1. VARIABLES GLOBALES (typo LLM, palette claire/sombre)
+   Thème sombre : piloté par body.sombre (bouton jour/nuit du site),
+   pas prefers-color-scheme, pour rester synchrone avec l'application.
+   ========================================================================== */
+:root {
+  /* Fonts */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+               "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+               "Liberation Mono", "Courier New", monospace;
+
+  /* Typography scale */
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --line-height-body: 1.6;
+  --line-height-code: 1.5;
+
+  /* Layout */
+  --content-max-width: 72ch;
+
+  /* Palette claire */
+  --bg-page: #ffffff;
+  --bg-user: #f3f4f6;
+  --bg-code: #f8fafc;
+  --bg-inline-code: #f1f5f9;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --border-color: #e5e7eb;
+  --accent-color: #2563eb;
+
+  /* Police du site (bandeau, pages de création) */
+  --font-site: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
+}
+
+body.sombre {
+  --bg-page: #0f172a;
+  --bg-user: #1e293b;
+  --bg-code: #1e293b;
+  --bg-inline-code: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --border-color: #334155;
+  --accent-color: #60a5fa;
+}
+
+/* ==========================================================================
+   2. BANDEAU FIXE (.entete)
+   Texte 1rem (directive pilote 04/12 : un cran au-dessus de 0.95rem),
+   police du site, suit le thème clair/sombre via les
+   variables du site (M-COORD-ENTETE-THEME 04/12). Sur écran étroit,
+   tout s'enroule sans déborder (M-COORD-ENTETE-CADRE, -07, -ALIGN).
+   ========================================================================== */
+.entete {
+  color: var(--encre);
+  font-size: 1rem;
+  font-family: var(--font-site);
+  flex-wrap: wrap;
+  row-gap: 6px;
+  align-items: center;
+}
+
+/* Tout ce qui vit dans le bandeau hérite du même style. */
+.entete, .entete *,
+.entete .sous-titre,
+.entete .entete-version {
+  font-family: var(--font-site);
+  font-size: 1rem;
+  color: var(--encre);
+}
+
+/* Pilote 04/12 : les boutons de navigation du bandeau (Démo,
+   Missions, Engine, compte) ont la MEME taille que le reste du
+   bandeau (1rem) — la regle .entete-nav .bouton.discret de
+   style.css (0.95rem) étant plus spécifique, elle prime ici. */
+.entete .entete-nav .bouton.discret { font-size: 1rem; }
+
+/* Zones de réglage (thème, langue, badge de compte). */
+.entete .entete-reglages,
+.entete .entete-reglages select,
+.entete .badge,
+.entete button.bouton.theme {
+  font-size: 1rem;
+  color: var(--encre);
+  font-family: var(--font-site);
+}
+
+/* Pilote 04/12 : logo agrandi de 25 pourcent (36px -> 45px).
+   La regle de style.css (36px / 30px mobile) est priseée ici. */
+.entete .logo-img { height: 45px; }
+@media (max-width: 600px) {
+  .entete .logo-img { height: 38px; }
+}
+
+/* Boutons du bandeau (Missions, Engine, compte) : fond transparent. */
+.entete button.bouton {
+  color: var(--encre);
+  font-size: 1rem;
+  font-family: var(--font-site);
+  background: transparent;
+  border-color: var(--trait);
+}
+
+.entete button.bouton:hover {
+  background: rgba(127, 127, 127, 0.15);
+}
+
+/* Bloc de droite (réglages + compte) : enroule, calé à droite,
+   tous les contrôles à la même hauteur (32px). */
+.entete-droite { flex-wrap: wrap; justify-content: flex-end; min-width: 0; margin-left: auto;
+  flex-direction: row; align-items: center; gap: 6px; }
+.entete-reglages { flex-wrap: wrap; align-items: center; }
+.entete .bouton,
+.entete-reglages select,
+.entete .badge {
+  min-height: 32px;
+  height: 32px;
+  padding: 4px 10px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   3. ÉTATS DES CONNECTEURS (pilote 04/12)
+   « actif » en VERT GRAS, « inactif » en ORANGE GRAS. Affiché dans
+   la table des tarifs et sur les cartes des pages de création.
+   ========================================================================== */
+td.etat, .tarif-etat { font-size: 0.8rem; }
+/* Pilote 04/12 : actif dans un rectangle VERT, inactif dans un
+   rectangle ORANGE (cartes des pages de creation), meme habillage
+   que les badges en cours / ferme de la page mission. */
+.agent-etat {
+  font-size: 0.72rem; font-weight: 700; margin-left: 6px;
+  padding: 1px 8px; border-radius: 6px; display: inline-block;
+  color: #000000;
+}
+body.sombre .agent-etat { color: #ffffff; }
+.agent-etat.etat-actif { background: #9fe2a0; }
+.agent-etat.etat-inactif { background: #ffb84d; }
+body.sombre .agent-etat.etat-actif { background: #2e6b3a; }
+body.sombre .agent-etat.etat-inactif { background: #8a5a1a; }
+/* Dans la table des tarifs, le texte reste vert / orange gras. */
+.etat-actif { color: #1e8e3e; font-weight: 700; }
+.etat-inactif { color: #e8710a; font-weight: 700; }
+
+/* ==========================================================================
+   4. ÉCRAN TARIFS (M-COORD-TARIFS-02, pilote 04/12)
+   Table simple, logos /assets/logo-*.svg, aucune feuille dédiée.
+   ========================================================================== */
+/* Pilote 04/12 : page Démo — les textes d'aide sont
+   SOUS les boutons, centrés par les marges. */
+.demo-carte .aide {
+  margin: 10px auto 0;
+  max-width: 46ch;
+  text-align: center;
+}
+.tarifs-titre { font-size: 1.4rem; margin: 12px 0 4px; }
+.tarifs-sous { opacity: 0.75; margin: 0 0 16px; }
+table.tarifs { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+table.tarifs th, table.tarifs td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(127,127,127,0.25); }
+table.tarifs th { font-weight: 600; }
+.tarif-source { font-size: 0.78rem; opacity: 0.7; }
+.tarif-logo { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 6px; background: rgba(127,127,127,0.12); font-size: 0.7rem; vertical-align: middle; }
+.tarif-logo img { width: 18px; height: 18px; display: block; }
+.tarif-ia { display: flex; align-items: center; }
+.tarifs-pied { font-size: 0.8rem; opacity: 0.7; margin-top: 12px; }
+.tarifs-err { padding: 12px; border-radius: 8px; background: rgba(127,127,127,0.12); }
+
+/* ==========================================================================
+   5. PAGES DE CRÉATION (.page-bar : chat inter-IA, analyse document)
+   Tout le texte de la page dans la même police et la même taille
+   (0.95rem). Cartes de connecteurs sur deux colonnes : chaque
+   rectangle limité à la moitié de la largeur disponible (pilote
+   04/12) ; une colonne sous 640px.
+   ========================================================================== */
+.page-bar,
+.page-bar .aide,
+.page-bar label,
+.page-bar input,
+.page-bar .agent-nom,
+.page-bar .agent-etat,
+.page-bar .badge-tarif {
+  font-family: var(--font-site);
+  font-size: 0.95rem;
+  color: var(--texte-bar);
+}
+.page-bar .agent-etat { font-weight: 700; padding-top: 0; padding-bottom: 0; }
+/* Pilote 04/12 (reprise mise en page) : le Bonjour d ouverture de la
+   chambre de discussion. */
+.page-bar h2.bar-bonjour {
+  font-family: var(--font-site);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--texte-bar);
+}
+.page-bar .badge-tarif { padding-top: 0; padding-bottom: 0; }
+.page-bar .bloc-agents { flex-direction: row; flex-wrap: wrap;
+  gap: 0.35rem 0.5%; }
+.page-bar .carte-agent { flex: 0 0 49.5%; max-width: 50%; min-width: 0; }
+@media (max-width: 640px) {
+  .page-bar .carte-agent { flex-basis: 100%; max-width: 100%; }
+}
+
+/* ==========================================================================
+   6. PAGE MISSION « CONVERSATION ENTRE IA » (.carte, pilote 04/12)
+   Police +33% par rapport au reste du site, NOIR le jour, BLANC en
+   nocturne (pas de gris, pas de bleu nuit). Badges d'état : rectangle
+   vert (en cours), orange (fermé). Fond clair propre à chaque IA
+   sur les postes ; en nocturne, teinte foncée de la même couleur.
+   ========================================================================== */
+.carte, .carte .aide, .carte .message, .carte .bar-bulle,
+.carte .bar-tete, .carte p, .carte li, .carte strong {
+  font-family: var(--font-site);
+  font-size: 1.26rem;
+  color: #000000;
+}
+body.sombre .carte, body.sombre .carte .aide,
+body.sombre .carte .message, body.sombre .carte .bar-bulle,
+body.sombre .carte .bar-tete, body.sombre .carte p,
+body.sombre .carte li, body.sombre .carte strong {
+  color: #ffffff;
+}
+.badge-bar {
+  display: inline-block; padding: 2px 12px; border-radius: 6px;
+  font-weight: 600; font-size: 1.26rem;
+  color: #000000;
+}
+body.sombre .badge-bar { color: #ffffff; }
+/* Pilote 04/12 : synthese de la conversation en paragraphes
+   justifies et aeres. */
+.bar-synthese { text-align: justify; line-height: 1.6; }
+.bar-synthese p { margin: 0 0 1em 0; text-align: justify; }
+.bar-synthese p:last-child { margin-bottom: 0; }
+/* Pilote 04/12 : chaque IA participante dans un petit cadre de
+   sa couleur, juste sous le theme (meme palette que les postes). */
+.bar-participants { margin: 0 0 10px; }
+.bar-participant {
+  display: inline-block; padding: 2px 10px; margin: 2px 2px 2px 0;
+  border-radius: 6px; font-weight: 600; border: 1px solid var(--trait);
+}
+.badge-encours { background: #9fe2a0; }
+.badge-ferme { background: #ffb84d; }
+body.sombre .badge-encours { background: #2e6b3a; }
+body.sombre .badge-ferme { background: #8a5a1a; }
+
+/* Fonds clairs par IA (jour). */
+.bulle-f-anthropic { background: #fff6b7; }
+.bulle-f-mistral, .bulle-f-mistral_codage { background: #ffe4d0; }
+.bulle-f-openai, .bulle-f-openai_codage { background: #ddf5dd; }
+.bulle-f-gemini { background: #eae0ff; }
+.bulle-f-deepseek, .bulle-f-deepseek_raisonnement,
+.bulle-f-deepseek_codage { background: #d4e9ff; }
+.bulle-f-groq, .bulle-f-groq_raisonnement { background: #ffdff0; }
+.bulle-f-meta, .bulle-f-meta_codage { background: #dcebfd; }
+.bulle-f-xai { background: #ededed; }
+.bulle-f-zai { background: #d2f3ee; }
+.bulle-f-moonshot { background: #e3f5ff; }
+.bulle-f-openrouter { background: #f0e6ff; }
+.bulle-f-ergo_codage { background: #e6ffd9; }
+
+/* Nocturne : mêmes teintes, version sombre translucide. */
+body.sombre .bulle-f-anthropic { background: rgba(214,182,52,0.30); }
+body.sombre .bulle-f-mistral, body.sombre .bulle-f-mistral_codage { background: rgba(255,140,80,0.28); }
+body.sombre .bulle-f-openai, body.sombre .bulle-f-openai_codage { background: rgba(90,200,110,0.26); }
+body.sombre .bulle-f-gemini { background: rgba(150,110,255,0.32); }
+body.sombre .bulle-f-deepseek, body.sombre .bulle-f-deepseek_raisonnement,
+body.sombre .bulle-f-deepseek_codage { background: rgba(80,150,255,0.28); }
+body.sombre .bulle-f-groq, body.sombre .bulle-f-groq_raisonnement { background: rgba(255,110,170,0.28); }
+body.sombre .bulle-f-meta, body.sombre .bulle-f-meta_codage { background: rgba(60,120,230,0.28); }
+body.sombre .bulle-f-xai { background: rgba(160,160,160,0.28); }
+body.sombre .bulle-f-zai { background: rgba(50,200,180,0.26); }
+body.sombre .bulle-f-moonshot { background: rgba(120,190,240,0.26); }
+body.sombre .bulle-f-openrouter { background: rgba(170,130,250,0.28); }
+body.sombre .bulle-f-ergo_codage { background: rgba(120,220,90,0.24); }
+
+/* ==========================================================================
+   7. JOURNAL DU DÉBAT ET LIVRABLE (missions document)
+   M-COORD-DEBAT-02 (dépôt PDF source), M-COORD-DEBAT-03 (livrable,
+   .docx), pilote 04/12 : posts justifiés, livrable aéré, tout aligné
+   sur la taille de texte du site (règles dédupliquées : une seule
+   définition par valeur finale).
+   ========================================================================== */
+.journal-debat { margin: 12px 0; border: 1px solid var(--trait); border-radius: 10px; padding: 10px 12px; background: var(--carte); }
+.journal-debat summary { cursor: pointer; font-weight: 600; }
+.journal-debat-post { margin: 10px 0; padding: 8px 10px; border-left: 3px solid var(--trait); }
+.journal-debat-entete { font-size: 0.8rem; color: var(--gris); margin-bottom: 4px; }
+.journal-debat-prompt { font-size: 0.82rem; color: var(--gris); word-wrap: break-word; }
+.journal-debat-reponse { font-size: 0.95rem; word-wrap: break-word; }
+.journal-debat-alerte { font-size: 0.8rem; color: var(--rouge); margin-top: 4px; }
+.champ-source-pdf { margin: 6px 0; }
+.note-source { margin-top: 8px; font-size: 12px; font-style: italic; opacity: 0.75; }
+.note-remarques { margin: 10px 0; font-size: 0.95rem; font-style: italic; opacity: 0.8; }
+
+.carte-livrable h1, .carte-livrable h2, .carte-livrable h3, .carte-livrable h4 { margin: 18px 0 8px; }
+.carte-livrable h1:first-child, .carte-livrable h2:first-child, .carte-livrable h3:first-child { margin-top: 0; }
+.carte-livrable { font-size: 1rem; line-height: 1.65; }
+.carte-livrable p { margin: 10px 0; text-align: justify; }
+.carte-livrable ul { margin: 10px 0; padding-left: 22px; }
+.carte-livrable li { margin: 4px 0; }
+.carte-livrable h2 { font-size: 1.2rem; line-height: 1.4; }
+.carte-livrable h3 { font-size: 1.08rem; line-height: 1.4; }
+.zone-telechargement { margin: 14px 0 4px; }
+.zone-telechargement .bouton { display: inline-block; text-decoration: none; cursor: pointer; }
+
+.message { font-size: 1rem; text-align: justify; }
+.message .auteur { font-size: 0.9rem; }
+/* Pilote 06/12 : les posts des IA occupent TOUTE la largeur (plus de bulle SMS partielle). */
+.message.chat-ia { background: #f4eefc; border: 1px solid #d5c5f2; align-self: stretch; max-width: 100%; }
+body.sombre .message.chat-ia { background: #2c2547; border-color: #4d3f78; }
+/* M-COORD-ATELIER-01b (pilote 06/12/2026) : une teinte par connecteur
+   IA, choisie par hachage stable du nom dans mission.js. */
+.message.chat-ia-0 { background: #e8f0fe; border: 1px solid #a8c4f0; }
+.message.chat-ia-1 { background: #fdf0e3; border: 1px solid #f0c9a0; }
+.message.chat-ia-2 { background: #fdeaf2; border: 1px solid #f0aecb; }
+.message.chat-ia-3 { background: #e6f6f6; border: 1px solid #a0d8d8; }
+.message.chat-ia-4 { background: #f4eefc; border: 1px solid #d5c5f2; }
+.message.chat-ia-5 { background: #fbf3dd; border: 1px solid #e5d39a; }
+body.sombre .message.chat-ia-0 { background: #23324d; border-color: #3d5c8a; }
+body.sombre .message.chat-ia-1 { background: #42311f; border-color: #8a6a3d; }
+body.sombre .message.chat-ia-2 { background: #4a2836; border-color: #8a4d66; }
+body.sombre .message.chat-ia-3 { background: #1f3c3c; border-color: #3d6e6e; }
+body.sombre .message.chat-ia-4 { background: #2c2547; border-color: #4d3f78; }
+body.sombre .message.chat-ia-5 { background: #423a1f; border-color: #8a7a3d; }
+/* M-COORD-ATELIER-LEGENDE-01 (pilote 06/12) : nom de l IA en blanc sur
+ * puce sombre, lisible sur les fonds clairs ET sombres. */
+.message.chat-ia .auteur { color: #ffffff; background: rgba(20, 12, 40, 0.78); border-radius: 999px; padding: 1px 8px; }
+body.sombre .message.chat-ia .auteur { color: #ffffff; background: rgba(255, 255, 255, 0.22); }
+/* Legende des connecteurs participants (code couleur de l atelier). */
+.atelier-legende { list-style: none; display: flex; flex-wrap: wrap; gap: 14px; margin: 0; padding: 0; }
+.atelier-legende li { display: flex; align-items: center; gap: 6px; }
+.pastille-ia { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.pastille-ia.chat-ia-0 { background: #a8c4f0; }
+.pastille-ia.chat-ia-1 { background: #f0c9a0; }
+.pastille-ia.chat-ia-2 { background: #f0aecb; }
+.pastille-ia.chat-ia-3 { background: #a0d8d8; }
+.pastille-ia.chat-ia-4 { background: #d5c5f2; }
+.pastille-ia.chat-ia-5 { background: #e5d39a; }
+.carte-source { margin: 0 0 10px; padding: 10px 12px; }
+.carte-source .source-nom { font-weight: 700; }
+.carte-source .source-demande { margin-top: 4px; }
+
+/* ==========================================================================
+   8. RENDU LLM CHAT & MARKDOWN (base ultra-légère zéro-dépendance,
+   proposée par le pilote 04/12/2026). Variables en section 1.
+   ========================================================================== */
+
+/* Base reset for chat container */
+.llm-chat {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--line-height-body);
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Message blocks */
+.llm-message {
+  margin-bottom: 1.5rem;
+}
+
+.llm-message--user {
+  background-color: var(--bg-user);
+  padding: 0.875rem 1.125rem;
+  border-radius: 0.75rem;
+  margin-left: auto;
+  max-width: 85%;
+}
+
+.llm-message--assistant {
+  padding: 0.25rem 0;
+}
+
+/* Markdown typography inside assistant response */
+.llm-content > *:first-child {
+  margin-top: 0;
+}
+
+.llm-content > *:last-child {
+  margin-bottom: 0;
+}
+
+.llm-content p {
+  margin: 0 0 1em 0;
+}
+
+.llm-content h1,
+.llm-content h2,
+.llm-content h3,
+.llm-content h4 {
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 1.5em 0 0.5em 0;
+  color: var(--text-primary);
+}
+
+.llm-content h1 { font-size: 1.375rem; }
+.llm-content h2 { font-size: 1.2rem; }
+.llm-content h3 { font-size: 1.0625rem; }
+
+.llm-content a {
+  color: var(--accent-color);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Lists */
+.llm-content ul,
+.llm-content ol {
+  margin: 0 0 1em 0;
+  padding-left: 1.5rem;
+}
+
+.llm-content li {
+  margin-bottom: 0.35em;
+}
+
+.llm-content li > ul,
+.llm-content li > ol {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+/* Blockquotes */
+.llm-content blockquote {
+  margin: 1em 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 3px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* Inline code */
+.llm-content :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-inline-code);
+  padding: 0.15em 0.4em;
+  border-radius: 0.3rem;
+}
+
+/* Code blocks */
+.llm-content pre {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-code);
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1rem;
+  margin: 1em 0;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+.llm-content pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Tables */
+.llm-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: var(--text-sm);
+  display: block;
+  overflow-x: auto;
+}
+
+.llm-content th,
+.llm-content td {
+  border: 1px solid var(--border-color);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.llm-content th {
+  font-weight: 600;
+  background-color: var(--bg-code);
+}
+
+/* Horizontal rule */
+.llm-content hr {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1.5em 0;
+}
+
+/* Streaming cursor indicator */
+.llm-streaming::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 2px;
+  animation: llm-blink 1s steps(2, start) infinite;
+}
+
+@keyframes llm-blink {
+  to { visibility: hidden; }
+}
+
+/* ==========================================================================
+   9. PAGE « LIEN INVALIDE » (connexion email, pilote 04/12)
+   Page autonome servie par le back : aucun style inline, tout
+   vient d ici (politique : le CSS du site vit dans assets/).
+   ========================================================================== */
+.page-lien-invalide {
+  font-family: var(--font-sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+}
+.page-lien-invalide .boite { text-align: center; max-width: 24em; padding: 0 1em; }
+.page-lien-invalide .note { opacity: 0.7; }
+/* ==========================================================================
+   10. PAGE MISSIONS & OUTILS (/outils) — pilote 04/12
+   Les 6 modules en cartes larges sur deux colonnes (une en mobile),
+   logos mis en valeur, badges d'état rectangulaires vert / orange.
+   ========================================================================== */
+.outils-grille {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+@media (max-width: 720px) {
+  .outils-grille { grid-template-columns: 1fr; }
+}
+.outils-carte {
+  opacity: 1;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.outils-carte:not(.outils-carte-actif) { opacity: 0.85; }
+.outils-carte h2 { font-size: 1.15rem; margin: 6px 0 4px; }
+.outils-carte .aide { flex: 1; }
+.outils-logo { height: 48px; margin-bottom: 10px; }
+.outils-carte .agent-etat { margin-left: 0; margin-top: 12px; }
+.outils-carte .bouton { margin-top: 12px; }
+
+.page-lien-invalide .bouton-retour {
+  display: inline-block;
+  padding: 0.6em 1.2em;
+  background: var(--accent-color);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 0.4rem;
+}
+
+
+/* ---- M-COORD-LOGOS-03 (pilote 06/12) : logos sur carré blanc ---- */
+/* Les SVG fournisseurs utilisent currentColor et des remplissages
+   sombres/dorés : sur fond bleu ils se lisent mal. Tous les logos de
+   connecteurs (engine, tarifs, chat, création, console) passent sur
+   un carré blanc arrondi, bord gris léger, texte repli sombre. */
+.agent-logo,
+.tarif-logo {
+  background: #ffffff !important;
+  border: 1px solid rgba(127, 127, 127, 0.25);
+  border-radius: 6px;
+  color: #111111 !important;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  box-sizing: border-box;
+  padding: 3px;
+}
+.agent-logo { margin-right: 6px; }
+.agent-logo-img,
+.tarif-logo img {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+/* M-COORD-LOGOS-03 (complément pilote 06/12) : la page console garde sa
+   classe dédiée — même carré blanc lisible que engine et tarifs. */
+.console-logo {
+  background: #ffffff !important;
+}
+
+/* ---- M-COORD-ENTETE-08 (pilote 06/12) : soleil, langues et connexion
+   SOUS la barre de navigation, alignés à droite dans le cadre. */
+.entete-reglages-barre {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--carte);
+  border-bottom: 1px solid var(--trait);
+}
+.entete-reglages-barre #select-langue { width: auto; }
+
+/* M-COORD-BAR-HUANG-01 : illustration en tete de la page bar. */
+.bar-hero { display: block; width: 100%; max-width: 720px;
+  margin: 0 auto 18px; border-radius: 12px;
+  border: 1px solid rgba(20,12,40,0.18); }
+
+/* M-COORD-JUSTIFY-01 (pilote 08/12) : justification et mise en page
+ * du texte sur toutes les pages. Le corps de page est justifie avec
+ * cesure automatique (la langue du document est pilotee par app.js,
+ * donc la cesure suit la langue de navigation) ; les titres, labels,
+ * boutons et zones centrees gardent leur alignement d'origine. */
+body {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+h1, h2, h3, h4, label, button, .bouton, th,
+.bar-tete, .mission-titre, .entete-reglages, select, input, textarea {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+.hero, .cta-zone, .pied, .placeholder-accueil, .page-lien-invalide .boite {
+  text-align: center;
+}
