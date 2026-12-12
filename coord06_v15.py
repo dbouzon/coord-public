@@ -2,7 +2,7 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Coord06 v1.5 (CANDIDATURE, NON ACTIVEE) — durcissement et conformite independante.
+"""Coord06 v1.5 (ACTIVEE le 25/11/2026, mission M-COORD-ACTIVATION-01) — durcissement et conformite independante.
 
 Mission M-COORD-HARDENING-01 (issue #19), plan v2 accepte par critique
 préalable OpenAI (verdict PLAN_ACCEPTE, session m-coord-hardening-01).
@@ -47,6 +47,9 @@ import re
 import coord06
 import coord06_v14
 
+# Identifiant de protocole immuable : inscrit dans les enregistrements reels,
+# il n'est pas modifie a l'activation. L'activation v1.5 (25/11/2026,
+# mission M-COORD-ACTIVATION-01) est consignee dans README.md.
 PROTOCOL_VERSION_V15 = "M-COORD-06 v1.5 (candidate, non activee)"
 
 
@@ -564,7 +567,7 @@ def reprise_apres_ecart(qualifications, etape_courante):
     }
 
 
-# ---- Enregistrement v1.5 (delegation stricte v1.4, non activee) ----
+# ---- Enregistrement v1.5 (delegation stricte v1.4) ----
 def validate_record_v15(record):
     """Etend la validation v1.4 par delegation stricte, puis verifie :
     - le bloc durcissement (H1/H5) : identite executante, receptionnaires,

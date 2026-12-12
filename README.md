@@ -139,7 +139,7 @@ Voir [`SECURITY.md`](SECURITY.md) et [`CONTRIBUTING.md`](CONTRIBUTING.md). Aucun
 
 ## État des versions
 
-Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specification 1.0** (`docs/spec/coord-spec-1.0.md`) : v1.5 en est l'implémentation conforme de référence.
+Version opérationnelle : **v1.5**, activée le 25/11/2026. L'identifiant `PROTOCOL_VERSION_V15` conserve sa chaîne d'origine pour compatibilité avec les enregistrements réels déjà écrits ; l'activation est consignée dans l'en-tête du module et ici. **COORD Specification 1.0** (`docs/spec/coord-spec-1.0.md`) : v1.5 en est l'implémentation conforme de référence.
 
 ## Licence
 
