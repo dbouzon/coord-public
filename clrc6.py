@@ -531,3 +531,4 @@ def _val_liste_chaines(valeur, cle):
         for ph in (PLACEHOLDER_NEXT, PLACEHOLDER_SIGN, PLACEHOLDER_NEW, PLACEHOLDER_CURRENT):
             if ph in v:
                 raise Rejet(E_PAYLOAD, cle + " placeholder")
+
