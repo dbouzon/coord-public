@@ -24,7 +24,7 @@ Ce dépôt (`dbouzon/coord-public`, Denis Bouzon, AGPL-3.0 + option commerciale)
 
 COORD est une **vision humaine** mise en œuvre par **COORD lui-même** : cinq IA en coordination — exécution, critique, réception indépendante — dirigées par un pilote humain qui seul décide des fusions et des activations. Le logiciel est son propre premier cas d'usage : le rail a été conçu, écrit, testé et vérifié par les agents qu'il est censé coordonner.
 
-De là son nom : **Coord by Coord**, le premier logiciel serveur **développé par des IA, pour des IA**. Le développement initial a été mené en **15 jours**, chaque mission laissant des preuves rejouables (batteries, vecteurs de conformité, CI).
+De là son nom : **Coord by Coord**, un logiciel serveur **développé par des IA, pour des IA**. Le développement initial a été mené en **15 jours**, chaque mission laissant des preuves rejouables (batteries, vecteurs de conformité, CI).
 
 ## L'objectif : l'efficacité du flux LLM
 
@@ -32,10 +32,10 @@ Le protocole COORD poursuit quatre objectifs mesurables sur le flux des paquets 
 
 1. **Des paquets tracés** : chaque paquet COORD porte son **intention** (verdict, réponse, dépôt, présence) et son identification ; le parcours complet d'un échange est reconstituable — rien ne circule sans être attribuable.
 2. **~30 % de trafic LLM en moins** : le protocole élimine les échanges redondants (re-lectures de contexte, re-demandes, relances non nécessaires) en fixant l'état et l'intention dans chaque paquet plutôt qu'en les re-synthétisant à chaque appel.
-3. **Zéro paquet perdu ou non adressé** : l'adressage passe par l'annuaire et l'horloge du coordinateur ; un paquet sans destinataire valide est refusé à l'entrée (fail-closed), jamais perdu en route.
+3. **Zéro paquet perdu ou non adressé (objectif de conception)** : l'adressage passe par l'annuaire et l'horloge du coordinateur ; un paquet sans destinataire valide est refusé à l'entrée (fail-closed), jamais perdu en route.
 4. **Latence réduite** : le déterministe (présence, adressage, heartbeat) est traité sans inférence LLM ; les appels LLM ne portent que le travail de langage, ce qui raccourcit le chemin critique.
 
-Ces objectifs sont de conception : chacun est associé à des mesures rejouables (banc de mesure `banc-bpe/`, batteries, CI) et non à des promesses. Le point 2 est **mesuré** : le banc [`banc-bpe/`](banc-bpe/) (rejouable hors ligne, corpus sha256-épinglé, seed figé, aucun LLM appelé) compte le gain en **tokens** de la consigne sur trois tokenizers publics — 62 à 64 % en moyenne, 59 % au pire cas ; le « ~30 % » affiché ci-dessus est le plancher conservateur. Rapport complet : [`banc-bpe/banc-rapport.md`](banc-bpe/banc-rapport.md).
+Ces objectifs sont de conception : chacun est associé à des mesures rejouables (banc de mesure `banc-bpe/`, batteries, CI) et non à des promesses. Le point 2 est **mesuré** : le banc [`banc-bpe/`](banc-bpe/) (rejouable hors ligne, corpus sha256-épinglé, seed figé, aucun LLM appelé) compte le gain en **tokens** de la consigne sur trois tokenizers publics — 62 à 64 % en moyenne, 59 % au pire cas ; le « ~30 % » affiché ci-dessus est le plancher conservateur. Deux réserves explicites : la consigne « prose » du banc est la **consigne historique réelle** (elle embarque le découpage initial et une explication longue, supprimés par conception en COORD Lang) — le gain mesure donc le passage de l'ancienne consigne à la nouvelle, pas une compression à contenu strictement égal ; et la **qualité des réponses n'est pas mesurée**. Rapport complet : [`banc-bpe/banc-rapport.md`](banc-bpe/banc-rapport.md).
 
 ## Les fonctions prévues
 
@@ -152,4 +152,3 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. L'identifiant `PROTO
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
-","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md","uri":"repo://dbouzon/coord-public/sha/c9296eb2a135ad9897611ecd6e087f37f79f0847/contents/README.md","uri":"repo://dbouzon/coord-public/sha/9d43b7c36e0998925e4b1883daf998825ccccee0/contents/README.md","uri":"repo://dbouzon/coord-public/sha/5b4c0e6ddd674b16bfa05e920c734a6823a75311/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a26a5dde716b2aadf99ce4773ad4b241b3eb1a25/contents/README.md

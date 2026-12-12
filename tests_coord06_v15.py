@@ -2,7 +2,7 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Batterie M-COORD-06 v1.5 durcie (CANDIDATURE) — mission M-COORD-HARDENING-01 (issue #19).
+"""Batterie M-COORD-06 v1.5 durcie (ACTIVEE le 25/11/2026) — mission M-COORD-HARDENING-01 (issue #19).
 
 Tous les tests portent sur le MODULE REELLEMENT DISTRIBUE (imports reels de
 coord06, coord06_v14, coord06_v15 ; aucune copie). Batteries v1.0..v1.4 et
@@ -440,7 +440,7 @@ check("S7 aucun secret dans les fichiers v1.5 (controle de surface, formats reel
 print()
 print("BILAN v1.5 durcie: PASS=%d FAIL=%d (tests UNITAIRES/INTEGRATION MOCKS ; "
       "versions v1.0..v1.4 et leurs lanceurs inchanges, manifeste verifie ; "
-      "v1.5 CANDIDATURE non activee, go test NON_EXECUTE hors perimetre toolchain)"
+      "v1.5 activee le 25/11/2026 (identifiant de protocole immuable), go test NON_EXECUTE hors perimetre toolchain)"
       % (len(PASS), len(FAIL)))
 if FAIL:
     sys.exit(1)
