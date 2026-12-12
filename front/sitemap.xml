@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<!-- M-COORD-I18N-01 : 25 URL (5 pages marketing x 5 langues). Francais aux URL
+     nues, autres langues sous /xx. Alternates hreflang identiques au head HTML
+     et a l en-tete HTTP Link servis par coord-front (triple coherence, plan v2
+     correction 4). x-default vers l URL nue francaise. -->
+  <url>
+    <loc>https://coord.anhydra.fr/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/de</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/es</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/zh</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/presentation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/presentation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/presentation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/presentation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/presentation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/presentation"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/en/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/presentation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/presentation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/presentation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/presentation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/presentation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/presentation"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/de/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/presentation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/presentation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/presentation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/presentation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/presentation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/presentation"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/es/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/presentation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/presentation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/presentation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/presentation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/presentation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/presentation"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/zh/presentation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/presentation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/presentation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/presentation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/presentation"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/presentation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/presentation"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/engine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/engine"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/engine"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/engine"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/en/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/engine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/engine"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/engine"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/engine"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/de/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/engine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/engine"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/engine"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/engine"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/es/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/engine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/engine"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/engine"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/engine"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/zh/engine</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/engine"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/engine"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/engine"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/engine"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/engine"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/engine"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/tarifs</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/tarifs"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/en/tarifs</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/tarifs"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/de/tarifs</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/tarifs"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/es/tarifs</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/tarifs"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/zh/tarifs</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/tarifs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/tarifs"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/apropos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/apropos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/apropos"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/apropos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/apropos"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/apropos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/apropos"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/en/apropos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/apropos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/apropos"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/apropos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/apropos"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/apropos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/apropos"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/de/apropos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/apropos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/apropos"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/apropos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/apropos"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/apropos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/apropos"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/es/apropos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/apropos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/apropos"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/apropos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/apropos"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/apropos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/apropos"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://coord.anhydra.fr/zh/apropos</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://coord.anhydra.fr/apropos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://coord.anhydra.fr/en/apropos"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://coord.anhydra.fr/de/apropos"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://coord.anhydra.fr/es/apropos"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://coord.anhydra.fr/zh/apropos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://coord.anhydra.fr/apropos"/>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+</urlset>
