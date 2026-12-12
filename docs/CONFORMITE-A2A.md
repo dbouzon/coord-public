@@ -1,6 +1,6 @@
 # Conformité A2A — matrice des endpoints
 
-Dernière mise à jour : 12/12/2026 (mission M-COORD-PUB-01).
+Dernière mise à jour : 13/12/2026 (missions M-COORD-PUB-01/01e).
 
 Le rail COORD A2A (répertoires `a2a/`, `coord-a2a/`, `go/internal/a2a/`) parle JSON-RPC sur HTTP. Cette page dit précisément ce qui est implémenté et testé, et ce qui ne l'est pas.
 
@@ -23,6 +23,10 @@ Le rail COORD A2A (répertoires `a2a/`, `coord-a2a/`, `go/internal/a2a/`) parle 
 | `tasks/resubscribe` | non implémenté |
 | Notifications push (`pushNotificationConfig`) | non implémenté |
 | Transports gRPC / REST-JSON | non implémentés (JSON-RPC uniquement) |
+
+## Éprouvé sous
+
+Les chemins fail-closed du rail sont testés **à un exemplaire chacun**, pas sous volume : un doublon (i, q) à contenu identique, un écart de séquence, un HMAC invalide, une identité changée, une session sans certificat client, et des sessions locale + distante concurrentes sur la même mission (batterie de gel, `gel_test.go`). Aucun test de charge dédié au rail A2A n'existe : le stress test publié ([`docs/rapport-stress-ab-v06.md`](../docs/rapport-stress-ab-v06.md)) porte sur le bus Coord Lang v0.6 et la voie hub v4, pas sur `coord-a2a/`.
 
 ## Ce qui n'est pas encore prouvé
 
