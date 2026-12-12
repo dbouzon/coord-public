@@ -1,0 +1,69 @@
+{
+  "mode": "REEL",
+  "autorisation_pilote": {
+    "pilote": "Denis Bouzon",
+    "fournisseurs": ["azure-4o", "azure-mini", "azure-41"],
+    "plafond_centimes": 300,
+    "plafond_appels_par_fournisseur": 10,
+    "plafond_jetons_par_fournisseur": 100000,
+    "date": "A_REMPLIR_PAR_LE_PILOTE",
+    "objet": "qualification reelle M-COORD-AZURE-02 : trois ressources Azure AI Foundry (gpt-4o, gpt-4o mini, gpt-4.1), une cle par ressource",
+    "note": "Ce bloc EST l'autorisation budgetaire ecrite du pilote ; sans lui aucun appel reel. NE JAMAIS committer ce fichier avec une vraie cle : chaque cle passe par sa variable d'environnement (COORD_CLE_AZURE_4O / COORD_CLE_AZURE_MINI / COORD_CLE_AZURE_41)."
+  },
+  "fournisseurs": [
+    {
+      "id": "azure-4o",
+      "endpoint": "https://MA-RESSOURCE-4O.openai.azure.com/openai/v1/chat/completions",
+      "cle_env": "COORD_CLE_AZURE_4O",
+      "modele": "MON-DEPLOIEMENT-4O",
+      "modele_sous_jacent_attendu": "gpt-4o-2024-11-20",
+      "format": "openai",
+      "profil": "azure",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 250,
+      "tarif_sortie_centimes_par_million": 1000,
+      "tarif_requete_centimes": 0,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    },
+    {
+      "id": "azure-mini",
+      "endpoint": "https://MA-RESSOURCE-MINI.openai.azure.com/openai/v1/chat/completions",
+      "cle_env": "COORD_CLE_AZURE_MINI",
+      "modele": "MON-DEPLOIEMENT-MINI",
+      "modele_sous_jacent_attendu": "gpt-4o-mini-2024-07-18",
+      "format": "openai",
+      "profil": "azure",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 15,
+      "tarif_sortie_centimes_par_million": 60,
+      "tarif_requete_centimes": 0,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    },
+    {
+      "id": "azure-41",
+      "endpoint": "https://MA-RESSOURCE-41.openai.azure.com/openai/v1/chat/completions",
+      "cle_env": "COORD_CLE_AZURE_41",
+      "modele": "MON-DEPLOIEMENT-41",
+      "modele_sous_jacent_attendu": "gpt-4.1-2025-04-14",
+      "format": "openai",
+      "profil": "azure",
+      "timeout_ms": 60000,
+      "taille_max_reponse": 262144,
+      "retraits_max": 2,
+      "tarif_entree_centimes_par_million": 200,
+      "tarif_sortie_centimes_par_million": 800,
+      "tarif_requete_centimes": 0,
+      "jetons_entree_max_par_tentative": 8000,
+      "jetons_sortie_max_par_tentative": 2000
+    }
+  ],
+  "note_modele": "Chaque champ modele est le NOM DE DEPLOIEMENT Azure de SA ressource (jamais le modele sous-jacent) ; modele_sous_jacent_attendu est verifie a posteriori contre le champ model de la reponse Azure (MODELE_DIVERGENT sinon, fail closed). Endpoints REGIONAUX, un par ressource, jamais de bascule automatique de region, les erreurs de quota sont journalisees ERREUR_QUOTA.",
+  "note_tarifs": "Tarifs et bornes DECLARES par le pilote (a ajuster selon la grille reelle de chaque ressource, portail > pricing) : gpt-4o 2,50/10,00 $, gpt-4o-mini 0,15/0,60 $, gpt-4.1 2,00/8,00 $ par million de jetons (Global Standard). Ils bornent l'enveloppe monetaire reservee avant chaque appel (arrondis vers le haut, retraits comptes integralement). Estimation LOCALE, pas une garantie du facturier. tarifs <= 0 = TARIF_INCONNU, refus fail closed.",
+  "note_auth": "Azure n'utilise PAS Authorization Bearer : le profil azure emet l'en-tete api-key avec la cle lue dans la variable dediee de la ressource. 404 deployment not found -> APPEL_REEL_REFUSE ; 400 content_filter -> REFUS_FOURNISSEUR (sans exposition du contenu) ; 401/403 -> CLE_REFUSEE ; 429 quota -> ERREUR_QUOTA ; streaming hors perimetre v1."
+}
