@@ -31,6 +31,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: "1.27.4"
+      - name: Dependances systeme (pdftotext pour le debat document)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Version Go
         working-directory: go
         run: go version
@@ -42,7 +44,7 @@ jobs:
         run: |
           set -o pipefail
           if ! go test ./... 2>&1 | tee gotest.log; then
-            grep -E '^(FAIL|--- FAIL|panic|ok)' gotest.log | grep -v '^ok' | head -10 | while IFS= read -r l; do echo "::error::${l}"; done
+            grep -E '^(FAIL|--- FAIL|panic)' gotest.log | head -10 | while IFS= read -r l; do echo "::error::${l}"; done
             exit 1
           fi
 
