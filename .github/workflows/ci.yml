@@ -39,7 +39,19 @@ jobs:
         run: go vet ./...
       - name: Tests
         working-directory: go
-        run: go test ./...
+        run: |
+          set -o pipefail
+          go test ./... 2>&1 | tee gotest.log
+      - name: Diagnostic (resume public en cas d'echec)
+        if: always()
+        working-directory: go
+        run: |
+          {
+            echo "## Resultat go test"
+            echo '```'
+            grep -E '^(FAIL|--- FAIL|panic|.*_test.go)' gotest.log | head -60 || echo "tout vert"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   demo-end-to-end:
     runs-on: ubuntu-latest
