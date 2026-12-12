@@ -80,6 +80,8 @@ La CI rejoue l'ensemble à chaque push : batteries Python, moteur Go, Coord Lang
 
 ---
 
+**L'architecture est invisible pour l'utilisateur final.** Modules, agents, LLM, protocole, gouvernance : tout cela est affaire du rail. Un utilisateur final n'installe pas « COORD », ne choisit pas de modèle, ne configure pas d'agent — il utilise simplement son application, qui devient autonome parce qu'elle est connectée.
+
 Une application cliente n'a **pas besoin d'embarquer d'IA** : connectée à COORD, elle accède aux agents, aux LLM et au langage du protocole, et **devient autonome** — elle comprend, dialogue, décide selon les règles du rail — sans dépendre d'un fournisseur unique ni d'une IA figée dans son code.
 
 L'ambition : au fil des versions, les IA agissent comme des applications à part entière — le Web 4.0 — sur un rail qui reste gouverné par des humains. **A2A parle, COORD gouverne.**
@@ -138,4 +140,4 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specificatio
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
-","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md","uri":"repo://dbouzon/coord-public/sha/c9296eb2a135ad9897611ecd6e087f37f79f0847/contents/README.md
+","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md","uri":"repo://dbouzon/coord-public/sha/c9296eb2a135ad9897611ecd6e087f37f79f0847/contents/README.md","uri":"repo://dbouzon/coord-public/sha/9d43b7c36e0998925e4b1883daf998825ccccee0/contents/README.md
