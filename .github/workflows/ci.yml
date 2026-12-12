@@ -1,0 +1,35 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  batteries-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Batteries v1.0 a v1.5
+        run: |
+          bash run.sh
+          bash run_v12.sh
+          bash run_v13.sh
+          bash run_robustness.sh
+          bash run_v14.sh
+          bash run_v15.sh
+
+  moteur-go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - name: Vet et tests du moteur
+        working-directory: go
+        run: |
+          go vet ./...
+          go test ./...

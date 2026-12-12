@@ -68,6 +68,33 @@ Les états et transitions ci-dessus, le format d'enregistrement (mission, issue,
 
 Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTIVATION-01, SHA de référence `2abdebc943e424a11790dd8a24cd6f43c7d914ee`). v1.0..v1.4 sont historiques, rejouables à l'identique. **COORD Specification 1.0** (`docs/spec/coord-spec-1.0.md`) est la norme découplée ; v1.5 en est l'implémentation conforme de référence (concordance 25/25 vecteurs).
 
+## Invariants mécanisés
+
+La gouvernance n'est pas seulement décrite : elle est vérifiée par des tests rejouables.
+
+| Invariant | Preuve technique (rejouable) |
+| --- | --- |
+| Jamais d'auto-validation : une IA ne peut pas créer, autoriser ou clôturer une mission seule | `go/internal/pilot/sec01_pilot_test.go` : le pilote refuse toute clôture ou activation sans décision humaine ; `go/internal/connecteurs/sec01_attaque_test.go` : attaques simulées (usurpation, réordonnancement, faux acquittement) toutes rejetées |
+| Un verdict est obsolète si le code change | ancrage `sha_git` + `proof_fp` (empreinte des preuves), obsolescence mécanique v1.1 (`is_stale_verdict`) |
+| Fail-closed partout | machine à états v1.0 : toute transition interdite est refusée ; voûte monétaire : réservation avant appel, 0 € sans autorisation écrite du pilote |
+| Idempotence des publications | `publish_once` (v1.2) : un marqueur déjà publié n'est jamais republié |
+| Anti-rejeu des appels API | `ProtocolState` (v1.2) : exactement 1 relance + 1 appel API par étape |
+| Non-régression des fichiers historiques | `docs/conformite-v15/manifeste-historique-main.json` revérifié à chaque exécution de `run_v15.sh` (test M1) |
+
+## Quickstart (5 minutes)
+
+Tout tient dans le dépôt, sans clé API ni réseau (stdlib Python uniquement) :
+
+```bash
+bash run.sh           # batteries v1.0 + v1.1 (machine à états, format, empreintes)
+bash run_v12.sh       # v1.2 (risque proportionnel, preuves, reprise, budget)
+bash run_v13.sh       # v1.3 (préflight, boucle interne, SHA, sobriété)
+bash run_robustness.sh
+bash run_v14.sh
+bash run_v15.sh       # v1.5 durcie + manifeste historique vérifié
+bash run_demo_v15.sh  # démonstration de bout en bout, sans clé API
+```
+
 ## Sécurité et contribution
 
 Voir [`SECURITY.md`](SECURITY.md) (fail-closed, secrets, signalement) et
