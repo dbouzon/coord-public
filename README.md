@@ -16,6 +16,17 @@ send      → parler à un participant
 withdraw  → se retirer proprement
 ```
 
+## L'objectif : l'efficacité du flux LLM
+
+Le protocole COORD poursuit quatre objectifs mesurables sur le flux des paquets entre agents, apps et LLM :
+
+1. **Des paquets tracés** : chaque paquet COORD porte son **intention** (verdict, réponse, dépôt, présence) et son identification ; le parcours complet d'un échange est reconstituable — rien ne circule sans être attribuable.
+2. **~30 % de trafic LLM en moins** : le protocole élimine les échanges redondants (re-lectures de contexte, re-demandes, relances non nécessaires) en fixant l'état et l'intention dans chaque paquet plutôt qu'en les re-synthétisant à chaque appel.
+3. **Zéro paquet perdu ou non adressé** : l'adressage passe par l'annuaire et l'horloge du coordinateur ; un paquet sans destinataire valide est refusé à l'entrée (fail-closed), jamais perdu en route.
+4. **Latence réduite** : le déterministe (présence, adressage, heartbeat) est traité sans inférence LLM ; les appels LLM ne portent que le travail de langage, ce qui raccourcit le chemin critique.
+
+Ces objectifs sont de conception : chacun est associé à des mesures rejouables (banc de mesure `banc-bpe/`, batteries, CI) et non à des promesses.
+
 ## Les fonctions prévues
 
 | Module | Fonction |
@@ -125,4 +136,4 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specificatio
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
-","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md
+","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md
