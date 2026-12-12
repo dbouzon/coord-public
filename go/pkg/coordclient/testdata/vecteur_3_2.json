@@ -1,0 +1,9 @@
+{
+  "id": "0183f2a1-7c21-7abc-8f3d-2e9a1b4c5d6e",
+  "tour": 14,
+  "depart": "ia_critique@atelier-01",
+  "arrivee": "atelier-01",
+  "intention": "VERDICT",
+  "payload": "m1 : INTEGRE - <clair> & précis\n",
+  "empreinte": "sha256-jcs:38c6499cc4ee02ad8e84d93e1fe70ce1c259380b410f9718acaab5aaed4922ff"
+}

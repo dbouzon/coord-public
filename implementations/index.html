@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Appel à implémentations COORD Specification 1.0 | Osnias Clearing</title>
+<meta content="Rejouez les 25 vecteurs de conformité publics de COORD Specification 1.0 avec votre propre implémentation, dans le langage de votre choix, et publiez vos résultats." name="description">
+<meta content="Denis Bouzon" name="author">
+<meta content="Denis Bouzon" name="creator">
+<meta content="Osnias Clearing" name="publisher">
+<meta content="index, follow" name="robots">
+<meta content="#050814" name="theme-color">
+<link href="/favicon.ico" rel="icon" sizes="any">
+<link href="/favicon_32x32.png" rel="icon" sizes="32x32" type="image/png">
+<meta content="COORD, implémentation, vecteurs de conformité, standard ouvert, LLM, agents IA" name="keywords">
+<link href="https://www.osnias-clearing.com/coord/implementations/" rel="canonical"><link href="https://www.osnias-clearing.com/coord/implementations/" hreflang="fr" rel="alternate"><link href="https://www.osnias-clearing.com/en/coord/implementations/" hreflang="en" rel="alternate"><link href="https://www.osnias-clearing.com/coord/implementations/" hreflang="x-default" rel="alternate">
+<link href="https://orcid.org/0009-0007-8894-8902" rel="author">
+<link href="/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml">
+<meta content="Appel à implémentations COORD Specification 1.0 | Osnias Clearing" property="og:title">
+<meta content="Rejouez les 25 vecteurs de conformité publics et publiez vos résultats." property="og:description">
+<meta content="article" property="og:type">
+<meta content="https://www.osnias-clearing.com/coord/implementations/" property="og:url">
+<meta content="Osnias Clearing" property="og:site_name">
+<link href="/assets/css/osnias.css" rel="stylesheet">
+<script defer src="/assets/js/osnias-seo.js"></script>
+<script defer src="/assets/js/osnias-nav.js"></script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://www.osnias-clearing.com/coord/implementations/#webpage",
+      "url": "https://www.osnias-clearing.com/coord/implementations/",
+      "name": "Appel à implémentations COORD Specification 1.0",
+      "inLanguage": "fr",
+      "isPartOf": { "@id": "https://www.osnias-clearing.com/#website" },
+      "author": { "@id": "https://www.osnias-clearing.com/#denis-bouzon" }
+    }
+  ]
+}</script>
+</head>
+<body>
+<div class="site-nav-fixed">
+<div class="site-nav-inner">
+<a class="site-nav-brand" href="/">OSNIAS <span>CLEARING</span></a>
+<nav aria-label="Navigation principale du site" class="site-nav-buttons" id="mainNav"></nav>
+</div>
+</div>
+<header>
+<div class="container">
+<section class="hero">
+<div aria-label="Sélection de langue" class="language-switch"><span class="active-language">🇫🇷 Français</span><a href="/en/coord/implementations/" hreflang="en" lang="en" title="English version">🇬🇧 English</a></div>
+<div class="hero-heading">
+<div class="eyebrow">Standard ouvert, implémentations indépendantes</div>
+<h1>Implémentez COORD Specification 1.0</h1>
+<div class="hero-role">25 vecteurs publics · n'importe quel langage · résultats publiables</div>
+<p class="hero-lead">COORD Specification 1.0 structure la collaboration entre agents logiciels (typiquement des LLM) sous l'autorité d'un pilote humain. Sa conformité se prouve en rejouant 25 vecteurs publics, sans compte ni clé API. Deux moteurs de référence indépendants (Go et Python) les passent aujourd'hui : soyez le troisième.</p>
+</div>
+</section>
+</div>
+</header>
+<main class="container">
+<section id="jouer">
+<div>
+<div class="section-label">01 · Ce qu'il faut rejouer</div>
+<h2>Les 25 vecteurs de conformité</h2>
+<p class="section-intro">Les vecteurs sont des scénarios JSON normatifs aux formats <code>coord-conformite-v1</code> et <code>coord-conformite-jcs-v1</code> : 3 transitions positives, 9 transitions négatives (motifs de refus explicites), 8 configurations d'habilitations, 2 arbitrages de reprise et 3 vecteurs de sérialisation canonique RFC 8785 (ordre des clés UTF-16, refus fail-closed des non-entiers).</p>
+</div>
+<div class="notice"><strong>En pratique :</strong> récupérez le dossier <code>coord/docs/conformite-v15/</code> (ou l'archive complète), lisez la <a href="/coord/docs/spec/coord-spec-1.0.md">norme (EN)</a> et le guide implémenteur (<code>coord/docs/coord-guides.md</code>), implémentez la machine à états fermée, puis rejouez chaque vecteur : chaque <code>attendu</code> doit correspondre exactement, motifs de refus compris.</div>
+</section>
+<section id="publier">
+<div>
+<div class="section-label">02 · Publier vos résultats</div>
+<h2>Transparence exigée, aucune reconnaissance revendiquée</h2>
+<p class="section-intro">Publiez vos résultats vecteur par vecteur (OK/KO), votre environnement (langage, version, OS), la qualification de chaque famille de tests (réel / simulé / non exécuté) et vos écarts documentés.</p>
+</div>
+<div class="notice"><strong>Où :</strong> ouvrez un ticket dans le dépôt <a href="https://github.com/dbouzon/osnias-clearing" rel="noopener noreferrer" target="_blank">dbouzon/osnias-clearing</a> avec le préfixe <code>[COORD-IMPL]</code>, ou publiez dans votre propre dépôt et référencez-le. N'associez jamais vos résultats à une preuve de sécurité de l'authentification : les adaptateurs portent la frontière de confiance, le moteur n'authentifie jamais (norme, section 11).</div>
+</section>
+<section id="references">
+<div>
+<div class="section-label">03 · Références</div>
+<h2>Tout est public et reproductible</h2>
+</div>
+<div class="resources">
+<a class="resource" href="/coord/docs/spec/coord-spec-1.0.md"><div><strong>COORD Specification 1.0 (EN)</strong><span>RFC 2119 · Indépendante du langage</span></div><div class="resource-type">READ →</div></a>
+<a class="resource" href="https://github.com/dbouzon/osnias-clearing/tree/main/coord/docs/conformite-v15" rel="noopener noreferrer" target="_blank"><div><strong>25 vecteurs publics</strong><span>Formats coord-conformite-v1 + coord-conformite-jcs-v1 · JSON</span></div><div class="resource-type">OPEN →</div></a>
+<a class="resource" href="https://github.com/dbouzon/osnias-clearing/tree/main/coord/schemas" rel="noopener noreferrer" target="_blank"><div><strong>6 schémas JSON 2020-12</strong><span>Identité · Habilitations · Enveloppe · Verdict · Vecteurs · Vecteurs JCS</span></div><div class="resource-type">OPEN →</div></a>
+<a class="resource" href="/coord-v1.0-v1.5.zip"><div><strong>Archive complète</strong><span>Sources v1.0 à v1.5 + Specification 1.0</span></div><div class="resource-type">⬇ ZIP →</div></a>
+</div>
+</section>
+<section id="licence">
+<div>
+<div class="section-label">04 · Licence et attribution</div>
+<h2>AGPL-3.0, sans ambiguïté</h2>
+</div>
+<div class="notice">La norme, les vecteurs, les schémas et les moteurs de référence sont publiés sous licence <strong>AGPL-3.0</strong>. Copyright © 2026 Denis Bouzon · ORCID <a href="https://orcid.org/0009-0007-8894-8902" rel="noopener noreferrer" target="_blank">0009-0007-8894-8902</a>. COORD Specification 1.0 est une candidature ouverte : aucune reconnaissance officielle de standard n'est revendiquée.</div>
+</section>
+</main>
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>© 2026 Osnias Clearing · Le logiciel COORD est publié dans le dépôt public <a href="https://github.com/dbouzon/osnias-clearing" rel="noopener noreferrer" target="_blank">dbouzon/osnias-clearing</a></div>
+<div><a href="/">Accueil</a> · <a href="/coord/">COORD</a> · <a href="/coord/implementations/">Appel à implémentations</a></div>
+</div>
+<div class="footer-legal">Denis Bouzon · ORCID <a href="https://orcid.org/0009-0007-8894-8902" rel="noopener noreferrer" target="_blank">0009-0007-8894-8902</a> · Copyright © 2026 Denis Bouzon · Licence : AGPL-3.0.</div>
+</div>
+</footer>
+<script async="" data-goatcounter="https://denis-osnias.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
