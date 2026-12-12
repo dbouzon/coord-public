@@ -46,49 +46,6 @@ func entier(p map[string]json.RawMessage, cle string) int64 {
 	return n
 }
 
-// deduireOpcode : opcode deduit des champs du payload (le traiteur
-// distant ne recoit que l'enveloppe, pas la trame). Les sous-types
-// des 12 opcodes sont distinguables par leurs champs : "open" avec
-// issue/objective = MISSION:DEC, "open" avec f seul = CRIT:OBS ;
-// "submit" avec plan = PLAN:REQ, avec evidence = EVID:OBS.
-func deduireOpcode(p json.RawMessage) (Opcode, error) {
-	champs, err := collecterObjet(p)
-	if err != nil {
-		return 0, err
-	}
-	t, _ := valChaine(champs["t"])
-	switch t {
-	case "hello", "announce", "withdraw":
-		return OpPresenceObs, nil
-	case "open":
-		if _, ok := champs["issue"]; ok {
-			return OpMissionDec, nil
-		}
-		return OpCritObs, nil
-	case "close", "recv_ack":
-		return OpMissionDec, nil
-	case "submit":
-		if _, ok := champs["plan"]; ok {
-			return OpPlanReq, nil
-		}
-		return OpEvidObs, nil
-	case "pass":
-		return OpCritDec, nil
-	case "reject":
-		if _, ok := champs["ref"]; ok {
-			return OpErrRej, nil
-		}
-		return OpCritRej, nil
-	case "declare":
-		return OpExecDec, nil
-	case "verdict_ok", "grant":
-		return OpVerdDec, nil
-	case "verdict_nok", "deny", "abort":
-		return OpVerdRej, nil
-	}
-	return 0, ErrOpcode
-}
-
 // dispatch : traite une enveloppe validee et retourne le payload de
 // reponse. Rejet metier : payload ERR reject ; le code interne reste
 // au hub, seule la reference d'erreur est retournee au participant.
@@ -391,6 +348,15 @@ func TestGelFlow01(t *testing.T) {
 	if ref := lireRejet(t, rep.Corps); ref != ErrState.Error() {
 		t.Fatalf("declare sans pass: %s attendu E_STATE", ref)
 	}
+	// mismatch opcode / sous-type : trame CRIT:OBS portant un payload
+	// pass -> E_OPCODE, rejet sans mutation.
+	rep = exec.envoyer(OpCritObs, m, `{"t":"pass","f":1,"review_ref":"r"}`)
+	if ref := lireRejet(t, rep.Corps); ref != ErrOpcode.Error() {
+		t.Fatalf("mismatch attendu E_OPCODE: %s", ref)
+	}
+	if ph := b.phaseDe(t, m); ph != PhasePlanCritique {
+		t.Fatalf("mismatch a mute la mission: %s", ph)
+	}
 	// revue : open puis pass par le receptionnaire
 	if rep = recep.envoyer(OpCritObs, m, `{"t":"open","f":1}`); !okRecu(rep.Corps) {
 		t.Fatalf("crit open: %s", rep.Corps)
@@ -640,11 +606,7 @@ func TestGelOa81(t *testing.T) {
 	secrets := map[string][]byte{
 		"pilote-1": []byte("secret-pilote"), "exec-1": []byte("secret-exec"), "recep-1": []byte("secret-recep"),
 	}
-	p, err := NewProfilDistant("127.0.0.1:0", secrets, certServeur, ca.pool, func(e *Enveloppe) ([]byte, error) {
-		op, err := deduireOpcode(e.P)
-		if err != nil {
-			return nil, err
-		}
+	p, err := NewProfilDistant("127.0.0.1:0", secrets, certServeur, ca.pool, func(op Opcode, e *Enveloppe) ([]byte, error) {
 		if err := ValiderPayload(op, e.P); err != nil {
 			return nil, err
 		}
@@ -748,6 +710,30 @@ func TestGelOa81(t *testing.T) {
 	if ph := b.phaseDe(t, m); ph != PhaseCloture {
 		t.Fatalf("phase attendue CLOTURE, %s", ph)
 	}
+	// vecteur de mismatch : trame CRIT:OBS portant un payload pass.
+	// Le handler distant recoit l'opcode reel de la trame : la
+	// coherence opcode / sous-type est verifiee, rejet E_OPCODE,
+	// session fermee, aucun effet sur la mission.
+	intrus := nouveauClient("recep-1")
+	ei := &Enveloppe{V: VersionEnveloppe, S: intrus.s, I: intrus.i, Q: 1, Distant: true}
+	mmI := m
+	ei.M = &mmI
+	ei.P = []byte(`{"t":"pass","f":1,"review_ref":"r"}`)
+	ei.K = base64URLEncode(hmacDistant(intrus.secret, DirectionEntrante, OpCritObs, ei))
+	corpsI, err := encoderEnveloppeDistante(ei)
+	if err != nil {
+		t.Fatalf("encoder mismatch: %v", err)
+	}
+	intrus.envoyerBrut(OpCritObs, corpsI)
+	if _, err := LireTrame(intrus.conn); err == nil {
+		t.Fatalf("mismatch opcode/sous-type: session fermee attendue")
+	}
+	if ph := b.phaseDe(t, m); ph != PhaseCloture {
+		t.Fatalf("mismatch a mute la mission: %s", ph)
+	}
+	if !strings.Contains(strings.Join(b.journal.Lignes(), "\n"), ErrOpcode.Error()) {
+		t.Fatalf("rejet E_OPCODE attendu dans l'audit")
+	}
 	if err := b.journal.Verifier(); err != nil {
 		t.Fatalf("chaine d'audit invalide: %v", err)
 	}
@@ -764,11 +750,7 @@ func TestGelSessionsConcurrentes(t *testing.T) {
 	// session distante : receptionnaire, TLS 1.3 mutuel
 	ca := nouvelleAutorite(t)
 	secrets := map[string][]byte{"recep-1": []byte("secret-recep")}
-	p, err := NewProfilDistant("127.0.0.1:0", secrets, ca.certificatTest(t, "hub-gel", true), ca.pool, func(e *Enveloppe) ([]byte, error) {
-		op, err := deduireOpcode(e.P)
-		if err != nil {
-			return nil, err
-		}
+	p, err := NewProfilDistant("127.0.0.1:0", secrets, ca.certificatTest(t, "hub-gel", true), ca.pool, func(op Opcode, e *Enveloppe) ([]byte, error) {
 		if err := ValiderPayload(op, e.P); err != nil {
 			return nil, err
 		}

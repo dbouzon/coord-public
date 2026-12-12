@@ -104,7 +104,7 @@ func nouveauBancDistant(t *testing.T, reponse string) *bancDistant {
 	certClient := ca.certificatTest(t, "participant-1", false)
 	j := NewJournal()
 	b := &bancDistant{j: j, cert: certClient, secret: []byte("secret-hmac-participant-1")}
-	p, err := NewProfilDistant("127.0.0.1:0", map[string][]byte{"participant-1": b.secret}, certServeur, ca.pool, func(e *Enveloppe) ([]byte, error) {
+	p, err := NewProfilDistant("127.0.0.1:0", map[string][]byte{"participant-1": b.secret}, certServeur, ca.pool, func(op Opcode, e *Enveloppe) ([]byte, error) {
 		b.appels.Add(1)
 		if reponse == "" {
 			return nil, nil
@@ -394,13 +394,13 @@ func TestSessionDistanteSansCertificat(t *testing.T) {
 func TestProfilDistantConfigInvalide(t *testing.T) {
 	ca := nouvelleAutorite(t)
 	cert := ca.certificatTest(t, "hub", true)
-	if _, err := NewProfilDistant("", nil, cert, ca.pool, func(e *Enveloppe) ([]byte, error) { return nil, nil }, nil, nil); !errors.Is(err, ErrProfile) {
+	if _, err := NewProfilDistant("", nil, cert, ca.pool, func(op Opcode, e *Enveloppe) ([]byte, error) { return nil, nil }, nil, nil); !errors.Is(err, ErrProfile) {
 		t.Fatalf("adresse vide: %v", err)
 	}
 	if _, err := NewProfilDistant("127.0.0.1:0", nil, cert, ca.pool, nil, nil, nil); !errors.Is(err, ErrProfile) {
 		t.Fatalf("traiteur nil: %v", err)
 	}
-	if _, err := NewProfilDistant("127.0.0.1:0", map[string][]byte{}, cert, ca.pool, func(e *Enveloppe) ([]byte, error) { return nil, nil }, nil, nil); !errors.Is(err, ErrProfile) {
+	if _, err := NewProfilDistant("127.0.0.1:0", map[string][]byte{}, cert, ca.pool, func(op Opcode, e *Enveloppe) ([]byte, error) { return nil, nil }, nil, nil); !errors.Is(err, ErrProfile) {
 		t.Fatalf("secrets vides: %v", err)
 	}
 }
