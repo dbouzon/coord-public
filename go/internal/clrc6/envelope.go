@@ -6,6 +6,7 @@ package clrc6
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"strings"
 )
 
@@ -160,8 +161,8 @@ func collecterObjet(corps []byte) (map[string]json.RawMessage, error) {
 	if _, err := dec.Token(); err != nil {
 		return nil, ErrPayload // pas d'accolade fermante
 	}
-	if _, err := dec.Token(); err == nil {
-		return nil, ErrPayload // residu apres l'objet
+	if _, err := dec.Token(); err != io.EOF {
+		return nil, ErrPayload // residu apres l'objet (token valide OU syntaxe invalide)
 	}
 	return m, nil
 }
@@ -181,8 +182,8 @@ func valChaine(brut json.RawMessage) (string, error) {
 	if s == "" {
 		return "", ErrPayload
 	}
-	if _, err := dec.Token(); err == nil {
-		return "", ErrPayload // residu
+	if _, err := dec.Token(); err != io.EOF {
+		return "", ErrPayload // residu (token valide OU syntaxe invalide)
 	}
 	return s, nil
 }
@@ -207,8 +208,8 @@ func valNombre(brut json.RawMessage) (int64, error) {
 	if err != nil {
 		return 0, ErrPayload
 	}
-	if _, err := dec.Token(); err == nil {
-		return 0, ErrPayload // residu
+	if _, err := dec.Token(); err != io.EOF {
+		return 0, ErrPayload // residu (token valide OU syntaxe invalide)
 	}
 	return v, nil
 }

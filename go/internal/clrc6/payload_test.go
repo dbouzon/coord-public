@@ -96,6 +96,7 @@ func TestPayloadRejets(t *testing.T) {
 		// capabilities : vide, non string, non liste.
 		{OpPresenceObs, `{"t":"announce","participant":"p","capabilities":[]}`, ErrPayload},
 		{OpPresenceObs, `{"t":"announce","participant":"p","capabilities":["a",1]}`, ErrPayload},
+		{OpPresenceObs, `{"t":"announce","participant":"p","capabilities":[""]}`, ErrPayload}, // chaine vide (revue P2)
 		{OpPresenceObs, `{"t":"announce","participant":"p","capabilities":"llm"}`, ErrPayload},
 		{OpPresenceObs, `{"t":"announce","participant":"p","capabilities":["__NEXT__"]}`, ErrPayload},
 		// chaines vides.
