@@ -4,6 +4,35 @@ COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différen
 
 > **Ce dépôt est la racine canonique du code COORD** depuis le 29/11/2026 (migration vérifiée octet par octet depuis `osnias-clearing/coord/`). Le dossier public `osnias-clearing/coord/` reste servi à titre historique : [page COORD](https://www.osnias-clearing.com/coord/) et [archive coord-v1.0-v1.5.zip](https://www.osnias-clearing.com/coord-v1.0-v1.5.zip).
 
+
+## Vision produit
+
+COORD est un **logiciel serveur** qui héberge des connecteurs de LLM et assure le dialogue avec les applications, **en local ou déporté**. Les apps sont clientes du serveur COORD.
+
+### Les trois couches
+
+1. **Le serveur COORD (cœur)** : il héberge les connecteurs LLM, assure le dialogue entre eux et applique la gouvernance (missions, verdicts, fail-closed). Le pilote humain seul décide.
+2. **Les IA déportées** : un agent peut être local (processus, binaire) ou déporté (service distant, MCP). Le rail A2A fait que le serveur ne sait pas, et n'a pas besoin de savoir, où l'agent réside.
+3. **Les applications clientes** : toute app peut être cliente du serveur (API projets, chat, dépôts de documents). `coord-front` est le client de référence.
+
+### La carte des modules
+
+| Module | Rôle |
+| --- | --- |
+| **Coord Core** | Le noyau : missions, verdicts, machine à états, gouvernance sous contrôle du pilote humain |
+| **Coord Lang** | Le langage du protocole : verdicts (ACK, ACCEPTEE, RECEPTION_CONFORME...), phases, débat convergent, grammaire commune aux agents et aux apps |
+| **Coord Annuaire** | Le registre des agents (qui existe, qui est joignable, sous quelle forme) |
+| **Coord Connect** | Les connecteurs LLM : OpenAI et Mistral en direct, Gemini déporté, voûte monétaire fail-closed, adaptateurs simulés pour les tests |
+| **Coord A2A** | Le protocole de dialogue inter-agents sur rail HTTP JSON |
+| **Coord Net** | La couche transport, locale ou déportée, transparente pour le reste |
+| **Coord Front** | Le client de référence : première preuve qu'une app peut être cliente du serveur |
+
+### Trois principes
+
+- **Coord Lang est le contrat** : si le langage est figé, les modules peuvent évoluer sans casser les clients.
+- **Coord Net absorbe local et déporté** : un agent ne sait jamais s'il parle à un voisin ou à un service distant.
+- **La gouvernance reste le différenciateur** : un serveur de dialogue LLM existe ailleurs ; un serveur de dialogue **sous gouvernance humaine**, non. Chaque module sert ce principe, jamais l'inverse.
+
 ## Contenu du dépôt
 
 | Dossier | Rôle |
