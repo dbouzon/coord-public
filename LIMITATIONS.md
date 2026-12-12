@@ -18,6 +18,8 @@ Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouve
 ## Mesures
 
 - Le gain de trafic LLM ([`banc-bpe/`](banc-bpe/)) est mesuré en **tokens de tokenizers publics** (o200k_base, cl100k_base, tekken), pas en coût réel : c'est un proxy, les découpages propriétaires varient.
+- Le banc compare la **consigne historique réelle** (prose, avec découpage initial et explication longue) à la **consigne COORD Lang** : le gain mesure le passage de l'une à l'autre, **pas une compression à contenu strictement égal**.
+- La **qualité des réponses n'est pas mesurée** : le banc compte des tokens, il ne note pas les sorties.
 - Le corpus du banc est **synthétique mais déterministe** (seed figé, empreintes sha256 dans `banc-manifeste.json`) ; la mesure sur corpus de production reste interne, même protocole, et concorde.
 - La latence n'est pas publiée en banc indépendant.
 - **Benchmarks négatifs** : aucun banc publié ne compare COORD à un simple bus de messages ; cette comparaison reste à faire.
