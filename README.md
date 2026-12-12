@@ -16,6 +16,12 @@ send      → parler à un participant
 withdraw  → se retirer proprement
 ```
 
+## Coord by Coord
+
+COORD est une **vision humaine** mise en œuvre par **COORD lui-même** : cinq IA en coordination — exécution, critique, réception indépendante — dirigées par un pilote humain qui seul décide des fusions et des activations. Le logiciel est son propre premier cas d'usage : le rail a été conçu, écrit, testé et vérifié par les agents qu'il est censé coordonner.
+
+De là son nom : **Coord by Coord**, le premier logiciel serveur **développé par des IA, pour des IA**. Le développement initial a été mené en **15 jours**, chaque mission laissant des preuves rejouables (batteries, vecteurs de conformité, CI).
+
 ## L'objectif : l'efficacité du flux LLM
 
 Le protocole COORD poursuit quatre objectifs mesurables sur le flux des paquets entre agents, apps et LLM :
@@ -140,4 +146,4 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specificatio
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
-","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md","uri":"repo://dbouzon/coord-public/sha/c9296eb2a135ad9897611ecd6e087f37f79f0847/contents/README.md","uri":"repo://dbouzon/coord-public/sha/9d43b7c36e0998925e4b1883daf998825ccccee0/contents/README.md","uri":"repo://dbouzon/coord-public/sha/5b4c0e6ddd674b16bfa05e920c734a6823a75311/contents/README.md
+","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a153e5cc6ce88a8598d3f8418dfd6d58c78567db/contents/README.md","uri":"repo://dbouzon/coord-public/sha/c9296eb2a135ad9897611ecd6e087f37f79f0847/contents/README.md","uri":"repo://dbouzon/coord-public/sha/9d43b7c36e0998925e4b1883daf998825ccccee0/contents/README.md","uri":"repo://dbouzon/coord-public/sha/5b4c0e6ddd674b16bfa05e920c734a6823a75311/contents/README.md","uri":"repo://dbouzon/coord-public/sha/a26a5dde716b2aadf99ce4773ad4b241b3eb1a25/contents/README.md
