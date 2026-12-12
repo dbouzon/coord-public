@@ -30,12 +30,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go/go.mod
-      - name: Vet et tests du moteur
+          go-version: "1.27.4"
+      - name: Version Go
         working-directory: go
-        run: |
-          go vet ./...
-          go test ./...
+        run: go version
+      - name: Vet
+        working-directory: go
+        run: go vet ./...
+      - name: Tests
+        working-directory: go
+        run: go test ./...
 
   demo-end-to-end:
     runs-on: ubuntu-latest
