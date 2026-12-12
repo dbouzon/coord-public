@@ -67,3 +67,22 @@ jobs:
       - uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  binaires-integrite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Presence et integrite des 40 binaires (SHA256SUMS-binaires)
+        run: |
+          missing=0
+          while read -r sha path; do
+            if [ ! -f "$path" ]; then
+              echo "::error::binaire absent : $path"
+              missing=1
+            fi
+          done < SHA256SUMS-binaires
+          if [ "$missing" -ne 0 ]; then
+            echo "::error::binaires absents du main : push pilote de prep-binaires-v2 attendu (VPS)"
+            exit 1
+          fi
+          sha256sum --quiet -c SHA256SUMS-binaires || { echo "::error::checksum binaires divergents"; exit 1; }
