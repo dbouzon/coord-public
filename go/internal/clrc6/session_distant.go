@@ -27,9 +27,12 @@ const (
 )
 
 // TraiteurDistant : traitement d'une enveloppe distante validee
-// (HMAC verifie, sequence correcte). Retourne le payload de reponse
-// (nil = aucune reponse) ou une erreur : toute erreur ferme la session.
-type TraiteurDistant func(e *Enveloppe) ([]byte, error)
+// (HMAC verifie, sequence correcte), avec l'opcode reellement recu
+// dans la trame : le traitement doit verifier la coherence opcode /
+// sous-type et rejeter tout mismatch (E_OPCODE). Retourne le payload
+// de reponse (nil = aucune reponse) ou une erreur : toute erreur ferme
+// la session.
+type TraiteurDistant func(op Opcode, e *Enveloppe) ([]byte, error)
 
 // ProfilDistant : profil de transport distant du rail CLRC/6 (spec
 // v6, section 9) : TLS 1.3 mutuel, secret HMAC distinct par
@@ -265,7 +268,7 @@ func (p *ProfilDistant) servir(conn *tls.Conn, cn string, secret []byte) {
 			p.auditer("session_distante_rejet", ErrSeqGap.Error())
 			return
 		}
-		rep, err := p.Traiter(e)
+		rep, err := p.Traiter(t.Opcode, e)
 		if err != nil {
 			p.auditer("session_distante_rejet", err.Error())
 			return
