@@ -8,6 +8,56 @@ permissions:
   contents: read
 
 jobs:
+  diagnostic-moteur-go:
+    # TEMPORAIRE (mission M-COORD-LANG-GEL-01) : reproduire moteur-go et
+    # deposer un rapport lisible sur la branche. A supprimer apres diagnostic.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Garde anti-boucle
+        run: |
+          if git log -1 --pretty=%s | grep -q 'Diagnostic moteur-go'; then
+            echo "Commit de diagnostic en tete : arret."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+      - uses: actions/setup-go@v5
+        if: env.SKIP != '1'
+        with:
+          go-version: "1.27.4"
+      - name: Reproduction complete
+        if: env.SKIP != '1'
+        working-directory: go
+        run: |
+          set +e
+          go vet ./... > vet.log 2>&1
+          echo "VET_EXIT=$?" >> vet.log
+          go test ./... -count=1 > gotest.log 2>&1
+          echo "TEST_EXIT=$?" >> gotest.log
+          {
+            echo "# Diagnostic moteur-go (automatique, temporaire)"
+            echo "SHA: $GITHUB_SHA"
+            echo "```"
+            grep -E "^(FAIL|--- FAIL|panic|ok)" vet.log | tail -20
+            echo "---"
+            grep -E "^(FAIL|--- FAIL|panic|TEST_EXIT)" gotest.log | head -40
+            echo "```"
+          } > rapport.md
+          tail -60 gotest.log >> rapport.md
+      - name: Deposer le rapport sur la branche
+        if: env.SKIP != '1' && always()
+        run: |
+          if [ ! -f go/rapport.md ]; then exit 0; fi
+          git config user.name "ci-diagnostic"
+          git config user.email "ci@coord.anhydra.fr"
+          mkdir -p ci-diagnostic
+          cp go/rapport.md ci-diagnostic/moteur-go.md
+          git add ci-diagnostic
+          git commit -m "Diagnostic moteur-go (automatique) [ci skip]" || echo "rien a commetter"
+          git push
+
   batteries-python:
     runs-on: ubuntu-latest
     steps:
