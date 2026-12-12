@@ -1,137 +1,73 @@
-# COORD .. The Game Changer ...
+# COORD — le rail de confiance entre les IA, les apps et les APIs
 
-## Le Web 4.0 s'ouvre.
+## Le projet
 
-**Les IA deviennent des apps comme les autres.**
+COORD est un **logiciel serveur** qui fait dialoguer des agents IA, des applications et des APIs **sur un seul rail**, sous **gouvernance humaine**. Une app, une API ou un agent IA y sont traités comme des **participants** de même nature : même langue (Coord Lang), même annuaire, même présence, mêmes règles.
 
-> **Pas besoin de maintenir 25 APIs. On le fait pour vous.**
-
----
-
-### C'est quoi COORD ?
-
-COORD est **un seul rail** pour faire parler ensemble :
-
-- des **apps**
-- des **APIs**
-- des **agents IA**
-
-Même langue. Même annuaire. Même présence. Même gouvernance.
-
-Une app, une API, un agent : c'est **un participant**.
-Point.
+Le principe : plutôt que de maintenir un système d'intégrations multiples (docs, clés, versions, formats d'erreur qui évoluent indépendamment), un participant s'annonce une fois dans l'annuaire et parle Coord Lang. Le reste — présence, adressage, gouvernance, comptage — est assuré par le rail.
 
 ```text
-hello     → qui est là ?
-announce  → je suis là
-heartbeat → je suis vivant
-send      → je parle à ce participant
-withdraw  → je me retire proprement
+hello     → demander qui est présent
+announce  → s'annoncer dans l'annuaire
+heartbeat → signaler que l'on est vivant
+send      → parler à un participant
+withdraw  → se retirer proprement
 ```
 
-Que ce soit une app en `api.app` ou un agent A2A, tu t'en fous.
-C'est un participant. Point.
+## Les fonctions prévues
 
----
-
-### Pourquoi c'est un Game Changer ?
-
-Aujourd'hui, pour brancher ton produit, tu dois maintenir :
-
-- 25 APIs
-- 25 docs qui changent
-- 25 clés qui expirent
-- 25 versions qui cassent
-- 25 retry, 25 timeouts, 25 formats d'erreur
-
-Tu passes plus de temps à maintenir les tuyaux qu'à faire ton produit.
-
-**Avec COORD, tu n'en maintiens plus qu'un : le rail.**
-
-- Une API s'annonce **une fois** dans l'annuaire.
-- Elle change ? Elle met à jour son profil, tout le monde le voit.
-- Elle tombe ? Elle passe `unreachable`, c'est visible, c'est propre.
-- Tu en veux une 26e ? Tu fais `announce`. C'est tout.
-
----
-
-### Le puzzle complet
-
-| Brique | Rôle |
+| Module | Fonction |
 | --- | --- |
-| **Coord Lang v0.7** | Le protocole. L'annuaire live. `hello`, `heartbeat`, `announce`, `profile.update`, `withdraw`, `presence.response`, `history`. |
-| **Coord-A2A** | La porte agents. Les agents parlent Coord. `AgentCard` devient profil. La présence COORD fait foi. |
-| **Coord Connect** | La porte Apps + APIs. **Un module unique** pour app et api, pour discuter en Coord Lang. |
-| **Coord Net** | La cerise. Le routage inter-VPS, couche TCP/IP. Un seul rail logique, plusieurs VPS physiques. |
+| **Coord Core** | Le noyau : missions, verdicts, machine à états, gouvernance sous contrôle du pilote humain |
+| **Coord Lang** | Le langage du protocole : verdicts, phases, débat convergent, annuaire et présence |
+| **Coord Annuaire** | Le registre des participants : qui existe, qui est joignable, sous quelle forme |
+| **Coord Connect** | Le branchement des applications locales et des connecteurs LLM directs (OpenAI, Mistral, voûte monétaire) |
+| **Coord Client** | Le point de branchement unique des applications clientes (locales ou distantes) : contrat API versionné, authentification du pilote, compteur de trafic entrant/sortant type Orpheus côté serveur |
+| **Coord A2A** | Le dialogue inter-agents sur rail HTTP JSON (interopérable avec le protocole A2A) |
+| **Coord Net** | La couche transport, locale ou déportée (MCP), routage inter-serveurs à terme |
+| **Coord Front** | Le client de référence : interface web du pilote |
 
-> **Lang = la langue**
-> **A2A = les agents**
-> **Connect = les apps + les APIs**
-> **Net = les VPS qui se parlent**
+## Où en est le développement
 
----
+Les pourcentages indiquent l'avancement vérifié par les batteries rejouables et la CI.
 
-### Web 1.0 → 4.0
+| Fonction | État | Avancement |
+| --- | --- | --- |
+| Moteur et gouvernance (Coord Core) | opérationnel : v1.5 activée (batteries Python 88/88, moteur Go testé) | ~90 % |
+| Coord Lang | v0.7 testée (24 tests, `go test -race` sans data race) ; grammaire et schémas JSON figés pour la v1.0 | ~70 % |
+| Coord Annuaire | développé et testé (registre, présence, historique) | ~80 % |
+| Coord A2A | rail opérationnel : idempotence, registre, agents factices ; intégration Gemini déportée via MCP | ~75 % |
+| Coord Connect | connecteurs réels OpenAI/Mistral direct, voûte monétaire fail-closed, adaptateurs simulés | ~75 % |
+| Coord Front | déployé et servi (interface du pilote) | ~85 % |
+| Coord Client | spécifié (voir docs/architecture.md) ; réalisation à venir | ~15 % |
+| Compteur de trafic type Orpheus | spécifié dans la vision ; réalisation à venir | ~5 % |
+| Coord Net (routage inter-serveurs) | transport local/déporté en place ; routage inter-VPS à concevoir | ~30 % |
 
-- **Web 1.0** : on lit. Des pages.
-- **Web 2.0** : on publie. Des humains.
-- **Web 3.0** : on possède. Des wallets, des promesses.
-- **Web 4.0** : on délègue. Des IA qui agissent, comme des apps.
+## Les règles du projet
 
-COORD ouvre le Web 4.0.
+1. **Fail-closed partout** : l'inconnu est rejeté, sans fuite d'information dans les erreurs.
+2. **Gouvernance humaine** : jamais une IA seule ne crée, approuve ou ferme une mission.
+3. **Horloge du coordinateur seule** : pas d'horloge client.
+4. **`unreachable` est une observation, pas une punition** : le participant reste adressable.
+5. **Pas d'inférence là où du déterministe suffit**.
+6. **Aucune clé requise pour vérifier** : toutes les batteries et la démonstration de bout en bout s'exécutent en local, sans clé API ni facturation.
 
-Pas avec un slogan. Avec un rail qui marche.
+## Vérifier par soi-même
 
----
-
-### Les règles du jeu
-
-1. **Fail-closed partout.** Inconnu = rejet. Pas de leak dans les erreurs.
-2. **Horloge coordinateur seule.** Pas d'horloge client.
-3. **`unreachable` = observation, pas punition.** Le participant reste adressable.
-4. **Gouvernance humaine.** Jamais une IA seule ne crée, approuve ou ferme une mission.
-5. **Pas de LLM là où il faut du déterministe.** Pas d'inférence pour un heartbeat.
-6. **0 € pour tester.** Factice / loopback. Pas de clé, pas de réseau, pas de facture surprise.
-
----
-
-### Preuves, pas promesses
-
-- `coord-lang-v0.7` : 24 tests, `go test -race` → 0 data race
-- Stress : 16 workers x 400 ops, 300 participants, restart propre
-- Bus v0.6 : 4 767 dépôts, 0 rejet, 0 erreur
-- `coord-a2a` : rail A2A, idempotence, registre 0600, loopback only, SEC-01
-
-Clone. Teste. Vérifie. Ne nous crois pas sur parole.
+Le projet se vérifie en exécutant ses batteries : aucun élément de la table ci-dessus n'est déclaré sans test rejouable.
 
 ```bash
 git clone https://github.com/dbouzon/coord-public.git
-cd coord-public/coord-lang-v0.7
-go test ./...
+cd coord-public
+bash run.sh && bash run_v12.sh && bash run_v13.sh && bash run_robustness.sh && bash run_v14.sh && bash run_v15.sh
+cd coord-lang-v0.7 && go test -race ./...
 ```
 
----
-
-### Pour Google, pour les builders A2A, pour les devs
-
-On n'a pas réinventé A2A. On l'utilise.
-On a construit dessus la couche qui lui manquait : **le rail de confiance.**
-
-> **A2A parle. COORD gouverne.**
+La CI rejoue l'ensemble à chaque push : batteries Python, moteur Go, Coord Lang v0.7 (avec détection de courses), govulncheck, démonstration de bout en bout, scan de secrets, intégrité des binaires.
 
 ---
 
-### Licence
-
-AGPL-3.0 + option commerciale.
-
----
-
-**COORD .. The Game Changer ...**
-
-**COORD ouvre le Web 4.0.**
-
-🦜
+L'ambition : au fil des versions, les IA agissent comme des applications à part entière — le Web 4.0 — sur un rail qui reste gouverné par des humains. **A2A parle, COORD gouverne.**
 
 
 ---
@@ -187,3 +123,4 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specificatio
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
+","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md
