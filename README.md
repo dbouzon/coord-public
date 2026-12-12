@@ -4,6 +4,8 @@
 
 COORD est un **logiciel serveur** qui fait dialoguer des agents IA, des applications et des APIs **sur un seul rail**, sous **gouvernance humaine**. Une app, une API ou un agent IA y sont traités comme des **participants** de même nature : même langue (Coord Lang), même annuaire, même présence, mêmes règles.
 
+COORD est déployé côté serveur, sur une machine dédiée (VPS ou serveur local). Côté utilisateur, une seule brique suffit : **Coord Client**, installé en local, qui permet de **connecter des applications de son choix** au serveur — une app métier, une API tierce, un agent IA — sans toucher aux composants internes du serveur.
+
 Le principe : plutôt que de maintenir un système d'intégrations multiples (docs, clés, versions, formats d'erreur qui évoluent indépendamment), un participant s'annonce une fois dans l'annuaire et parle Coord Lang. Le reste — présence, adressage, gouvernance, comptage — est assuré par le rail.
 
 ```text
@@ -22,7 +24,7 @@ withdraw  → se retirer proprement
 | **Coord Lang** | Le langage du protocole : verdicts, phases, débat convergent, annuaire et présence |
 | **Coord Annuaire** | Le registre des participants : qui existe, qui est joignable, sous quelle forme |
 | **Coord Connect** | Le branchement des applications locales et des connecteurs LLM directs (OpenAI, Mistral, voûte monétaire) |
-| **Coord Client** | Le point de branchement unique des applications clientes (locales ou distantes) : contrat API versionné, authentification du pilote, compteur de trafic entrant/sortant type Orpheus côté serveur |
+| **Coord Client** | La seule brique installée côté utilisateur : elle connecte, en local, des applications de son choix au serveur. Contrat API versionné, authentification du pilote, compteur de trafic entrant/sortant type Orpheus côté serveur |
 | **Coord A2A** | Le dialogue inter-agents sur rail HTTP JSON (interopérable avec le protocole A2A) |
 | **Coord Net** | La couche transport, locale ou déportée (MCP), routage inter-serveurs à terme |
 | **Coord Front** | Le client de référence : interface web du pilote |
@@ -123,4 +125,4 @@ Version opérationnelle : **v1.5**, activée le 25/11/2026. **COORD Specificatio
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une **option de licence commerciale** est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
-","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md
+","uri":"repo://dbouzon/coord-public/sha/9bd7657d1ee1e28946cea48c66aedb1be2289afc/contents/README.md","uri":"repo://dbouzon/coord-public/sha/79842ce9a4486753ea1b0c03f4a591adc99d9e34/contents/README.md
