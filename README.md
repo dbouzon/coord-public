@@ -16,6 +16,10 @@ send      → parler à un participant
 withdraw  → se retirer proprement
 ```
 
+## Ce COORD, pas un autre
+
+Ce dépôt (`dbouzon/coord-public`, Denis Bouzon, AGPL-3.0 + option commerciale) n'a **aucun lien** avec des projets homonymes : le paquet PyPI [coord-server](https://pypi.org/project/coord-server/) et le dépôt [amittell/coord](https://github.com/amittell/coord), ni [coord-mcp-server](https://pypi.org/project/coord-mcp-server/), tous étrangers à ce projet. **Aucun paquet PyPI n'est publié pour COORD** : la seule source est ce dépôt, et le serveur de production coord.anhydra.fr.
+
 ## Coord by Coord
 
 COORD est une **vision humaine** mise en œuvre par **COORD lui-même** : cinq IA en coordination — exécution, critique, réception indépendante — dirigées par un pilote humain qui seul décide des fusions et des activations. Le logiciel est son propre premier cas d'usage : le rail a été conçu, écrit, testé et vérifié par les agents qu'il est censé coordonner.
@@ -31,7 +35,7 @@ Le protocole COORD poursuit quatre objectifs mesurables sur le flux des paquets 
 3. **Zéro paquet perdu ou non adressé** : l'adressage passe par l'annuaire et l'horloge du coordinateur ; un paquet sans destinataire valide est refusé à l'entrée (fail-closed), jamais perdu en route.
 4. **Latence réduite** : le déterministe (présence, adressage, heartbeat) est traité sans inférence LLM ; les appels LLM ne portent que le travail de langage, ce qui raccourcit le chemin critique.
 
-Ces objectifs sont de conception : chacun est associé à des mesures rejouables (banc de mesure `banc-bpe/`, batteries, CI) et non à des promesses.
+Ces objectifs sont de conception : chacun est associé à des mesures rejouables (banc de mesure `banc-bpe/`, batteries, CI) et non à des promesses. Le point 2 est **mesuré** : le banc [`banc-bpe/`](banc-bpe/) (rejouable hors ligne, corpus sha256-épinglé, seed figé, aucun LLM appelé) compte le gain en **tokens** de la consigne sur trois tokenizers publics — 62 à 64 % en moyenne, 59 % au pire cas ; le « ~30 % » affiché ci-dessus est le plancher conservateur. Rapport complet : [`banc-bpe/banc-rapport.md`](banc-bpe/banc-rapport.md).
 
 ## Les fonctions prévues
 
@@ -140,6 +144,8 @@ Voir [`SECURITY.md`](SECURITY.md) et [`CONTRIBUTING.md`](CONTRIBUTING.md). Aucun
 ## État des versions
 
 Version opérationnelle : **v1.5**, activée le 25/11/2026. L'identifiant `PROTOCOL_VERSION_V15` conserve sa chaîne d'origine pour compatibilité avec les enregistrements réels déjà écrits ; l'activation est consignée dans l'en-tête du module et ici. **COORD Specification 1.0** (`docs/spec/coord-spec-1.0.md`) : v1.5 en est l'implémentation conforme de référence.
+
+**Gel v1.0 de COORD LANG CLRC/6** (12/12/2026) : grammaire et schémas JSON figés, vérifiés par non-régression d'empreintes (test M1 à chaque exécution de `run_v15.sh`). Concrètement, « gelé » signifie : la grammaire et les schémas de la version figée ne changent plus, toute divergence d'un fichier historique fait échouer la batterie, et les évolutions passent par une nouvelle version. Dossier de gel : [`docs/coord-lang/`](docs/coord-lang/). Suivi des versions du dépôt : [`CHANGELOG.md`](CHANGELOG.md). Limitations connues, honnêtement listées : [`LIMITATIONS.md`](LIMITATIONS.md). Matrice de conformité A2A : [`docs/CONFORMITE-A2A.md`](docs/CONFORMITE-A2A.md).
 
 ## Licence
 
