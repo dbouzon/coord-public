@@ -183,6 +183,6 @@ func TestCorpsMaximal(t *testing.T) {
 		t.Fatalf("corps 1 Mio rejete : %v", err)
 	}
 	if len(tr.Corps) != TailleMaxCorps {
-		t.Fatalf("corps relus %d octets", len(tr.Corps))
+		t.Fatalf("corps relu %d octets", len(tr.Corps))
 	}
 }
