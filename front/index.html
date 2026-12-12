@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="COORD by COORD : l'orchestration multi-agents sous gouvernance humaine. Un binôme d'IA, une exécutante et une réviseuse, 25 API connectées, un parcours de mission vérifiable.">
+  <title>COORD by COORD</title>
+  <link rel="stylesheet" href="/assets/style.css?v=__COORD_VERSION__">
+  <!-- coord.css : style du bandeau fixe, charge en dernier pour primer. -->
+  <link rel="stylesheet" href="/assets/coord.css?v=__COORD_VERSION__">
+  <!-- M-COORD-SEO-04 : favicons servis par le FileServer -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/icon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/icon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicons/site.webmanifest">
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-gauche">
+      <div class="logo-ligne">
+        <a class="logo" href="/presentation" aria-label="COORD by COORD">
+          <img class="logo-img" alt="COORD by COORD" width="320" height="136" decoding="async">
+        </a>
+        <span class="sous-titre" data-i18n="app.sousTitre">L'intelligence coordonnée.</span>
+        <span id="entete-version" class="entete-version cache"></span>
+      </div>
+      <div class="entete-nav">
+        <!-- M-COORD-ENTETE-06 (pilote 03/12) : le bouton Démo est
+             conservé, à GAUCHE de Missions, avec la même forme que
+             les boutons du bandeau (bouton discret). -->
+        <button id="btn-demo" class="bouton discret" data-i18n="ui.demo" aria-label="Demo">Démo</button>
+        <button id="btn-missions" class="bouton discret" data-i18n="ui.missions" aria-label="Missions">Missions</button>
+        <button id="btn-projet" class="bouton discret" data-i18n="ui.projet" aria-label="Projet">Projet</button>
+        <button id="btn-engine" class="bouton discret" data-i18n="ui.engine" aria-label="Engine">Engine</button>
+      </div>
+    </div>
+  </header>
+  <!-- M-COORD-ENTETE-08 (pilote 06/12) : soleil, langues et connexion
+       sous la barre de navigation, dans le cadre. -->
+  <div class="entete-reglages-barre">
+    <button id="btn-theme" class="bouton theme" aria-label="ui.theme" title="ui.theme">🌙</button>
+    <select id="select-langue" aria-label="Langue">
+      <option value="fr" title="Français">🇫🇷</option>
+      <option value="en" title="English">🇬🇧</option>
+      <option value="de" title="Deutsch">🇩🇪</option>
+      <option value="es" title="Español">🇪🇸</option>
+      <option value="zh" title="中文">🇨🇳</option>
+    </select>
+    <button id="btn-compte" class="bouton discret" data-i18n="app.seConnecter">Se connecter</button>
+  </div>
+  <div id="volets">
+    <aside id="col-missions" class="col-missions" aria-label="Missions"></aside>
+    <main id="contenu" class="contenu">
+      <p data-i18n="app.chargement">Chargement…</p>
+    </main>
+  </div>
+  <footer class="pied">
+    <p data-i18n="pied.binome">Coord by Coord, réalisé par Coord.</p>
+    <p data-i18n="pied.gouvernance">Gouvernance humaine : Denis Bouzon (ORCID 0009-0007-8894-8902) · Licence AGPL-3.0</p>
+    <p>
+      <a href="/apropos" data-i18n="pied.apropos">À propos</a>
+      · <a href="/mentions-legales" data-i18n="pied.mentions">Mentions légales</a>
+    </p>
+  </footer>
+
+  <!-- Déclaration AVANT les tables : les fichiers js/langues/*.js font
+       CoordLangues["xx"] = {...} ; sans cette déclaration, chaque script
+       lève une ReferenceError et l'application reste figée sur
+       « Chargement… » (incident recette mobile M-COORD-UI-01). -->
+  <script>var CoordLangues = {};</script>
+  <script src="/assets/coord-by-coord.js?v=__COORD_VERSION__"></script>
+  <!-- coord-seo.js : maintien des balises SEO en navigation interne (M-COORD-SEO-03). Charge AVANT app.js pour intercepter history.pushState. -->
+  <script src="/assets/coord-seo.js?v=__COORD_VERSION__"></script>
+  <script src="js/langues/fr.js?v=__COORD_VERSION__"></script>
+  <script src="js/langues/en.js?v=__COORD_VERSION__"></script>
+  <script src="js/langues/de.js?v=__COORD_VERSION__"></script>
+  <script src="js/langues/es.js?v=__COORD_VERSION__"></script>
+  <script src="js/langues/zh.js?v=__COORD_VERSION__"></script>
+  <script src="js/app.js?v=__COORD_VERSION__"></script>
+  <script src="js/colonne-missions.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/connexion.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/accueil.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/creation.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/github.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/console.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/mission.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/presentation.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/apropos.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/bar.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/outils.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/modelocal.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/tarifs.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/demo.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/projet.js?v=__COORD_VERSION__"></script>
+  <script src="js/ecrans/historique.js?v=__COORD_VERSION__"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () { Coord.demarrer(); });</script>
+</body>
+</html>

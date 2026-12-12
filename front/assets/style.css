@@ -1,0 +1,581 @@
+/* COORD parcours client — feuille de style unique, mobile-first. */
+* { box-sizing: border-box; }
+:root {
+  --encre: #1d2733;
+  --gris: #5c6874;
+  --trait: #d8dee6;
+  --fond: #f6f8fa;
+  --carte: #ffffff;
+  --vert: #1a7f37;
+  --orange: #b45309;
+  --bleu: #0b5cad;
+  --rouge: #b3261e;
+}
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  font-size: 0.88rem;
+  color: var(--encre);
+  background: var(--fond);
+  line-height: 1.45;
+}
+
+/* ---- entête ---- */
+.entete {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; padding: 10px 14px; background: var(--carte);
+  border-bottom: 1px solid var(--trait);
+  position: sticky; top: 0; z-index: 5;
+}
+.entete-gauche { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.entete-droite { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+/* M-COORD-UI (pilote 30/11) : en-tete compact — Missions et Engine
+ * sur une ligne, réglages (thème, badge, langue) groupés au-dessus
+ * du bouton de compte. */
+.entete-nav { display: flex; gap: 8px; }
+.entete-reglages { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.entete-reglages #select-langue { width: auto; }
+.logo-ligne { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.bouton.theme { min-height: 0; padding: 4px 8px; font-size: 0.95rem; line-height: 1; border-radius: 8px; }
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo-img { display: block; height: 36px; width: auto; }
+@media (max-width: 600px) { .logo-img { height: 30px; } }
+.sous-titre { color: var(--gris); font-size: 0.85rem; }
+.entete-version { display: block; font-size: 0.85rem; color: var(--gris);
+  margin-top: 1px; white-space: nowrap; }
+.etat-drive { color: var(--gris); font-size: 0.85rem; }
+#select-langue { padding: 6px; border: 1px solid var(--trait); border-radius: 6px; background: var(--carte); }
+
+.bandeau-demo {
+  background: #fff3cd; color: #664d03; text-align: center;
+  padding: 6px 14px; font-size: 0.8rem; border-bottom: 1px solid #ffe69c;
+}
+.cache { display: none; }
+
+/* ---- structure ---- */
+.contenu { max-width: 960px; margin: 0 auto; padding: 16px 14px 48px; }
+.pied { text-align: center; color: var(--gris); font-size: 0.8rem; padding: 16px; }
+h1 { font-size: 1.15rem; margin: 8px 0 14px; }
+h2 { font-size: 1.05rem; margin: 24px 0 10px; color: var(--encre); }
+
+.carte {
+  background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 10px; padding: 14px; margin-bottom: 12px;
+}
+
+/* ---- boutons ---- */
+.bouton {
+  display: inline-block; min-height: 44px; padding: 10px 16px;
+  border: 1px solid var(--trait); border-radius: 8px; cursor: pointer;
+  background: var(--carte); color: var(--encre); font-size: 0.85rem;
+}
+.bouton:hover { border-color: var(--bleu); }
+.bouton.principal { background: var(--bleu); border-color: var(--bleu); color: #fff; font-weight: 600; }
+.bouton.danger { color: var(--rouge); }
+.bouton.discret { font-size: 0.85rem; min-height: 36px; padding: 6px 10px; }
+/* Avis OpenAI 01/12 : boutons Missions/Engine distincts sur le fond de l en-tete. */
+.entete-nav .bouton.discret { background: var(--fond); font-weight: 600; font-size: 0.95rem; }
+.bouton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- formulaires ---- */
+label { display: block; margin: 12px 0 4px; font-size: 0.9rem; color: var(--gris); }
+input[type="text"], input[type="password"], textarea, select {
+  width: 100%; min-height: 44px; padding: 10px;
+  border: 1px solid var(--trait); border-radius: 8px;
+  font-size: 0.85rem; font-family: inherit; background: var(--carte); color: var(--encre);
+}
+textarea { min-height: 110px; resize: vertical; }
+.aide { color: var(--gris); font-size: 0.8rem; margin-top: 4px; }
+.erreur { color: var(--rouge); font-size: 0.9rem; margin: 8px 0; }
+.info { color: var(--vert); font-size: 0.9rem; margin: 8px 0; }
+
+/* ---- tableau accueil ---- */
+.outils { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.filtre { display: flex; align-items: center; gap: 6px; }
+.filtre select { min-width: 160px; }
+table.tableau { width: 100%; border-collapse: collapse; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; overflow: hidden; }
+.tableau th, .tableau td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--trait); font-size: 0.9rem; vertical-align: top; }
+.tableau th { background: #eef2f6; color: var(--gris); font-weight: 600; }
+.tableau tr:last-child td { border-bottom: none; }
+.pastille { margin-right: 6px; }
+.empreinte { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--gris); word-break: break-all; }
+
+/* ---- chat ---- */
+.chat { display: flex; flex-direction: column; gap: 10px; }
+.message { max-width: 85%; padding: 9px 11px; border-radius: 12px; font-size: 0.85rem; }
+.message.directeur { background: #eef2f6; border: 1px solid var(--trait); align-self: flex-start; }
+.message.client { background: #e7f1fb; border: 1px solid #bcd8f0; align-self: flex-end; }
+.message .auteur { display: inline; font-size: 0.85rem; color: var(--texte, #222); margin-right: 2px; font-weight: 700; }
+.saisie { display: flex; gap: 8px; margin-top: 10px; }
+.saisie input { flex: 1; }
+
+/* ---- pastilles d'état ---- */
+.etat-libelle { font-weight: 600; }
+.badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.75rem; background: #eef2f6; color: var(--gris); }
+.badge.accord { background: #e6f4ea; color: var(--vert); }
+.badge.refus { background: #fce8e6; color: var(--rouge); }
+
+/* ---- journal ---- */
+.journal { font-size: 0.82rem; max-height: 420px; overflow-y: auto; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 10px; }
+.journal entry, .journal div.entree { padding: 6px 4px; border-bottom: 1px dashed var(--trait); }
+.journal .type { font-family: ui-monospace, monospace; font-weight: 600; }
+
+/* ---- mobile ---- */
+@media (max-width: 719px) {
+  .tableau.et-desktop { display: none; }
+  .cartes-mobile .carte { display: flex; flex-direction: column; gap: 6px; }
+  .mission-titre { font-weight: 700; }
+  .saisie { flex-direction: column; }
+}
+@media (min-width: 720px) {
+  .cartes-mobile { display: none; }
+}
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.rangée { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mono { font-family: ui-monospace, monospace; font-size: 0.85rem; word-break: break-all; }
+
+/* ---- connexion email (pilote 30/11, UI d'abord) ---- */
+.email-connexion { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.email-connexion label { margin: 0; }
+.email-connexion .aide:empty { display: none; }
+
+/* ---- écrans publics présentation / à propos (M-COORD-BYCOORD-01) ---- */
+.hero { text-align: center; padding: 18px 0 6px; }
+.hero h1 { font-size: 1.6rem; margin: 0 0 6px; }
+.tagline { font-size: 1.15rem; font-weight: 600; margin: 4px 0; }
+.declinaison { color: var(--gris); margin: 4px 0 12px; }
+.blocs { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+.blocs .carte { flex: 1 1 240px; margin-bottom: 0; }
+.blocs h2 { margin-top: 0; }
+.etapes { margin: 6px 0 14px; padding-left: 22px; }
+.etapes li { margin: 6px 0; }
+.cta-zone { text-align: center; margin: 20px 0; }
+.pied p { margin: 4px 0; }
+.pied a { color: var(--bleu); }
+
+/* ---- layout deux volets (M-COORD-UI-01, S1) ---- */
+#volets { display: flex; align-items: stretch; min-height: calc(100vh - 180px); }
+#volets .contenu { flex: 1; min-width: 0; max-width: 960px; margin: 0 auto; padding: 16px 20px 48px; }
+.col-missions {
+  /* Pilote 01/12/2026 (2e reglage pilote) : largeur divisee par
+   * deux ; 90px minimum, 120px maximum. */
+  width: clamp(90px, 9.5vw, 120px); flex-shrink: 0; background: var(--carte);
+  border-right: 1px solid var(--trait); padding: 12px;
+  overflow-y: auto; max-height: calc(100vh - 120px);
+  position: sticky; top: 48px;
+}
+.col-missions.cache { display: none; }
+.bouton.bloc { display: block; width: 100%; margin-bottom: 12px; }
+.liste-missions { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ligne-mission {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  width: 100%; text-align: left; padding: 10px 10px; min-height: 44px;
+  background: transparent; border: 1px solid transparent; border-radius: 8px;
+  cursor: pointer; font-size: 0.9rem; color: var(--encre);
+}
+.ligne-mission:hover { background: #eef2f6; }
+.ligne-mission.actuelle { background: #e7f1fb; border-color: #bcd8f0; }
+.ligne-mission .mission-statut { color: var(--gris); font-size: 0.78rem; }
+/* Pilote 01/12/2026 (tour 9) : sélection et suppression des missions. */
+.ligne-mission-li { display: flex; align-items: center; gap: 6px; }
+.coche-mission { flex: none; width: 1rem; height: 1rem; accent-color: #2b5d8c; cursor: pointer; }
+.poubelle-missions { margin-top: 8px; background: #fdecec; color: #a12626; border-color: #e3b7b7; }
+.poubelle-missions:hover:not(:disabled) { background: #f9d8d8; }
+.poubelle-missions:disabled { opacity: 0.55; cursor: default; }
+#badge-compte { align-self: center; }
+
+/* ---- bandeau mission + fil (S2) ---- */
+.bandeau-mission .rangée { margin-bottom: 6px; }
+.fil { display: flex; flex-direction: column; gap: 10px; }
+.fil .chat { flex: 1; overflow-y: auto; max-height: 56vh; min-height: 120px; padding: 4px 2px; }
+.fil .saisie { position: sticky; bottom: 8px; background: var(--fond); padding: 8px 0 2px; border-top: 1px solid var(--trait); }
+.message.evenement-binome {
+  align-self: center; text-align: center; max-width: 90%;
+  background: transparent; border: 1px dashed var(--trait); color: var(--gris);
+  font-size: 0.8rem;
+}
+/* Pilote 09/12/2026 (M-COORD-ATELIER-COORD) : le livrable se lit en
+ * paragraphes JUSTIFIES ; l'annexe reprend tous les postes des IA. */
+.carte-livrable p { text-align: justify; }
+.annexe-posts .annexe-poste { text-align: justify; margin: 0 0 10px 0; }
+.annexe-posts .annexe-auteur { color: var(--bleu); }
+/* ---- M-COORD-CHAT-01 (D7/D8) : bulles type SMS, couleur par rôle
+ * pilote (bleu, droite) / directeur (gris, gauche) / rédacteur
+ * (vert, gauche).
+ * Pilote 09/12/2026 (M-COORD-ATELIER-COORD) : le VPS parle dans le
+ * fil sous le nom « Coord », participant A PART ENTIERE : bulle
+ * pleine, MEME police, MEME largeur que les IA, couleur dediee
+ * (violet, aucun autre rôle ne l'utilise). ---- */
+.message.chat-pilote { background: #e7f1fb; border: 1px solid #bcd8f0; align-self: flex-end; }
+.message.chat-directeur { background: #eef2f6; border: 1px solid var(--trait); align-self: stretch; max-width: 100%; }
+.message.chat-redacteur { background: #e9f7ec; border: 1px solid #b9e2c2; align-self: stretch; max-width: 100%; }
+.message.chat-systeme {
+  background: #f4edfb; border: 1px solid #cdb6ec; color: inherit;
+  align-self: stretch; max-width: 100%; text-align: left;
+}
+body.sombre .message.chat-pilote { background: #1e3a5f; border-color: #2e5284; }
+body.sombre .message.chat-directeur { background: #24344d; border-color: var(--trait); }
+body.sombre .message.chat-redacteur { background: #14352a; border-color: #27624a; }
+body.sombre .message.chat-systeme { background: #2a2245; border-color: #5b4a8a; }
+.placeholder-accueil { text-align: center; padding: 28px 16px; }
+.placeholder-accueil p { margin: 0 0 14px; color: var(--gris); }
+
+/* ---- mobile : colonne repliée derrière le bouton Missions ---- */
+#btn-missions { display: inline-block; }
+.col-missions.repliee { display: none; }
+/* M-COORD-VOLET-ERGO (pilote 06/12/2026) : petite poignee fixe
+ * dormant au bord gauche de l ecran ; visible uniquement quand le
+ * volet Missions est masque ou replie et qu une session existe. */
+.volet-ergo {
+  display: none; position: fixed; left: 0; top: 50%;
+  transform: translateY(-50%); z-index: 40;
+  width: 20px; height: 56px; padding: 0;
+  align-items: center; justify-content: center;
+  background: var(--carte); color: var(--bleu);
+  border: 1px solid var(--trait); border-left: none;
+  border-radius: 0 8px 8px 0; cursor: pointer;
+  font-size: 1rem; line-height: 1;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.12);
+}
+.volet-ergo.visible { display: flex; }
+.volet-ergo:hover { background: #e7f1fb; }
+body.sombre .volet-ergo:hover { background: #1e3a5f; }
+@media (max-width: 719px) {
+  #btn-missions { display: inline-block; }
+  #volets { min-height: auto; }
+  #volets .contenu { padding: 14px 12px 48px; }
+  .col-missions {
+    /* Pilote 30/11 : le tiroir démarre SOUS l'en-tête fixe et se
+     * limite à la hauteur restante (top précis mesuré par
+     * colonne-missions.js à chaque ouverture ; repli CSS de secours). */
+    position: fixed; top: 92px; left: 0; bottom: 0; width: min(42.5vw, 160px);
+    max-height: calc(100vh - 92px); z-index: 30; border-right: 1px solid var(--trait);
+    box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15);
+    transform: translateX(-102%); transition: transform 0.18s ease-out;
+  }
+  .col-missions.ouvert { transform: none; }
+  .col-missions.cache { display: block; }
+  .col-missions.cache:not(.ouvert) { transform: translateX(-102%); }
+}
+
+
+/* ---- thème sombre (M-COORD-UI-02 v2 : lune = sombre, soleil = clair) ---- */
+body.sombre {
+  --encre: #e2e8f0;
+  --gris: #94a3b8;
+  --trait: #334155;
+  --fond: #0f172a;
+  --carte: #1e293b;
+  --bleu: #7cb3f0;
+  --rouge: #f87171;
+  --vert: #4ade80;
+  --orange: #fbbf24;
+  color-scheme: dark;
+}
+body.sombre .bouton { background: var(--carte); color: var(--encre); }
+body.sombre .bouton.principal { background: #2563eb; border-color: #2563eb; color: #fff; }
+body.sombre .ligne-mission:hover { background: #24344d; }
+body.sombre .ligne-mission.actuelle { background: #1e3a5f; border-color: #2e5284; }
+body.sombre .message.directeur { background: #24344d; border-color: var(--trait); }
+body.sombre .message.client { background: #1e3a5f; border-color: #2e5284; }
+body.sombre .tableau th { background: #24344d; color: var(--gris); }
+body.sombre .badge { background: #24344d; color: var(--gris); }
+body.sombre .bandeau-demo { background: #3a2f0b; color: #fbbf24; border-color: #4a3c10; }
+body.sombre input, body.sombre textarea, body.sombre select { background: #0f172a; color: var(--encre); }
+body.sombre .journal { background: var(--carte); }
+body.sombre a { color: var(--bleu); }
+body.sombre .message.evenement-binome { border-color: var(--trait); }
+
+/* ---- console de supervision (M-COORD-API-STATUS-01) ---- */
+.console-barre { display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+/* M-COORD-ENGINE-10 : compteurs par type de connecteur. */
+.console-compteur { background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 8px; padding: 4px 10px; font-size: 0.8rem; color: var(--bleu); }
+.console-notice { color: var(--gris); font-size: 0.78rem; margin: 0 0 14px; }
+.console-retour { min-height: 20px; color: var(--bleu); font-size: 0.8rem; margin: 12px 0; }
+.console-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 14px; }
+.console-carte { background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.console-carte-haut { padding: 14px 16px; display: flex; justify-content: space-between;
+  align-items: center; gap: 10px; }
+.console-identite { display: flex; align-items: center; gap: 10px; }
+.console-logo { width: 40px; height: 40px; padding: 6px; border: 1px solid var(--trait);
+  border-radius: 10px; background: var(--carte); }
+.console-identite small { display: block; color: var(--gris); font-size: 0.68rem; }
+.badge-console { border-radius: 30px; padding: 4px 9px; font-size: 0.7rem;
+  font-weight: 600; white-space: nowrap; background: #eef2f7; color: #53637c; }
+.badge-console.ok { background: #e6f5ee; color: var(--vert); }
+.badge-console.moyen { background: #fdf3e0; color: var(--orange, #b26a00); }
+.badge-console.bad { background: #fce9ec; color: var(--rouge); }
+.console-carte-corps { padding: 0 16px 12px; flex: 1; }
+.console-paire { display: flex; justify-content: space-between; gap: 10px;
+  margin: 6px 0; font-size: 0.78rem; }
+.console-paire span:first-child { color: var(--gris); }
+.console-contrat { font-size: 0.72rem; color: var(--gris); margin-top: 8px;
+  overflow-wrap: anywhere; }
+.console-carte-pied { border-top: 1px solid var(--trait); padding: 10px 16px;
+  display: flex; gap: 8px; justify-content: flex-end; }
+.console-carte-pied button { font-size: 0.72rem; padding: 6px 10px; }
+.console-panneau { background: var(--carte); border: 1px solid var(--trait);
+  border-radius: 12px; padding: 16px; margin-top: 18px; }
+.console-table { width: 100%; border-collapse: collapse; font-size: 0.75rem;
+  text-align: left; margin-top: 10px; }
+.console-table th { color: var(--gris); font-weight: 600; font-size: 0.65rem;
+  text-transform: uppercase; letter-spacing: 0.06em; }
+.console-table td, .console-table th { padding: 8px 8px; border-bottom: 1px solid var(--trait); }
+@media (max-width: 620px) {
+  .console-grille { grid-template-columns: 1fr; }
+  .console-barre { flex-direction: column; align-items: stretch; }
+  .console-table { font-size: 0.7rem; }
+}
+
+/* ---- Écran GitHub (M-COORD-FGH-01) ---------------------------------- */
+.github-guide { border: 1px solid var(--trait); border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 14px; }
+.github-guide h2 { font-size: 0.95rem; margin: 0 0 8px; }
+.github-guide ol { margin: 0; padding-left: 20px; font-size: 0.82rem; }
+.github-guide ol li { margin: 6px 0; }
+.github-guide .bouton { display: inline-block; margin-top: 8px; }
+.github-ligne { display: flex; align-items: center; gap: 10px;
+  margin: 8px 0; font-size: 0.85rem; flex-wrap: wrap; }
+.github-etiquette { color: var(--gris); min-width: 120px; }
+.github-valeur { font-weight: 600; overflow-wrap: anywhere; }
+.github-identite .github-valeur::after { content: " · COORD";
+  color: var(--gris); font-weight: 400; font-size: 0.7rem; }
+.badge-etat { border-radius: 999px; padding: 3px 9px; font-size: 0.7rem;
+  font-weight: 700; white-space: nowrap; }
+.badge-etat.vert { background: #e6f5ee; color: var(--vert); }
+.badge-etat.orange { background: #fdf3e0; color: #b26a00; }
+.badge-etat.rouge { background: #fce9ec; color: var(--rouge); }
+.bandeau-alerte { background: #fdf3e0; color: #b26a00; border-radius: 8px;
+  padding: 8px 12px; font-size: 0.8rem; margin: 10px 0; }
+.bandeau-alerte.expire { background: #fce9ec; color: var(--rouge); }
+.confirme { color: var(--vert); font-size: 0.9rem; margin: 10px 0; }
+.github-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+
+/* ---- connexion à logos (M-COORD-FRONT-CONN-01) ---- */
+.bouton.source { display: flex; width: 100%; align-items: center; gap: 12px; }
+.bouton.source .logo { flex: 0 0 20px; width: 20px; height: 20px; display: inline-flex; align-items: center; }
+.bouton.source .logo svg { width: 20px; height: 20px; display: block; }
+.bouton.source .texte { text-align: left; }
+.bouton.source:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+
+/* ---- type de mission en boutons radio (M-COORD-CREATION-02) ---- */
+.groupe-radio { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: 4px 0 2px; }
+.choix-radio { display: inline-flex; align-items: center; gap: 0.45rem;
+  cursor: pointer; }
+.choix-radio input[type="radio"] { accent-color: var(--bleu);
+  width: 16px; height: 16px; margin: 0; }
+/* M-COORD-CREATION-V11-01 : bloc de niveaux compact (spec v1.1 §7.2). */
+.bloc-niveaux { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.35rem 0; max-width: 50%; }
+.choix-niveau { display: flex; flex-direction: column; gap: 0.15rem; border: 1px solid #ccc; border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; }
+.choix-niveau:has(input:checked) { border-color: #4a9077; }
+.niveau-nom { font-weight: 600; }
+.niveau-desc { font-size: 0.85em; opacity: 0.75; }
+@media (max-width: 800px) { .bloc-niveaux { max-width: 100%; } }
+
+/* M-COORD-CREATION-V11-01 : bloc d'agents compact (spec v1.1 §7.2). */
+.cont-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0.35rem 0; } /* Directive pilote 01/12/2026 : deux colonnes — Directeur a gauche, Redacteur a droite. */
+.bloc-role { min-width: 0; display: flex; flex-direction: column; gap: 0.25rem; }
+.bloc-agents { display: flex; flex-direction: column; gap: 0.25rem; }
+.carte-agent { display: flex; align-items: center; gap: 0.5rem; border: 1px solid var(--trait); border-radius: 8px; padding: 0.35rem 0.5rem; cursor: pointer; }
+.carte-agent:has(input:checked) { border-color: var(--bleu); }
+.agent-logo { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bleu); color: #fff; font-size: 0.7rem; font-weight: 700; flex: 0 0 22px; overflow: hidden; }
+.agent-logo-img { width: 22px; height: 22px; display: block; }
+.agent-infos { display: flex; flex-direction: column; line-height: 1.2; }
+.agent-nom { font-weight: 600; }
+.agent-statut { font-size: 0.75em; color: var(--orange); }
+.agent-latence { font-size: 0.75em; color: var(--gris, #888); margin-left: auto; white-space: nowrap; }
+@media (max-width: 800px) { .cont-roles { max-width: 100%; } }
+
+/* ---- M-COORD-BAR-01 : Bar des IA -------------------------------- */
+.bar-fil { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.bar-tete { display: block; font-size: 0.75rem; color: var(--gris); margin-bottom: 4px; font-weight: 600; }
+.message.bar-bulle { max-width: 85%; padding: 9px 11px; border-radius: 12px; font-size: 0.85rem; background: var(--carte); border: 1px solid var(--trait); align-self: flex-start; }
+/* M-COORD-BAR-MOBILE-01 (pilote 08/12) : sur smartphone les postes
+ * du bar occupent toute la largeur disponible. */
+@media (max-width: 719px) { .message.bar-bulle { max-width: 100%; } }
+.message.bar-synthese { max-width: 100%; padding: 11px 13px; border-radius: 12px; background: var(--carte); border: 1px dashed var(--trait); align-self: stretch; }
+
+/* M-COORD-UI-TRI-DATE : date de creation affichee sur chaque ligne. */
+.mission-date { display: block; font-size: 0.7rem; color: var(--gris); margin-top: 2px; }
+
+/* M-COORD-BAR-02 : zone d'avis du pilote dans le bar des IA. */
+.bar-avis {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+.bar-avis textarea {
+  width: 100%;
+  resize: vertical;
+}
+.bar-avis #bar-avis-compte {
+  justify-self: end;
+}
+
+/* M-COORD-BAR-SRC-01 : sources URL du bar. */
+.bar-source {
+  margin: 0.4rem 0;
+  word-break: break-all;
+}
+.bar-source-extrait {
+  white-space: normal;
+}
+
+/* M-COORD-BANDEAU-01 : page Missions & outils (cartes à venir). */
+.outils-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
+.outils-carte { cursor: default; opacity: 0.8; }
+.outils-carte .badge { margin-top: 8px; display: inline-block; }
+
+/* M-COORD-BANDEAU-02 : logos des cartes outils. */
+/* Encart « Analyse documentaire en local » (M-COORD-MODE-LOCAL-FRONT-02). */
+.outils-encart { margin-top: 24px; padding: 16px 20px; background: var(--carte); border: 1px solid var(--bleu); border-left: 4px solid var(--bleu); border-radius: 12px; }
+.outils-encart h2 { margin: 0 0 8px; }
+.outils-encart p { margin: 0 0 12px; }
+
+.outils-logo { height: 40px; width: auto; max-width: 150px; object-fit: contain; display: inline-block; margin-bottom: 8px; }
+
+/* ---- M-COORD-VOLET-01 : poignee de largeur du volet Missions ---- */
+.poignee-col {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 16px;
+  cursor: col-resize; touch-action: none; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+}
+.poignee-col::before {
+  content: ""; width: 4px; height: 56px; border-radius: 4px;
+  background: var(--trait); opacity: 0.6;
+}
+.poignee-col:hover::before,
+.poignee-col:focus-visible::before,
+.poignee-col.active::before { background: var(--bleu); opacity: 1; }
+.poignee-col:focus-visible { outline: 2px solid var(--bleu); outline-offset: -2px; }
+
+/* ---- M-COORD-DEMO-04 : cartes de la page Démo ---- */
+.demo-carte .demo-bouton { min-height: 52px; display: block; width: fit-content; margin: 0 auto; padding: 12px 28px; font-size: 1rem; }
+.demo-carte .aide { margin-top: 10px; }
+
+/* ---- M-COORD-DEMO-08 : page « Chat inter & multi IA » (type bar) —
+   libellés et textes d'aide en blanc (thème sombre) et police plus
+   grande (demande pilote 03/12/2026). En thème clair, l'encre sombre
+   reste utilisée pour la lisibilité sur carte blanche. ---- */
+.page-bar { --texte-bar: #1d2733; }
+body.sombre .page-bar { --texte-bar: #ffffff; }
+/* Pilote 04/12 (harmonisation CSS) : la police et la couleur des
+   libelles et aides .page-bar sont gerees dans coord.css. */
+
+/* ---- M-COORD-DEMO-09 : en-tête passif du bandeau latéral ---- */
+.col-missions .col-titre { margin: 0 0 10px; font-size: 0.95rem;
+  color: var(--gris); font-weight: 600; letter-spacing: 0.02em; }
+
+/* ---- M-COORD-TARIFS-01 : badge prix indicatif (SPEC-TARIFS-01 v0.2
+   §4 : pilule, police tabulaire, 0.75 rem) ---- */
+.badge-tarif {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  background: rgba(127, 127, 127, 0.18);
+}
+
+/* Assistant Mode Local (M-COORD-MODE-LOCAL-FRONT-04). */
+.modelocal-assistant { margin: 16px 0; padding: 16px 20px; background: var(--carte); border: 1px solid var(--trait); border-left: 4px solid var(--accent, #e8a33d); border-radius: 12px; }
+.modelocal-assistant h2 { margin: 0 0 4px; }
+.modelocal-etape { margin: 14px 0; }
+.modelocal-etape h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.modelocal-etape p { margin: 0 0 8px; }
+.modelocal-choix { margin: 8px 0 0; font-weight: 600; }
+.modelocal-alerte { margin: 6px 0 0; padding: 8px 12px; border-radius: 10px; border: 1px solid #b3543f; background: rgba(179, 84, 63, 0.08); font-weight: 600; }
+.modelocal-ia-liste { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.modelocal-ia { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border: 1px solid var(--trait); border-radius: 8px; }
+.modelocal-ia-logo { height: 24px; margin: 0; }
+.modelocal-recap { margin-top: 14px; padding: 12px 16px; border: 1px solid var(--vert); border-radius: 10px; }
+.modelocal-recap p { margin: 0 0 6px; }
+/* M-COORD-MODE-LOCAL-ENTRETIEN-01 : discussion de cadrage. */
+.modelocal-fil { margin-top: 8px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.modelocal-msg-ia, .modelocal-msg-pilote { margin: 0; padding: 8px 12px; border-radius: 10px; max-width: 92%; white-space: pre-wrap; overflow-wrap: anywhere; }
+.modelocal-msg-ia { background: rgba(127, 127, 127, 0.08); align-self: flex-start; border: 1px solid var(--trait); }
+.modelocal-msg-pilote { background: rgba(232, 163, 61, 0.14); align-self: flex-end; }
+.modelocal-msg-ligne { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.modelocal-msg-ligne textarea { width: 100%; box-sizing: border-box; resize: vertical; min-height: 64px; }
+.modelocal-msg-ligne .bouton { align-self: flex-end; }
+
+/* ---- Mode Local : page « Étude sur répertoire » (M-COORD-MODE-LOCAL-01) ---- */
+.modelocal-code { display: inline-block; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.02em; }
+.modelocal-entree .modelocal-code { color: #8a5a00; }
+.modelocal-sortie .modelocal-code { color: #1a6b3c; }
+.modelocal-trace .modelocal-code { color: #555a6e; }
+.modelocal-etapes { margin: 8px 0 16px 0; padding-left: 20px; line-height: 1.7; }
+.modelocal-promesse { margin: 16px 0; padding: 12px 16px; border-left: 4px solid var(--accent, #e8a33d); background: rgba(232, 163, 61, 0.08); font-style: italic; }
+
+
+/* ---- COORD-C (NOTE-FRONT-RESOLUTION-01 v0.2) : tri-canal et statuts ---- */
+/* Tri-canal couleur + symbole + texte des etiquettes de la chambre. */
+.cc-etiquette { font-weight: 600; padding: 0 .35em; border-radius: .3em; margin-right: .25em; }
+.cc-bloquant { color: #b00020; background: rgba(176,0,32,.12); }
+.cc-nonbloquant { color: #8a5a00; background: rgba(190,130,0,.14); }
+.cc-traite { color: #0a7a2f; background: rgba(10,122,47,.12); }
+.cc-rejete { color: #555; background: rgba(90,90,90,.14); }
+body.sombre .cc-bloquant { color: #ff8197; }
+body.sombre .cc-nonbloquant { color: #f2c46a; }
+body.sombre .cc-traite { color: #6fd795; }
+body.sombre .cc-rejete { color: #b9b9b9; }
+/* Bandeaux de statut de la chambre (jamais de bandeau CRASH). */
+.bandeau-statut { font-weight: 600; }
+.statutEnCours { border-left: .4em solid #1c6ef2; }
+.statutValidee { border-left: .4em solid #0a7a2f; }
+.statutIncomplet { border-left: .4em solid #c07a00; }
+.statutAttente { border-left: .4em solid #b00020; }
+
+/* Pilote 07/12 : atelier — question en haut, posts pleine largeur, sablier. */
+.atelier-rappel { position: sticky; top: 0; z-index: 20; background: var(--carte); border: 1px solid var(--trait); border-radius: 10px; padding: 8px 12px; margin: 0 0 10px; font-size: 0.9rem; }
+.atelier-rappel strong { font-size: 0.95rem; }
+.message.chat-ia { max-width: 100%; align-self: stretch; }
+.depot-sablier { display: inline-block; margin: 6px 0; font-size: 0.85rem; color: var(--gris, #888); }
+.sablier { display: inline-block; animation: sablier-retourne 1.6s ease-in-out infinite; }
+@keyframes sablier-retourne { 0%, 45% { transform: rotate(0deg); } 55%, 100% { transform: rotate(180deg); } }
+omie-01
+
+/* M-COORD-ATELIER-V03-01 (pilote 09/12) : etiquettes tri-canal de la
+ * coordinatrice dans le fil de l'atelier (INTEGRE / REJETE / RESERVE). */
+.etq { display: inline-block; margin: 2px 0; padding: 1px 8px; border-radius: 10px; font-weight: 600; font-size: 0.95em; }
+.etq-INTEGRE { color: #0a7a2f; background: #e2f5e9; }
+.etq-REJETE { color: #b3261e; background: #fbe4e2; }
+.etq-RESERVE { color: #8a6d00; background: #fdf3d3; }
+
+/* ---- M-COORD-USERS-01 : bandeau compte (non gestionnaire) + historique ---- */
+.bandeau-compte { margin: 8px 0; padding: 10px 12px; }
+.bandeau-email { word-break: break-all; margin: 0 0 4px 0; }
+.table-historique { margin: 8px 0 16px 0; }
+
+/* M-COORD-LIMIT-01 : bandeau capacite atteinte (503), fixe, sobre. */
+.bandeau-capacite {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 300;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  background: #7a1f1f;
+  color: #fff;
+  font-size: 14px;
+}
+.bandeau-capacite button {
+  background: #fff;
+  color: #7a1f1f;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}

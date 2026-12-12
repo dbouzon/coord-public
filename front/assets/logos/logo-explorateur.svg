@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Explorateur">
+  <!-- Dossier style explorateur : panneau arrière, feuille, panneau avant -->
+  <path d="M4 10c0-1.1.9-2 2-2h11.6c.6 0 1.2.3 1.6.8L22 12h20c1.1 0 2 .9 2 2v3H4V10z" fill="#E8A33D"/>
+  <path d="M4 14h40v24c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V14z" fill="#FFC15E"/>
+  <path d="M12 18h24c1.1 0 2 .9 2 2v4H10v-4c0-1.1.9-2 2-2z" fill="#FFFFFF"/>
+  <path d="M4 20h40c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V22c0-1.1.9-2 2-2z" fill="#FFD48A"/>
+</svg>
