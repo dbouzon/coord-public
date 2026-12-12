@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
-# SPDX-License-Identifier: BUSL-1.1
-# Production or commercial use requires a separate written commercial license from the Licensor (see LICENSE).
+# SPDX-License-Identifier: AGPL-3.0-only
 """Batterie M-COORD-06 v1.4 (candidate) — scénarios de l'issue #157, amendement D1..D7.
 
 Tous ces tests sont UNITAIRES ou d'INTEGRATION AVEC MOCKS (etiquette MOCK
