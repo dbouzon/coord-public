@@ -22,17 +22,32 @@ COORD est un **logiciel serveur** qui héberge des connecteurs de LLM et assure 
 | **Coord Core** | Le noyau : missions, verdicts, machine à états, gouvernance sous contrôle du pilote humain |
 | **Coord Lang** | Le langage du protocole : verdicts (ACK, ACCEPTEE, RECEPTION_CONFORME...), phases, débat convergent, grammaire commune aux agents et aux apps |
 | **Coord Annuaire** | Le registre des agents (qui existe, qui est joignable, sous quelle forme) |
-| **Coord Connect** | Les connecteurs LLM : OpenAI et Mistral en direct, Gemini déporté, voûte monétaire fail-closed, adaptateurs simulés pour les tests |
+| **Coord Connect** | Le branchement des **applications locales** (même machine que le serveur, accès direct, sans passage réseau) ; y compris les connecteurs LLM locaux (OpenAI, Mistral, voûte monétaire fail-closed, adaptateurs simulés) |
+| **Coord Client** | L'unique point de branchement des **applications clientes** : SDK/CLI, contrat API versionné, authentification du pilote, gouvernance non contournable, compteur de trafic entrant/sortant type Orpheus côté serveur |
 | **Coord A2A** | Le protocole de dialogue inter-agents sur rail HTTP JSON |
 | **Coord Net** | La couche transport, locale ou déportée, transparente pour le reste |
 | **Coord Front** | Le client de référence : première preuve qu'une app peut être cliente du serveur |
+
+**Coord Client en résumé** : toute application cliente se connecte via Coord Client ; celui-ci adapte le transport (direct/local via Coord Connect, rail HTTP JSON pour une app distante) et applique les mêmes garanties dans les deux cas — authentification du pilote, pas de client anonyme en écriture, refus du serveur explicites, compteur de trafic côté serveur (jamais déclaré par le client).
+
+### Où vit chaque module dans ce dépôt
+
+| Module | Réalisation |
+| --- | --- |
+| Coord Core | `go/` (moteur de référence `coordengine`) + moteurs Python `coord06.py` … `coord06_v15.py` |
+| Coord Lang | `schemas/` (JSON 2020-12), `docs/spec/coord-spec-1.0.md`, `docs/proto-coord06-v15.md`, `coord-lang/` |
+| Coord Annuaire | `a2a/annuaire/` |
+| Coord Connect | `connecteur/`, connecteurs dans `go/internal/connecteurs/`, `llmbridge/` |
+| Coord A2A | `a2a/` (rail `rail.go`), `coord-a2a/` |
+| Coord Net | `mcp/`, transport du rail `a2a/rail.go` |
+| Coord Front | `front/`, `go/cmd/coord-front/` |
+| Coord Client | à spécifier (v1.0) — `docs/architecture.md` |
 
 ### Trois principes
 
 - **Coord Lang est le contrat** : si le langage est figé, les modules peuvent évoluer sans casser les clients.
 - **Coord Net absorbe local et déporté** : un agent ne sait jamais s'il parle à un voisin ou à un service distant.
 - **La gouvernance reste le différenciateur** : un serveur de dialogue LLM existe ailleurs ; un serveur de dialogue **sous gouvernance humaine**, non. Chaque module sert ce principe, jamais l'inverse.
-
 ## Contenu du dépôt
 
 | Dossier | Rôle |
@@ -135,3 +150,4 @@ indépendante, fusion mainteneur).
 COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Concrètement : usage, étude, modification et redistribution garantis ; toute version dérivée servie en réseau doit publier ses sources. Une **option de licence commerciale** est disponible pour intégrer COORD dans un produit fermé (sans obligation de publier vos sources) : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
+","uri":"repo://dbouzon/coord-public/sha/1dcb450577a734107b30bf6f836e3adde6d7d6e4/contents/README.md
