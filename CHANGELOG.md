@@ -12,6 +12,7 @@ Grammaire et schémas JSON figés, vérifiés par non-régression d'empreintes (
 - Lot CLRC/6 complet (phases P1 à P9) : langage, moteur Go, vecteurs 72/72, schémas JSON 2020-12 + job CI, rapports de conformité (PR #9 à #11 et fusions de mission).
 - Pages « limitations connues » ([`LIMITATIONS.md`](LIMITATIONS.md)) et matrice de conformité A2A ([`docs/CONFORMITE-A2A.md`](docs/CONFORMITE-A2A.md)).
 - Corrections d'après la critique externe du 12/12/2026 : nettoyage de déchets JSON en fin de README, bilan de la batterie v1.5 aligné sur l'état activé, réserves du banc BPE explicitées (consigne historique réelle, qualité des réponses non mesurée), formules « premier logiciel » et « zéro paquet perdu » reformulées en termes vérifiables.
+- README réécrit sans superlatif (avis externe) : structure objectif / problème / bénéfice attendu / business model / état / tests / reste à faire.
 
 ## Avant le dépôt public
 
