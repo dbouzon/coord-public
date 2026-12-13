@@ -103,6 +103,12 @@ func TestP2CartePendantMutations(t *testing.T) {
 // octets 0-63 uniques, aucun bind en collision.
 func TestP3PortsSousContention(t *testing.T) {
 	c, _, _ := banc(t)
+	var enregistrements []*Enregistrement
+	t.Cleanup(func() {
+		for _, e := range enregistrements {
+			c.Libérer(e)
+		}
+	})
 	var wg sync.WaitGroup
 	type res struct {
 		e   *Enregistrement
@@ -129,11 +135,15 @@ func TestP3PortsSousContention(t *testing.T) {
 			n++
 			continue
 		}
+		enregistrements = append(enregistrements, r.e)
 		if r.e.Port < PortConnecteurMin || r.e.Port > PortConnecteurMax {
 			t.Fatalf("P3 : port %d hors plage", r.e.Port)
 		}
-		if ports[r.e.Port] || octets[r.e.Octet] {
-			t.Fatalf("P3 : doublon port %d ou octet %d", r.e.Port, r.e.Octet)
+		if ports[r.e.Port] {
+			t.Fatalf("P3 : doublon port %d", r.e.Port)
+		}
+		if octets[r.e.Octet] {
+			t.Fatalf("P3 : doublon octet %d", r.e.Octet)
 		}
 		ports[r.e.Port] = true
 		octets[r.e.Octet] = true
@@ -312,11 +322,14 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	t.Cleanup(func() { c.Libérer(e) })
 	e.Handler = func(tr coordlan.Trame) []byte { return tr.Charge }
 	go func() { _ = ServirConnecteur(e) }()
 	faux := make([]byte, 32)
 	avant := RefusHello.Load()
+	avantBacklog := RejetsBacklog.Load()
 	var wg sync.WaitGroup
+	defer wg.Wait() // ne pas laisser les requêtes de carte vivre après un échec du test
 	for i := 0; i < 100; i++ {
 		wg.Add(1)
 		go func() {
@@ -326,11 +339,43 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 			}
 		}()
 	}
+	// Remplir les 32 emplacements avec des connexions muettes, puis garder
+	// ces sockets ouvertes pendant la rafale de HELLO invalides. Sans cette
+	// barrière, les clients peuvent fermer avant que le backlog ne sature.
+	saturants := make([]net.Conn, 0, MaxConnNonAuth)
+	for i := 0; i < MaxConnNonAuth; i++ {
+		conn, err := net.DialTimeout("tcp", netip(e.Port), time.Second)
+		if err != nil {
+			for _, c := range saturants {
+				_ = c.Close()
+			}
+			t.Fatalf("P7 : connexion muette %d : %v", i, err)
+		}
+		saturants = append(saturants, conn)
+	}
+	t.Cleanup(func() {
+		for _, conn := range saturants {
+			_ = conn.Close()
+		}
+	})
+	deadline := time.Now().Add(time.Second)
+	for {
+		e.mu.Lock()
+		actives := e.nonAuth
+		e.mu.Unlock()
+		if actives == MaxConnNonAuth {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("P7 : %d/%d connexions muettes comptées", actives, MaxConnNonAuth)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
 	for i := 0; i < 50; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			conn, err := net.Dial("tcp", netip(e.Port))
+			conn, err := net.DialTimeout("tcp", netip(e.Port), time.Second)
 			if err != nil {
 				return
 			}
@@ -342,13 +387,35 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 		}()
 	}
 	wg.Wait()
-	time.Sleep(150 * time.Millisecond)
+	deadline = time.Now().Add(time.Second)
+	for RejetsBacklog.Load() <= avantBacklog {
+		if time.Now().After(deadline) {
+			t.Fatal("P7 : la saturation contrôlée n'a produit aucun rejet backlog")
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
+	for _, conn := range saturants {
+		_ = conn.Close()
+	}
+	deadline = time.Now().Add(time.Second)
+	for {
+		e.mu.Lock()
+		actives := e.nonAuth
+		e.mu.Unlock()
+		if actives == 0 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("P7 : %d connexions muettes encore actives après fermeture", actives)
+		}
+		time.Sleep(5 * time.Millisecond)
+	}
 	refus := RefusHello.Load() - avant
 	if refus < 100 {
 		t.Fatalf("P7 : %d refus comptes, la coordinatrice en refuse 100", refus)
 	}
-	if RejetsBacklog.Load() == 0 {
-		t.Fatal("P7 : rafale connecteur sans rejet backlog attendu")
+	if RejetsBacklog.Load() <= avantBacklog {
+		t.Fatal("P7 : la rafale n'a produit aucun rejet backlog")
 	}
 	carte, err := DemanderCarte("127.0.0.1", "atelier-b", jeton["atelier-b"])
 	if err != nil || len(carte.Connecteurs) != 1 {
