@@ -1,12 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://coord.anhydra.fr/schemas/pivot/requete.schema.json",
-  "title": "Pivot openai-chat-v1 : requete canonique",
+  "title": "Pivot openai-chat-v1 : requete canonique (v0.5 : sans model)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["model", "messages"],
+  "required": ["messages"],
   "properties": {
-    "model": { "type": "string", "minLength": 1 },
     "messages": {
       "type": "array",
       "minItems": 1,

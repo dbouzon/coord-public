@@ -1,11 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://coord.anhydra.fr/schemas/pivot/reponse.schema.json",
-  "title": "Pivot openai-chat-v1 : reponse normalisee",
+  "title": "Pivot openai-chat-v1 : reponse (v0.5 : metadonnees inertes reconnues)",
   "type": "object",
   "additionalProperties": false,
   "required": ["choices", "usage"],
   "properties": {
+    "id": { "type": "string" },
+    "object": { "type": "string" },
+    "created": { "type": "integer", "minimum": 0 },
+    "model": { "type": "string" },
     "choices": {
       "type": "array",
       "minItems": 1,
