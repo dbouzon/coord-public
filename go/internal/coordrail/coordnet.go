@@ -386,28 +386,14 @@ func (c *Coordinatrice) AttribuerPort() (net.Listener, int, error) {
 // Enregistrer : octet 0-63 premier libre, port par tirage+bind, secrets
 // dérivés écrits dans dir (fichier 0600 par connecteur), revision++.
 func (c *Coordinatrice) Enregistrer(nom, adresse, typ, dir string) (*Enregistrement, error) {
-	c.mu.Lock()
-	var octet byte
-	used := map[byte]bool{}
-	for _, e := range c.connecteurs {
-		used[e.Octet] = true
-	}
-	for octet = 0; octet < 64; octet++ {
-		if !used[octet] {
-			break
-		}
-	}
-	if octet >= 64 {
-		c.mu.Unlock()
-		return nil, errors.New("enregistrement : 64 octets stables épuisés")
-	}
-	c.mu.Unlock()
-
+	// Le port est arbitré par le bind système ; l'octet, lui, doit être
+	// choisi et enregistré dans la même section critique (sinon deux
+	// Enregistrer concurrents attrapent le même octet, P3).
 	ln, port, err := c.AttribuerPort()
 	if err != nil {
 		return nil, err
 	}
-	e := &Enregistrement{Nom: nom, Adresse: adresse, Type: typ, Octet: octet, Port: port}
+	e := &Enregistrement{Nom: nom, Adresse: adresse, Type: typ, Port: port}
 	e.Secrets = map[string][]byte{}
 	for machine, jeton := range c.Jetons {
 		e.Secrets[machine] = SecretDerive(jeton, adresse)
@@ -419,6 +405,22 @@ func (c *Coordinatrice) Enregistrer(nom, adresse, typ, dir string) (*Enregistrem
 		}
 	}
 	c.mu.Lock()
+	used := map[byte]bool{}
+	for _, x := range c.connecteurs {
+		used[x.Octet] = true
+	}
+	var octet byte
+	for octet = 0; octet < 64; octet++ {
+		if !used[octet] {
+			break
+		}
+	}
+	if octet >= 64 {
+		c.mu.Unlock()
+		ln.Close()
+		return nil, errors.New("enregistrement : 64 octets stables épuisés")
+	}
+	e.Octet = octet
 	c.connecteurs = append(c.connecteurs, e)
 	c.revision++
 	c.mu.Unlock()
