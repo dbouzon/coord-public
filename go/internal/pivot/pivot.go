@@ -93,6 +93,14 @@ type Budget interface {
 	Liberer(echangeID string)
 }
 
+// NotifieurEmission : interface OPTIONNELLE implementee par le registre durable
+// du hub (P1b) : l'etat EMIS est persiste AVANT l'appel reseau. Un rejet non
+// nil interrompt l'appel : l'envoi n'a jamais lieu. Sans cette interface, le
+// comportement P1a est inchange (aucune notification d'emission).
+type NotifieurEmission interface {
+	NotifierEmission(echangeID string) *RejetPivot
+}
+
 type Deps struct {
 	RegistreInterne RegistreInterne
 	Registre        RegistreEchanges
