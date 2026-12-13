@@ -48,6 +48,22 @@ jobs:
             exit 1
           fi
 
+  pivot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+      - name: Adaptateur interne pivot - vet + race (pivot, pivothub, persist, jcs)
+        working-directory: go
+        run: |
+          go vet ./internal/pivot/ ./internal/pivothub/ ./internal/persist/ ./internal/jcs/
+          go test -race -count=1 ./internal/pivot/ ./internal/pivothub/ ./internal/persist/ ./internal/jcs/
+      - name: Empreintes des schemas du pivot (manifeste, M-COORD-PIVOT-01)
+        working-directory: go/internal/pivot/schemas
+        run: sha256sum --quiet -c manifeste.json
+
   clrc6:
     runs-on: ubuntu-latest
     steps:
