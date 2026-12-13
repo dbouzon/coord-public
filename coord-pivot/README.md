@@ -2,7 +2,7 @@
 
 **Coord Pivot** est l'adaptateur interne du moteur COORD vers une API LLM, selon un profil
 fermé `openai-chat-v1`. Ce répertoire est un **cliché de prépublication** : il rassemble, en un
-seul endroit autonome, la fonction, la spécification, le code, les tests et les documents de
+seul endroit, la fonction, la spécification, le code, les tests et les documents de
 recette de la mission. La source canonique reste `go/internal/pivot`, `go/internal/pivothub`
 et `docs/spec/pivot` du dépôt ; tout écart doit être corrigé dans la source, jamais ici.
 
@@ -36,7 +36,7 @@ Garanties principales :
 
 ## Le code
 
-`go/` : module autonome minimal `coordengine`, sans clé et sans réseau externe (tous les
+`go/` : module minimal `coordengine`, sans clé et sans réseau externe (tous les
 tests utilisent des serveurs factices déterministes sur 127.0.0.1).
 
 | Paquet | Rôle |
@@ -53,9 +53,11 @@ Vérification :
 cd go
 go build ./...
 go vet ./internal/...
-go test -race -count=1 ./internal/pivot/ ./internal/pivothub/ ./internal/persist/ ./internal/jcs/
+go test -race -count=1 ./internal/pivot/ ./internal/pivothub/ ./internal/persist/
 cd internal/pivot/schemas && sha256sum -c manifeste.json
 ```
+
+Le test `jcs` se lance depuis le module principal (vecteurs dans `docs/conformite-v15/`).
 
 ## Le stress test
 
