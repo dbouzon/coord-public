@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/pivot/reponse.schema.json",
+  "title": "Pivot openai-chat-v1 : reponse normalisee",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["choices", "usage"],
+  "properties": {
+    "choices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["message", "finish_reason"],
+        "properties": {
+          "message": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["content"],
+            "properties": { "content": { "type": "string" } }
+          },
+          "finish_reason": { "enum": ["stop", "length", "content_filter"] }
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_tokens", "completion_tokens", "total_tokens"],
+      "properties": {
+        "prompt_tokens": { "type": "integer", "minimum": 0 },
+        "completion_tokens": { "type": "integer", "minimum": 0 },
+        "total_tokens": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
+
+[exit 0]
