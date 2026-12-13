@@ -50,7 +50,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Coord Front | déployé et servi (interface du pilote) | ~85 % |
 | Coord Client | spécifié (docs/architecture.md) ; réalisation à venir | ~15 % |
 | Compteur de trafic type Orpheus | spécifié ; réalisation à venir | ~5 % |
-| Coord Net (routage inter-serveurs) | transport local/déporté en place ; routage inter-VPS à concevoir | ~30 % |
+| Coord Net (routage inter-serveurs) | rail v0.45.5 figé et testé : coordinatrice, connecteurs, recettes R1-R20, stress P1-P9 9/9 PASS ([spec](docs/coord-net-v0.45.5.md)) ; loopback seul, TLS avant toute sortie réseau ; routage inter-VPS à concevoir | ~40 % |
 
 ## Les tests
 

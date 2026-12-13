@@ -2,6 +2,15 @@
 
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
+## coordnet-v0.45.5 — rail réseau COORD Net (13/12/2026)
+
+Spécification figée : [`docs/coord-net-v0.45.5.md`](docs/coord-net-v0.45.5.md). Implémentation de référence : `go/internal/coordrail`.
+
+- Rail TCP/IP des trames Coord Lang : la coordinatrice sert la carte sur le port fixe 49152, les connecteurs écoutent dans la plage 49153-49280 (tirage + bind), le client parle ensuite en direct au connecteur.
+- HELLO vérifié par secret dérivé HMAC-SHA-256 ; numéro d'échange non réutilisable avant OK/KO ; réponses longues en PARTIAL puis OK (max 16 Mio) ; keepalive TCP ; loopback seul en v0.45.5.
+- Recettes de conformité R1-R20 et stress P1-P9 : verdict 9/9 PASS ([`docs/coord-net-stress-p1-p9.md`](docs/coord-net-stress-p1-p9.md)) — 200 cartes, mutations concurrentes, 24 Mio exacts en parallèle, 150 HELLO invalides, saturation backlog, 30 itérations sans fuite de goroutines.
+- Borne anti-déni-de-service : 32 connexions simultanées par port (créneau tenu toute la vie de la connexion), arbitrage pilote.
+
 ## clrc6-v1.0 — gel de COORD LANG CLRC/6 (12/12/2026)
 
 Grammaire et schémas JSON figés, vérifiés par non-régression d'empreintes (test M1). Record du gel : [`docs/coord-lang/CLRC6-VERSION.md`](docs/coord-lang/CLRC6-VERSION.md).
