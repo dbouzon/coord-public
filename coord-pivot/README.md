@@ -53,11 +53,11 @@ Vérification :
 cd go
 go build ./...
 go vet ./internal/...
-go test -race -count=1 ./internal/pivot/ ./internal/pivothub/ ./internal/persist/
+go test -race -count=1 ./internal/pivot/ ./internal/pivothub/ ./internal/persist/ ./internal/jcs/
 cd internal/pivot/schemas && sha256sum -c manifeste.json
 ```
 
-Le test `jcs` se lance depuis le module principal (vecteurs dans `docs/conformite-v15/`).
+Vecteurs JCS inclus (`docs/conformite-v15/ordre_cles_utf16.json`, identiques au module principal) : le test `jcs` passe aussi dans le cliché.
 
 ## Le stress test
 
