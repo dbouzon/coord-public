@@ -1,6 +1,6 @@
 # Limitations connues
 
-Dernière mise à jour : 12/12/2026 (mission M-COORD-PUB-01).
+Dernière mise à jour : 13/12/2026 (missions M-COORD-PUB-01/01e).
 
 Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouver**. Elle est maintenue à jour : un projet sérieux dit aussi ce qu'il ne fait pas.
 
@@ -11,6 +11,8 @@ Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouve
 - **Routage inter-serveurs (Coord Net, ~30 %)** : transport local ou déporté (MCP) en place ; rien entre deux serveurs COORD distants.
 
 ## Interopérabilité A2A
+
+- **Aucun test de charge dédié au rail A2A** : le stress test publié (`docs/rapport-stress-ab-v06.md`) porte sur le bus Coord Lang v0.6 et la voie hub v4, pas sur `coord-a2a/`. Les chemins fail-closed (doublon (i, q), écart de séquence, HMAC invalide) sont testés à un exemplaire chacun, pas sous volume.
 
 - La matrice exacte des endpoints A2A (implémentés / non implémentés) est publiée dans [`docs/CONFORMITE-A2A.md`](docs/CONFORMITE-A2A.md) : ni streaming (`message/stream`), ni notifications push, ni resubscription.
 - **Aucun test croisé avec un agent A2A d'un autre éditeur** : les tests du rail opposent des instances COORD entre elles (serveurs factices, adaptateurs Mistral et Claude Code). L'interopérabilité avec un agent A2A tiers n'est pas prouvée par un test automatisé.
