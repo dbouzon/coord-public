@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/pivot/chunk-terminal.schema.json",
+  "title": "Pivot openai-chat-v1 : chunk SSE terminal, sans texte (spec v0.5 §6)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["choices"],
+  "properties": {
+    "id": { "type": "string" },
+    "object": { "const": "chat.completion.chunk" },
+    "created": { "type": "integer", "minimum": 0 },
+    "model": { "type": "string" },
+    "choices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "delta", "finish_reason"],
+        "properties": {
+          "index": { "const": 0 },
+          "delta": {
+            "type": "object",
+            "additionalProperties": false,
+            "maxProperties": 0
+          },
+          "finish_reason": { "enum": ["stop", "length", "content_filter"] }
+        }
+      }
+    }
+  }
+}
