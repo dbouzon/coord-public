@@ -1,11 +1,12 @@
 // Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// Package pivot : adaptateur API LLM HTTP JSON (profil canonique openai-chat-v1)
-// appelé par le hub, sans trame CLRC/6, sans état entre deux appels (spec
-// M-COORD-PIVOT-01 v0.3). Fail-closed : toute vérification échouée court-circuite
-// les suivantes. Le registre d'idempotence, le journal et le budget appartiennent
-// au hub : le pivot ne reçoit que des interfaces.
+// Package pivot : adaptateur interne du moteur vers une API LLM (profil ferme
+// openai-chat-v1, spec M-COORD-PIVOT-01 v0.5). Fail-closed : toute verification
+// echouee court-circuite les suivantes. Le registre d'idempotence, le journal
+// et le budget appartiennent au hub : le pivot ne recoit que des interfaces.
+// La sortie est une donnee opaque : aucun texte de modele ne peut muter la
+// machine d'etats du hub.
 package pivot
 
 import (
@@ -13,11 +14,11 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"net/http"
 	"strconv"
 )
 
-// Codes du domaine pivot (registre fermé, spec v0.3 §7).
+// Codes du domaine pivot (causes internes uniquement, jamais transmis sur le
+// fil ; le rejet CLRC/6 ne porte que t et ref, spec v0.5 §7).
 const (
 	CodeProfilInconnu = "E_PROFIL_INCONNU"
 	CodeAnnexeRefusee = "E_ANNEXE_REFUSEE"
@@ -29,43 +30,40 @@ const (
 	CodeIssueInconnue = "E_ISSUE_INCONNUE"
 )
 
-// RequeteCanonique : sous-ensemble fermé du profil openai-chat-v1 (spec §3).
-// Aucun autre champ n'existe ; stream, tools, n, logprobs sont rejetés au décodage.
+// RequeteCanonique : sous-ensemble ferme spec v0.5 §3. PAS de model : le profil
+// de confiance l'impose. stream, tools, n, logprobs et tout champ inconnu sont
+// rejetes au decodage.
 type RequeteCanonique struct {
-	Model       string        `json:"model"`
 	Messages    []MessageChat `json:"messages"`
 	Temperature *float64      `json:"temperature,omitempty"`
 	MaxTokens   int           `json:"max_tokens,omitempty"`
 }
 
-// MessageChat : role fermé system|user|assistant.
 type MessageChat struct {
 	Role    string `json:"role"`
 	Content string `json:"content"`
 }
 
-// Requete : entrée du pivot, fournie par le hub.
+// Requete : entree fournie par le hub.
 type Requete struct {
 	Profil    string
-	Canonique RequeteCanonique
+	Flux      string // flux habilite (plan | preuve), registre interne
 	EchangeID string
+	Canonique RequeteCanonique
 }
 
-// UsageTokens : alimente la résolution budgétaire.
 type UsageTokens struct {
-	PromptTokens     int `json:"prompt_tokens"`
-	CompletionTokens int `json:"completion_tokens"`
-	TotalTokens      int `json:"total_tokens"`
+	PromptTokens     int64 `json:"prompt_tokens"`
+	CompletionTokens int64 `json:"completion_tokens"`
+	TotalTokens      int64 `json:"total_tokens"`
 }
 
-// Reponse : sortie normalisée ; le hub l'encapsule dans un payload de gouvernance.
 type Reponse struct {
 	Contenu      string
 	FinishReason string
 	Usage        UsageTokens
 }
 
-// RejetPivot : rejet structuré du domaine pivot, jamais de réparation.
 type RejetPivot struct {
 	Code   string
 	Detail string
@@ -75,51 +73,55 @@ func (r *RejetPivot) Error() string { return "pivot: " + r.Code + " " + r.Detail
 
 func rejet(code, detail string) *RejetPivot { return &RejetPivot{Code: code, Detail: detail} }
 
-// Annuaire : vérifie que le profil pivot est annoncé et autorisé (capacité llm-chat).
-type Annuaire interface {
-	Autorise(profilID, capacite string) bool
+// RegistreInterne : profils enregistres et flux habilites (spec v0.5 §1).
+type RegistreInterne interface {
+	Autorise(profilID, flux, demandeur string) bool
 }
 
-// RegistreEchanges : idempotence par EchangeID, portée par le hub (spec §2.3).
+// RegistreEchanges : idempotence par cle (mission+flux+profil+autorisation via
+// l'empreinte), portee par le hub ; tombstones jamais purges (spec v0.5 §5.3).
 type RegistreEchanges interface {
-	// Verifier : échange connu à empreinte identique -> réponse enregistrée
-	// (effet non rejoué) ; empreinte différente -> E_REJEU ; échange en cours
-	// -> E_EN_COURS ; inconnu -> nil/nil, l'échange est marqué en cours.
 	Verifier(echangeID, empreinte string) (*Reponse, *RejetPivot)
 	Enregistrer(echangeID, empreinte string, rep *Reponse)
-	// Abandonner libère le verrou « en cours » après un échec propre.
 	Abandonner(echangeID string)
 }
 
-// Budget : voûte monétaire, portée par le hub (spec §5).
+// Budget : voute, portee par le hub (spec v0.5 §5).
 type Budget interface {
-	// Reserver : réservation pré-appel en centimes ; refus -> E_POLICY.
 	Reserver(echangeID string, centimes int64) *RejetPivot
-	// Regler : règlement au réel, borné par la réservation.
 	Regler(echangeID string, reelCentimes int64)
 	Liberer(echangeID string)
 }
 
-// Deps : dépendances injectées (hub, tests).
-type Deps struct {
-	Annuaire  Annuaire
-	Registre  RegistreEchanges
-	Budget    Budget
-	Transport http.RoundTripper
+// NotifieurEmission : interface OPTIONNELLE implementee par le registre durable
+// du hub (P1b) : l'etat EMIS est persiste AVANT l'appel reseau. Un rejet non
+// nil interrompt l'appel : l'envoi n'a jamais lieu. Sans cette interface, le
+// comportement P1a est inchange (aucune notification d'emission).
+type NotifieurEmission interface {
+	NotifierEmission(echangeID string) *RejetPivot
 }
 
-// EmpreinteEchange : sha256 du JSON canonique de la requête ; base du rejeu.
-func EmpreinteEchange(c RequeteCanonique) string {
-	b, _ := json.Marshal(c)
+type Deps struct {
+	RegistreInterne RegistreInterne
+	Registre        RegistreEchanges
+	Budget          Budget
+	Demandeur       string // identite qui demande l'appel (registre interne)
+}
+
+// EmpreinteEchange : mission implicite via EchangeID ; sha256 du contexte
+// complet (flux + profil + version + requete canonique), spec v0.5 §2.3.
+func EmpreinteEchange(flux, profil string, c RequeteCanonique) string {
+	b, _ := json.Marshal(struct {
+		Flux      string           `json:"flux"`
+		Profil    string           `json:"profil"`
+		Canonique RequeteCanonique `json:"canonique"`
+	}{Flux: flux, Profil: profil, Canonique: c})
 	h := sha256.Sum256(b)
 	return hex.EncodeToString(h[:])
 }
 
-// ValiderCanonique : validation stricte du sous-ensemble fermé (spec §3).
+// ValiderCanonique : validation stricte du sous-ensemble ferme.
 func ValiderCanonique(c RequeteCanonique) *RejetPivot {
-	if c.Model == "" {
-		return rejet(CodePayload, "model vide")
-	}
 	if len(c.Messages) == 0 {
 		return rejet(CodePayload, "messages vides")
 	}
@@ -142,9 +144,8 @@ func ValiderCanonique(c RequeteCanonique) *RejetPivot {
 	return nil
 }
 
-// DecoderRequeteStrict : decode une requete canonique depuis JSON brut avec
-// champs fermes (DisallowUnknownFields) : stream, tools, n, logprobs et tout
-// champ inconnu sont rejetes E_PAYLOAD, jamais repares.
+// DecoderRequeteStrict : decodage a champs fermes ; model, stream, tools, n,
+// logprobs et tout champ inconnu sont rejetes E_PAYLOAD, jamais repares.
 func DecoderRequeteStrict(corps []byte) (RequeteCanonique, *RejetPivot) {
 	var c RequeteCanonique
 	dec := json.NewDecoder(bytes.NewReader(corps))
