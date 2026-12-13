@@ -39,6 +39,9 @@ type ProfilConfiance struct {
 	BorneReponseOctets     int64    `json:"borne_reponse_octets"`
 	TimeoutMs              int      `json:"timeout_ms"`
 	RapprochementMaxHeures int      `json:"rapprochement_max_heures"`
+	// FluxSSE (P2, spec v0.5 §6) : habilite l'appel en flux SSE texte seul.
+	// Faux par defaut : un profil non habilite ne peut jamais appeler PFlux.
+	FluxSSE bool `json:"flux_sse,omitempty"`
 }
 
 // ChargerProfil : charge et valide ; permissions autres que 0600 -> erreur.

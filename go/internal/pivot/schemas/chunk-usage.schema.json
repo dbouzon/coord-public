@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/pivot/chunk-usage.schema.json",
+  "title": "Pivot openai-chat-v1 : chunk SSE d'usage, sans texte (spec v0.5 §6)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["usage"],
+  "properties": {
+    "id": { "type": "string" },
+    "object": { "const": "chat.completion.chunk" },
+    "created": { "type": "integer", "minimum": 0 },
+    "model": { "type": "string" },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prompt_tokens", "completion_tokens", "total_tokens"],
+      "properties": {
+        "prompt_tokens": { "type": "integer", "minimum": 0 },
+        "completion_tokens": { "type": "integer", "minimum": 0 },
+        "total_tokens": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
