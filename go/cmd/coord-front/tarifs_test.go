@@ -42,9 +42,9 @@ func servirTarifsTest(t *testing.T, g *gateway) reponseTarifsJSON {
 // T1 : état initial sans grille marché = indisponible ; maj null ;
 // fiche compte seule servie, source "compte".
 func TestTarifs01InitialIndisponible(t *testing.T) {
-	urlAvant := urlGrilleMarche
-	urlGrilleMarche = "http://127.0.0.1:1/inexistant"
-	defer func() { urlGrilleMarche = urlAvant }()
+	urlAvant := urlMarche()
+	fixerURLMarche("http://127.0.0.1:1/inexistant")
+	defer func() { fixerURLMarche(urlAvant) }()
 	g := newGateway(configTarifs(), ".", t.TempDir())
 	g.chargerMarche() // échec : cache vide
 	rep := servirTarifsTest(t, g)
@@ -77,9 +77,9 @@ func TestTarifs02SourceCoupeeCacheConserved(t *testing.T) {
 		_, _ = w.Write([]byte(grilleFactice))
 	}))
 	defer srv.Close()
-	urlAvant := urlGrilleMarche
-	urlGrilleMarche = srv.URL
-	defer func() { urlGrilleMarche = urlAvant }()
+	urlAvant := urlMarche()
+	fixerURLMarche(srv.URL)
+	defer func() { fixerURLMarche(urlAvant) }()
 	g := newGateway(configTarifs(), ".", t.TempDir())
 	g.chargerMarche()
 	rep := servirTarifsTest(t, g)
@@ -94,7 +94,7 @@ func TestTarifs02SourceCoupeeCacheConserved(t *testing.T) {
 		t.Fatalf("source attendue mixte, reçue %+v", e.Source)
 	}
 	// Source coupée : même réponse servie depuis le cache.
-	urlGrilleMarche = "http://127.0.0.1:1/inexistant"
+	fixerURLMarche("http://127.0.0.1:1/inexistant")
 	g.chargerMarche()
 	rep2 := servirTarifsTest(t, g)
 	if rep2.EtatMarche != "ok" {
@@ -114,9 +114,9 @@ func TestTarifs03PeremptionMarche(t *testing.T) {
 		_, _ = w.Write([]byte(grilleFactice))
 	}))
 	defer srv.Close()
-	urlAvant := urlGrilleMarche
-	urlGrilleMarche = srv.URL
-	defer func() { urlGrilleMarche = urlAvant }()
+	urlAvant := urlMarche()
+	fixerURLMarche(srv.URL)
+	defer func() { fixerURLMarche(urlAvant) }()
 	g := newGateway(configTarifs(), ".", t.TempDir())
 	g.chargerMarche()
 	g.muTarifs.Lock()
@@ -146,9 +146,9 @@ func TestTarifs04AucunTarif(t *testing.T) {
 		_, _ = w.Write([]byte(grilleFactice))
 	}))
 	defer srv.Close()
-	urlAvant := urlGrilleMarche
-	urlGrilleMarche = srv.URL
-	defer func() { urlGrilleMarche = urlAvant }()
+	urlAvant := urlMarche()
+	fixerURLMarche(srv.URL)
+	defer func() { fixerURLMarche(urlAvant) }()
 	cfg := config{Tarifs: map[string]tarifCompteConf{
 		"openai": {Modele: "modeled-inconnu"},
 	}}

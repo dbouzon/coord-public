@@ -90,10 +90,12 @@ func plafondAtteint(p *projetDemo, plafond int) bool {
 	return p.AppelsMoteurs >= plafond
 }
 
-// incrementerAppels : incrément verrouillé du compteur d'appels.
-func incrementerAppels(p *projetDemo) {
+// incrementerAppels : incrément verrouillé du compteur et du plafond
+// (même verrou : deux rôles du débat convergent tournent en parallèle).
+func incrementerAppels(p *projetDemo, plafond int) {
 	muAppelsProjet.Lock()
 	p.AppelsMoteurs++
+	p.PlafondAppels = plafond
 	muAppelsProjet.Unlock()
 }
 

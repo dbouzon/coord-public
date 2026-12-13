@@ -76,10 +76,10 @@ func gatewayEmailTest(t *testing.T, cfg config) (*gateway, *httptest.Server, *ca
 	reinitGardeRythmeEmail()
 	t.Setenv("COORD_SMTP_CLE", "cle-smtp-de-test")
 	cap := &capteurCourriels{}
-	envoyerLienEmail = func(c emailConf, cc courrielLien) error {
+	brancherEnvoiEmail(func(c emailConf, cc courrielLien) error {
 		cap.ajouter(cc)
 		return nil
-	}
+	})
 	g, srv := gatewayTest(t, cfg)
 	return g, srv, cap
 }
