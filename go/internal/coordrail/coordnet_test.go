@@ -58,9 +58,7 @@ func démarrerCoordinatrice(t *testing.T, c *Coordinatrice) {
 	t.Helper()
 	go func() { _ = c.Servir(nil) }()
 	t.Cleanup(func() {
-		if c.ln != nil {
-			c.ln.Close() // chaque test rend le port 49152 au suivant
-		}
+		c.Arrêter() // chaque test rend le port 49152 au suivant
 	})
 	for début := time.Now(); ; {
 		conn, err := net.Dial("tcp", "127.0.0.1:49152")
@@ -217,7 +215,7 @@ func TestR7CoordinatriceArrêtée(t *testing.T) {
 	démarrerCoordinatrice(t, c)
 	e := enregistrer(t, c, "llm-1", "llm")
 	x := client(t, jeton["atelier-b"], e)
-	c.ln.Close() // la coordinatrice tombe
+	c.Arrêter() // la coordinatrice tombe
 	if _, err := x.Échanger(1, demande(coordlan.ClasseOrdre, coordlan.OpExec, []byte("a"))); err != nil {
 		t.Fatalf("R7 : échange interrompu : %v", err)
 	}

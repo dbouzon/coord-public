@@ -330,6 +330,16 @@ type Coordinatrice struct {
 	ln net.Listener // port fixe 49152, servie par Servir
 }
 
+// Arrêter ferme le port 49152 sous mutex ; appelée par le pilote
+// ou les recettes, sans course avec Servir.
+func (c *Coordinatrice) Arrêter() {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.ln != nil {
+		_ = c.ln.Close()
+	}
+}
+
 func NouvelleCoordinatrice(machine string, jetons Jetons) *Coordinatrice {
 	return &Coordinatrice{
 		Machine: machine, Jetons: jetons,
@@ -452,13 +462,17 @@ func (c *Coordinatrice) Carte() Carte {
 func (c *Coordinatrice) Servir(alerte func()) error {
 	var attente time.Duration
 	commencé := time.Now()
+	var ln net.Listener
 	for {
-		ln, err := net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", PortCoordinatrice))
+		var err error
+		ln, err = net.Listen("tcp", fmt.Sprintf("127.0.0.1:%d", PortCoordinatrice))
 		if err == nil {
 			if attente > 0 && alerte != nil {
 				alerte() // liaison enfin établie après échecs consignés
 			}
+			c.mu.Lock()
 			c.ln = ln
+			c.mu.Unlock()
 			break
 		}
 		if attente == 0 {
@@ -473,7 +487,7 @@ func (c *Coordinatrice) Servir(alerte func()) error {
 		time.Sleep(attente)
 	}
 	for {
-		conn, err := c.ln.Accept()
+		conn, err := ln.Accept()
 		if err != nil {
 			return err
 		}
