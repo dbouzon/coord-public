@@ -49,6 +49,11 @@ func P(conf *ProfilConfiance, deps Deps, req Requete) (*Reponse, *RejetPivot) {
 			return nil, rej
 		}
 	}
+	if n, ok := deps.Registre.(NotifieurEmission); ok {
+		if rej := n.NotifierEmission(req.EchangeID); rej != nil {
+			return nil, rej
+		}
+	}
 	rep, rej := appelHTTP(conf, req)
 	if rej != nil {
 		// Issue inconnue ou echec prouve : le hub decide de la resolution selon
@@ -297,4 +302,11 @@ func corpsRequete(conf *ProfilConfiance, c RequeteCanonique) ([]byte, error) {
 		m[k] = v
 	}
 	return json.Marshal(m)
+}
+
+// ReglementConservateur : reglement reel en centimes calcule depuis l'usage
+// DECLARE par le fournisseur (spec v0.5 section 5.1), expose au hub (P1b).
+// Le hub plafonne lui-meme au montant reserve.
+func ReglementConservateur(conf *ProfilConfiance, u UsageTokens) int64 {
+	return reelConservateur(conf, u)
 }
