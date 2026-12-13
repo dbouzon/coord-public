@@ -1,6 +1,6 @@
 // Recette du connecteur GitHub v1 sur serveur factice loopback
 // (SPEC-CONNECTEURS-OUTILS-v0.4, §11). Aucun appel GitHub réel, aucun coût,
-// aucun secret en dur. Copyright © 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX: Apache-2.0
+// aucun secret en dur. Copyright © 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX: AGPL-3.0-only
 package outils
 
 import (
