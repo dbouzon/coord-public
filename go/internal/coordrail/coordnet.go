@@ -486,12 +486,33 @@ func (c *Coordinatrice) Servir(alerte func()) error {
 		}
 		time.Sleep(attente)
 	}
+	// Au plus MaxConnNonAuth connexions servies à la fois ; les suivantes
+	// attendent dans la file du système (aucun refus sous rafale légitime).
+	créneaux := make(chan struct{}, MaxConnNonAuth)
 	for {
-		conn, err := ln.Accept()
+		créneaux <- struct{}{}
+		conn, err := accepter(ln)
 		if err != nil {
 			return err
 		}
-		go c.servirConn(conn)
+		go func() {
+			defer func() { <-créneaux }()
+			c.servirConn(conn)
+		}()
+	}
+}
+
+// accepter : une erreur d'Accept (descripteurs épuisés, etc.) ne tue pas
+// l'écoute ; attente croissante (5 ms à 1 s). Seule la fermeture arrête.
+func accepter(ln net.Listener) (net.Conn, error) {
+	attente := 5 * time.Millisecond
+	for {
+		conn, err := ln.Accept()
+		if err == nil || errors.Is(err, net.ErrClosed) {
+			return conn, err
+		}
+		time.Sleep(attente)
+		attente = min(attente*2, time.Second)
 	}
 }
 
@@ -510,6 +531,8 @@ func (c *Coordinatrice) servirConn(conn net.Conn) {
 		RefusHello.Add(1)
 		return
 	}
+	// un client qui ne lit pas ne garde pas son créneau
+	_ = conn.SetWriteDeadline(time.Now().Add(DelaiHello))
 	if err := écrireCarte(conn, c.Carte()); err != nil {
 		return
 	}
@@ -530,7 +553,7 @@ func hmacÉgal(a, b []byte) bool {
 // chez un autre (l'adresse entre dans le HMAC, R14).
 func ServirConnecteur(e *Enregistrement) error {
 	for {
-		conn, err := e.ln.Accept()
+		conn, err := accepter(e.ln)
 		if err != nil {
 			return err
 		}
@@ -785,6 +808,11 @@ func (x *Connexion) Échanger(numéro byte, t coordlan.Trame) ([]byte, error) {
 		}
 		if r.Dst != numéro || r.Classe != coordlan.ClasseResultat {
 			TramesInvalides.Add(1)
+			return nil, &ErrRemise{État: RemisIncertain}
+		}
+		if len(total)+len(r.Charge) > MaxReponse {
+			TramesInvalides.Add(1)
+			_ = x.conn.Close() // flux désynchronisé : connexion abandonnée
 			return nil, &ErrRemise{État: RemisIncertain}
 		}
 		switch r.Op {
