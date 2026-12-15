@@ -1,4 +1,4 @@
-# COORD Rail — module autonome (moteur de référence v1.1.1)
+# COORD Rail — module autonome (moteur de référence RAIL v1.1)
 
 **Coord Rail** est le module du protocole RAIL (Rail pour IA, trame d'échange
 multi-agents) : un moteur de référence en Python, autonome, sans dépendance
@@ -26,10 +26,10 @@ auto-testé. Lancer la batterie complète :
 
     python3 coord_rail11.py
 
-59 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21), tous verts, y
+58 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21), tous verts, y
 compris les vecteurs byte-exact de la spécification. Empreintes de la version
-livrée : md5 `4d82a71dd7b9e19a4d063b95d0d43a5b`, SHA-256
-`422600356636348ed58556f027aef1d7e002647d7cee0c4f164623a34bba6469`.
+livrée : md5 `71c78069643d2562cfd1efb632042ad9`, SHA-256
+`0345d65f53cf8749a2c9f22be9b10b3615bdc46600ec511bee727f5e4e557c9c`.
 
 Les générations antérieures (tcc.py figé, coord_rail.py v1.0) restent dans
 l'atelier VPS `~/wt-atelier/tcc/` ; le moteur v1.0 reste couvert ici via
@@ -39,7 +39,8 @@ l'atelier VPS `~/wt-atelier/tcc/` ; le moteur v1.0 reste couvert ici via
 
 | Chemin | Rôle |
 | --- | --- |
-| `spec/coord-rail-v3-9-integrale.md` | Spécification COORD-RAIL v3.9 « Intégrale » figée (source canonique) |
+| `docs/coord-rail/coord-rail-v3-9-integrale.md` | Spécification COORD-RAIL v3.9 « Intégrale » figée (source canonique) |
+| `docs/rapport-m-coord-rail-01.md`, `-02` | Rapports des missions rail précédentes |
 
 ## Limites
 
@@ -59,7 +60,3 @@ flux DATA machine-only (II.11). Batterie : `python3 coord_rail11_stack.py` —
 23 tests (vecteurs V1/V1b/V2/V3 byte-exact, 9 négatifs, 4 HELLO, 6 session filaire
 dont bout-en-bout avec le moteur v1.1 : charge V1b → TCC → moteur → en-tête
 `#1 26 ac034d46 v1.1`). Empreinte : md5 `b400bb04f6244848cdfaa80b64a51cc7`.
-
-## Licence
-
-Le module est distribué sous AGPL-3.0, selon la [licence du dépôt](../LICENSE). Voir aussi les [mentions du projet](../NOTICE.md) pour l’option commerciale.

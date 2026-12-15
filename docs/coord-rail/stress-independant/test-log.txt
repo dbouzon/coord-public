@@ -1,0 +1,17 @@
+test_01_vectors (__main__.Tests.test_01_vectors) ... ok
+test_02_single_bit_mutations (__main__.Tests.test_02_single_bit_mutations) ... ok
+test_03_truncation (__main__.Tests.test_03_truncation) ... ok
+test_04_replay_and_state (__main__.Tests.test_04_replay_and_state) ... ok
+test_05_session (__main__.Tests.test_05_session) ... ok
+test_06_boundaries (__main__.Tests.test_06_boundaries) ... ok
+test_07_header_length_bomb (__main__.Tests.test_07_header_length_bomb) ... ok
+test_08_fragmentation (__main__.Tests.test_08_fragmentation) ... ok
+test_09_concurrent_duplicate (__main__.Tests.test_09_concurrent_duplicate) ... ok
+test_10_many_messages (__main__.Tests.test_10_many_messages) ... ok
+test_11_coalesced_and_partial (__main__.Tests.test_11_coalesced_and_partial) ... ok
+test_12_random_noise (__main__.Tests.test_12_random_noise) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.295s
+
+OK

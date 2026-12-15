@@ -1,0 +1,78 @@
+{
+  "tests": 12,
+  "failures": 0,
+  "errors": 0,
+  "test_seconds": 0.295,
+  "presentation": [
+    {
+      "frame": 1,
+      "length_expected": 26,
+      "length_actual": 26,
+      "crc_expected": "ac034d46",
+      "crc_actual": "ac034d46",
+      "match": true
+    },
+    {
+      "frame": 2,
+      "length_expected": 55,
+      "length_actual": 55,
+      "crc_expected": "29c58ebf",
+      "crc_actual": "29c58ebf",
+      "match": true
+    },
+    {
+      "frame": 3,
+      "length_expected": 54,
+      "length_actual": 54,
+      "crc_expected": "4df1b2ad",
+      "crc_actual": "4df1b2ad",
+      "match": true
+    },
+    {
+      "frame": 4,
+      "length_expected": 71,
+      "length_actual": 71,
+      "crc_expected": "5134ab94",
+      "crc_actual": "5134ab94",
+      "match": true
+    },
+    {
+      "frame": 5,
+      "length_expected": 12,
+      "length_actual": 12,
+      "crc_expected": "a495b7d8",
+      "crc_actual": "a495b7d8",
+      "match": true
+    },
+    {
+      "frame": 6,
+      "length_expected": 6,
+      "length_actual": 6,
+      "crc_expected": "daf5859f",
+      "crc_actual": "daf5859f",
+      "match": true
+    },
+    {
+      "frame": 7,
+      "length_expected": 12,
+      "length_actual": 12,
+      "crc_expected": "20ccb6d3",
+      "crc_actual": "20ccb6d3",
+      "match": true
+    }
+  ],
+  "oracle_benchmark": [
+    {
+      "payload_bytes": 0,
+      "frames": 100000,
+      "seconds": 0.1048,
+      "frames_per_second": 953856
+    },
+    {
+      "payload_bytes": 5710,
+      "frames": 20000,
+      "seconds": 0.0851,
+      "frames_per_second": 235068
+    }
+  ]
+}
