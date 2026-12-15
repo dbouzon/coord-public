@@ -38,19 +38,44 @@ Ces points sont des objectifs de conception, associés à des mesures rejouables
 
 Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commerciale** : contact Denis Bouzon (ORCID 0009-0007-8894-8902). Le code, les batteries et les rapports sont publics ; les clés ne le sont jamais. Le développement est mené par des IA sous gouvernance humaine (le pilote seul fusionne, active et déploie), chaque mission laissant des preuves rejouables.
 
-## Où on en est
+## Où on en est — versions et dernière mise à jour
 
-| Fonction | État | Avancement |
-| --- | --- | --- |
-| Moteur et gouvernance (Coord Core) | opérationnel : v1.5 activée (batteries Python, moteur Go testé) | ~90 % |
-| Coord Lang | v0.7 testée (`go test -race`) ; v1.0 CLRC/6 gelée (grammaire et schémas JSON) | ~70 % |
-| Coord Annuaire | développé et testé (registre, présence, historique) | ~80 % |
-| Coord A2A | rail opérationnel : idempotence, registre, agents factices ; intégration Gemini déportée via MCP. Matrice des endpoints : [`docs/CONFORMITE-A2A.md`](docs/CONFORMITE-A2A.md) | ~75 % |
-| Coord Connect | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés | ~75 % |
-| Coord Front | déployé et servi (interface du pilote) | ~85 % |
-| Coord Client | spécifié (docs/architecture.md) ; réalisation à venir | ~15 % |
-| Compteur de trafic type Orpheus | spécifié ; réalisation à venir | ~5 % |
-| Coord Net (routage inter-serveurs) | rail v0.45.5 figé et testé : coordinatrice, connecteurs, recettes R1-R20, stress P1-P9 9/9 PASS ([spec](docs/coord-net-v0.45.5.md)) ; loopback seul, TLS avant toute sortie réseau ; routage inter-VPS à concevoir | ~40 % |
+| Module | Version | Dernière mise à jour | État |
+| --- | --- | --- | --- |
+| Moteur et gouvernance (Coord Core) | v1.5 | 15/12/2026 | opérationnel : batteries Python, moteur Go testé, gouvernance pilote |
+| Coord Lang | v0.7 (travail) ; v1.0 CLRC/6 (gel) | 12/12/2026 | grammaire et schémas JSON gelés ; v0.7 testée avec race detector |
+| Coord Annuaire | — | 15/12/2026 | développé et testé : registre, présence, historique |
+| Coord A2A | v1.1.0-raccord | 15/12/2026 | rail opérationnel : idempotence, tâches durables, phases d'émission, registres pilotes D-1/D-2 |
+| Coord Connect | — | 15/12/2026 | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés |
+| Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
+| Coord Client | spécifié | 15/12/2026 | spécification docs/architecture.md ; réalisation à venir |
+| Compteur de trafic type Orpheus | spécifié | 15/12/2026 | spécifié ; réalisation à venir |
+| Coord Net (routage inter-serveurs) | v0.45.5 | 13/12/2026 | rail réseau figé et testé : recettes R1-R20, stress P1-P9 9/9 PASS ; loopback seul, TLS avant toute sortie réseau |
+| COORD Rail (moteur de référence) | moteur v1.1.1 ; spec v3.9 Intégrale (figée) | 15/12/2026 | validation PATCH séquentielle ; batteries 59/59 et 23/23 rejouables |
+
+Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une étape franchie, pas une mise en produit.
+
+## Les modules en deux phrases
+
+**Moteur et gouvernance (Coord Core)** — Le noyau fait tourner les missions, les verdicts et la machine d'états qui gouverne chaque cycle. Aucune IA ne peut créer, reprendre ou clôturer une mission seule : le pilote décide de tout, fail-closed partout.
+
+**Coord Lang** — La grammaire compacte des consignes envoyées aux LLM, dont le gain en tokens est mesuré sur un banc public rejouable. La v1.0 CLRC/6 est gelée (grammaire et schémas JSON), la v0.7 de travail reste testée en continu.
+
+**Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
+
+**Coord A2A** — Le connecteur HTTP JSON-RPC qui parle A2A natif (SendMessage, GetTask, CancelTask) avec idempotence par clé, tâches durables exigées et agents factices de qualification. La v1.1 Raccord ajoute les phases d'émission, la durabilité vérifiée avant toute projection, l'auto-réception refusée et les registres pilotes D-1/D-2.
+
+**Coord Connect** — Les connecteurs vers les API LLM (OpenAI, Mistral) derrière la voûte monétaire fail-closed : réservation avant appel, tarifs bornés, secrets expurgés. Les adaptateurs simulés servent la qualification sans aucune dépense.
+
+**Coord Front** — L'interface du pilote, déployée et servie sur le serveur de production. Elle expose missions, verdicts et gouvernance sans jamais détenir de secret.
+
+**Coord Client** — La brique future côté utilisateur qui connecte des applications de son choix au serveur, sans toucher aux composants internes. Spécifiée dans docs/architecture.md, la réalisation reste à venir.
+
+**Compteur de trafic type Orpheus** — Le comptage des échanges pour tracer et facturer l'usage de chaque participant. Spécifié, pas encore réalisé.
+
+**Coord Net** — Le rail réseau TCP/IP des trames Coord Lang : coordinatrice sur port fixe, connecteurs en plage dédiée, HELLO vérifié par secret dérivé HMAC-SHA-256. V0.45.5 figée et éprouvée, loopback seul, TLS exigé avant toute sortie réseau.
+
+**COORD Rail** — Le moteur de référence Python autonome du protocole RAIL : grammaire v1.1, machine d'états et enveloppe filaire TCC, avec tests de compatibilité v1.0. La spécification v3.9 Intégrale est figée et le moteur v1.1.1 couvre la validation séquentielle des corrections PATCH.
 
 ## COORD Rail
 
