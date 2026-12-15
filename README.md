@@ -84,6 +84,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Coord Annuaire | — | 15/12/2026 | développé et testé : registre, présence, historique |
 | Coord A2A | v1.1.0-raccord | 15/12/2026 | rail opérationnel : idempotence, tâches durables, phases d'émission, registres pilotes D-1/D-2 |
 | Coord Connect | — | 15/12/2026 | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés |
+| Catalogue public des API LLM | v1.0.0 | 15/12/2026 | publié : 25 API, endpoints et tarifs publics relevés ; lu par le module Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
 | Coord Client | spécifié | 15/12/2026 | spécification docs/architecture.md ; réalisation à venir |
 | Compteur de trafic type Orpheus | spécifié | 15/12/2026 | spécifié ; réalisation à venir |
@@ -112,11 +113,19 @@ Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une é
 
 **Coord Net** — Le rail réseau TCP/IP des trames Coord Lang : coordinatrice sur port fixe, connecteurs en plage dédiée, HELLO vérifié par secret dérivé HMAC-SHA-256. V0.45.5 figée et éprouvée, loopback seul, TLS exigé avant toute sortie réseau.
 
-**COORD Rail** — Le moteur de référence Python autonome du protocole RAIL : grammaire v1.1, machine d'états et enveloppe filaire TCC, avec tests de compatibilité v1.0. La spécification v3.9 Intégrale est figée et le moteur v1.1.1 couvre la validation séquentielle des corrections PATCH.
+**COORD Rail** — Le moteur de référence Python autonome du protocole RAIL : grammaire v1.1, machine d'états et enveloppe filaire TCC, avec des tests de compatibilité v1.0. La spécification v3.9 Intégrale est figée et le moteur v1.1.1 couvre la validation séquentielle des corrections PATCH.
+
+## Catalogue public des API LLM
+
+Les API LLM connues de COORD (25 moteurs), leurs endpoints et leurs tarifs publics sont publiés dans [`docs/catalogue/api.json`](docs/catalogue/api.json), aussi lisible à l'adresse figée :
+
+https://raw.githubusercontent.com/dbouzon/coord-public/main/docs/catalogue/api.json
+
+Le module Coord OpenAPI lit ce fichier, et un bouton Refresh recharge la dernière version publiée ; aucun catalogue fournisseur n'est embarqué dans le module. Aucun tarif du catalogue n'est une garantie fournisseur : la grille contractuelle du compte fait foi, et un tarif `null` signale un tarif public non déterminé.
 
 ## COORD Rail
 
-[COORD Rail](coord-rail/) fournit un moteur de référence Python autonome pour le protocole RAIL. Il implémente la grammaire v1.1, la machine d’états et l’enveloppe filaire TCC, avec des tests de compatibilité v1.0.
+[COORD Rail](coord-rail/) fournit un moteur de référence Python autonome pour le protocole RAIL. Il implémente la grammaire v1.1, la machine d’états et l’enveloppe filière TCC, avec des tests de compatibilité v1.0.
 
 - [Module et mode d’emploi](coord-rail/README.md)
 - [Spécification v3.9 « Intégrale »](coord-rail/spec/coord-rail-v3-9-integrale.md)
