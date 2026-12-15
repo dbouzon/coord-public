@@ -2,6 +2,10 @@
 
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
+## coord-rail-v1.1.1 — correctif moteur COORD-RAIL (15/12/2026)
+
+Validation PATCH séquentielle sur copie de travail (`work = list(target.body)`), empêchant de faire passer le check sur les corps d'origine quand un PATCH multi-opérateurs échoue ; ajout du test de régression `test_patch_validation_sequentielle`. Fusion `main` `cb0ce7c` → `347a16a` (verdict pilote : ACK). Suites de tests : moteur 59/59 (incluant régression), TCC 23/23, stress 7/7, batterie 5 axes 36/36. Reproduction indépendante (Grok, environnement propre) : 59/59 en 0,009 s, 23/23 en 0,003 s, aucun warning. Stress indépendant : [`docs/coord-rail/stress-independant/`](docs/coord-rail/stress-independant/) — 12 unittest verts, 600/600 rejets bit-flip, 1 accepté / 999 E_REPLAY. Documentation : [`docs/coord-rail/README.md`](docs/coord-rail/README.md), spécification v3.9 Intégrale (figée, SHA-256 `596f0582…`). Double licence : [`LICENSE`](LICENSE) (AGPL-3.0) + [`LICENSE-COMMERCIALE.md`](LICENSE-COMMERCIALE.md).
+
 ## coordnet-v0.45.5 — rail réseau COORD Net (13/12/2026)
 
 Spécification figée : [`docs/coord-net-v0.45.5.md`](docs/coord-net-v0.45.5.md). Implémentation de référence : `go/internal/coordrail`.
