@@ -24,6 +24,10 @@ Ce fichier rassemble les éléments de preuve de paternité et d'antériorité d
 - L'infrastructure de production (déploiement VPS, secrets, builds épinglés, historique complet de développement) reste privée ; seul le contenu publié dans ce dépôt est couvert par la double licence.
 - Versions publiées : COORD v1.5 (activée le 25/11/2026), COORD-RAIL moteur v1.1.1 (spécification v3.9 figée, `docs/coord-rail/`).
 
+## Cliché du code racine (figé)
+
+Le code et les batteries présents à la racine du dépôt (moteurs `coord06*.py` et `clrc6.py`, `go/`, `front/`, `pilot/`, `mcp/`, `a2a/`, `llmbridge/`, `deploy/`, `connecteur/`, `demo/`, `exp/`, `implementations/`, `docs/`, `schemas/`, `specs/`, `tools/`, `banc-bpe/`, `rapports/`, `recette/`, `index.html`, scripts `run*.sh`, tests `tests*.py`) constituent un **cliché figé** au 15/12/2026, à l'état du commit `b248c575` de la branche `main`. Le développement continue dans le dépôt privé de développement (source de vérité) ; il n'y a **aucune synchronisation automatique** entre les deux dépôts. Les publications vivantes de ce dépôt sont les dossiers versionnés (`coord-lang/`, `coord-lang-v0.7/`, `coord-pivot/`, `coord-a2a/`, `coord-rail/`, `docs/catalogue/`) et le README vitrine ; toute republication de code passe par un dossier versionné ou un nouveau cliché daté.
+
 ## Preuves complémentaires (privées)
 
 - Dépôt privé de développement (source de vérité) avec historique Git complet et builds épinglés par empreintes sha256.

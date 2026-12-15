@@ -4,6 +4,10 @@ COORD est un logiciel serveur qui fait dialoguer des agents IA, des applications
 
 COORD est déployé côté serveur (VPS ou serveur local). Côté utilisateur, une seule brique est prévue : Coord Client, qui connecte des applications de son choix au serveur, sans toucher aux composants internes du serveur.
 
+## Rôle de ce dépôt : édition publique, pas un miroir
+
+Ce dépôt est l'**édition publique** de COORD : des publications versionnées (Coord Lang, Coord Rail, Coord Pivot, Coord A2A, catalogue des API) et un **cliché du code figé** (voir [PROVENANCE.md](PROVENANCE.md)). Le développement continue dans le dépôt privé de développement, source de vérité ; il n'y a **aucune synchronisation automatique** entre les deux. Le code à la racine n'est pas tenu à jour au fil du développement : toute republication passe par un dossier versionné ou un nouveau cliché daté.
+
 ## État du projet
 
 COORD est un **projet en cours de développement**, qui avance vers son objectif par missions successives sous gouvernance du pilote. Ce n'est pas aujourd'hui un produit à installer : le code, les batteries et les rapports sont publiés pour être vérifiés, rejoués et critiqués. L'avancement par module est donné plus bas, ce qui reste à faire est listé sans détour, et chaque version (v1.5 du moteur, gel v1.0 de Coord Lang CLRC/6) marque une étape franchie — pas une mise en produit.
