@@ -8,7 +8,59 @@ COORD est déployé côté serveur (VPS ou serveur local). Côté utilisateur, u
 
 ## État du projet
 
-COORD est un **projet en cours de développement**, qui avance vers son objectif par missions successives sous gouvernance du pilote. Ce n'est pas aujourd'hui un produit à installer : le code, les batteries et les rapports sont publiés pour être vérifiés, rejoués et critiqués. L'avancement par module est donné plus bas, ce qui reste à faire est listé sans détour, et chaque version (v1.5 du moteur, gel v1.0 de Coord Lang CLRC/6) marque une étape franchie — pas une mise en produit.
+COORD est un **projet en cours de développement**, qui avance vers son objectif par missions successives sous gouvernance du pilote. Le pack Linux de cette branche est en recette. Le code, les batteries et les rapports sont publiés pour être vérifiés, rejoués et critiqués. L'avancement par module est donné plus bas, ce qui reste à faire est listé sans détour, et chaque version (v1.5 du moteur, gel v1.0 de Coord Lang CLRC/6) marque une étape franchie — pas une mise en produit.
+
+## Pack serveur COORD
+
+Le pack serveur regroupe les composants COORD et leurs prérequis pour un
+serveur Linux. Le catalogue et les commandes de recette sont disponibles dans
+cette branche. COORD Manager reste une proposition d’interface d’administration.
+
+| Élément | Rôle | État dans cette livraison |
+| --- | --- | --- |
+| Moteur COORD, Pilot, Front, MCP, A2A, Connect, LLMBridge | Gouvernance, interface et raccordements | Construction ou installation de recette selon le composant |
+| COORD Net, Lang et Pivot | Adressage, langage et adaptateurs | Bibliothèques Go intégrées, sans service autonome dans ce pack |
+| COORD Rail | Moteur Python de référence | Bibliothèque installable |
+| Git, curl, tar, GCC, Python 3, Go | Sources, archives et compilation | Prérequis système à détecter sur le serveur |
+| Glances | Surveillance du serveur | Outil proposé, mode Web local à configurer séparément |
+| Nginx | Serveur web et reverse proxy | Outil proposé, configuration et activation à valider |
+| Pare-feu, dont UFW | Filtrage réseau | Inventaire préalable et activation sur décision de l’administrateur |
+
+### Installation de recette Linux
+
+Go et Python 3 sont nécessaires à la construction. La version minimale de Go
+est indiquée dans les go.mod. Make est facultatif.
+
+    make doctor
+    make catalog
+    make build MODULE=coord-front
+    make test MODULE=coord-a2a
+    make install MODULE=coord-front DESTDIR=/tmp/coord-stage
+    make status MODULE=coord-front DESTDIR=/tmp/coord-stage
+    make ports MODULE=coord-net
+
+Le préfixe par défaut est /usr/local. DESTDIR prépare une installation
+isolée. Le modèle systemd du front est livré dans le répertoire de partage ;
+son activation et la configuration du serveur restent manuelles. Aucun
+service ni pare-feu n’est activé par ces commandes.
+
+Voir le [guide de distribution](packaging/README.md) et les
+[manifestes JSON](packaging/modules/).
+
+### COORD Manager, administration envisagée
+
+L’interface prévue présentera les versions disponibles et installées, les
+paramètres, les dépendances, les ports et les actions autorisées. Elle
+proposera les outils système manquants à la carte après examen du plan.
+Pour le pare-feu, elle recherchera d’abord les mécanismes existants. Une
+activation UFW devra préserver l’accès SSH, vérifier les règles et prévoir
+une récupération. Les ports 80 et 443 seront proposés uniquement si un accès
+web public est demandé. Les ports internes resteront locaux par défaut.
+
+Le catalogue fournit aujourd’hui les données de recette. L’interface
+d’administration, l’auxiliaire privilégié et les opérations système
+restent à réaliser et à qualifier. Les commandes de ce dépôt n’installent
+aucun paquet APT.
 
 ## L'objectif
 
@@ -167,7 +219,7 @@ Machine à états : `OUVERTE → PLAN_CRITIQUE → EN_EXECUTION → RECEPTION_DE
 
 ## Ce qui reste à faire
 
-- **Packaging** : aucun paquet d'installation publié (ni PyPI, ni Docker, ni binaire) ; le parcours « machine vierge → serveur opérationnel » n'existe pas encore.
+- **Packaging serveur** : les commandes de recette et les manifestes sont disponibles dans cette branche. Le déploiement complet et le COORD Manager restent à qualifier.
 - **Coord Client** (~15 %) et le **compteur de trafic** (~5 %) : spécifiés, pas réalisés.
 - **Routage inter-serveurs** : transport local/déporté en place, rien entre deux serveurs COORD distants.
 - **Interopérabilité A2A** : pas de test croisé avec un agent A2A d'un autre éditeur ; streaming et notifications push non implémentés.
