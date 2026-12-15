@@ -125,7 +125,7 @@ Le module Coord OpenAPI lit ce fichier, et un bouton Refresh recharge la derniè
 
 ## COORD Rail
 
-[COORD Rail](coord-rail/) fournit un moteur de référence Python autonome pour le protocole RAIL. Il implémente la grammaire v1.1, la machine d’états et l’enveloppe filière TCC, avec des tests de compatibilité v1.0.
+[COORD Rail](coord-rail/) fournit un moteur de référence Python autonome pour le protocole RAIL. Il implémente la grammaire v1.1, la machine d’états et l’enveloppe filaire TCC, avec des tests de compatibilité v1.0.
 
 - [Module et mode d’emploi](coord-rail/README.md)
 - [Spécification v3.9 « Intégrale »](coord-rail/spec/coord-rail-v3-9-integrale.md)
