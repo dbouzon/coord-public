@@ -162,7 +162,11 @@ func TestPageTarifsLangueContenu(t *testing.T) {
 	g.grilleMarche = map[string]map[string][2]float64{
 		"groq": {"llama-3.1-8b-instant": {0.05, 0.08}},
 	}
-	g.majMarche = time.Date(2026, 12, 8, 9, 0, 0, 0, time.UTC)
+	// majMarche = maintenant : la grille reste fraiche (peremption a 7 j)
+	// quel que soit le jour d'execution du test. Le comportement de
+	// peremption en production (tarifs.go / i18n.go) est inchange.
+	maj := time.Now().UTC().Add(-time.Minute)
+	g.majMarche = maj
 	p := g.pageTarifsLangue("en")
 	if p.titre == "" || !strings.Contains(p.titre, "COORD by COORD") {
 		t.Fatalf("titre traduit absent : %q", p.titre)
@@ -173,7 +177,7 @@ func TestPageTarifsLangueContenu(t *testing.T) {
 	if !strings.Contains(p.contenu, "0.05") || !strings.Contains(p.contenu, "0.08") {
 		t.Fatalf("prix de la grille absents du rendu")
 	}
-	if !strings.Contains(p.contenu, "2026-12-08T09:00:00Z") {
+	if !strings.Contains(p.contenu, maj.Format(time.RFC3339)) {
 		t.Fatalf("date de mise à jour RFC 3339 absente")
 	}
 	if strings.Contains(p.contenu, "{date}") {
