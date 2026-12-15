@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "coord-bus",
+  "description": "Bus HTTP local COORD Lang",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/bus-v06",
+  "kind": "executable",
+  "binary": "bus-v06",
+  "assets": [],
+  "tcp": [
+    "127.0.0.1:8790/tcp",
+    "127.0.0.1:9790/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "config",
+      "type": "path",
+      "default": "bus-v06.json",
+      "sensitive": false
+    },
+    {
+      "name": "addr",
+      "type": "string",
+      "default": "127.0.0.1:8790",
+      "sensitive": false
+    },
+    {
+      "name": "metrics",
+      "type": "string",
+      "default": "127.0.0.1:9790",
+      "sensitive": false
+    },
+    {
+      "name": "db",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    }
+  ]
+}

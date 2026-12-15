@@ -426,5 +426,3 @@ func (r *Rail) Chemin() string { return r.chemin }
 // tout état inconnu est REFUSÉ, fail closed). La vérification « état inconnu
 // refusé » EST la frontière de ce mapping : aucun état ne sera jamais deviné.
 func EtatDepuisA2A(e a2a.TaskState) (string, error) { return etatDepuisA2A(e) }
-
-[exit 0]

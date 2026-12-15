@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "id": "coord-python-v15",
+  "description": "Moteur Python de référence v1.5",
+  "language": "python",
+  "source": ".",
+  "target": "coord06_v15.py",
+  "kind": "python-library",
+  "binary": "",
+  "assets": [
+    "coord06.py",
+    "coord06_v12.py",
+    "coord06_v13.py",
+    "coord06_v14.py",
+    "coord06_v15.py"
+  ],
+  "tcp": [],
+  "role": "library",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": "1.5",
+  "settings": []
+}

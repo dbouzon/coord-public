@@ -1,5 +1,7 @@
 # COORD
 
+**Installation Linux et catalogue COORD Manager** — [Guide de distribution](packaging/README.md) · [Manifestes](packaging/modules/)
+
 COORD est un logiciel serveur qui fait dialoguer des agents IA, des applications et des APIs sur un seul protocole, sous gouvernance humaine : un pilote décide seul des fusions, activations et déploiements. Une application, une API ou un agent IA y est un participant de même nature : même langage (Coord Lang), même annuaire, mêmes règles.
 
 COORD est déployé côté serveur (VPS ou serveur local). Côté utilisateur, une seule brique est prévue : Coord Client, qui connecte des applications de son choix au serveur, sans toucher aux composants internes du serveur.

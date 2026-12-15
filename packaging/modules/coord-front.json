@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "coord-front",
+  "description": "Interface web et passerelle locale",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-front",
+  "kind": "executable",
+  "binary": "coord-front",
+  "assets": [
+    "front"
+  ],
+  "tcp": [
+    "127.0.0.1:8080/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "config",
+      "type": "path",
+      "default": "/etc/coord/gateway.json",
+      "sensitive": false
+    },
+    {
+      "name": "front",
+      "type": "path",
+      "default": "PREFIX/share/coord/front",
+      "sensitive": false
+    },
+    {
+      "name": "addr",
+      "type": "string",
+      "default": "127.0.0.1:8080",
+      "sensitive": false
+    }
+  ]
+}

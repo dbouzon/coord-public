@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "coord-rail",
+  "description": "Bibliothèque Python du rail",
+  "language": "python",
+  "source": "coord-rail",
+  "target": "coord_rail11.py",
+  "kind": "python-library",
+  "binary": "",
+  "assets": [
+    "coord_rail11.py",
+    "coord_rail11_stack.py"
+  ],
+  "tcp": [],
+  "role": "library",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": "1.1.1",
+  "settings": []
+}

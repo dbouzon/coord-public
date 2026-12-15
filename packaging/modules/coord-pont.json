@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "coord-pont",
+  "description": "Client de sessions du rail LLM",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-pont",
+  "kind": "executable",
+  "binary": "coord-pont",
+  "assets": [],
+  "tcp": [],
+  "role": "cli",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "mission",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "rail",
+      "type": "string",
+      "default": "http://127.0.0.1:8788/v1/chat/completions",
+      "sensitive": false
+    },
+    {
+      "name": "modele",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "racine",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    }
+  ]
+}

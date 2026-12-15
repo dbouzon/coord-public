@@ -1,0 +1,27 @@
+name: packaging
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Catalogue et installation de recette
+        run: |
+          python3 scripts/test_coord_pack.py
+          make doctor
+          make build
+          make install DESTDIR="$RUNNER_TEMP/coord-stage"
+          python3 scripts/smoke-coord-pack.py "$RUNNER_TEMP/coord-stage/usr/local"

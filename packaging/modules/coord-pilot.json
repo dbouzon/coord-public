@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "coord-pilot",
+  "description": "Serveur local de pilotage",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-pilot",
+  "kind": "executable",
+  "binary": "coord-pilot",
+  "assets": [
+    "pilot/ui"
+  ],
+  "tcp": [
+    "loopback:automatique/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "addr",
+      "type": "string",
+      "default": "127.0.0.1:0",
+      "sensitive": false
+    },
+    {
+      "name": "data",
+      "type": "path",
+      "default": "coord-pilot-data",
+      "sensitive": false
+    },
+    {
+      "name": "ui",
+      "type": "path",
+      "default": "PREFIX/share/coord/pilot/ui",
+      "sensitive": false
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "coord-a2a",
+  "description": "Agent A2A de référence",
+  "language": "go",
+  "source": "coord-a2a",
+  "target": "./cmd/coord-agent",
+  "kind": "executable",
+  "binary": "coord-agent-a2a",
+  "assets": [],
+  "tcp": [
+    "loopback:automatique/tcp"
+  ],
+  "role": "cli",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": "1.1.0-raccord",
+  "settings": [
+    {
+      "name": "demo-local",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "demo-llm04",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "demo-claudecode",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "jeton",
+      "type": "secret",
+      "default": "",
+      "sensitive": true
+    },
+    {
+      "name": "fournisseur",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "ecouter",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    }
+  ]
+}
