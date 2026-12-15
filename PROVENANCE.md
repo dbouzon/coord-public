@@ -20,8 +20,9 @@ Ce fichier rassemble les éléments de preuve de paternité et d'antériorité d
 ## Déclarations
 
 - Tout le code de ce dépôt a été écrit par Denis Bouzon. Aucun contributeur externe n'a participé à ce dépôt.
-- Les versions jusqu'à v1.0.0 incluse ont été publiées sous AGPL-3.0 ; les versions suivantes sont publiées sous Business Source License 1.1 (voir `LICENSE`).
-- Le moteur de production (Go), le front et l'infrastructure ne sont pas publiés et restent propriétaires.
+- Tout le code publié dans ce dépôt est distribué sous double licence : GNU AGPL-3.0 (`LICENSE`) avec option commerciale (`LICENSE-COMMERCIALE.md`). Les versions jusqu'à v1.0.0 incluse avaient été publiées sous AGPL-3.0 seul ; la mention Business Source License 1.1 est obsolète.
+- L'infrastructure de production (déploiement VPS, secrets, builds épinglés, historique complet de développement) reste privée ; seul le contenu publié dans ce dépôt est couvert par la double licence.
+- Versions publiées : COORD v1.5 (activée le 25/11/2026), COORD-RAIL moteur v1.1.1 (spécification v3.9 figée, `docs/coord-rail/`).
 
 ## Preuves complémentaires (privées)
 
@@ -33,4 +34,4 @@ Ce fichier rassemble les éléments de preuve de paternité et d'antériorité d
 
 # Provenance and evidence of authorship (English summary)
 
-All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-8902); no external contributor took part. Versions up to v1.0.0 were published under AGPL-3.0; subsequent versions are published under the Business Source License 1.1 (see `LICENSE`). Public evidence chain: this repository, Zenodo DOIs 10.5281/zenodo.24512445 and 10.5281/zenodo.25002522, and https://coord.anhydra.fr. The production Go engine, front-end and infrastructure are unpublished and remain proprietary; private evidence (development repository with full Git history, pinned builds) is retained by the author. Soleau envelope (INPI) and INPI trademark registration are planned.
+All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-8902); no external contributor took part. All code published in this repository is dual-licensed: GNU AGPL-3.0 (`LICENSE`) with a commercial option (`LICENSE-COMMERCIALE.md`); the earlier Business Source License 1.1 mention is obsolete. Published versions: COORD v1.5 (activated 2026-11-25) and the COORD-RAIL v1.1.1 engine (frozen v3.9 specification). Public evidence chain: this repository, Zenodo DOIs 10.5281/zenodo.24512445 and 10.5281/zenodo.25002522, and https://coord.anhydra.fr. The production infrastructure (VPS deployment, secrets, pinned builds) remains private; private evidence (development repository with full Git history) is retained by the author. Soleau envelope (INPI) and INPI trademark registration are planned.
