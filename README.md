@@ -52,6 +52,23 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Compteur de trafic type Orpheus | spécifié ; réalisation à venir | ~5 % |
 | Coord Net (routage inter-serveurs) | rail v0.45.5 figé et testé : coordinatrice, connecteurs, recettes R1-R20, stress P1-P9 9/9 PASS ([spec](docs/coord-net-v0.45.5.md)) ; loopback seul, TLS avant toute sortie réseau ; routage inter-VPS à concevoir | ~40 % |
 
+## COORD Rail
+
+[COORD Rail](coord-rail/) fournit un moteur de référence Python autonome pour le protocole RAIL. Il implémente la grammaire v1.1, la machine d’états et l’enveloppe filaire TCC, avec des tests de compatibilité v1.0.
+
+- [Module et mode d’emploi](coord-rail/README.md)
+- [Spécification v3.9 « Intégrale »](coord-rail/spec/coord-rail-v3-9-integrale.md)
+
+Pour rejouer les deux batteries depuis la racine du dépôt, sans clé API ni accès réseau
+
+```sh
+cd coord-rail
+python3 coord_rail11.py        # 59/59
+python3 coord_rail11_stack.py  # 23/23
+```
+
+Le moteur de référence v1.1.1 couvre la validation séquentielle des corrections PATCH. L’intégration réseau reste à la charge de l’application qui utilise le module.
+
 ## Les tests
 
 Aucune clé API n'est requise ; tout se rejoue en local :
