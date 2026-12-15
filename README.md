@@ -129,6 +129,6 @@ Voir [`SECURITY.md`](SECURITY.md) et [`CONTRIBUTING.md`](CONTRIBUTING.md). Aucun
 
 ## Licence
 
-COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE). Une option de licence commerciale est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
+COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE) et [`LICENSE-COMMERCIALE.md`](LICENSE-COMMERCIALE.md) pour la double licence. Une option de licence commerciale est disponible : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
