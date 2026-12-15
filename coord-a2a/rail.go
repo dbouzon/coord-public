@@ -80,6 +80,8 @@ type Enregistrement struct {
 	Jetons int    `json:"jetons"` // jetons déclarés par l'agent (0 = inconnu)
 	Resolu bool   `json:"resolu"` // résultat collecté et exploitable
 	Manuel bool   `json:"manuel"` // résolu PAR LE PILOTE (résolution manuelle)
+  Phase    string `json:"phase"` // RESERVATION_OUVERTE | APPEL_EMIS (RACCORD-01 4.3)
+  RequestID string `json:"request_id"` // rattachement decision autorisation (RACCORD-01 4.5)
 }
 
 // Rail : client A2A direct vers UN agent, avec registre durable.
@@ -424,3 +426,5 @@ func (r *Rail) Chemin() string { return r.chemin }
 // tout état inconnu est REFUSÉ, fail closed). La vérification « état inconnu
 // refusé » EST la frontière de ce mapping : aucun état ne sera jamais deviné.
 func EtatDepuisA2A(e a2a.TaskState) (string, error) { return etatDepuisA2A(e) }
+
+[exit 0]
