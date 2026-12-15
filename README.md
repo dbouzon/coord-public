@@ -24,6 +24,43 @@ withdraw  → se retirer proprement
 
 Sans rail commun, chaque binaire d'intégration apporte sa documentation, ses clés, ses versions et ses formats d'erreur qui évoluent indépendamment. Les échanges entre agents ne sont pas tracés de bout en bout, le contexte est re-synthétisé (et re-payé) à chaque appel LLM, et rien ne fixe qui a le droit de décider quoi.
 
+## Le positionnement : descendre l'intelligence dans le protocole
+
+L'IA actuelle vit presque entièrement au sommet de la pile ISO : tout passe
+par HTTP + JSON + TLS (couches 6-7), avec la sémantique — qui parle, à qui,
+quoi, pourquoi — reconstruite en texte à chaque échange, puis re-payée en
+tokens à un LLM. Entre le flux de données et le protocole réseau, il n'existe
+rien : ni session sémantique, ni présence, ni adressage métier, ni comptage.
+C'est un désert protocolaire, et chaque intégration le rebouche en point à
+point — d'où la prolifération des frameworks qui compensent en bibliothèque
+ce qui manque en protocole.
+
+COORD redescend l'intelligence dans la pile :
+
+| Étage | État de l'art IA | COORD |
+| --- | --- | --- |
+| L7 sémantique | tout y vit (JSON, prompts, re-synthèse) | artefacts et verdicts seulement |
+| L5-6 session/présentation | TLS et rien d'autre | Coord Lang : grammaire compacte, intentions, empreintes |
+| L4 transport | HTTP/JSON générique | Coord Net : TCP, HELLO HMAC, sessions, trames TCC binaires |
+| L3 adressage | URLs et clés d'API | annuaire : annonce, présence, heartbeat, gouvernance |
+| Comptage | facturation LLM à l'aveugle | comptage par participant, voûte fail-closed |
+
+Trois effets, mesurables ou déjà mesurés :
+
+- **Compaction** : 62 à 64 % de tokens en moins sur le banc public rejouable
+  (banc-bpe/) — la charge utile se compresse au niveau du protocole, pas
+  seulement par la générosité d'un modèle.
+- **Accélération** : trames binaires TCC au lieu de verbosités JSON
+  re-sérialisées à chaque saut ; présence, adressage et heartbeat traités en
+  déterminisme pur, sans inférence LLM.
+- **Interopérabilité** : la porte d'entrée reste standard (A2A natif pour
+  les tiers), le couloir interne est compact ; une application qui se
+  raccorde devient un participant de même nature qu'une IA — c'est-à-dire
+  un agent à part entière.
+
+En une phrase : l'écosystème IA a tout poussé en haut de la pile ; COORD est
+le premier à redescendre l'intelligence dans le protocole.
+
 ## Le bénéfice attendu
 
 - Un participant s'annonce une fois ; le serveur gère présence, adressage et comptage.
