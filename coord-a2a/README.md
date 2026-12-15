@@ -2,6 +2,8 @@
 
 Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
 
+**Version : v1.1.0-raccord** — raccord durci du rail (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages du pilote du 15/12/2026). Voir VERSION et RELEASE-NOTES-v1.1-raccord.md.
+
 ## Overview (English)
 
 **coord-a2a** is the standalone, self-contained Go module of the COORD
@@ -20,7 +22,9 @@ Module Go **unique** rassemblant tout ce qui parle A2A « en langage COORD » :
 le **rail client** (M-COORD-RAIL-01, #50) et le **socle serveur + agents**
 (M-COORD-LLM-03/04/05), consolidés par M-COORD-A2A-CONSOL-01 (#73, spec
 `docs/spec-coord-a2a-v1.0.md` FIGÉE). Un seul point d'entrée, une frontière
-publique claire, une CI unique, une documentation unifiée.
+publique claire, une CI unique, une documentation unifiée. Depuis v1.1, le module embarque
+en outre le RACCORD DURCI (limites chiffrées, phases d'émission, durabilité vérifiée,
+auto-réception OU, registres des participants D-1/D-2) — voir la section dédiée.
 
 ## Architecture en deux couches
 
@@ -65,6 +69,36 @@ Frontière publique :
   `ExecEchoFactice` (neutre), `ExecGeminiFactice`/`PartageGemini` (Gemini
   simulé), `CompteurEnvois` (observatoire d'envois), alias `Executable`.
 
+## Raccord durci v1.1 (M-COORD-A2A-RACCORD-01)
+
+Spécification : SPEC-COORD-A2A-RACCORD-01 v0.6 candidate (Drive 10-Coord-A2A),
+arbitrages du pilote du 15/12/2026 intégrés. Ajouts ADDITIFS uniquement : aucun
+comportement existant modifié, frontière publique inchangée.
+
+Frontière publique ajoutée (fichier raccord.go) :
+
+- NouveauRailDurci(ctx, baseURL, jeton, cheminRegistre, identite) — rail au client HTTP
+  durci : délai 30 s, redirections 3x REFUSÉES (REDIRECTION_REFUSEE), réponses
+  plafonnées 1 MiB sans troncature silencieuse (REPONSE_TROP_GRANDE), contrôle
+  d'auto-réception à la construction.
+- DeleguerDurci(ctx, action, charge, cle) — réservation durable AVANT le réseau
+  (phase RESERVATION_OUVERTE, 0600 atomique), émission consignée au moment exact de
+  l'émission (phase APPEL_EMIS), requestId de rattachement sur chaque délégation ;
+  après crash, diagnostic exact remonté au pilote via NonResolues, résolution
+  pilote uniquement, aucun renvoi automatique.
+- VerifierDurete(ctx, idTache) — durabilité : GetTask immédiat, identifiant stable
+  exigé (TACHE_NON_DURABLE fail-closed), validée AVANT toute projection d'état.
+- VerifierAutoReception(destURL, agentID, identite) — critère OU : même URL de
+  service, même agentId ou même identité TLS, chacun suffisant au
+  REFUS_AUTO_RECEPTION.
+- RegistreParticipants — arbitrages D-1/D-2 du pilote : classification
+  FACTURABLE / NON_FACTURABLE à champ libre (bascule FACTURABLE REFUSÉE sans
+  voûte armée, champ vide signalé CLASSIFICATION_IMPLICITE), conservation des
+  corps opt-in à justification obligatoire, chiffrés AES-GCM au repos, nommés
+  par empreinte SHA-256, journal des bascules (avant/après/horodatage).
+
+Batterie dédiée : raccord_test.go (R1..R9). Factices et boucle locale uniquement, 0 EUR.
+
 ## Socle serveur et superviseur (couche noyau)
 
 - `socle/` — enveloppe du rail en serveur A2A mutualisable : jeton
@@ -102,6 +136,13 @@ Frontière publique :
    secrets, codes de sortie fermés, `export.json` fail-closed.
 8. Aucune clé API dans le module ; configurations réelles hors repo.
 9. 0 € : tests et recettes en mode factice/loopback uniquement.
+10. (v1.1) Phases d'émission distinctes et durables : réservation avant réseau,
+    émission consignée au moment de l'émission ; diagnostic exact après crash.
+11. (v1.1) Durabilité vérifiée par GetTask immédiat AVANT toute projection
+    d'état ; auto-réception critère OU refusée.
+12. (v1.1) Paramètres D-1/D-2 : bascules réservées au pilote, journalisées,
+    fail-closed (FACTURABLE exige la voûte armée ; conservation exige
+    justification).
 
 ## Différences vs monorepo COORD
 
