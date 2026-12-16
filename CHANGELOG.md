@@ -3,6 +3,15 @@
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
 
+## coord-rail-v1.2.1 — moteur COORD Rail (16/12/2026)
+
+Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification en v3.9 : la v1.2.1 désigne le moteur seul. Publication du module : [coord-rail/](coord-rail/), détails dans [le CHANGELOG du module](coord-rail/CHANGELOG.md).
+
+- Reprise après rejet : le passage en `skipping` après un rejet `E_INTENTION` est restreint aux verbes reconnus de l'autre dictionnaire. Un rejet isolé n'absorbe plus la trame valide qui suit ; les en-têtes reconnus mais mal formés conservent leur traitement.
+- Références collées : un token invalide en position de référence obligatoire (ANS/ADD/PATCH/VOTE, ex. `ANS #12abc`) est rejeté `E_REF` fail-closed, token consigné.
+- Plafond filaire : commentaire `RAIL_MAX` corrigé — la spécification fixe `RAIL_MAX` à 5 710 octets.
+- 5 nouveaux tests de régression ; batteries moteur (68) et filaire (23) au vert, vecteurs byte-exact inchangés.
+
 ## COORD Lang — contrat d’appel et reprise v0.1 (16/12/2026)
 
 - Publication des quatre schémas JSON de demande, état, résultat et erreur.
