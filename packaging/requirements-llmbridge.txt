@@ -1,0 +1,2 @@
+# Dépendance facultative pour le mode fournisseur réel de LLMBridge.
+litellm-core==1.111.0

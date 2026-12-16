@@ -1,0 +1,19 @@
+[Unit]
+Description=COORD passerelle web locale
+After=network.target
+
+[Service]
+Type=simple
+User=coord
+Group=coord
+StateDirectory=coord
+ExecStart=@PREFIX@/bin/coord-front -addr 127.0.0.1:8080 -config /etc/coord/gateway.json -front @PREFIX@/share/coord/front
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/coord
+
+[Install]
+WantedBy=multi-user.target

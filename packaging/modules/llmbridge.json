@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "id": "llmbridge",
+  "description": "Pont HTTP local vers les API LLM",
+  "language": "python",
+  "source": "coord-bridge/v1.0",
+  "target": "bridge.py",
+  "kind": "python",
+  "binary": "",
+  "assets": [
+    "bridge.py",
+    "backend.py",
+    "registre.py"
+  ],
+  "tcp": [
+    "127.0.0.1:8788/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "--config",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "--factice",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "--adresse",
+      "type": "string",
+      "default": "127.0.0.1",
+      "sensitive": false
+    },
+    {
+      "name": "--port",
+      "type": "integer",
+      "default": 8788,
+      "sensitive": false
+    },
+    {
+      "name": "--jeton-env",
+      "type": "env-name",
+      "default": "COORD_BRIDGE_JETON",
+      "sensitive": false
+    },
+    {
+      "name": "--registre",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    }
+  ]
+}

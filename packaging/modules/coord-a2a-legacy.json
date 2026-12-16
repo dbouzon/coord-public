@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "coord-a2a-legacy",
+  "description": "Module A2A historique lié au moteur Go",
+  "language": "go",
+  "source": "a2a",
+  "target": "./cmd/coord-agent",
+  "kind": "executable",
+  "binary": "coord-agent-a2a-legacy",
+  "assets": [],
+  "tcp": [
+    "loopback:automatique/tcp"
+  ],
+  "role": "cli",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "demo-local",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "jeton",
+      "type": "secret",
+      "default": "",
+      "sensitive": true
+    }
+  ]
+}

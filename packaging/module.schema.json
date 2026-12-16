@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifeste COORD Manager",
+  "type": "object",
+  "required": ["schema", "id", "description", "language", "source", "target", "kind", "binary", "assets", "tcp", "role", "repository", "version", "settings"],
+  "properties": {
+    "schema": {"const": 1},
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "description": {"type": "string"},
+    "language": {"enum": ["go", "python"]},
+    "source": {"type": "string"},
+    "target": {"type": "string"},
+    "kind": {"enum": ["executable", "python", "python-library", "go-library"]},
+    "binary": {"type": "string"},
+    "assets": {"type": "array", "items": {"type": "string"}},
+    "tcp": {"type": "array", "items": {"type": "string"}},
+    "role": {"enum": ["demo", "service", "cli", "library"]},
+    "repository": {"type": "string"},
+    "version": {"type": ["string", "null"]},
+    "settings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "type", "default", "sensitive"],
+        "properties": {
+          "name": {"type": "string"},
+          "type": {"enum": ["path", "secret-file", "secret", "string", "boolean", "integer", "env-name"]},
+          "default": {},
+          "sensitive": {"type": "boolean"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
