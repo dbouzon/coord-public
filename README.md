@@ -84,7 +84,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Module | Version | Dernière mise à jour | État |
 | --- | --- | --- | --- |
 | Moteur et gouvernance (Coord Core) | v1.5 | 15/12/2026 | opérationnel : batteries Python, moteur Go testé, gouvernance pilote |
-| Coord Lang | v0.7 (travail) ; v1.0 CLRC/6 (gel) | 12/12/2026 | grammaire et schémas JSON gelés ; v0.7 testée avec race detector |
+| Coord Lang | v0.7 (travail) ; v1.0 CLRC/6 (gel) ; contrat d’appel v0.1 | 16/12/2026 | sources Go, schémas d’appel et reprise testés |
 | Coord Annuaire | — | 15/12/2026 | développé et testé : registre, présence, historique |
 | Coord A2A | v1.1.0-raccord | 15/12/2026 | rail opérationnel : idempotence, tâches durables, phases d'émission, registres pilotes D-1/D-2 |
 | Coord Connect | — | 15/12/2026 | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés |
@@ -103,7 +103,7 @@ Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une é
 
 **Coord Lang** — La grammaire compacte des consignes envoyées aux LLM, dont le gain en tokens est mesuré sur un banc public rejouable. La v1.0 CLRC/6 est gelée (grammaire et schémas JSON), la v0.7 de travail reste testée en continu.
 
-Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](docs/coord-lang/contrat-appel-v0.1.md), avec les [sources Go](go/internal/coordlang/) et les schémas JSON.
+Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](docs/coord-lang/contrat-appel-v0.1.md), avec les [sources Go](go/internal/coordlang/) et les [schémas JSON](schemas/call.schema.json).
 
 **Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
 
