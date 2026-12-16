@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "coord-mission",
+  "description": "Commande de conduite des missions",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-mission",
+  "kind": "executable",
+  "binary": "coord-mission",
+  "assets": [],
+  "tcp": [],
+  "role": "cli",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "demo-local",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "config",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "data",
+      "type": "path",
+      "default": "coord-mission-data",
+      "sensitive": false
+    },
+    {
+      "name": "issue",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "consulter",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    }
+  ]
+}
