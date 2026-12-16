@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "coord-pivot",
+  "description": "SDK Go Coord Pivot",
+  "language": "go",
+  "source": "coord-pivot/go",
+  "target": "./...",
+  "kind": "go-library",
+  "binary": "",
+  "assets": [],
+  "tcp": [],
+  "role": "library",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": []
+}

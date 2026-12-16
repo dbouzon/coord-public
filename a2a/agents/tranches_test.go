@@ -18,7 +18,6 @@ import (
 	"testing"
 
 	coorda2a "github.com/dbouzon/osnias-clearing/coord/a2a"
-	"github.com/dbouzon/osnias-clearing/coord/a2a/agents"
 
 	"coordengine/connecteursapi"
 )
@@ -140,16 +139,11 @@ func TestT4UsageAbsentRefuse(t *testing.T) {
 	}
 }
 
-// TestT4GeminiRaisonnementInconnuRefuse : profil gemini, raisonnement
-// INCONNU : refus fail-closed. La validation au CHARGEMENT vit dans
-// ChargerConfig (moteur, fail closed) ; ici la Config est construite
-// en mémoire pour pointer le factice, la défense en profondeur du
-// moteur refuse À L'APPEL (RAISONNEMENT_INCONNU, jamais de réseau).
+// Une configuration Gemini invalide est refusée dès la construction du
+// point HTTP. Aucun agent ni appel réseau ne doit être nécessaire.
 func TestT4GeminiRaisonnementInconnuRefuse(t *testing.T) {
-	f := agents.DemarrerFactice(agents.OptionsFactice{Format: "openai", Modele: modeleGemini})
-	t.Cleanup(f.Close)
 	cfg := connecteursapi.Config{Fournisseurs: []connecteursapi.ConfigFournisseur{{
-		ID: "gemini", Endpoint: f.URL, Modele: modeleGemini, Format: "openai",
+		ID: "gemini", Endpoint: "http://127.0.0.1:12345", Modele: modeleGemini, Format: "openai",
 		Profil: "gemini", Raisonnement: "xhigh-hors-bornes",
 		TimeoutMS: 5000, TailleMaxReponse: 1 << 20, RetraitsMax: 2,
 		TarifEntreeCentimesParMillion: 100, TarifSortieCentimesParMillion: 100,
@@ -157,28 +151,8 @@ func TestT4GeminiRaisonnementInconnuRefuse(t *testing.T) {
 		JetonsSortieMaxParTentative: 2000,
 	}}}
 	point, err := cfg.NouveauHTTPEndPoint("gemini")
-	if err != nil {
-		t.Fatalf("point : %v", err)
-	}
-	serv, err := agents.DemarrerServeur(agents.OptionsServeur{
-		Nom: "coord-agent-gemini-ko", Jeton: "jeton-test-llm04",
-		Exec: &agents.ExecInférence{Nom: "gemini", Point: point, Enveloppe: 5000},
-	})
-	if err != nil {
-		t.Fatalf("serveur : %v", err)
-	}
-	t.Cleanup(serv.Fermer)
-	rail, err := coorda2a.NouveauRail(context.Background(), serv.URL(), "jeton-test-llm04",
-		sousTemp("reg-t4-rn.json"))
-	if err != nil {
-		t.Fatalf("rail : %v", err)
-	}
-	env, _, err := rail.Deleguer(context.Background(), "critiquer", chargeEmp("CRITIQUE DE PLAN", ""), "cle-t4rn")
-	if err != nil {
-		t.Fatalf("deleguer : %v", err)
-	}
-	if env.Etat != coorda2a.EtatEchouee {
-		t.Fatalf("état %s, échouée attendue (RAISONNEMENT_INCONNU, fail closed à l'appel)", env.Etat)
+	if err == nil || point != nil || !strings.Contains(strings.ToLower(err.Error()), "raisonnement") {
+		t.Fatalf("refus du raisonnement attendu, obtenu point=%v erreur=%v", point, err)
 	}
 }
 

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "id": "coord-mcp",
+  "description": "Serveur MCP sur entrée et sortie standard",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-mcp",
+  "kind": "executable",
+  "binary": "coord-mcp",
+  "assets": [],
+  "tcp": [],
+  "role": "cli",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "pilot",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "jeton",
+      "type": "secret-file",
+      "default": "",
+      "sensitive": true
+    },
+    {
+      "name": "demo-local",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    }
+  ]
+}

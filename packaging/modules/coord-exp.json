@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "coord-exp",
+  "description": "Démonstration expérimentale de conduite",
+  "language": "go",
+  "source": "exp",
+  "target": "./cmd/coord-exp",
+  "kind": "executable",
+  "binary": "coord-exp",
+  "assets": [],
+  "tcp": [],
+  "role": "demo",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "json",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    },
+    {
+      "name": "s10",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    }
+  ]
+}

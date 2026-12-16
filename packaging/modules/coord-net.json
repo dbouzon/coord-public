@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "coord-net",
+  "description": "Adressage Coord Net dans le moteur Go",
+  "language": "go",
+  "source": "go",
+  "target": "./internal/coordrail",
+  "kind": "go-library",
+  "binary": "",
+  "assets": [],
+  "tcp": [
+    "127.0.0.1:49152/tcp",
+    "127.0.0.1:49153-49280/tcp"
+  ],
+  "role": "library",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": []
+}

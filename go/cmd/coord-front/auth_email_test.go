@@ -42,6 +42,22 @@ func (c *capteurCourriels) liste() []courrielLien {
 	return append([]courrielLien{}, c.courriels...)
 }
 
+// attendreCourriels attend le worker SMTP asynchrone avant de lire le capteur.
+func attendreCourriels(t *testing.T, cap *capteurCourriels, nombre int) []courrielLien {
+	t.Helper()
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		recus := cap.liste()
+		if len(recus) >= nombre {
+			return recus
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("courriels attendus : %d, reçus : %d", nombre, len(recus))
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
 // reinitGardeRythmeEmail : les fenêtres sont globales au processus ;
 // les tests les remettent à zéro pour être indépendants.
 func reinitGardeRythmeEmail() {
@@ -212,7 +228,7 @@ func TestEmailDemande200Constante(t *testing.T) {
 		t.Fatalf("réponses divergentes : %q vs %q vs %q", brut1, brut2, brut3)
 	}
 	// Une seule adresse inscrite a reçu un lien : les autres non.
-	recus := cap.liste()
+	recus := attendreCourriels(t, cap, 1)
 	if len(recus) != 1 || recus[0].adresse != "inscrit@example.fr" {
 		t.Fatalf("envois inattendus : %+v", recus)
 	}
@@ -225,7 +241,7 @@ func TestEmailValidationSessionEtUsageUnique(t *testing.T) {
 	_ = g
 	preinscrire(t, g, "inscrit@example.fr", "demo")
 	demanderEmail(t, srv, "inscrit@example.fr")
-	jeton := cap.liste()[0].jeton
+	jeton := attendreCourriels(t, cap, 1)[0].jeton
 	sansSuivre := &http.Client{CheckRedirect: func(req *http.Request, via []*http.Request) error {
 		return http.ErrUseLastResponse
 	}}
@@ -259,7 +275,7 @@ func TestEmailJetonHashéEnBase(t *testing.T) {
 	g, srv, cap := gatewayEmailTest(t, configEmailTest())
 	preinscrire(t, g, "inscrit@example.fr", "demo")
 	demanderEmail(t, srv, "inscrit@example.fr")
-	jeton := cap.liste()[0].jeton
+	jeton := attendreCourriels(t, cap, 1)[0].jeton
 	// Consommation via le hash : preuve que la base ne stocke que ça.
 	if _, err := g.baseClients.ConsommerLien(hashJeton(jeton)); err != nil {
 		t.Fatalf("lien introuvable par hash : %v", err)
@@ -298,7 +314,7 @@ func TestEmailGardeUneAdresseCinqMinutes(t *testing.T) {
 	preinscrire(t, g, "inscrit@example.fr", "demo")
 	demanderEmail(t, srv, "inscrit@example.fr")
 	demanderEmail(t, srv, "inscrit@example.fr")
-	if n := len(cap.liste()); n != 1 {
+	if n := len(attendreCourriels(t, cap, 1)); n != 1 {
 		t.Fatalf("1/adresse/5min : %d envois", n)
 	}
 }
@@ -422,12 +438,7 @@ func TestEmailFichierSansJetonClair(t *testing.T) {
 	g, srv, cap := gatewayEmailTest(t, cfg)
 	preinscrire(t, g, "inscrit@example.fr", "demo")
 	demanderEmail(t, srv, "inscrit@example.fr")
-	jeton := cap.liste()[0].jeton
-	// Laisser le worker écrire (asynchrone) puis vérifier les fichiers.
-	deadline := time.Now().Add(2 * time.Second)
-	for len(cap.liste()) < 1 && time.Now().Before(deadline) {
-		time.Sleep(10 * time.Millisecond)
-	}
+	jeton := attendreCourriels(t, cap, 1)[0].jeton
 	for _, suffixe := range []string{"", "-wal", "-shm"} {
 		raw, err := os.ReadFile(cfg.Clients.Fichier + suffixe)
 		if err != nil {

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "coord-connect",
+  "description": "Façade HTTP vers le bus",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-connectd",
+  "kind": "executable",
+  "binary": "coord-connectd",
+  "assets": [],
+  "tcp": [
+    "127.0.0.1:8790/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "adresse",
+      "type": "string",
+      "default": "facade@coord-connectd",
+      "sensitive": false
+    },
+    {
+      "name": "bus-url",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "journal",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "db",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "ecoute",
+      "type": "string",
+      "default": "127.0.0.1:8790",
+      "sensitive": false
+    },
+    {
+      "name": "arrivee-t2",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "jeton-env",
+      "type": "env-name",
+      "default": "COORD_FACADE_JETON_BUS",
+      "sensitive": false
+    },
+    {
+      "name": "identites",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    }
+  ]
+}

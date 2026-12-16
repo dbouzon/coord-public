@@ -1,0 +1,12 @@
+{
+  "secret_session": "REMPLACER_PAR_UN_SECRET_ALEATOIRE_DE_32_CARACTERES_MINIMUM",
+  "comptes": [
+    {
+      "compte": "demo",
+      "url": "",
+      "token": "",
+      "demo": true,
+      "dossier_drive": "/var/lib/coord/demo/drive"
+    }
+  ]
+}
