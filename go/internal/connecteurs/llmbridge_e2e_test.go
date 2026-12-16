@@ -62,7 +62,7 @@ func demarrerPont(t *testing.T) (adresse string, arreter func()) {
 	if !ok {
 		t.Skip("NON_EXECUTE : python3/python absent (la CI 3 OS l'exécute réellement)")
 	}
-	cheminPont := filepath.Join("..", "..", "..", "llmbridge", "bridge.py")
+	cheminPont := filepath.Join("..", "..", "..", "coord-bridge", "v1.0", "bridge.py")
 	if _, err := os.Stat(cheminPont); err != nil {
 		t.Fatalf("pont introuvable : %v", err)
 	}
