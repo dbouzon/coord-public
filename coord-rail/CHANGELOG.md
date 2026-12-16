@@ -1,5 +1,25 @@
 # Changelog COORD Rail
 
+## Moteur v1.2.1 — 16/12/2026
+
+Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification en v3.9 : la
+v1.2.1 désigne le moteur seul.
+
+- Reprise après rejet : le passage en `skipping` après un rejet `E_INTENTION` est
+  restreint aux verbes reconnus de l'autre dictionnaire. Un rejet isolé (ex. une ligne
+  de texte libre à verbe inconnu) n'absorbe plus la trame valide qui suit ; les en-têtes
+  reconnus mais mal formés conservent leur traitement (corps ignoré jusqu'au point).
+- Références collées : un token invalide en position de référence obligatoire
+  (ANS/ADD/PATCH/VOTE, ex. `ANS #12abc`) est rejeté `E_REF` fail-closed, token consigné.
+  Le texte libre commençant par `#` et un chiffre reste permis là où la grammaire
+  l'autorise (REQ/INFO, corps).
+- Plafond filaire : commentaire `RAIL_MAX` corrigé — la spécification (II.2, v3.8) fixe
+  `RAIL_MAX` à 5 710 octets ; le calcul « 5 760 − 49 = 5 711 » était erroné, la valeur
+  normative reste 5 710.
+- 5 nouveaux tests de régression ; batteries moteur (68) et filaire (23) au vert,
+  vecteurs byte-exact inchangés.
+
+
 ## Moteur v1.2 — 16/12/2026
 
 Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification en v3.9 : la v1.2
