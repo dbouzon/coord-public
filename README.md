@@ -1,8 +1,10 @@
 # COORD
 
+Français | [English](README.en.md)
+
 COORD est un logiciel serveur qui fait dialoguer des agents IA, des applications et des APIs sur un seul protocole, sous gouvernance humaine : un pilote décide seul des fusions, activations et déploiements. Une application, une API ou un agent IA y est un participant de même nature : même langage (Coord Lang), même annuaire, mêmes règles.
 
-COORD est déployé côté serveur (VPS ou serveur local). Côté utilisateur, une seule brique est prévue : Coord Client, qui connecte des applications de son choix au serveur, sans toucher aux composants internes du serveur.
+COORD est développé côté serveur pour des environnements locaux et VPS.
 
 ## Rôle de ce dépôt : édition publique, pas un miroir
 
@@ -10,11 +12,13 @@ Ce dépôt est l'**édition publique** de COORD : des publications versionnées 
 
 ## État du projet
 
+**Phase actuelle : développement et qualification technique. La phase commerciale n’est pas ouverte.** Les publications servent à examiner le code, reproduire les essais et recueillir des retours techniques. Aucune offre commerciale de COORD n’est actuellement lancée.
+
 COORD est un **projet en cours de développement**, qui avance vers son objectif par missions successives sous gouvernance du pilote. Ce n'est pas aujourd'hui un produit à installer : le code, les batteries et les rapports sont publiés pour être vérifiés, rejoués et critiqués. L'avancement par module est donné plus bas, ce qui reste à faire est listé sans détour, et chaque version (v1.5 du moteur, gel v1.0 de Coord Lang CLRC/6) marque une étape franchie — pas une mise en produit.
 
 ## L'objectif
 
-Remplacer les intégrations point à point par un protocole unique : un participant s'annonce une fois dans l'annuaire, puis parle Coord Lang. Le serveur assure la présence, l'adressage, la gouvernance et le comptage.
+Faire interopérer agents IA, applications et API grâce à des protocoles communs de découverte, d’adressage et d’échange. Les participants utilisent Coord Lang et les adaptateurs de transport selon leurs capacités.
 
 ```text
 hello     → demander qui est présent
@@ -28,56 +32,29 @@ withdraw  → se retirer proprement
 
 Sans rail commun, chaque binaire d'intégration apporte sa documentation, ses clés, ses versions et ses formats d'erreur qui évoluent indépendamment. Les échanges entre agents ne sont pas tracés de bout en bout, le contexte est re-synthétisé (et re-payé) à chaque appel LLM, et rien ne fixe qui a le droit de décider quoi.
 
-## Le positionnement : descendre l'intelligence dans le protocole
+## Le positionnement : descendre l’intelligence dans le protocole
 
-L'IA actuelle vit presque entièrement au sommet de la pile ISO : tout passe
-par HTTP + JSON + TLS (couches 6-7), avec la sémantique — qui parle, à qui,
-quoi, pourquoi — reconstruite en texte à chaque échange, puis re-payée en
-tokens à un LLM. Entre le flux de données et le protocole réseau, il n'existe
-rien : ni session sémantique, ni présence, ni adressage métier, ni comptage.
-C'est un désert protocolaire, et chaque intégration le rebouche en point à
-point — d'où la prolifération des frameworks qui compensent en bibliothèque
-ce qui manque en protocole.
+COORD attribue au protocole une partie du travail de coordination. Les participants échangent des intentions explicites, des identifiants et des états vérifiables. Le serveur prend en charge les règles de présence, d’adressage et de gouvernance.
 
-COORD redescend l'intelligence dans la pile :
+| Couche | Rôle dans COORD |
+| --- | --- |
+| Sémantique | Les agents traitent les contenus et produisent les contributions. |
+| Session et présentation | Coord Lang décrit les intentions, les identifiants et les règles de reprise. |
+| Transport | Coord Net transporte les trames TCC ; le raccord A2A échange en JSON-RPC sur HTTP. |
+| Découverte | L’annuaire gère les fiches et la présence des participants. |
+| Gouvernance | Le pilote conserve les décisions de réception, de fusion et d’activation. |
 
-| Étage | État de l'art IA | COORD |
-| --- | --- | --- |
-| L7 sémantique | tout y vit (JSON, prompts, re-synthèse) | artefacts et verdicts seulement |
-| L5-6 session/présentation | TLS et rien d'autre | Coord Lang : grammaire compacte, intentions, empreintes |
-| L4 transport | HTTP/JSON générique | Coord Net : TCP, HELLO HMAC, sessions, trames TCC binaires |
-| L3 adressage | URLs et clés d'API | annuaire : annonce, présence, heartbeat, gouvernance |
-| Comptage | facturation LLM à l'aveugle | comptage par participant, voûte fail-closed |
+## Interopérabilité et efficacité
 
-Trois effets, mesurables ou déjà mesurés :
+- **Interopérabilité** — Les adaptateurs relient agents IA, applications et API aux conventions COORD. Le rail A2A couvre la découverte, la délégation, le suivi et l’annulation dans le périmètre qualifié.
+- **Efficacité** — La présence, l’adressage et le contrôle des échanges sont traités de manière déterministe. Les agents peuvent consacrer leurs appels d’inférence aux tâches de langage.
+- **Reprise et traçabilité** — Les identifiants, empreintes et reçus permettent de corréler les échanges et de retrouver un état après une interruption selon le contrat du module.
 
-- **Compaction** : 62 à 64 % de tokens en moins sur le banc public rejouable
-  (banc-bpe/) — la charge utile se compresse au niveau du protocole, pas
-  seulement par la générosité d'un modèle.
-- **Accélération** : trames binaires TCC au lieu de verbosités JSON
-  re-sérialisées à chaque saut ; présence, adressage et heartbeat traités en
-  déterminisme pur, sans inférence LLM.
-- **Interopérabilité** : la porte d'entrée reste standard (A2A natif pour
-  les tiers), le couloir interne est compact ; une application qui se
-  raccorde devient un participant de même nature qu'une IA — c'est-à-dire
-  un agent à part entière.
+Ces propriétés sont qualifiées par module. Les [tests](#les-tests) et la [matrice A2A](docs/CONFORMITE-A2A.md) précisent les scénarios vérifiés et les limites.
 
-En une phrase : l'écosystème IA a tout poussé en haut de la pile ; COORD est
-le premier à redescendre l'intelligence dans le protocole.
+## Licence et modèle économique envisagé
 
-## Le bénéfice attendu
-
-- Un participant s'annonce une fois ; le serveur gère présence, adressage et comptage.
-- Paquets tracés : chaque paquet porte son intention et son identification ; un échange est reconstituable.
-- Refus à l'entrée des paquets sans destinataire valide (fail-closed) ; objectif : aucun paquet perdu en route.
-- Le déterminisme (présence, adressage, heartbeat) est traité sans inférence LLM ; les appels LLM ne portent que le travail de langage.
-- Gain de trafic : le banc [`banc-bpe/`](banc-bpe/) mesure, en **tokens**, le passage de la consigne historique à la consigne COORD Lang : 62 à 64 % en moyenne, 59 % au pire cas, sur trois tokenizers publics. Réserves : la comparaison oppose deux consignes réelles à contenus différents (choix de conception), et la qualité des réponses n'est pas mesurée. Rapport : [`banc-bpe/banc-rapport.md`](banc-bpe/banc-rapport.md).
-
-Ces points sont des objectifs de conception, associés à des mesures rejouables quand elles existent — pas des résultats acquis.
-
-## Le business model
-
-Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commerciale** : contact Denis Bouzon (ORCID 0009-0007-8894-8902). Le code, les batteries et les rapports sont publics ; les clés ne le sont jamais. Le développement est mené par des IA sous gouvernance humaine (le pilote seul fusionne, active et déploie), chaque mission laissant des preuves rejouables.
+Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commerciale prévue** : contact Denis Bouzon (ORCID 0009-0007-8894-8902). Le code, les batteries et les rapports sont publics ; les clés ne le sont jamais. Le développement est mené par des IA sous gouvernance humaine (le pilote seul fusionne, active et déploie), chaque mission laissant des preuves rejouables.
 
 ## Où on en est — versions et dernière mise à jour
 
@@ -90,32 +67,28 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Coord Connect | — | 15/12/2026 | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés |
 | Catalogue public des API LLM | v1.0.0 | 15/12/2026 | publié : 25 API, endpoints et tarifs publics relevés ; lu par le module Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
-| Coord Client | spécifié | 15/12/2026 | spécification docs/architecture.md ; réalisation à venir |
-| Compteur de trafic type Orpheus | spécifié | 15/12/2026 | spécifié ; réalisation à venir |
-| Coord Net (routage inter-serveurs) | v0.47 | 16/12/2026 | CNET v2 / TCC v0.2 ; 32 authentifications et 50 sessions servies par port de connecteur ; loopback seul |
+| Coord Net (transport TCP) | v0.47 | 16/12/2026 | CNET v2 / TCC v0.2 ; 32 authentifications et 50 sessions servies par port de connecteur ; loopback seul |
 | COORD Rail (moteur de référence) | moteur v1.1.1 ; spec v3.9 Intégrale (figée) | 15/12/2026 | validation PATCH séquentielle ; batteries 59/59 et 23/23 rejouables |
 
 Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une étape franchie, pas une mise en produit.
 
-## Les modules en deux phrases
+## Modules développés et qualification
 
 **Moteur et gouvernance (Coord Core)** — Le noyau fait tourner les missions, les verdicts et la machine d'états qui gouverne chaque cycle. Aucune IA ne peut créer, reprendre ou clôturer une mission seule : le pilote décide de tout, fail-closed partout.
 
-**Coord Lang** — La grammaire compacte des consignes envoyées aux LLM, dont le gain en tokens est mesuré sur un banc public rejouable. La v1.0 CLRC/6 est gelée (grammaire et schémas JSON), la v0.7 de travail reste testée en continu.
+**Coord Lang** — Le protocole d’échange décrit les intentions, les identifiants et les règles de traitement des messages. La v1.0 CLRC/6 est gelée pour sa grammaire et ses schémas JSON ; la v0.7 de travail dispose de tests Go.
 
 Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](docs/coord-lang/contrat-appel-v0.1.md), avec les [sources Go](go/internal/coordlang/) et les [schémas JSON](schemas/call.schema.json).
 
 **Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
 
-**Coord A2A** — Le connecteur HTTP JSON-RPC qui parle A2A natif (SendMessage, GetTask, CancelTask) avec idempotence par clé, tâches durables exigées et agents factices de qualification. La v1.1 Raccord ajoute les phases d'émission, la durabilité vérifiée avant toute projection, l'auto-réception refusée et les registres pilotes D-1/D-2.
+**Coord A2A** — Rail client et socle serveur JSON-RPC sur HTTP, avec découverte, envoi, suivi et annulation. Les agents Mistral et Claude Code et les adaptateurs d’inférence disposent de recettes locales simulées. La v1.1 Raccord ajoute les phases d’émission, la vérification de durabilité et le refus d’auto-réception. Voir la [matrice de qualification](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
 
 **Coord Connect** — Les connecteurs vers les API LLM (OpenAI, Mistral) derrière la voûte monétaire fail-closed : réservation avant appel, tarifs bornés, secrets expurgés. Les adaptateurs simulés servent la qualification sans aucune dépense.
 
 **Coord Front** — L'interface du pilote, déployée et servie sur le serveur de production. Elle expose missions, verdicts et gouvernance sans jamais détenir de secret.
 
-**Coord Client** — La brique future côté utilisateur qui connecte des applications de son choix au serveur, sans toucher aux composants internes. Spécifiée dans docs/architecture.md, la réalisation reste à venir.
 
-**Compteur de trafic type Orpheus** — Le comptage des échanges pour tracer et facturer l'usage de chaque participant. Spécifié, pas encore réalisé.
 
 **Coord Net** — Le rail réseau TCP/IP des trames Coord Lang : coordinatrice sur port fixe, connecteurs en plage dédiée, HELLO vérifié par secret dérivé HMAC-SHA-256. V0.47 utilise CNET v2 et TCC v0.2. Chaque port de connecteur accueille jusqu’à 32 authentifications en cours et 50 sessions servies. Le loopback reste seul autorisé, TLS est requis avant toute sortie réseau. Voir [la recette v0.47](docs/coord-net-v0.47.md).
 
@@ -178,12 +151,11 @@ Invariants mécanisés :
 
 Machine à états : `OUVERTE → PLAN_CRITIQUE → EN_EXECUTION → RECEPTION_DEMANDEE → DECISION_API → CLOTURE`. Jamais d'auto-réception, jamais de PASS sans exécution réelle, budget réservé avant chaque appel facturable.
 
-## Ce qui reste à faire
+## Limites de qualification et de déploiement
 
 - **Packaging** : aucun paquet d'installation publié (ni PyPI, ni Docker, ni binaire) ; le parcours « machine vierge → serveur opérationnel » n'existe pas encore.
-- **Coord Client** (~15 %) et le **compteur de trafic** (~5 %) : spécifiés, pas réalisés.
 - **Routage inter-serveurs** : transport local/déporté en place, rien entre deux serveurs COORD distants.
-- **Interopérabilité A2A** : pas de test croisé avec un agent A2A d'un autre éditeur ; streaming et notifications push non implémentés.
+- **A2A** : streaming et notifications push non implémentés. La qualification avec une implémentation tierce indépendante reste à documenter. Voir la [matrice A2A](docs/CONFORMITE-A2A.md).
 - **Mesures** : banc à contenu strictement égal avec qualité des réponses notée ; benchmark comparatif face à un simple bus de messages.
 - **Test e2e** : deux agents A2A + message survivant au redémarrage du serveur, automatisé.
 - **Usage tiers** : aucun documenté.
