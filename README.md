@@ -103,6 +103,8 @@ Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une é
 
 **Coord Lang** — La grammaire compacte des consignes envoyées aux LLM, dont le gain en tokens est mesuré sur un banc public rejouable. La v1.0 CLRC/6 est gelée (grammaire et schémas JSON), la v0.7 de travail reste testée en continu.
 
+Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](docs/coord-lang/contrat-appel-v0.1.md), avec les [sources Go](go/internal/coordlang/) et les schémas JSON.
+
 **Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
 
 **Coord A2A** — Le connecteur HTTP JSON-RPC qui parle A2A natif (SendMessage, GetTask, CancelTask) avec idempotence par clé, tâches durables exigées et agents factices de qualification. La v1.1 Raccord ajoute les phases d'émission, la durabilité vérifiée avant toute projection, l'auto-réception refusée et les registres pilotes D-1/D-2.
