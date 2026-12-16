@@ -197,5 +197,3 @@ if __name__=="__main__":
                 with self.assertRaises(Rejet): b.deposer("mauvais",p)
         unittest.main(argv=["x","-v"], exit=False)
         demo()
-
-[exit 0]
