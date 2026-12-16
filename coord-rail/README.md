@@ -1,4 +1,4 @@
-# COORD Rail — module autonome (moteur de référence RAIL, moteur v1.2 / dictionnaire v1.1)
+# COORD Rail — module autonome (moteur de référence RAIL, moteur v1.2.1 / dictionnaire v1.1)
 
 **Coord Rail** est le module du protocole RAIL (Rail pour IA, trame d'échange
 multi-agents) : un moteur de référence en Python, autonome, sans dépendance
@@ -18,22 +18,27 @@ dictionnaire v1.1 (et v1.0 pour les tests inter-versions), sur le rail HTTP JSON
 - DataChannel machine-only II.11.
 - Moteur v1.2 (16/12/2026) : rééchappement des lignes à points à la sérialisation,
   reprise après rejet d'une ligne d'intention (corps ignoré jusqu'au point, pas de
-  rejet en cascade), décodage CBOR minimal strict de LANG_ID. Le dictionnaire filaire
-  reste en v1.1, la TCC en v0.2, la spécification en v3.9 — la v1.2 désigne le moteur
-  seul (`MOTEUR_VERSION`). Historique : `CHANGELOG.md`.
+  rejet en cascade), décodage CBOR minimal strict de LANG_ID.
+- Moteur v1.2.1 (16/12/2026) : reprise après rejet restreinte aux verbes reconnus de
+  l'autre dictionnaire (un rejet isolé n'absorbe plus la trame suivante), références
+  collées en position de référence obligatoire rejetées `E_REF`, commentaire
+  `RAIL_MAX` corrigé (spec II.2 : 5 710 octets). Le dictionnaire filaire
+  reste en v1.1, la TCC en v0.2, la spécification en v3.9 — la version du moteur
+  désigne le moteur seul (`MOTEUR_VERSION`). Historique : `CHANGELOG.md`.
 
 Le moteur est paramétré par `EngineConfig` : une seule classe `Session` couvre les
 dictionnaires v1.1 et v1.0 (tests inter-versions II.13/S8).
 
 ## Le code
 
-`coord_rail11.py` : moteur de référence v1.2 (dictionnaire v1.1), fichier unique,
+`coord_rail11.py` : moteur de référence v1.2.1 (dictionnaire v1.1), fichier unique,
 autonome et auto-testé. Lancer la batterie complète :
 
     python3 coord_rail11.py
 
-63 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21, correctifs v1.2), tous
-verts, y compris les vecteurs byte-exact de la spécification. SHA-256 du moteur : `c696d92d7e3d4dc379b293771349fbb7f987a6c8448f420e9ca267290574fc8e`.
+68 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21, correctifs v1.2 et
+régressions v1.2.1), tous verts, y compris les vecteurs byte-exact de la spécification.
+SHA-256 du moteur : `cfdadfa18799316b6d406be6c083a90c3d56212f90963bbbdc777e44077ebb44`.
 
 ## La spec
 
@@ -57,5 +62,5 @@ CRC-32 IEEE unique sur l'enveloppe, profils pairs LANG/RAIL, plafonds (TCC_WIRE_
 0xFF), anti-rejeu MESSAGE_ID par acteur, NACK transporté par l'opcode TRAME (II.13),
 flux DATA machine-only (II.11). Batterie : `python3 coord_rail11_stack.py` —
 23 tests (vecteurs V1/V1b/V2/V3 byte-exact, 9 négatifs, 4 HELLO, 6 session filaire
-dont bout-en-bout avec le moteur v1.2 : charge V1b → TCC → moteur → en-tête
+dont bout-en-bout avec le moteur v1.2.1 : charge V1b → TCC → moteur → en-tête
 `#1 26 ac034d46 v1.1`). Empreinte : md5 `b400bb04f6244848cdfaa80b64a51cc7`.

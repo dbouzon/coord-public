@@ -7,18 +7,21 @@ PATCH/VOTE/END), LANG_ID (registre fermé, HELLO CBOR), NACK cross-version,
 présentation numérotée `n| ` avec PRES_MAX = 11 420 + découpage, plafond
 filaire RAIL_MAX = 5 710, PATCH, machine d'états, anti-rejeu MESSAGE_ID.
 
-Moteur v1.2 (livré le 16/12/2026, mission M-COORD-RAIL-P11-01 / issue #108) :
+Moteur v1.2.1 (livré le 16/12/2026, mission M-COORD-RAIL-P11-01 / issue #108) :
 rééchappement des lignes à points à la sérialisation (inverse du parseur,
 II.3), décodage CBOR minimal strict de LANG_ID (II.6 : 0x18 hors
 0x18..0xFE rejeté), reprise après rejet d'une ligne d'intention (le corps
 de la trame refusée est ignoré jusqu'au point, pas de rejet en cascade du
 tour), ligne d'intention mal formée signalée E_FORMAT (verbe du dictionnaire
 suivi d'un format invalide), validation PATCH séquentielle v1.1.1 conservée.
+v1.2.1 : reprise après rejet restreinte aux verbes reconnus de l'autre
+dictionnaire (un rejet ne fait plus absorber la trame suivante), références
+collées en position de référence obligatoire rejetées E_REF.
 Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification v3.9.
 
 Conformance : `python3 coord_rail11.py` exécute la batterie
 (20 tests v1.1 + 18 tests v2.x + stress S1–S21 implémentables en unitaire,
-+ 4 tests v1.2).
++ 4 tests v1.2 + régressions v1.2.1).
 
 La TCC v0.2 (tcc.py, SHA-256 a545729d…) reste la source figée de l'enveloppe ;
 ce moteur ne dépend que de la stdlib (zlib, unittest, re, struct).
@@ -35,7 +38,7 @@ from typing import Optional
 # Constantes (spec II.2)
 # ---------------------------------------------------------------------------
 VERSION = "v1.1"             # dictionnaire/grammaire filaire (conservé, II.10)
-MOTEUR_VERSION = "v1.2"      # version du moteur (la v1.2 est moteur seule)
+MOTEUR_VERSION = "v1.2.1"    # version du moteur (v1.2.1 = moteur seule)
 DATE_LIVRAISON = "16/12/2026"
 
 INTENTIONS = ("REQ", "ANS", "INFO", "ADD", "PATCH", "VOTE", "END")
@@ -46,7 +49,8 @@ _MOTS_COMMUNS = {"INFO"}
 _MOTS_EXCLUSIFS_V11 = set(INTENTIONS) - _MOTS_COMMUNS
 _MOTS_EXCLUSIFS_V10 = set(INTENTIONS_V10) - _MOTS_COMMUNS
 
-RAIL_MAX = 5_710            # charge filaire max (v3.8 : 5 760 - 49 TCC = 5 759)
+RAIL_MAX = 5_710            # charge filaire max — spec II.2 (v3.8) : 5 710 octets ;
+                             # (5 760 - 49 TCC = 5 711 ; valeur normative conservée : 5 710)
 PRES_MAX = 11_420           # plafond de présentation (2 x RAIL_MAX, v3.9)
 BUDGET_SORTIE_BRUTE = 11_420  # par tour (2 x MAX, v3.8)
 ADD_MAX = 3                 # compléments par trame
@@ -413,6 +417,20 @@ class Session:
                                 raw=line))
                             skipping = True
                             continue
+                    # v1.2.1 : référence collée en position de référence
+                    # obligatoire (ANS/ADD/PATCH/VOTE) -> E_REF fail-closed ;
+                    # le texte libre commencant par # reste permis ailleurs
+                    # (REQ/INFO, corps) conformement a la grammaire (II.3).
+                    if (ref is None and verb in ("ANS", "ADD", "PATCH", "VOTE")):
+                        toks = line.split()
+                        refpos = 1 + (1 if marque else 0)
+                        if (len(toks) > refpos and toks[refpos].startswith("#")):
+                            rejects.append(self._reject(
+                                ErrorCode.E_REF,
+                                f"réf collée/mal formée: {toks[refpos]}",
+                                raw=line))
+                            skipping = True
+                            continue
                     current = Frame(numero=0, intention=verb, marque=marque,
                                     ref=ref, nature=nature, libre=libre or "")
                     frames.append(current)
@@ -431,7 +449,11 @@ class Session:
                     # inconnue -> E_INTENTION + NACK (II.13), jamais tolérée
                     rejects.append(self._reject_intention_frame(
                         gm.group(1), line))
-                    skipping = True
+                    # v1.2.1 : le passage en skipping est restreint aux verbes
+                    # reconnus de l'autre dictionnaire (trame cross-version
+                    # réelle) ; un rejet isolé n'absorbe jamais la trame suivante
+                    skipping = gm.group(1) in (
+                        _MOTS_EXCLUSIFS_V10 | _MOTS_EXCLUSIFS_V11)
                     continue
                 if line.strip() == "":
                     continue
@@ -1372,11 +1394,73 @@ class TestCorrectifs(unittest.TestCase):
             self.assertEqual(relu[0].body, [brut, "suite"])
 
     def test_corps_orphelin_ignore(self):
-        for tete in ("VOTE #1", "REQ + PLAN", "DEM PLAN", "REQ: x", "INCONNU PLAN"):
+        """v1.2/v1.2.1 : en-tete reconnu mais mal formé -> corps ignoré
+        jusqu'au point, trame suivante lue (pas de rejet en cascade)."""
+        for tete in ("VOTE #1", "REQ + PLAN", "REQ: x"):
             raw = tete + "\nINFO injecté\n.\nINFO ok\n."
             frames, rej = mk_session()._parse_turn(raw, True)
             self.assertEqual([f.libre for f in frames], ["ok"], tete)
             self.assertEqual(len(rej), 1, tete)
+
+    def test_ok_merci_conserve_info_suivante(self):
+        """v1.2.1 : un rejet E_INTENTION isole n'absorbe pas la trame
+        suivante — OK merci puis INFO valide conserve l'INFO."""
+        s = mk_session()
+        evs = s.receive_turn("llm-1",
+                             "OK merci\nINFO VERSION\nv1.2.1\n.")
+        frames = [e["frame"] for e in evs if e["type"] == "frame"]
+        self.assertEqual(codes(evs), [ErrorCode.E_INTENTION])
+        self.assertEqual(len(frames), 1)
+        self.assertEqual(frames[0].intention, "INFO")
+        self.assertEqual(frames[0].body, ["v1.2.1"])
+
+    def test_dem_rejete_corps_ignore(self):
+        """v1.2.1 : trame cross-version DEM rejetée en v1.1 -> son corps
+        est ignoré jusqu'au point, puis la trame suivante est lue."""
+        s = mk_session()
+        evs = s.receive_turn(
+            "llm-1",
+            "DEM PLAN\nsecuriser l'API\n.\nINFO ok\nsuite\n.")
+        frames = [e["frame"] for e in evs if e["type"] == "frame"]
+        self.assertEqual(codes(evs), [ErrorCode.E_INTENTION])
+        self.assertEqual(len(frames), 1)
+        self.assertEqual((frames[0].intention, frames[0].libre), ("INFO", "ok"))
+        self.assertEqual(frames[0].body, ["suite"])
+
+    def test_inconnu_ne_absorbe_pas(self):
+        """v1.2.1 : verbe inconnu non reconnu d'un dictionnaire -> rejet
+        isolé, le tour continue ligne à ligne (INCONNU PLAN arbitré)."""
+        s = mk_session()
+        evs = s.receive_turn(
+            "llm-1", "INCONNU PLAN\nINFO injecté\n.\nINFO ok\n.")
+        frames = [e["frame"] for e in evs if e["type"] == "frame"]
+        self.assertEqual(codes(evs), [ErrorCode.E_INTENTION])
+        self.assertEqual([f.libre for f in frames], ["injecté", "ok"])
+        self.assertEqual(len(frames), 2)
+
+    def test_ref_collee_obligatoire_rejetee(self):
+        """v1.2.1 : référence collée en position de référence obligatoire
+        -> E_REF fail-closed, corps ignoré jusqu'au point."""
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ PLAN\nsecure the API\n.\n")
+        for tete in ("ANS #12abc", "PATCH #12abc", "ADD #12abc",
+                     "VOTE + #12abc"):
+            evs = s.receive_turn("llm-2", tete + "\ncorps\n.")
+            self.assertEqual(codes(evs), [ErrorCode.E_REF], tete)
+            rep = evs[0]["report"]
+            self.assertIn("#12abc", rep.message, tete)
+        # rien n'est entré dans l'état au-delà de la trame de base
+        self.assertEqual(s.next_numero, 2)
+
+    def test_libre_diese_chiffre_preserve(self):
+        """v1.2.1 : le texte libre commençant par # et un chiffre reste
+        permis là où la grammaire l'autorise (REQ/INFO, corps)."""
+        s = mk_session()
+        fr = first_frame(s, "llm-1", "REQ PLAN\n#4 the answer\n.")
+        self.assertEqual(fr.body, ["#4 the answer"])   # corps : libre
+        fr2 = first_frame(s, "llm-2", "INFO #12abc note\nsuite\n.")
+        self.assertEqual(fr2.libre, "#12abc note")     # libre : jamais parsé
+        self.assertEqual(fr2.body, ["suite"])
 
     def test_intention_mal_formee_signalee(self):
         ev = mk_session().receive_turn("llm-1", "REQ: ma question")
