@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.osnias-clearing.com/coord/schemas/call-state.schema.json",
+  "version": "0.1",
+  "title": "COORD Lang — consultation d'état coord.lang.call.state.v1 (SPEC-COORD-LANG-APPEL-01 §2)",
+  "description": "Charge typée d'une réponse de consultation (intention INFO) : état enregistré d'un appel, restitué tel quel après reconnexion.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "request_id", "status"],
+  "properties": {
+    "type": { "const": "coord.lang.call.state.v1" },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "status": { "enum": ["ACCEPTED", "RUNNING", "SUCCEEDED", "FAILED", "UNKNOWN"] }
+  }
+}

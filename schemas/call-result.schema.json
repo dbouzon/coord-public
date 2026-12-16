@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.osnias-clearing.com/coord/schemas/call-result.schema.json",
+  "version": "0.1",
+  "title": "COORD Lang — résultat d'appel coord.lang.call.result.v1 (SPEC-COORD-LANG-APPEL-01 §2)",
+  "description": "Charge typée d'un résultat d'appel (intention CONTRIBUTION). Le résultat terminal est persisté avant son envoi ; un refus métier est un résultat typé.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "request_id", "status"],
+  "properties": {
+    "type": { "const": "coord.lang.call.result.v1" },
+    "request_id": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+    },
+    "status": { "enum": ["ACCEPTED", "RUNNING", "SUCCEEDED", "FAILED", "UNKNOWN"] },
+    "result": { "description": "Résultat métier ; présent pour SUCCEEDED, absent sinon." }
+  }
+}

@@ -2,6 +2,14 @@
 
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
+
+## COORD Lang — contrat d’appel et reprise v0.1 (16/12/2026)
+
+- Publication des quatre schémas JSON de demande, état, résultat et erreur.
+- Documentation du registre durable, de la corrélation et de la reprise après perte de réponse.
+- Qualification locale des quatre schémas JSON 2020-12 et des tests Go coordlang/coordrail sous `-race` et `go vet`. Un timeout du test de descripteurs au premier passage a disparu au rejeu.
+- Les sources Go et leurs tests sont disponibles dans `go/internal/coordlang/` et `go/internal/coordrail/`. Voir [la recette](docs/coord-lang/contrat-appel-v0.1.md).
+
 ## coordnet-v0.47 — capacité de service (16/12/2026)
 
 - CNET v2 et TCC v0.2, HELLO sans repli vers v1, corrélation des reçus et reprise avec le même identifiant et la même empreinte.
