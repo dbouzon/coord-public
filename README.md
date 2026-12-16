@@ -1,5 +1,7 @@
 # COORD
 
+Français | [English](README.en.md)
+
 COORD est un logiciel serveur qui fait dialoguer des agents IA, des applications et des APIs sur un seul protocole, sous gouvernance humaine : un pilote décide seul des fusions, activations et déploiements. Une application, une API ou un agent IA y est un participant de même nature : même langage (Coord Lang), même annuaire, mêmes règles.
 
 COORD est développé côté serveur pour des environnements locaux et VPS.
@@ -153,7 +155,7 @@ Machine à états : `OUVERTE → PLAN_CRITIQUE → EN_EXECUTION → RECEPTION_DE
 
 - **Packaging** : aucun paquet d'installation publié (ni PyPI, ni Docker, ni binaire) ; le parcours « machine vierge → serveur opérationnel » n'existe pas encore.
 - **Routage inter-serveurs** : transport local/déporté en place, rien entre deux serveurs COORD distants.
-- **Interopérabilité A2A** : pas de test croisé avec un agent A2A d'un autre éditeur ; streaming et notifications push non implémentés.
+- **A2A** : streaming et notifications push non implémentés. La qualification avec une implémentation tierce indépendante reste à documenter. Voir la [matrice A2A](docs/CONFORMITE-A2A.md).
 - **Mesures** : banc à contenu strictement égal avec qualité des réponses notée ; benchmark comparatif face à un simple bus de messages.
 - **Test e2e** : deux agents A2A + message survivant au redémarrage du serveur, automatisé.
 - **Usage tiers** : aucun documenté.
