@@ -4,12 +4,11 @@
 package coordrail
 
 import (
+	"encoding/binary"
 	"net"
 	"syscall"
 	"testing"
 	"time"
-
-	"coordengine/internal/coordlan"
 )
 
 // Flot de connexions muettes sous ulimit bas : la coordinatrice survit.
@@ -53,25 +52,19 @@ func TestTortureDescripteurs(t *testing.T) {
 	}
 }
 
-// PARTIAL sans fin : le client coupe au-delà de MaxReponse.
-func TestTorturePartialSansFin(t *testing.T) {
+// En-tête TCC annonçant PAYLOAD_LENGTH > 65 486 : refus avant allocation,
+// jamais de balayage du flux pour retrouver un en-tête (§6 cadrage TCC).
+func TestTortureEntêteTropGrosse(t *testing.T) {
 	a, b := net.Pipe()
 	defer b.Close()
 	go func() {
-		if _, err := LireTrame(b); err != nil {
-			return
-		}
-		bloc := make([]byte, 0xFFFF)
-		for i := 0; i < 600; i++ {
-			if ÉcrireTrame(b, trameRésultat(0, 1, coordlan.OpPartial, bloc)) != nil {
-				return
-			}
-		}
-		_ = ÉcrireTrame(b, trameOK(0, 1, nil))
+		head := make([]byte, EntêteTCC)
+		head[0], head[1], head[3] = TCCVersion, ProfilLang, OpInfo
+		binary.BigEndian.PutUint32(head[41:45], TCCChargeMax+1) // 65 487
+		_, _ = a.Write(head)
+		_ = a.Close()
 	}()
-	x := &Connexion{conn: a, ouverts: map[byte]bool{}}
-	r, err := x.Échanger(1, coordlan.Trame{Ver: coordlan.Ver, Classe: coordlan.ClasseResultat, Op: coordlan.OpOk})
-	if err == nil {
-		t.Fatalf("%d octets acceptés (max %d)", len(r), MaxReponse)
+	if _, _, err := LireTrameTCC(b); err == nil {
+		t.Fatal("en-tête de 65 487 octets de charge accepté")
 	}
 }

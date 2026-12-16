@@ -2,6 +2,12 @@
 
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
+## coordnet-v0.47 — capacité de service (16/12/2026)
+
+- CNET v2 et TCC v0.2, HELLO sans repli vers v1, corrélation des reçus et reprise avec le même identifiant et la même empreinte.
+- Limite de 32 connexions en phase HELLO et de 50 sessions servies par port de connecteur. La 51e session est fermée sans accord. Une ouverture en rafale peut rencontrer des refus transitoires.
+- Sources Go et tests de référence dans `go/internal/coordrail`, avec les dépendances Coord Lang nécessaires. Recette et commandes dans [COORD Net v0.47](docs/coord-net-v0.47.md).
+
 ## coord-rail-v1.1.1 — correctif moteur COORD-RAIL (15/12/2026)
 
 Validation PATCH séquentielle sur copie de travail (`work = list(target.body)`), empêchant de faire passer le check sur les corps d'origine quand un PATCH multi-opérateurs échoue ; ajout du test de régression `test_patch_validation_sequentielle`. Fusion `main` `cb0ce7c` → `347a16a` (verdict pilote : ACK). Suites de tests : moteur 59/59 (incluant régression), TCC 23/23, stress 7/7, batterie 5 axes 36/36. Reproduction indépendante (Grok, environnement propre) : 59/59 en 0,009 s, 23/23 en 0,003 s, aucun warning. Stress indépendant : [`docs/coord-rail/stress-independant/`](docs/coord-rail/stress-independant/) — 12 unittest verts, 600/600 rejets bit-flip, 1 accepté / 999 E_REPLAY. Documentation : [`docs/coord-rail/README.md`](docs/coord-rail/README.md), spécification v3.9 Intégrale (figée, SHA-256 `596f0582…`). Double licence : [`LICENSE`](LICENSE) (AGPL-3.0) + [`LICENSE-COMMERCIALE.md`](LICENSE-COMMERCIALE.md).

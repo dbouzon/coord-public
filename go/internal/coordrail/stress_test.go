@@ -9,9 +9,8 @@ package coordrail
 
 import (
 	"bytes"
-	"coordengine/internal/coordlan"
 	"errors"
-	"io"
+	"fmt"
 	"net"
 	"runtime"
 	"strconv"
@@ -164,8 +163,8 @@ func TestP4EchangesConcurrents(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Handler = func(tr coordlan.Trame) []byte {
-		return append([]byte("p4-"), tr.Charge...)
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) {
+		return append([]byte("p4-"), payload...), true
 	}
 	go func() { _ = ServirConnecteur(e) }()
 	var wg sync.WaitGroup
@@ -184,7 +183,7 @@ func TestP4EchangesConcurrents(t *testing.T) {
 			defer x.Fermer()
 			for j := 0; j < 10; j++ {
 				attendu := []byte("req-" + strconv.Itoa(i) + "-" + strconv.Itoa(j))
-				r, err := x.Échanger(byte(i%200)+1, demande(coordlan.ClasseOrdre, coordlan.OpExec, attendu))
+				r, err := x.EnvoyerBrut(attendu)
 				if err != nil {
 					errs <- err
 					return
@@ -217,7 +216,7 @@ func TestP5CoupuresBrutales(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Handler = func(tr coordlan.Trame) []byte { return tr.Charge }
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) { return payload, true }
 	go func() { _ = ServirConnecteur(e) }()
 	var wg sync.WaitGroup
 	for i := 0; i < 30; i++ {
@@ -229,18 +228,24 @@ func TestP5CoupuresBrutales(t *testing.T) {
 				return
 			}
 			defer conn.Close()
-			p, _ := EncoderPreambule(Preambule{V: 1, Machine: "atelier-b",
-				Jeton: SecretDerive(jeton["atelier-b"], e.Adresse), Cible: e.Adresse})
+			p, _ := EncoderPreambuleV2(PreambuleV2{V: CNETV2, Machine: "atelier-b",
+				Jeton: SecretDerive(jeton["atelier-b"], e.Adresse), Cible: e.Adresse,
+				Caps: []string{CapAdmission}})
 			if _, err := conn.Write(p); err != nil {
 				return
 			}
-			accord := make([]byte, 1)
-			_ = conn.SetReadDeadline(time.Now().Add(2 * time.Second))
-			if _, err := io.ReadFull(conn, accord); err != nil {
+			accord, err := LireAccordV2(conn)
+			if err != nil {
 				return
 			}
-			_ = ÉcrireTrame(conn, demande(coordlan.ClasseOrdre, coordlan.OpExec,
-				[]byte("brutal-"+strconv.Itoa(i))))
+			session, err := DécoderAccordDonnées(accord)
+			if err != nil {
+				return
+			}
+			raw := trameInfoBrute(t, session, 1, 1, []byte("brutal-"+strconv.Itoa(i)))
+			if _, err := conn.Write(raw); err != nil {
+				return
+			}
 			// coupure sans lire la reponse
 		}(i)
 	}
@@ -253,8 +258,7 @@ func TestP5CoupuresBrutales(t *testing.T) {
 		if err != nil {
 			t.Fatalf("P5 : rail malade apres coupures : %v", err)
 		}
-		r, err := x.Échanger(byte(i)+1, demande(coordlan.ClasseOrdre, coordlan.OpExec,
-			[]byte("apres-"+strconv.Itoa(i))))
+		r, err := x.EnvoyerBrut([]byte("apres-" + strconv.Itoa(i)))
 		if err != nil || !bytes.Equal(r, []byte("apres-"+strconv.Itoa(i))) {
 			x.Fermer()
 			t.Fatalf("P5 : echec post-coupures : %v %q", err, r)
@@ -263,19 +267,19 @@ func TestP5CoupuresBrutales(t *testing.T) {
 	}
 }
 
-// P6 : reponses longues sous charge : 6 clients x 4 Mio en parallele,
-// concatenations PARTIAL/OK exactes octet par octet.
+// P6 : longues charges sous charge : 6 clients x 60 000 octets en parallele
+// (le plafond TCC v0.2 est de 65 535 octets par trame, voir N04 pour la borne).
 func TestP6ReponsesLonguesSousCharge(t *testing.T) {
 	c, jeton, _ := banc(t, "atelier-b")
 	e, err := c.Enregistrer("llm-1", "llm-1@atelier-a", "llm", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	gros := make([]byte, 4<<20)
+	gros := make([]byte, 60*1000)
 	for i := range gros {
 		gros[i] = byte(i % 253)
 	}
-	e.Handler = func(coordlan.Trame) []byte { return gros }
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) { return gros, true }
 	go func() { _ = ServirConnecteur(e) }()
 	var wg sync.WaitGroup
 	errs := make(chan error, 6)
@@ -291,13 +295,13 @@ func TestP6ReponsesLonguesSousCharge(t *testing.T) {
 				return
 			}
 			defer x.Fermer()
-			r, err := x.Échanger(1, demande(coordlan.ClasseOrdre, coordlan.OpExec, nil))
+			r, err := x.EnvoyerBrut([]byte("p6"))
 			if err != nil {
 				errs <- err
 				return
 			}
 			if !bytes.Equal(r, gros) {
-				errs <- errors.New("contenu different de 4 Mio")
+				errs <- errors.New("contenu different de 60 000 octets")
 			}
 		}()
 	}
@@ -323,7 +327,7 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { c.Libérer(e) })
-	e.Handler = func(tr coordlan.Trame) []byte { return tr.Charge }
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) { return payload, true }
 	go func() { _ = ServirConnecteur(e) }()
 	faux := make([]byte, 32)
 	avant := RefusHello.Load()
@@ -380,8 +384,8 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 				return
 			}
 			defer conn.Close()
-			p, _ := EncoderPreambule(Preambule{V: 1, Machine: "atelier-b",
-				Jeton: faux, Cible: e.Adresse})
+			p, _ := EncoderPreambuleV2(PreambuleV2{V: CNETV2, Machine: "atelier-b",
+				Jeton: faux, Cible: e.Adresse, Caps: []string{CapAdmission}})
 			_, _ = conn.Write(p)
 			// aucune reponse attendue : refus sans accord
 		}()
@@ -427,7 +431,7 @@ func TestP7RafaleJetonsInvalides(t *testing.T) {
 	if err != nil {
 		t.Fatalf("P7 : connecteur malade : %v", err)
 	}
-	r, err := x.Échanger(1, demande(coordlan.ClasseOrdre, coordlan.OpExec, []byte("sain")))
+	r, err := x.EnvoyerBrut([]byte("sain"))
 	x.Fermer()
 	if err != nil || !bytes.Equal(r, []byte("sain")) {
 		t.Fatalf("P7 : echec apres la rafale : %v", err)
@@ -443,7 +447,7 @@ func TestP8SaturationBacklog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Handler = func(tr coordlan.Trame) []byte { return tr.Charge }
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) { return payload, true }
 	go func() { _ = ServirConnecteur(e) }()
 	var muettes []net.Conn
 	for i := 0; i < 36; i++ {
@@ -481,7 +485,7 @@ func TestP8SaturationBacklog(t *testing.T) {
 	if err != nil {
 		t.Fatalf("P8 : connecteur bloque apres liberation : %v", err)
 	}
-	r, err := x.Échanger(1, demande(coordlan.ClasseOrdre, coordlan.OpExec, []byte("libere")))
+	r, err := x.EnvoyerBrut([]byte("libere"))
 	x.Fermer()
 	if err != nil || !bytes.Equal(r, []byte("libere")) {
 		t.Fatalf("P8 : service non repare apres liberation : %v", err)
@@ -497,7 +501,7 @@ func TestP9Endurance(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	e.Handler = func(tr coordlan.Trame) []byte { return tr.Charge }
+	e.HandlerInfo = func(payload []byte) ([]byte, bool) { return payload, true }
 	go func() { _ = ServirConnecteur(e) }()
 	x, err := Connecter("127.0.0.1", "atelier-b", jeton["atelier-b"],
 		ConnecteurCarte{Nom: e.Nom, Adresse: e.Adresse, Type: e.Type,
@@ -515,7 +519,7 @@ func TestP9Endurance(t *testing.T) {
 		}
 		for j := 0; j < 4; j++ {
 			mot := "endurance-" + strconv.Itoa(it) + "-" + strconv.Itoa(j)
-			r, err := x.Échanger(byte(j)+1, demande(coordlan.ClasseOrdre, coordlan.OpExec, []byte(mot)))
+			r, err := x.EnvoyerBrut([]byte(mot))
 			if err != nil || !bytes.Equal(r, []byte(mot)) {
 				t.Fatalf("P9 it %d : echange %v", it, err)
 			}
@@ -525,11 +529,16 @@ func TestP9Endurance(t *testing.T) {
 			if err != nil {
 				continue
 			}
-			p, _ := EncoderPreambule(Preambule{V: 1, Machine: "atelier-b",
-				Jeton: SecretDerive(jeton["atelier-b"], e.Adresse), Cible: e.Adresse})
+			p, _ := EncoderPreambuleV2(PreambuleV2{V: CNETV2, Machine: "atelier-b",
+				Jeton: SecretDerive(jeton["atelier-b"], e.Adresse), Cible: e.Adresse,
+				Caps: []string{CapAdmission}})
 			_, _ = conn.Write(p)
-			_ = ÉcrireTrame(conn, demande(coordlan.ClasseOrdre, coordlan.OpExec,
-				[]byte("coupure")))
+			accord, errA := LireAccordV2(conn)
+			if errA == nil {
+				if session, errS := DécoderAccordDonnées(accord); errS == nil {
+					_, _ = conn.Write(trameInfoBrute(t, session, 1, 1, []byte("coupure")))
+				}
+			}
 			conn.Close()
 		}
 	}
@@ -537,5 +546,54 @@ func TestP9Endurance(t *testing.T) {
 	restantes := runtime.NumGoroutine()
 	if restantes > base+5 {
 		t.Fatalf("P9 : fuite de goroutines : %d au lieu de ~%d", restantes, base)
+	}
+}
+
+// P10 (M-COORD-NET-STRESS-02) : MaxConnServies sessions établies par port,
+// échange sur chacune, la suivante rejetée sans accord, créneaux rendus.
+func TestP10PortCinquanteSessions(t *testing.T) {
+	c, jetons, _ := banc(t, "atelier-b")
+	démarrerCoordinatrice(t, c)
+	e := enregistrer(t, c, "svc", "coord-connect")
+	conns := make([]*Connexion, 0, MaxConnServies)
+	t.Cleanup(func() {
+		for _, x := range conns {
+			x.Fermer()
+		}
+	})
+	// ouverture étagée : la limite d'authentification (32) reste en vigueur,
+	// c'est la capacité de service établie qui passe à MaxConnServies.
+	for i := 0; i < MaxConnServies; i++ {
+		x, err := Connecter("127.0.0.1", "atelier-b", jetons["atelier-b"], ConnecteurCarte{
+			Nom: e.Nom, Adresse: e.Adresse, Type: e.Type, Octet: e.Octet, Port: e.Port})
+		if err != nil {
+			t.Fatalf("P10 : session %d refusée : %v", i, err)
+		}
+		conns = append(conns, x)
+	}
+	for i, x := range conns {
+		if _, err := x.EnvoyerBrut([]byte(fmt.Sprintf("p10-%02d", i))); err != nil {
+			t.Fatalf("P10 : échange %d : %v", i, err)
+		}
+	}
+	if _, err := Connecter("127.0.0.1", "atelier-b", jetons["atelier-b"], ConnecteurCarte{
+		Nom: e.Nom, Adresse: e.Adresse, Type: e.Type, Octet: e.Octet, Port: e.Port}); err == nil {
+		t.Fatal("P10 : session au-delà de MaxConnServies acceptée")
+	}
+	for _, x := range conns {
+		x.Fermer()
+	}
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		e.mu.Lock()
+		serv, nauth := e.servies, e.nonAuth
+		e.mu.Unlock()
+		if serv == 0 && nauth == 0 {
+			break
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("P10 : créneaux non libérés (servies=%d nonAuth=%d)", serv, nauth)
+		}
+		time.Sleep(5 * time.Millisecond)
 	}
 }
