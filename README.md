@@ -92,7 +92,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
 | Coord Client | spécifié | 15/12/2026 | spécification docs/architecture.md ; réalisation à venir |
 | Compteur de trafic type Orpheus | spécifié | 15/12/2026 | spécifié ; réalisation à venir |
-| Coord Net (routage inter-serveurs) | v0.45.5 | 13/12/2026 | rail réseau figé et testé : recettes R1-R20, stress P1-P9 9/9 PASS ; loopback seul, TLS avant toute sortie réseau |
+| Coord Net (routage inter-serveurs) | v0.47 | 16/12/2026 | CNET v2 / TCC v0.2 ; 32 authentifications et 50 sessions servies par port de connecteur ; loopback seul |
 | COORD Rail (moteur de référence) | moteur v1.1.1 ; spec v3.9 Intégrale (figée) | 15/12/2026 | validation PATCH séquentielle ; batteries 59/59 et 23/23 rejouables |
 
 Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une étape franchie, pas une mise en produit.
@@ -115,7 +115,7 @@ Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une é
 
 **Compteur de trafic type Orpheus** — Le comptage des échanges pour tracer et facturer l'usage de chaque participant. Spécifié, pas encore réalisé.
 
-**Coord Net** — Le rail réseau TCP/IP des trames Coord Lang : coordinatrice sur port fixe, connecteurs en plage dédiée, HELLO vérifié par secret dérivé HMAC-SHA-256. V0.45.5 figée et éprouvée, loopback seul, TLS exigé avant toute sortie réseau.
+**Coord Net** — Le rail réseau TCP/IP des trames Coord Lang : coordinatrice sur port fixe, connecteurs en plage dédiée, HELLO vérifié par secret dérivé HMAC-SHA-256. V0.47 utilise CNET v2 et TCC v0.2. Chaque port de connecteur accueille jusqu’à 32 authentifications en cours et 50 sessions servies. Le loopback reste seul autorisé, TLS est requis avant toute sortie réseau. Voir [la recette v0.47](docs/coord-net-v0.47.md).
 
 **COORD Rail** — Le moteur de référence Python autonome du protocole RAIL : grammaire v1.1, machine d'états et enveloppe filaire TCC, avec des tests de compatibilité v1.0. La spécification v3.9 Intégrale est figée et le moteur v1.1.1 couvre la validation séquentielle des corrections PATCH.
 

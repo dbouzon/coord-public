@@ -67,6 +67,14 @@ func (b *Bus) Fermer() error { return b.reg.Fermer() }
 // Compteurs expose les compteurs (lecture seule pour /metrics).
 func (b *Bus) Compteurs() *Compteurs { return b.compteurs }
 
+// EmpreinteEnregistrée : empreinte du registre pour un id déjà accepté
+// (raccord Net v0.46 : corrélation du reçu d'admission, sans jamais livrer).
+func (b *Bus) EmpreinteEnregistrée(id string) (string, bool, error) {
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	return b.reg.EmpreinteDe(id)
+}
+
 // AttacherAnnuaire branche l'annuaire live v0.7 (SPEC v0.7 §9) ; sans
 // annuaire attache, les paquets annuaire suivent le traitement v0.6 inchange.
 func (b *Bus) AttacherAnnuaire(a *annuaire.Annuaire) {

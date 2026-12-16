@@ -1,16 +1,19 @@
 // Copyright © 2026 Denis Bouzon
 // SPDX-License-Identifier: AGPL-3.0-only
 
-// Package coordrail : COORD Net v0.45.5 (figée le 13/12/2026, M-COORD-NET-04).
-// Transport TCP/IP rustique des trames Coord Lang : la coordinatrice sert
-// la carte sur son port fixe 49152, puis le client discute en direct avec
-// le connecteur sur son port (plage 49153-49280, attribué par tirage+bind).
-// Fail-closed partout : toute trame invalide coupe, jamais de reprise au
-// mieux. Aucun secret ni contenu de charge dans les journaux (SEC-01 :
-// un événement réseau ne reprend ni ne clôt jamais une mission).
+// Package coordrail : COORD Net v0.46 (patch SPEC-PATCH-COORD-NET-TCC-01).
+// Transport TCP/IP des paquets Coord Lang en TCC v0.2 : la coordinatrice
+// sert la carte sur son port fixe 49152, puis le client discute en direct
+// avec le connecteur sur son port (plage 49153-49280, attribué par
+// tirage+bind). Tous les points d'entrée de la livraison v0.46 négocient
+// CNET v2 ; le cadrage historique v1 et sa boucle de données en sont
+// retirés. Fail-closed partout : toute trame invalide coupe, jamais de
+// reprise au mieux. Aucun secret ni contenu de charge dans les journaux
+// (SEC-01 : un événement réseau ne reprend ni ne clôt jamais une mission).
 package coordrail
 
 import (
+	"bytes"
 	"crypto/hmac"
 	"crypto/rand"
 	"crypto/sha256"
@@ -30,14 +33,14 @@ import (
 
 	"github.com/fxamacker/cbor/v2"
 
-	"coordengine/internal/coordlan"
+	"coordengine/internal/coordlang"
 )
 
 // ---------------------------------------------------------------------------
 // Constantes (spec v0.45.5).
 
 const (
-	Version                = "0.45.5"
+	Version                = "0.46"
 	PortCoordinatrice      = 49152 // port fixe initial
 	PortConnecteurMin      = 49153 // plage connecteurs
 	PortConnecteurMax      = 49280 // 128 ports
@@ -46,7 +49,8 @@ const (
 	MaxCarte               = 64 * 1024 // JSON de la carte, 64 Kio au plus
 	MaxReponse             = 16 << 20  // réponses longues, 16 Mio au plus
 	DelaiHello             = 5 * time.Second
-	MaxConnNonAuth         = 32             // connexions simultanées par port, protection anti-DoS
+	MaxConnNonAuth         = 32             // connexions en cours d'authentification par port (HELLO, accord)
+	MaxConnServies         = 50             // sessions établies servies par port de connecteur (M-COORD-NET-STRESS-02)
 	FileTrames             = 64             // trames en attente par connexion
 	Quarantaine            = 24 * time.Hour // grâce sur port/octet libéré
 	Accord            byte = 0x06           // réponse à un HELLO valide (connecteur)
@@ -227,42 +231,10 @@ func lireCarte(r io.Reader) (Carte, error) {
 }
 
 // ---------------------------------------------------------------------------
-// Cadrage des trames sur le flux TCP : le décodage ne dépend jamais des
-// frontières d'écriture (RFC 9293 : TCP est un flux d'octets).
+// Cadrage v1 (trames coordlan) retiré des points d'entrée de la livraison
+// v0.46 : la boucle de données v2 est en TCC (voir cnetv2.go).
 
-// LireTrame : lit exactement une trame (5+LEN+CRC, 6+LEN+CRC si F1=1),
-// délai de 30 s, puis coordlan.Decoder (CRC-8 inclus).
-func LireTrame(conn net.Conn) (coordlan.Trame, error) {
-	var t coordlan.Trame
-	_ = conn.SetReadDeadline(time.Now().Add(30 * time.Second))
-	head := make([]byte, 5)
-	if _, err := io.ReadFull(conn, head); err != nil {
-		return t, err
-	}
-	taille := len(head)
-	if head[0]&coordlan.FlagExtension != 0 {
-		head = append(head, 0)
-		if _, err := io.ReadFull(conn, head[5:6]); err != nil {
-			return t, err
-		}
-		taille++
-	}
-	charge := uint16(head[4])
-	if taille == 6 {
-		charge += uint16(head[5]) << 8
-	}
-	trame := make([]byte, 0, taille+int(charge)+1)
-	trame = append(trame, head...)
-	corps := make([]byte, int(charge)+1) // charge + CRC-8
-	if _, err := io.ReadFull(conn, corps); err != nil {
-		return t, err
-	}
-	trame = append(trame, corps...)
-	return coordlan.Decoder(trame)
-}
-
-// ÉcrireTrame : encode puis écrit. Refusé = rien n'est parti ; Écrit =
-// remis au système ; la coupure après écriture est Incertain (§9).
+// EtatRemise : état de remise (jamais un état mission, SEC-01).
 type EtatRemise int
 
 const (
@@ -287,15 +259,6 @@ type ErrRemise struct{ État EtatRemise }
 
 func (e *ErrRemise) Error() string { return "remise : " + e.État.String() }
 
-func ÉcrireTrame(conn net.Conn, t coordlan.Trame) error {
-	raw, err := coordlan.Encoder(t)
-	if err != nil {
-		return err
-	}
-	_, err = conn.Write(raw)
-	return err
-}
-
 // ---------------------------------------------------------------------------
 // Coordinatrice : port fixe 49152, sert la carte, attribue les ports.
 // Elle ne relaie pas ; aucune table n'est poussée ni synchronisée.
@@ -308,13 +271,20 @@ type Enregistrement struct {
 	Port    int
 	// Secrets : machine -> secret dérivé. Le connecteur ne voit que ça.
 	Secrets map[string][]byte
-	// Handler : traite une demande, retourne la charge de la réponse.
-	// Une réponse de plus de 65 535 octets part en PARTIAL + OK.
-	Handler func(coordlan.Trame) []byte
+	// Adaptateur : branche un Bus Lang derrière le connecteur (patch v0.46).
+	Adaptateur *AdaptateurLang
+	// AdaptateurAppel : branche le contrat d'appel et reprise (jalon 2,
+	// SPEC-COORD-LANG-APPEL-01) ; prioritaire sur Adaptateur.
+	AdaptateurAppel *AdaptateurAppel
+	// HandlerInfo : hook de test/developpeur pour un paquet INFO reçu
+	// (charge de la demande -> charge du reçu, ok=false ferme sans reçu).
+	// Inutilisé quand Adaptateur est posé.
+	HandlerInfo func(payload []byte) (reçu []byte, ok bool)
 
 	ln      net.Listener // socket attribuée, écoutée par le connecteur
 	mu      sync.Mutex
-	nonAuth int // connexions non authentifiées en cours (max 8)
+	nonAuth int // connexions en cours d'authentification par port (max 32)
+	servies int // sessions établies servies par port (max 50)
 }
 
 type Coordinatrice struct {
@@ -518,26 +488,46 @@ func accepter(ln net.Listener) (net.Conn, error) {
 	}
 }
 
-// servirConn : HELLO (jeton de la machine, cible "coordinatrice") ;
-// valide -> carte servie puis fermeture ; invalide -> coupure sans
-// réponse, refus compté (§5.7).
+// servirConn : HELLO CNET v2 (jeton de la machine, cible "coordinatrice",
+// capacité coord.net.discovery.v1) ; valide -> accord v2 puis carte servie
+// puis fermeture ; invalide -> coupure sans réponse, refus compté (§5.7).
+// Une version ou capacité incompatible ferme la connexion avant tout échange.
 func (c *Coordinatrice) servirConn(conn net.Conn) {
 	defer conn.Close()
 	activerKeepalive(conn)
-	p, err := LirePreambule(conn)
+	p, err := LirePreambuleV2(conn)
 	if err != nil {
 		RefusHello.Add(1)
 		return
 	}
-	if p.Cible != CibleCoordonneur || !hmacÉgal(c.Jetons[p.Machine], p.Jeton) {
+	if p.Cible != CibleCoordonneur || !contientCap(p.Caps, CapDécouverte) ||
+		!hmacÉgal(c.Jetons[p.Machine], p.Jeton) {
 		RefusHello.Add(1)
+		return
+	}
+	accord, err := EncoderAccordDécouverte()
+	if err != nil {
 		return
 	}
 	// un client qui ne lit pas ne garde pas son créneau
 	_ = conn.SetWriteDeadline(time.Now().Add(DelaiHello))
+	if _, err := conn.Write(accord); err != nil {
+		return
+	}
 	if err := écrireCarte(conn, c.Carte()); err != nil {
 		return
 	}
+}
+
+// contientCap : la capacité requise doit être déclarée ; une capacité
+// inconnue n'active aucun mode.
+func contientCap(caps []string, cap string) bool {
+	for _, c := range caps {
+		if c == cap {
+			return true
+		}
+	}
+	return false
 }
 
 // hmacÉgal : comparaison en temps constant, jeton absent = nil = refus.
@@ -568,7 +558,9 @@ func ServirConnecteur(e *Enregistrement) error {
 	}
 }
 
-// réserverConn : 8 connexions non authentifiées par port au plus (§8).
+// réserverConn : MaxConnNonAuth connexions en cours d'authentification par
+// port au plus (§8). Le créneau couvre la phase HELLO jusqu'à l'accord :
+// après l'accord, la session passe sur un créneau de service.
 func réserverConn(e *Enregistrement) bool {
 	e.mu.Lock()
 	defer e.mu.Unlock()
@@ -577,6 +569,25 @@ func réserverConn(e *Enregistrement) bool {
 	}
 	e.nonAuth++
 	return true
+}
+
+// réserverServie : MaxConnServies sessions établies par port au plus
+// (M-COORD-NET-STRESS-02). Réservé avant l'écriture de l'accord : un port
+// saturé ferme sans accord, le client n'apprend jamais une session inutilisable.
+func réserverServie(e *Enregistrement) bool {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.servies >= MaxConnServies {
+		return false
+	}
+	e.servies++
+	return true
+}
+
+func (e *Enregistrement) libérerServie() {
+	e.mu.Lock()
+	e.servies--
+	e.mu.Unlock()
 }
 
 func (e *Enregistrement) libérerConn() {
@@ -603,16 +614,25 @@ func octetsPendents(conn net.Conn) bool {
 	return n > 0 || err != nil
 }
 
+// servirÉchange : HELLO CNET v2 (secret dérivé, cible = adresse du
+// connecteur, capacité coord.lang.admission.v1), accord v2 avec session_id,
+// puis boucle TCC : un échange à la fois, demande INFO puis reçu INFO sur la
+// même connexion. Toute trame filaire invalide ou incomplète ferme sans reçu.
 func servirÉchange(e *Enregistrement, conn net.Conn) {
 	defer conn.Close()
-	defer e.libérerConn()
+	auth := true // créneau d'authentification pas encore libéré
+	defer func() {
+		if auth {
+			e.libérerConn()
+		}
+	}()
 	activerKeepalive(conn)
-	p, err := LirePreambule(conn)
+	p, err := LirePreambuleV2(conn)
 	if err != nil {
 		RefusHello.Add(1)
 		return
 	}
-	if p.Cible != e.Adresse || !secretConnu(e, p.Jeton) {
+	if p.Cible != e.Adresse || !contientCap(p.Caps, CapAdmission) || !secretConnu(e, p.Jeton) {
 		RefusHello.Add(1)
 		return
 	}
@@ -620,34 +640,148 @@ func servirÉchange(e *Enregistrement, conn net.Conn) {
 		TramesInvalides.Add(1)
 		return
 	}
-	if _, err := conn.Write([]byte{Accord}); err != nil {
+	session := make([]byte, TailleSession)
+	if _, err := rand.Read(session); err != nil {
+		return // fail-closed : jamais de session prévisible
+	}
+	accord, err := EncoderAccordDonnées(session)
+	if err != nil {
 		return
 	}
-	numéros := map[byte]bool{} // numéros d'échange ouverts (§6.4)
+	if !réserverServie(e) {
+		RejetsBacklog.Add(1) // port saturé en sessions établies : fermeture sans accord
+		return
+	}
+	defer e.libérerServie()
+	if _, err := conn.Write(accord); err != nil {
+		return
+	}
+	e.libérerConn() // authentification achevée : le créneau d'auth redevient libre
+	auth = false
+	// Dispatch de la demande : jalon 2 (appel) ou jalon 1 (INFO), selon le
+	// branchement du connecteur. Chaque variante rend le reçu d'admission
+	// et, pour un appel, l'éventuelle trame retour applicative.
+	var traiter func(t TrameTCC) (reçu []byte, rep *RéponseAppel, ok bool)
+	switch {
+	case e.AdaptateurAppel != nil:
+		traiter = e.AdaptateurAppel.traiter
+	case e.Adaptateur != nil:
+		traiter = func(t TrameTCC) ([]byte, *RéponseAppel, bool) {
+			if t.Opcode != OpInfo {
+				return nil, nil, false
+			}
+			// concordance opcode INFO / intention INFO avant tout appel au bus
+			var p coordlang.Paquet
+			if err := décoderJSONStrict(t.Payload, &p); err != nil || p.Intention != coordlang.IntentionInfo {
+				return nil, nil, false
+			}
+			r, ok := e.Adaptateur.Traiter(t.Payload)
+			return r, nil, ok
+		}
+	case e.HandlerInfo != nil:
+		traiter = func(t TrameTCC) ([]byte, *RéponseAppel, bool) {
+			if t.Opcode != OpInfo {
+				return nil, nil, false
+			}
+			r, ok := e.HandlerInfo(t.Payload)
+			return r, nil, ok
+		}
+	default:
+		return // aucun chemin Lang branché : fermeture sans échange
+	}
+	seqAttendue := uint32(1) // séquence en réception, démarre à 1 par sens
+	seqEnvoi := uint32(1)    // séquence en émission, démarre à 1 par sens
+	// un seul échange mémorisé par session (§9.1) : la demande et les trames
+	// émises en retour (reçu d'admission, puis trame applicative si présente).
+	var dernièreDemande, dernierReçu, dernierRetour []byte
 	for {
-		t, err := LireTrame(conn)
+		t, raw, err := LireTrameTCC(conn)
 		if err != nil {
-			TramesInvalides.Add(1) // CRC cassé, FIN au milieu, délai : coupure
+			TramesInvalides.Add(1) // tronquée, CRC cassé, hors borne, délai : coupure
 			return
 		}
-		if t.Dst != e.Octet { // DST étranger au port, 0xFF, éphémère : rejet
-			RejetsDST.Add(1)
+		if err := ValiderEnveloppeTCC(t, session); err != nil {
+			TramesInvalides.Add(1) // session incohérente, SOURCE_ID/DST erronés
 			return
 		}
-		if numéros[t.Src] { // numéro réutilisé avant OK/KO : coupure
-			RejetsNumero.Add(1)
-			return
+		if t.Sequence == seqAttendue {
+			if t.Opcode != OpInfo && t.Opcode != OpDemande { // jalons 1 et 2 seuls
+				TramesInvalides.Add(1)
+				return
+			}
+			reçu, rep, ok := traiter(t)
+			if !ok { // corrélation illisible : fermeture sans reçu (§9.2)
+				return
+			}
+			trameReçu := TrameTCC{
+				Sequence:  seqEnvoi,
+				MessageID: t.MessageID, // corrélation par MESSAGE_ID
+				SessionID: session,
+				SourceID:  SourceConnecteur,
+				DestID:    DestinationPair,
+				Opcode:    OpInfo,
+				Format:    FormatJSON,
+				Payload:   reçu,
+			}
+			rawReçu, err := EncoderTrameTCC(trameReçu)
+			if err != nil {
+				TramesInvalides.Add(1)
+				return
+			}
+			if _, err := conn.Write(rawReçu); err != nil {
+				return
+			}
+			seqEnvoi++
+			var rawRetour []byte
+			if rep != nil {
+				trameRep := TrameTCC{
+					Sequence:  seqEnvoi,
+					MessageID: t.MessageID,
+					SessionID: session,
+					SourceID:  SourceConnecteur,
+					DestID:    DestinationPair,
+					Opcode:    rep.Opcode,
+					Format:    FormatJSON,
+					Payload:   rep.Payload,
+				}
+				rawRetour, err = EncoderTrameTCC(trameRep)
+				if err != nil {
+					TramesInvalides.Add(1)
+					return
+				}
+				if _, err := conn.Write(rawRetour); err != nil {
+					return
+				}
+				seqEnvoi++
+			} else if t.Opcode == OpDemande {
+				// appel interrompu entre effet et résultat (recette §4) : reçu
+				// seul puis fermeture, l'issue reste indéterminée côté client.
+				seqAttendue++
+				dernièreDemande, dernierReçu, dernierRetour = raw, rawReçu, nil
+				return
+			}
+			seqAttendue++
+			dernièreDemande, dernierReçu, dernierRetour = raw, rawReçu, rawRetour
+			continue
 		}
-		numéros[t.Src] = true
-		réponse := e.Handler(t)
-		if octetsPendents(conn) { // numéro réutilisé avant le OK : coupure (R16)
-			RejetsNumero.Add(1)
-			return
+		if dernierReçu != nil && bytes.Equal(raw, dernièreDemande) {
+			// §9.1 : retransmission exacte de la dernière demande et réponse
+			// disponible -> mêmes octets renvoyés, aucune séquence consommée,
+			// aucun nouvel appel au bus ni au service.
+			if _, err := conn.Write(dernierReçu); err != nil {
+				return
+			}
+			if dernierRetour != nil {
+				if _, err := conn.Write(dernierRetour); err != nil {
+					return
+				}
+			}
+			continue
 		}
-		if err := répondre(conn, e.Octet, t.Src, réponse); err != nil {
-			return
-		}
-		delete(numéros, t.Src)
+		// ancienne séquence avec d'autres octets, échange hors mémoire ou saut
+		// de séquence : coupure.
+		RejetsNumero.Add(1)
+		return
 	}
 }
 
@@ -658,37 +792,6 @@ func secretConnu(e *Enregistrement, s []byte) bool {
 		}
 	}
 	return false
-}
-
-// répondre : OK en une trame, ou PARTIAL... + OK si > 65 535 octets.
-// KO n'est émis que par le Handler (charge trop grande : coupure).
-func répondre(conn net.Conn, octet, numéro byte, charge []byte) error {
-	if len(charge) > MaxReponse {
-		TramesInvalides.Add(1)
-		return errors.New("réponse : > 16 Mio")
-	}
-	if len(charge) <= 0xFFFF {
-		return ÉcrireTrame(conn, trameOK(octet, numéro, charge))
-	}
-	for i := 0; i < len(charge); i += 0xFFFF {
-		fin := i + 0xFFFF
-		if fin > len(charge) {
-			fin = len(charge)
-		}
-		if err := ÉcrireTrame(conn, trameRésultat(octet, numéro, coordlan.OpPartial, charge[i:fin])); err != nil {
-			return err
-		}
-	}
-	return ÉcrireTrame(conn, trameOK(octet, numéro, nil))
-}
-
-func trameOK(octet, numéro byte, charge []byte) coordlan.Trame {
-	return trameRésultat(octet, numéro, coordlan.OpOk, charge)
-}
-
-func trameRésultat(src, dst, op byte, charge []byte) coordlan.Trame {
-	return coordlan.Trame{Ver: coordlan.Ver, Src: src, Dst: dst,
-		Classe: coordlan.ClasseResultat, Op: op, Charge: charge}
 }
 
 // activerKeepalive : inactivité 15 s, intervalle 15 s (4 sondes : réglage
@@ -724,8 +827,9 @@ func (e *Enregistrement) ÉcrireSecrets(dir string) error {
 // ---------------------------------------------------------------------------
 // Client : demander la carte sur 49152, puis discuter en direct.
 
-// DemanderCarte : connexion à host:49152, HELLO (jeton de la machine),
-// lecture de la carte, fermeture. Échec : erreur, jamais de retry caché.
+// DemanderCarte : connexion à host:49152, HELLO CNET v2 (jeton de la
+// machine, capacité découverte), accord v2 validé en entier, lecture de la
+// carte, fermeture. Échec : erreur, jamais de retry caché.
 func DemanderCarte(host, machine string, jeton []byte) (Carte, error) {
 	var carte Carte
 	conn, err := net.DialTimeout("tcp",
@@ -734,26 +838,39 @@ func DemanderCarte(host, machine string, jeton []byte) (Carte, error) {
 		return carte, err
 	}
 	defer conn.Close()
-	p, err := EncoderPreambule(Preambule{V: 1, Machine: machine, Jeton: jeton, Cible: CibleCoordonneur})
+	p, err := EncoderPreambuleV2(PreambuleV2{V: CNETV2, Machine: machine,
+		Jeton: jeton, Cible: CibleCoordonneur, Caps: []string{CapDécouverte}})
 	if err != nil {
 		return carte, err
 	}
 	if _, err := conn.Write(p); err != nil {
 		return carte, err
 	}
+	accord, err := LireAccordV2(conn)
+	if err != nil {
+		return carte, err
+	}
+	if err := DécoderAccordDécouverte(accord); err != nil {
+		return carte, err
+	}
 	return lireCarte(conn)
 }
 
-// Connecteur distant : une connexion persistante vers un connecteur.
+// Connecteur distant : une connexion persistante vers un connecteur, en
+// CNET v2 / TCC v0.2, identifiée par sa session.
 type Connexion struct {
 	conn    net.Conn
 	octet   byte
-	ouverts map[byte]bool
+	session []byte
 	mu      sync.Mutex
+	seq     uint32 // séquence en émission, démarre à 1 par session
+	seqReçu uint32 // séquence en réception attendue, démarre à 1 par session
+	msgID   uint64 // MESSAGE_ID, non nul et distinct par émetteur dans la session
 }
 
-// Connecter : HELLO avec secret dérivé sur le port du connecteur,
-// attente de l'accord 0x06 avant toute trame (§2.3).
+// Connecter : HELLO CNET v2 avec secret dérivé sur le port du connecteur,
+// capacité admission ; l'accord v2 est validé en entier (session comprise)
+// avant toute trame (§2.3, §6).
 func Connecter(host, machine string, jeton []byte, c ConnecteurCarte) (*Connexion, error) {
 	conn, err := net.DialTimeout("tcp",
 		net.JoinHostPort(host, fmt.Sprint(c.Port)), DelaiHello)
@@ -761,8 +878,9 @@ func Connecter(host, machine string, jeton []byte, c ConnecteurCarte) (*Connexio
 		return nil, err
 	}
 	activerKeepalive(conn)
-	p, err := EncoderPreambule(Preambule{V: 1, Machine: machine,
-		Jeton: SecretDerive(jeton, c.Adresse), Cible: c.Adresse})
+	p, err := EncoderPreambuleV2(PreambuleV2{V: CNETV2, Machine: machine,
+		Jeton: SecretDerive(jeton, c.Adresse), Cible: c.Adresse,
+		Caps: []string{CapAdmission}})
 	if err != nil {
 		conn.Close()
 		return nil, err
@@ -771,66 +889,217 @@ func Connecter(host, machine string, jeton []byte, c ConnecteurCarte) (*Connexio
 		conn.Close()
 		return nil, err
 	}
-	_ = conn.SetReadDeadline(time.Now().Add(DelaiHello))
-	accord := make([]byte, 1)
-	if _, err := io.ReadFull(conn, accord); err != nil {
+	accord, err := LireAccordV2(conn)
+	if err != nil {
 		conn.Close()
 		return nil, fmt.Errorf("connecter : %w", err)
 	}
-	if accord[0] != Accord {
+	session, err := DécoderAccordDonnées(accord)
+	if err != nil {
 		conn.Close()
-		return nil, errors.New("connecter : refus sans réponse")
+		return nil, errors.New("connecter : accord v2 invalide")
 	}
-	return &Connexion{conn: conn, octet: c.Octet, ouverts: map[byte]bool{}}, nil
+	return &Connexion{conn: conn, octet: c.Octet, session: session, seq: 1, seqReçu: 1, msgID: 1}, nil
 }
 
-// Échanger : envoie la demande (SRC = numéro d'échange, DST = octet du
-// connecteur), lit la réponse sur la même connexion. Les charges PARTIAL
-// se concatènent dans l'ordre jusqu'à OK ; KO annule. Le numéro n'est pas
-// réutilisable avant la réponse finale (R15, R16).
-func (x *Connexion) Échanger(numéro byte, t coordlan.Trame) ([]byte, error) {
+// Session : session_id négociée pour cette connexion.
+func (x *Connexion) Session() []byte { return x.session }
+
+// échangerTrame : envoie une charge en trame INFO TCC (SOURCE_ID=1,
+// DESTINATION_ID=0, séquence puis MESSAGE_ID croissants) et lit le reçu sur
+// la même connexion, enveloppe validée (session, source, destination, opcode,
+// séquence, format). La coupure après écriture laisse l'issue indéterminée :
+// ErrRemise{Incertain}, aucun renvoi automatique (R11, §9.2). La réémission
+// après reconnexion se fait sur une nouvelle session.
+func (x *Connexion) échangerTrame(payload []byte, opcode byte) (TrameTCC, error) {
 	x.mu.Lock()
 	defer x.mu.Unlock()
-	if x.ouverts[numéro] {
-		return nil, errors.New("échanger : numéro encore ouvert")
+	return x.échangerVerrouillé(payload, opcode)
+}
+
+// échangerVerrouillé : envoie une trame et lit le reçu, x.mu étant tenu par
+// l'appelant. Les échanges à deux trames (Appeler, ConsulterÉtat) déroulent
+// l'échange COMPLET sous le même verrou, de l'envoi à la lecture du résultat.
+func (x *Connexion) échangerVerrouillé(payload []byte, opcode byte) (TrameTCC, error) {
+	t := TrameTCC{
+		Sequence:  x.seq,
+		MessageID: x.msgID,
+		SessionID: x.session,
+		SourceID:  SourceInitiateur,
+		DestID:    DestinationPair,
+		Opcode:    opcode,
+		Format:    FormatJSON,
+		Payload:   payload,
 	}
-	t.Src = numéro
-	t.Dst = x.octet
-	if err := ÉcrireTrame(x.conn, t); err != nil {
+	raw, err := EncoderTrameTCC(t)
+	if err != nil {
+		return TrameTCC{}, err
+	}
+	if _, err := x.conn.Write(raw); err != nil {
 		// connexion établie puis coupure : rien ne garantit que
 		// la trame n'est pas partie (R11), aucun renvoi.
-		return nil, &ErrRemise{État: RemisIncertain}
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
 	}
-	x.ouverts[numéro] = true
-	var total []byte
-	for {
-		r, err := LireTrame(x.conn)
-		if err != nil {
-			return nil, &ErrRemise{État: RemisIncertain} // coupure après écriture
-		}
-		if r.Dst != numéro || r.Classe != coordlan.ClasseResultat {
-			TramesInvalides.Add(1)
-			return nil, &ErrRemise{État: RemisIncertain}
-		}
-		if len(total)+len(r.Charge) > MaxReponse {
-			TramesInvalides.Add(1)
-			_ = x.conn.Close() // flux désynchronisé : connexion abandonnée
-			return nil, &ErrRemise{État: RemisIncertain}
-		}
-		switch r.Op {
-		case coordlan.OpPartial:
-			total = append(total, r.Charge...)
-		case coordlan.OpOk:
-			delete(x.ouverts, numéro)
-			return append(total, r.Charge...), nil
-		case coordlan.OpKo:
-			delete(x.ouverts, numéro)
-			return nil, errors.New("échanger : KO du connecteur")
-		default:
-			TramesInvalides.Add(1)
-			return nil, &ErrRemise{État: RemisIncertain}
-		}
+	x.seq++
+	x.msgID++
+	r, _, err := LireTrameTCC(x.conn)
+	if err != nil {
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain} // coupure après écriture
 	}
+	if r.Opcode != OpInfo || r.SourceID != SourceConnecteur || r.DestID != DestinationPair ||
+		r.MessageID != t.MessageID || !bytes.Equal(r.SessionID, x.session) ||
+		r.Sequence != x.seqReçu || r.Format != FormatJSON {
+		TramesInvalides.Add(1)
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
+	}
+	x.seqReçu++
+	return r, nil
+}
+
+// EnvoyerBrut : échange brut (charge opaque), pour les hooks écho et les
+// recettes de transport. Aucune corrélation Lang.
+func (x *Connexion) EnvoyerBrut(payload []byte) ([]byte, error) {
+	r, err := x.échangerTrame(payload, OpInfo)
+	if err != nil {
+		return nil, err
+	}
+	return r.Payload, nil
+}
+
+// EnvoyerInfo : dépose un paquet Lang INFO et lit le reçu d'admission.
+// Outre l'enveloppe TCC, le client vérifie que la charge est bien un reçu
+// coord.lang.admission.v1 et que packet_id / packet_fingerprint correspondent
+// au paquet émis : un reçu au bon MESSAGE_ID TCC mais à l'empreinte Lang
+// différente n'est pas une réponse valide.
+func (x *Connexion) EnvoyerInfo(p coordlang.Paquet) (ReçuAdmission, error) {
+	var r ReçuAdmission
+	payload, err := json.Marshal(p)
+	if err != nil {
+		return r, err
+	}
+	tr, err := x.échangerTrame(payload, OpInfo)
+	if err != nil {
+		return r, err
+	}
+	if err := décoderJSONStrict(tr.Payload, &r); err != nil {
+		TramesInvalides.Add(1)
+		return r, &ErrRemise{État: RemisIncertain}
+	}
+	if r.Type != TypeAdmission || r.PacketID != p.ID || r.PacketFingerprint != p.Empreinte {
+		TramesInvalides.Add(1)
+		return ReçuAdmission{}, &ErrRemise{État: RemisIncertain}
+	}
+	return r, nil
+}
+
+// Appeler : dépose un appel (intention DEMANDE, charge coord.lang.call.v1)
+// et lit le reçu d'admission puis la trame retour applicative (CONTRIBUTION
+// ou ECHEC_TECHNIQUE) sur la même connexion. L'échange complet — envoi, reçu,
+// trame retour — est sérialisé sous un même verrou : deux appels concurrents
+// sur la même Connexion ne se mélangent pas. La trame retour est corrélée
+// au paquet émis (MESSAGE_ID) et à la clé d'appel (request_id). Un reçu
+// REJECTED rend le reçu seul (aucune trame retour, aucune exécution). Une
+// coupure après le dépôt laisse l'issue indéterminée : aucun renvoi automatique.
+func (x *Connexion) Appeler(p coordlang.Paquet, c coordlang.ChargeAppel) (ReçuAdmission, RéponseAppel, error) {
+	var r ReçuAdmission
+	var rep RéponseAppel
+	charge, err := json.Marshal(c)
+	if err != nil {
+		return r, rep, err
+	}
+	p.Intention = coordlang.IntentionDemande
+	p.Payload = string(charge)
+	payload, err := json.Marshal(p)
+	if err != nil {
+		return r, rep, err
+	}
+	x.mu.Lock()
+	defer x.mu.Unlock()
+	tr, err := x.échangerVerrouillé(payload, OpDemande)
+	if err != nil {
+		return r, rep, err
+	}
+	if err := décoderJSONStrict(tr.Payload, &r); err != nil ||
+		r.Type != TypeAdmission || r.PacketID != p.ID || r.PacketFingerprint != p.Empreinte {
+		TramesInvalides.Add(1)
+		return ReçuAdmission{}, rep, &ErrRemise{État: RemisIncertain}
+	}
+	if r.Status != StatutAccepté {
+		// paquet rejeté : reçu seul, aucune trame retour attendue
+		return r, rep, nil
+	}
+	// trame retour applicative (peut manquer si la connexion tombe :
+	// l'issue reste indéterminée côté client, §3).
+	r2, err := x.lireRetourAppelVerrouillé(c.RequestID)
+	if err != nil {
+		return r, rep, err
+	}
+	rep.Opcode = r2.Opcode
+	rep.Payload = r2.Payload
+	return r, rep, nil
+}
+
+// lireRetourAppelVerrouillé : lit et valide la trame retour d'un appel,
+// x.mu étant tenu par l'appelant (échange complet sérialisé).
+func (x *Connexion) lireRetourAppelVerrouillé(requestID string) (TrameTCC, error) {
+	attendu := x.msgID - 1 // le MESSAGE_ID de la demande qui vient d'être envoyée
+	r, _, err := LireTrameTCC(x.conn)
+	if err != nil {
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
+	}
+	if r.SourceID != SourceConnecteur || r.DestID != DestinationPair ||
+		r.MessageID != attendu || !bytes.Equal(r.SessionID, x.session) ||
+		r.Sequence != x.seqReçu || r.Format != FormatJSON ||
+		(r.Opcode != OpContribution && r.Opcode != OpEchec && r.Opcode != OpInfo) {
+		TramesInvalides.Add(1)
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
+	}
+	x.seqReçu++
+	var m map[string]any
+	if err := décoderJSONStrict(r.Payload, &m); err != nil || m["request_id"] != requestID {
+		TramesInvalides.Add(1)
+		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
+	}
+	return r, nil
+}
+
+// ConsulterÉtat : consultation d'état d'un appel (INFO + call.state.v1),
+// rendue dans le sens retour par une trame INFO. Échange complet sérialisé
+// sous le même verrou que Appeler.
+func (x *Connexion) ConsulterÉtat(p coordlang.Paquet, requestID string) (ReçuAdmission, coordlang.ChargeÉtatAppel, error) {
+	var r ReçuAdmission
+	var etat coordlang.ChargeÉtatAppel
+	charge, _ := json.Marshal(coordlang.ChargeÉtatAppel{
+		Type: coordlang.TypeCallStateV1, RequestID: requestID, Status: ""})
+	p.Intention = coordlang.IntentionInfo
+	p.Payload = string(charge)
+	payload, err := json.Marshal(p)
+	if err != nil {
+		return r, etat, err
+	}
+	x.mu.Lock()
+	defer x.mu.Unlock()
+	tr, err := x.échangerVerrouillé(payload, OpInfo)
+	if err != nil {
+		return r, etat, err
+	}
+	if err := décoderJSONStrict(tr.Payload, &r); err != nil ||
+		r.Type != TypeAdmission || r.PacketID != p.ID || r.PacketFingerprint != p.Empreinte {
+		TramesInvalides.Add(1)
+		return ReçuAdmission{}, etat, &ErrRemise{État: RemisIncertain}
+	}
+	if r.Status != StatutAccepté {
+		return r, etat, nil // paquet rejeté : reçu seul
+	}
+	rep, err := x.lireRetourAppelVerrouillé(requestID)
+	if err != nil {
+		return r, etat, err
+	}
+	if rep.Opcode != OpInfo || json.Unmarshal(rep.Payload, &etat) != nil || etat.RequestID != requestID {
+		TramesInvalides.Add(1)
+		return r, etat, &ErrRemise{État: RemisIncertain}
+	}
+	return r, etat, nil
 }
 
 // Fermer : fermeture propre de la connexion.
