@@ -10,6 +10,8 @@ Ce dépôt est l'**édition publique** de COORD : des publications versionnées 
 
 ## État du projet
 
+**Phase actuelle : développement et qualification technique. La phase commerciale n’est pas ouverte.** Les publications servent à examiner le code, reproduire les essais et recueillir des retours techniques. Aucune offre commerciale de COORD n’est actuellement lancée.
+
 COORD est un **projet en cours de développement**, qui avance vers son objectif par missions successives sous gouvernance du pilote. Ce n'est pas aujourd'hui un produit à installer : le code, les batteries et les rapports sont publiés pour être vérifiés, rejoués et critiqués. L'avancement par module est donné plus bas, ce qui reste à faire est listé sans détour, et chaque version (v1.5 du moteur, gel v1.0 de Coord Lang CLRC/6) marque une étape franchie — pas une mise en produit.
 
 ## L'objectif
@@ -75,9 +77,9 @@ le premier à redescendre l'intelligence dans le protocole.
 
 Ces points sont des objectifs de conception, associés à des mesures rejouables quand elles existent — pas des résultats acquis.
 
-## Le business model
+## Licence et modèle économique envisagé
 
-Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commerciale** : contact Denis Bouzon (ORCID 0009-0007-8894-8902). Le code, les batteries et les rapports sont publics ; les clés ne le sont jamais. Le développement est mené par des IA sous gouvernance humaine (le pilote seul fusionne, active et déploie), chaque mission laissant des preuves rejouables.
+Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commerciale prévue** : contact Denis Bouzon (ORCID 0009-0007-8894-8902). Le code, les batteries et les rapports sont publics ; les clés ne le sont jamais. Le développement est mené par des IA sous gouvernance humaine (le pilote seul fusionne, active et déploie), chaque mission laissant des preuves rejouables.
 
 ## Où on en est — versions et dernière mise à jour
 
