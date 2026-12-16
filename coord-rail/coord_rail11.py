@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""COORD-RAIL v1.1 « Contenant anglais, contenu libre » — moteur de référence.
+"""COORD-RAIL v1.2 « Contenant anglais, contenu libre » — moteur de référence.
 
 Implémentation de la spec COORD-RAIL v3.9 « Intégrale » (figée par le pilote,
 15/12/2026) : grammaire RAIL v1.1, dictionnaire anglais (REQ/ANS/INFO/ADD/
@@ -7,8 +7,18 @@ PATCH/VOTE/END), LANG_ID (registre fermé, HELLO CBOR), NACK cross-version,
 présentation numérotée `n| ` avec PRES_MAX = 11 420 + découpage, plafond
 filaire RAIL_MAX = 5 710, PATCH, machine d'états, anti-rejeu MESSAGE_ID.
 
+Moteur v1.2 (livré le 16/12/2026, mission M-COORD-RAIL-P11-01 / issue #108) :
+rééchappement des lignes à points à la sérialisation (inverse du parseur,
+II.3), décodage CBOR minimal strict de LANG_ID (II.6 : 0x18 hors
+0x18..0xFE rejeté), reprise après rejet d'une ligne d'intention (le corps
+de la trame refusée est ignoré jusqu'au point, pas de rejet en cascade du
+tour), ligne d'intention mal formée signalée E_FORMAT (verbe du dictionnaire
+suivi d'un format invalide), validation PATCH séquentielle v1.1.1 conservée.
+Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification v3.9.
+
 Conformance : `python3 coord_rail11.py` exécute la batterie
-(20 tests v1.1 + 18 tests v2.x + stress S1–S21 implémentables en unitaire).
+(20 tests v1.1 + 18 tests v2.x + stress S1–S21 implémentables en unitaire,
++ 4 tests v1.2).
 
 La TCC v0.2 (tcc.py, SHA-256 a545729d…) reste la source figée de l'enveloppe ;
 ce moteur ne dépend que de la stdlib (zlib, unittest, re, struct).
@@ -24,7 +34,9 @@ from typing import Optional
 # ---------------------------------------------------------------------------
 # Constantes (spec II.2)
 # ---------------------------------------------------------------------------
-VERSION = "v1.1"
+VERSION = "v1.1"             # dictionnaire/grammaire filaire (conservé, II.10)
+MOTEUR_VERSION = "v1.2"      # version du moteur (la v1.2 est moteur seule)
+DATE_LIVRAISON = "16/12/2026"
 
 INTENTIONS = ("REQ", "ANS", "INFO", "ADD", "PATCH", "VOTE", "END")
 MARQUES = ("+", "?", "-")
@@ -119,6 +131,8 @@ def cbor_decode_uint(data: bytes) -> int:
     if data[0] == 0x18:
         if len(data) != 2:
             raise ValueError("entier CBOR 0x18 tronqué")
+        if not 0x18 <= data[1] <= 0xFE:
+            raise ValueError("encodage non minimal/hors registre")
         return data[1]
     raise ValueError("encodage entier CBOR non minimal/hors registre")
 
@@ -176,6 +190,8 @@ class Frame:
         """Trame complète : ligne d'intention LF corps [.] LF (longueur II.10)."""
         out = self.intent_line() + "\n"
         for line in self.body:
+            if line == "." or line.startswith(".."):
+                line = "." + line           # rééchappement (inverse du parseur)
             out += line + "\n"
         out += ".\n"
         return out
@@ -362,8 +378,12 @@ class Session:
         rejects: list[RejectReport] = []
         current: Optional[Frame] = None
         polite_seen = False
+        skipping = False      # corps d'une trame refusée, jusqu'au point
 
         for line in raw.split("\n"):
+            if skipping:
+                skipping = line != "."
+                continue
             # >TO : hors trame uniquement, consommée, jamais transmise (§0.4)
             if current is None and line.startswith(">TO "):
                 continue
@@ -375,11 +395,13 @@ class Session:
                         # VOTE sans marque = irréparable (revue DeepSeek §4.2)
                         rejects.append(self._reject(
                             ErrorCode.E_FORMAT, "VOTE sans marque", raw=line))
+                        skipping = True
                         continue
                     if verb != "VOTE" and marque:
                         rejects.append(self._reject(
                             ErrorCode.E_FORMAT,
                             f"marque {marque} interdite hors VOTE", raw=line))
+                        skipping = True
                         continue
                     ref = None
                     if reftok:
@@ -389,11 +411,19 @@ class Session:
                             rejects.append(self._reject(
                                 ErrorCode.E_REF, f"réf mal formée: {reftok}",
                                 raw=line))
+                            skipping = True
                             continue
                     current = Frame(numero=0, intention=verb, marque=marque,
                                     ref=ref, nature=nature, libre=libre or "")
                     frames.append(current)
                     polite_seen = False
+                    continue
+                vm = re.match(r"^([A-Z]+)(?!\w)", line)
+                if vm and vm.group(1) in self.config.intentions:
+                    rejects.append(self._reject(
+                        ErrorCode.E_FORMAT, "ligne d'intention mal formée",
+                        raw=line))
+                    skipping = True
                     continue
                 gm = re.match(r"^([A-Z]{2,12})(?:\s|$)", line)
                 if gm:
@@ -401,6 +431,7 @@ class Session:
                     # inconnue -> E_INTENTION + NACK (II.13), jamais tolérée
                     rejects.append(self._reject_intention_frame(
                         gm.group(1), line))
+                    skipping = True
                     continue
                 if line.strip() == "":
                     continue
@@ -1330,6 +1361,32 @@ class TestPresentation(unittest.TestCase):
         evs = s.receive_turn("llm-1",
                              "REQ PLAN\ncorps\nANS #1\n.\n")
         self.assertIn("WARN_FUSION", s.warnings)
+
+
+class TestCorrectifs(unittest.TestCase):
+    def test_echappement_aller_retour(self):
+        for brut in (".", "..", "..x", ".x"):
+            fr = Frame(numero=0, intention="INFO", body=[brut, "suite"])
+            relu, rej = mk_session()._parse_turn(fr.wire_text(), True)
+            self.assertEqual((len(relu), rej), (1, []))
+            self.assertEqual(relu[0].body, [brut, "suite"])
+
+    def test_corps_orphelin_ignore(self):
+        for tete in ("VOTE #1", "REQ + PLAN", "DEM PLAN", "REQ: x", "INCONNU PLAN"):
+            raw = tete + "\nINFO injecté\n.\nINFO ok\n."
+            frames, rej = mk_session()._parse_turn(raw, True)
+            self.assertEqual([f.libre for f in frames], ["ok"], tete)
+            self.assertEqual(len(rej), 1, tete)
+
+    def test_intention_mal_formee_signalee(self):
+        ev = mk_session().receive_turn("llm-1", "REQ: ma question")
+        self.assertEqual(codes(ev), [ErrorCode.E_FORMAT])
+
+    def test_cbor_strict(self):
+        for mauvais in (b"\x18\x05", b"\x18\xff"):
+            with self.assertRaises(ValueError):
+                cbor_decode_uint(mauvais)
+        self.assertEqual(cbor_decode_uint(b"\x18\xfe"), 0xFE)
 
 
 class TestData(unittest.TestCase):
