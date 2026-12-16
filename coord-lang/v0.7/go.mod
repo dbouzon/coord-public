@@ -1,4 +1,4 @@
-module github.com/dbouzon/coord-public/coord-lang-v0.7
+module github.com/dbouzon/coord-public/coord-lang/v0.7
 
 go 1.27
 
