@@ -68,7 +68,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Catalogue public des API LLM | v1.0.0 | 15/12/2026 | publié : 25 API, endpoints et tarifs publics relevés ; lu par le module Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
 | Coord Net (transport TCP) | v0.47 | 16/12/2026 | CNET v2 / TCC v0.2 ; 32 authentifications et 50 sessions servies par port de connecteur ; loopback seul |
-| COORD Rail (moteur de référence) | moteur v1.1.1 ; spec v3.9 Intégrale (figée) | 15/12/2026 | validation PATCH séquentielle ; batteries 59/59 et 23/23 rejouables |
+| COORD Rail (moteur de référence) | moteur v1.2.1 ; spec v3.9 Intégrale (figée) | 15/12/2026 | validation PATCH séquentielle ; batteries 59/59 et 23/23 rejouables |
 
 Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une étape franchie, pas une mise en produit.
 
@@ -82,7 +82,7 @@ Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](d
 
 **Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
 
-**Coord A2A** — Rail client et socle serveur JSON-RPC sur HTTP, avec découverte, envoi, suivi et annulation. Les agents Mistral et Claude Code et les adaptateurs d’inférence disposent de recettes locales simulées. La v1.1 Raccord ajoute les phases d’émission, la vérification de durabilité et le refus d’auto-réception. Voir la [matrice de qualification](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
+**Coord A2A** — Rail client et socle serveur JSON-RPC sur HTTP, avec découverte, envoi, suivi et annulation. Les agents Mistral et Claude Code et les adaptateurs d’inférence disposent de recettes locales simulées. La v1.1 Raccord ajoute les phases d’émission, la vérification de durabilité et le refus d’auto-réception. Voir la [matrice de qualification](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.1-raccord.md).
 
 **Coord Connect** — Les connecteurs vers les API LLM (OpenAI, Mistral) derrière la voûte monétaire fail-closed : réservation avant appel, tarifs bornés, secrets expurgés. Les adaptateurs simulés servent la qualification sans aucune dépense.
 
@@ -117,7 +117,7 @@ python3 coord_rail11.py        # 59/59
 python3 coord_rail11_stack.py  # 23/23
 ```
 
-Le moteur de référence v1.1.1 couvre la validation séquentielle des corrections PATCH. L’intégration réseau reste à la charge de l’application qui utilise le module.
+Le moteur de référence v1.2.1 couvre la validation séquentielle des corrections PATCH, la reprise après rejet restreinte et le rejet fail-closed des références collées. L’intégration réseau reste à la charge de l’application qui utilise le module.
 
 ## Les tests
 

@@ -1,11 +1,11 @@
-# coord-public — Coord Lang v0.7
+# Coord Lang v0.7 — Annuaire live
 
 **Coord Lang v0.7 "Annuaire live"** — the live participant directory of the
 COORD multi-agent orchestration rail. This repository publishes the frozen
 SPEC, the reference Go implementation, the full acceptance test suite and
 the stress-test report for this release.
 
-> Status: **draft** (see [Governance](#governance)). License: GNU AGPL-3.0.
+> Status: SPEC **frozen** (v0.3, by pilot decision); release **registered frozen** in the version registry (section 14 of the v0.6 SPEC, 2026-12-11). Production activation of v0.7 packets is a separate pilot decision: runtime registries admit v0.7 in workshop mode only for now. License: GNU AGPL-3.0.
 > Reference implementation provenance: merge commit
 > `28aae6f6b871138916697019abbcf0a42234c4ff`, stress harness
 > `bc716fc25ad5d0866758033adac2f58c2dbcda90`.
@@ -151,10 +151,12 @@ Entry points (package `annuaire`):
 
 COORD runs under human governance: an AI never creates, approves or closes
 a mission alone; merges, immatriculation in the version registry and
-production activation are pilot decisions. This v0.7 release is published
-as **draft**: promotion to candidate/frozen requires the complete
-acceptance recipes (SPEC section 11), COORD Net compatibility validation
-and an explicit pilot decision (SPEC sections 13–14).
+production activation are pilot decisions. This v0.7 release is **frozen** and registered in the version registry
+(section 14 of the v0.6 SPEC) by pilot decision, after the complete acceptance
+recipes (SPEC section 11), concurrent stress runs and cross reviews by OpenAI
+and Gemini. Production activation of v0.7 packets remains a separate pilot
+decision (SPEC sections 13–14): each deployment's runtime registry still admits
+v0.7 in workshop mode only.
 
 ## License
 

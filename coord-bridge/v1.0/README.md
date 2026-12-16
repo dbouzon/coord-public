@@ -3,6 +3,10 @@
 Mission **M-COORD-LLMBRIDGE-01** (issue #62) — COORD v1.5 / Specification 1.0.
 Copyright © 2026 Denis Bouzon — ORCID : <https://orcid.org/0009-0007-8894-8902> — SPDX AGPL-3.0.
 
+## Répertoire module
+
+Ce répertoire est le **répertoire module unique** de la passerelle LLM de COORD sur `main` du dépôt privé, sous le nom **coord-bridge** (héritier de `llmbridge/`). Chaque version du module vit dans son sous-répertoire `v<version>/` ; la version courante est **v1.0** : [v1.0/](v1.0/). La recette VPS et les mesures accompagnent chaque qualification. L'édition publique (`coord-public`) reçoit la même arborescence par propagation, après fusion privée, sur décision du pilote.
+
 ## Objet
 
 Pont local HTTP/JSON qui mutualise l'inférence multi-fournisseurs via

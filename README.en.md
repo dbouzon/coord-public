@@ -68,7 +68,7 @@ COORD is open source under [AGPL-3.0](LICENSE), with a planned commercial licenc
 | Public LLM API catalogue | v1.0.0 | 15/12/2026 | 25 APIs with endpoints and public prices, read by Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | Deployed pilot interface |
 | Coord Net | v0.47 | 16/12/2026 | CNET v2 / TCC v0.2, 32 concurrent authentications and 50 served sessions per connector port, loopback only |
-| COORD Rail | engine v1.1.1, frozen spec v3.9 | 15/12/2026 | Sequential PATCH validation, reproducible test suites |
+| COORD Rail | engine v1.2.1, frozen spec v3.9 | 15/12/2026 | Sequential PATCH validation, reproducible test suites |
 
 See the [A2A qualification matrix](docs/CONFORMITE-A2A.md). Versions mark technical milestones.
 
@@ -80,7 +80,7 @@ See the [A2A qualification matrix](docs/CONFORMITE-A2A.md). Versions mark techni
 
 **Coord Directory** — Maintains participant records, presence and history through hello, announce, heartbeat and withdraw.
 
-**Coord A2A** — Provides a client rail and JSON-RPC HTTP server foundation for discovery, sending, tracking and cancellation. Mistral and Claude Code agents and inference adapters have local simulated tests. The v1.1 raccord adds emission phases, durability checks and rejection of self-reception. See the [qualification matrix](docs/CONFORMITE-A2A.md) and [v1.1 release notes](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
+**Coord A2A** — Provides a client rail and JSON-RPC HTTP server foundation for discovery, sending, tracking and cancellation. Mistral and Claude Code agents and inference adapters have local simulated tests. The v1.1 raccord adds emission phases, durability checks and rejection of self-reception. See the [qualification matrix](docs/CONFORMITE-A2A.md) and [v1.1 release notes](coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.1-raccord.md).
 
 **Coord Connect** — Connects to LLM APIs through fail-closed spending controls, with reservation before calls, bounded prices and secret redaction. Simulated adapters support zero-cost qualification.
 
@@ -113,7 +113,7 @@ python3 coord_rail11.py        # 59/59
 python3 coord_rail11_stack.py  # 23/23
 ```
 
-The v1.1.1 engine covers sequential validation of PATCH corrections. The application handles network integration.
+The v1.2.1 engine covers sequential validation of PATCH corrections, restricted rejection recovery and fail-closed handling of glued references. The application handles network integration.
 
 ## Tests
 
