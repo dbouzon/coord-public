@@ -9,12 +9,12 @@ Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouve
 - **Aucun paquet d'installation publié.** Ni PyPI, ni image Docker, ni binaire téléchargeable : le code se vérifie depuis ce dépôt (batteries, démonstration sans clé API), mais le déploiement serveur suit la procédure interne du VPS de production. Le parcours « machine vierge → serveur opérationnel en 10 minutes » n'existe pas encore.
 - **Routage inter-serveurs (Coord Net, ~30 %)** : transport local ou déporté (MCP) en place ; rien entre deux serveurs COORD distants.
 
-## Interopérabilité A2A
+## Qualification A2A
 
 - **Aucun test de charge dédié au rail A2A** : le stress test publié (`docs/rapport-stress-ab-v06.md`) porte sur le bus Coord Lang v0.6 et la voie hub v4, pas sur `coord-a2a/`. Les chemins fail-closed (doublon (i, q), écart de séquence, HMAC invalide) sont testés à un exemplaire chacun, pas sous volume.
 
 - La matrice exacte des endpoints A2A (implémentés / non implémentés) est publiée dans [`docs/CONFORMITE-A2A.md`](docs/CONFORMITE-A2A.md) : ni streaming (`message/stream`), ni notifications push, ni resubscription.
-- **Aucun test croisé avec un agent A2A d'un autre éditeur** : les tests du rail opposent des instances COORD entre elles (serveurs factices, adaptateurs Mistral et Claude Code). L'interopérabilité avec un agent A2A tiers n'est pas prouvée par un test automatisé.
+- **Interopérabilité travaillée et testée** : rail client, socle serveur JSON-RPC, adaptateurs et agents Mistral / Claude Code, recettes locales sur agents simulés. Le raccord v1.1 vérifie notamment la durabilité et l’idempotence. Une recette automatisée avec une implémentation A2A tierce indépendante reste à documenter. Voir la [matrice A2A](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
 
 ## Mesures
 
