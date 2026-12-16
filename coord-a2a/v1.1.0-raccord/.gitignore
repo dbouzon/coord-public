@@ -1,0 +1,6 @@
+*.json.tmp
+/tmp/
+.env
+*.key
+.openai_key
+.mistral_key

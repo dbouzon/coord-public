@@ -1,0 +1,5 @@
+coord-a2a v1.1.0-raccord
+Release : Raccord durci (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages pilote 15/12/2026)
+Base : main da79c24b (merge PR #32 a242beae, tete verifiee 67c04a37)
+Notes : RELEASE-NOTES-v1.1-raccord.md
+Licence : AGPL-3.0 + option commerciale (voir LICENSE et NOTICE)
