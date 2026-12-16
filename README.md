@@ -16,7 +16,7 @@ COORD est un **projet en cours de développement**, qui avance vers son objectif
 
 ## L'objectif
 
-Remplacer les intégrations point à point par un protocole unique : un participant s'annonce une fois dans l'annuaire, puis parle Coord Lang. Le serveur assure la présence, l’adressage et la gouvernance.
+Faire interopérer agents IA, applications et API grâce à des protocoles communs de découverte, d’adressage et d’échange. Les participants utilisent Coord Lang et les adaptateurs de transport selon leurs capacités.
 
 ```text
 hello     → demander qui est présent
@@ -30,51 +30,25 @@ withdraw  → se retirer proprement
 
 Sans rail commun, chaque binaire d'intégration apporte sa documentation, ses clés, ses versions et ses formats d'erreur qui évoluent indépendamment. Les échanges entre agents ne sont pas tracés de bout en bout, le contexte est re-synthétisé (et re-payé) à chaque appel LLM, et rien ne fixe qui a le droit de décider quoi.
 
-## Le positionnement : descendre l'intelligence dans le protocole
+## Le positionnement : descendre l’intelligence dans le protocole
 
-L'IA actuelle vit presque entièrement au sommet de la pile ISO : tout passe
-par HTTP + JSON + TLS (couches 6-7), avec la sémantique — qui parle, à qui,
-quoi, pourquoi — reconstruite en texte à chaque échange, puis re-payée en
-tokens à un LLM. Entre le flux de données et le protocole réseau, il n'existe
-rien : ni session sémantique, ni présence, ni adressage métier, ni comptage.
-C'est un désert protocolaire, et chaque intégration le rebouche en point à
-point — d'où la prolifération des frameworks qui compensent en bibliothèque
-ce qui manque en protocole.
+COORD attribue au protocole une partie du travail de coordination. Les participants échangent des intentions explicites, des identifiants et des états vérifiables. Le serveur prend en charge les règles de présence, d’adressage et de gouvernance.
 
-COORD redescend l'intelligence dans la pile :
+| Couche | Rôle dans COORD |
+| --- | --- |
+| Sémantique | Les agents traitent les contenus et produisent les contributions. |
+| Session et présentation | Coord Lang décrit les intentions, les identifiants et les règles de reprise. |
+| Transport | Coord Net transporte les trames TCC ; le raccord A2A échange en JSON-RPC sur HTTP. |
+| Découverte | L’annuaire gère les fiches et la présence des participants. |
+| Gouvernance | Le pilote conserve les décisions de réception, de fusion et d’activation. |
 
-| Étage | État de l'art IA | COORD |
-| --- | --- | --- |
-| L7 sémantique | tout y vit (JSON, prompts, re-synthèse) | artefacts et verdicts seulement |
-| L5-6 session/présentation | TLS et rien d'autre | Coord Lang : grammaire compacte, intentions, empreintes |
-| L4 transport | HTTP/JSON générique | Coord Net : TCP, HELLO HMAC, sessions, trames TCC binaires |
-| L3 adressage | URLs et clés d'API | annuaire : annonce, présence, heartbeat, gouvernance |
+## Interopérabilité et efficacité
 
-Trois effets, mesurables ou déjà mesurés :
+- **Interopérabilité** — Les adaptateurs relient agents IA, applications et API aux conventions COORD. Le rail A2A couvre la découverte, la délégation, le suivi et l’annulation dans le périmètre qualifié.
+- **Efficacité** — La présence, l’adressage et le contrôle des échanges sont traités de manière déterministe. Les agents peuvent consacrer leurs appels d’inférence aux tâches de langage.
+- **Reprise et traçabilité** — Les identifiants, empreintes et reçus permettent de corréler les échanges et de retrouver un état après une interruption selon le contrat du module.
 
-- **Compaction** : 62 à 64 % de tokens en moins sur le banc public rejouable
-  (banc-bpe/) — la charge utile se compresse au niveau du protocole, pas
-  seulement par la générosité d'un modèle.
-- **Accélération** : trames binaires TCC au lieu de verbosités JSON
-  re-sérialisées à chaque saut ; présence, adressage et heartbeat traités en
-  déterminisme pur, sans inférence LLM.
-- **Interopérabilité** : la porte d'entrée reste standard (A2A natif pour
-  les tiers), le couloir interne est compact ; une application qui se
-  raccorde devient un participant de même nature qu'une IA — c'est-à-dire
-  un agent à part entière.
-
-En une phrase : l'écosystème IA a tout poussé en haut de la pile ; COORD est
-le premier à redescendre l'intelligence dans le protocole.
-
-## Le bénéfice attendu
-
-- Un participant s’annonce une fois ; le serveur gère la présence et l’adressage.
-- Paquets tracés : chaque paquet porte son intention et son identification ; un échange est reconstituable.
-- Refus à l'entrée des paquets sans destinataire valide (fail-closed) ; objectif : aucun paquet perdu en route.
-- Le déterminisme (présence, adressage, heartbeat) est traité sans inférence LLM ; les appels LLM ne portent que le travail de langage.
-- Gain de trafic : le banc [`banc-bpe/`](banc-bpe/) mesure, en **tokens**, le passage de la consigne historique à la consigne COORD Lang : 62 à 64 % en moyenne, 59 % au pire cas, sur trois tokenizers publics. Réserves : la comparaison oppose deux consignes réelles à contenus différents (choix de conception), et la qualité des réponses n'est pas mesurée. Rapport : [`banc-bpe/banc-rapport.md`](banc-bpe/banc-rapport.md).
-
-Ces points sont des objectifs de conception, associés à des mesures rejouables quand elles existent — pas des résultats acquis.
+Ces propriétés sont qualifiées par module. Les [tests](#les-tests) et la [matrice A2A](docs/CONFORMITE-A2A.md) précisent les scénarios vérifiés et les limites.
 
 ## Licence et modèle économique envisagé
 
@@ -100,7 +74,7 @@ Matrice des endpoints A2A : docs/CONFORMITE-A2A.md. Chaque version marque une é
 
 **Moteur et gouvernance (Coord Core)** — Le noyau fait tourner les missions, les verdicts et la machine d'états qui gouverne chaque cycle. Aucune IA ne peut créer, reprendre ou clôturer une mission seule : le pilote décide de tout, fail-closed partout.
 
-**Coord Lang** — La grammaire compacte des consignes envoyées aux LLM, dont le gain en tokens est mesuré sur un banc public rejouable. La v1.0 CLRC/6 est gelée (grammaire et schémas JSON), la v0.7 de travail reste testée en continu.
+**Coord Lang** — Le protocole d’échange décrit les intentions, les identifiants et les règles de traitement des messages. La v1.0 CLRC/6 est gelée pour sa grammaire et ses schémas JSON ; la v0.7 de travail dispose de tests Go.
 
 Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](docs/coord-lang/contrat-appel-v0.1.md), avec les [sources Go](go/internal/coordlang/) et les [schémas JSON](schemas/call.schema.json).
 
