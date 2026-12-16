@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "coord-lang",
+  "description": "Bibliothèque Coord Lang v0.7",
+  "language": "go",
+  "source": "coord-lang/v0.7",
+  "target": "./...",
+  "kind": "go-library",
+  "binary": "",
+  "assets": [],
+  "tcp": [],
+  "role": "library",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": "0.7",
+  "settings": []
+}

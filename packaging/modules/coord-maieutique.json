@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "coord-maieutique",
+  "description": "Serveur de projets et missions",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-maieutique",
+  "kind": "executable",
+  "binary": "coord-maieutique",
+  "assets": [],
+  "tcp": [
+    "loopback:automatique/tcp"
+  ],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "addr",
+      "type": "string",
+      "default": "127.0.0.1:0",
+      "sensitive": false
+    },
+    {
+      "name": "data",
+      "type": "path",
+      "default": "coord-maieutique-data",
+      "sensitive": false
+    },
+    {
+      "name": "missions",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "fournisseur",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "sondes",
+      "type": "boolean",
+      "default": false,
+      "sensitive": false
+    }
+  ]
+}

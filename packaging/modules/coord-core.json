@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "id": "coord-core",
+  "description": "Moteur et démonstration COORD",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-demo",
+  "kind": "executable",
+  "binary": "coord-demo",
+  "assets": [],
+  "tcp": [],
+  "role": "demo",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": []
+}

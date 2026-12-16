@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "id": "coord-agent",
+  "description": "Agent de raccordement au bus et au hub",
+  "language": "go",
+  "source": "go",
+  "target": "./cmd/coord-agent",
+  "kind": "executable",
+  "binary": "coord-agent",
+  "assets": [],
+  "tcp": [],
+  "role": "service",
+  "repository": "https://github.com/dbouzon/coord-public",
+  "version": null,
+  "settings": [
+    {
+      "name": "adresse",
+      "type": "string",
+      "default": "agent@coord-agent",
+      "sensitive": false
+    },
+    {
+      "name": "bus",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "journal",
+      "type": "path",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "facade",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "hub",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "modele",
+      "type": "string",
+      "default": "",
+      "sensitive": false
+    },
+    {
+      "name": "jeton-env",
+      "type": "env-name",
+      "default": "COORD_JETON_BUS_T2",
+      "sensitive": false
+    },
+    {
+      "name": "jeton-hub-env",
+      "type": "env-name",
+      "default": "COORD_JETON_HUB_T2",
+      "sensitive": false
+    }
+  ]
+}
