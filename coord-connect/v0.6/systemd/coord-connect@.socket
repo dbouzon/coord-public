@@ -1,0 +1,19 @@
+# Coord-Connect — socket d'instance (gabarit systemd)
+# Le système attribue la socket Unix et ses permissions : le démon reçoit
+# le FD (LISTEN_FDS) et ne détient ni le chemin ni son nettoyage.
+# SPDX-License-Identifier: AGPL-3.0-only — Copyright © 2026 Denis Bouzon
+
+[Unit]
+Description=Socket Coord-Connect pour %i
+Documentation=https://github.com/dbouzon/coord
+
+[Socket]
+ListenStream=/run/coord-connect/%i.sock
+SocketUser=coord-connect
+SocketGroup=coord-connect
+SocketMode=0600
+RuntimeDirectory=coord-connect
+RuntimeDirectoryMode=0700
+
+[Install]
+WantedBy=sockets.target
