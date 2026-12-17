@@ -1,5 +1,7 @@
 # coord-a2a — rail A2A et agents A2A de COORD (module consolidé)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
 
 Module Go **unique** rassemblant tout ce qui parle A2A « en langage COORD » :

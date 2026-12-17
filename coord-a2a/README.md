@@ -1,5 +1,7 @@
 # coord-a2a — répertoire module du rail A2A
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 **coord-a2a** est le module autonome du rail A2A de COORD : un client rail (délégation, suivi, idempotence, résolution réservée au pilote), un socle serveur A2A mutualisable, un superviseur de sous-processus, des agents d'inférence fournisseurs (Mistral, Anthropic, OpenAI, Gemini), le CLI `coord-agent` et le client annuaire live Coord Lang v0.7.
 
 Ce répertoire est le **répertoire module unique** sur `main` du dépôt privé : **chaque version du module vit dans son sous-répertoire** `v<version>/`.

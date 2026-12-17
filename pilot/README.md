@@ -1,5 +1,7 @@
 # COORD Pilot — dossier de conception (M-COORD-PILOT-01, issue #25)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 Copyright © 2026 Denis Bouzon ; ORCID: https://orcid.org/0009-0007-8894-8902
 SPDX-License-Identifier: AGPL-3.0-only
 

@@ -1,5 +1,7 @@
 # COORD Rail — module autonome (moteur de référence RAIL, moteur v1.2.1 / dictionnaire v1.1)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 **Coord Rail** est le module du protocole RAIL (Rail pour IA, trame d'échange
 multi-agents) : un moteur de référence en Python, autonome, sans dépendance
 externe et sans réseau, accompagné de ses batteries de tests embarquées.

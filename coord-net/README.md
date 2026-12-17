@@ -1,5 +1,7 @@
 # Coord Net
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 **Coord Net** est le rail réseau de COORD : il transporte les trames Coord Lang (et TCC) entre la coordinatrice et les connecteurs, en TCP/IP, avec un HELLO vérifié par secret dérivé et un comportement fail-closed.
 
 Ce répertoire est le **répertoire module unique** de Coord Net sur `main` du dépôt privé : chaque nouvelle version du module y est publiée (spécification, recettes, rapports). L'implémentation de référence vit dans `go/internal/coordrail` (module Go du dépôt) ; les sources font foi, ce répertoire rassemble et versionne les documents du module.
