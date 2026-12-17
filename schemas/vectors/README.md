@@ -1,31 +1,31 @@
-# Vecteurs partagés COORD v1
+# Vecteurs COORD v1
 
-Les fichiers JSON sont lus par les tests Go du SDK et les tests Python sous
-`coord-rail/`. Chaque cas porte un identifiant, une famille, une entrée, une
-sortie attendue et une source. Les octets TCC sont représentés en hexadécimal.
+Vecteurs de référence pour le SDK Go avec certains recoupements Python.
+Ils ne démontrent pas une conformité croisée générale. La spécification
+applicable est la source normative à qualifier pour chaque attendu.
 
-## Rejouer depuis un clone
+## Portée
 
-Installer Python 3, pytest et la version de Go indiquée dans
-`coord-connect/sdk/go.mod`. Depuis la racine :
+- JCS Go couvre le sous-ensemble entier COORD. L'oracle Python de test est
+  indépendant du moteur Rail.
+- CoordLang Go traite des paquets JSON. Le moteur Python analyse le langage
+  Rail textuel. L'oracle Python de paquet est partiel.
+- L'enveloppe TCC est comparée sur le profil LANG. Le profil RAIL textuel
+  reste distinct. Le lecteur Go ne conserve pas de registre de rejeu.
+- Les tests Python utilisent les fichiers originaux du clone, sans copie.
+- Les sorties TCC ont été générées depuis le codec Python. Leur qualification
+  indépendante contre la spécification reste à compléter. Les sources RFC
+  indiquées identifient les exemples JCS. Les autres attendus synthétiques
+  doivent être validés en revue avant réception.
+
+## Rejouer
+
+Installer Python 3, pytest et la version de Go de `coord-connect/sdk/go.mod`.
+Depuis la racine du clone :
 
 ```sh
 (cd coord-connect/sdk && go test -race -count=1 ./...)
 python3 -m pytest -q coord-rail
 ```
 
-## Portée
-
-- JCS compare le sous-ensemble entier COORD. Les nombres RFC hors de ce
-  sous-ensemble sont marqués comme refusés. L'oracle Python de test est
-  indépendant du moteur Rail.
-- CoordLang vérifie les formes, empreintes et le décodage JSON strict.
-  L'oracle Python est un oracle de test partiel du contrat, pas une
-  implémentation du service CoordLang.
-- CoordRail vérifie les octets du profil LANG de l'enveloppe TCC.
-  La retransmission est contrôlée par le registre Python. Le lecteur Go
-  vérifie l'enveloppe sans registre de rejeu. Les charges de reçu sont des
-  données de transport synthétiques.
-
-La parité complète des services et des machines d'état n'est pas établie.
-Voir `rapports/vecteurs-01.md` pour les limites et divergences.
+Voir `rapports/vecteurs-01.md` pour les limites et résultats.
