@@ -1104,4 +1104,3 @@ func (x *Connexion) ConsulterÉtat(p coordlang.Paquet, requestID string) (ReçuA
 
 // Fermer : fermeture propre de la connexion.
 func (x *Connexion) Fermer() { _ = x.conn.Close() }
-{Ϳ

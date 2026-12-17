@@ -156,4 +156,3 @@ func (p *Paquet) ValiderForme() *Rejet {
 
 // erreur interne : paquet indecodable.
 var ErrIndecodable = errors.New("paquet indecodable")
-{Ϳ

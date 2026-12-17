@@ -254,4 +254,3 @@ func (a *Annuaire) reponseDefi(requester string, req Requete) (Reponse, *ErreurA
 	rep.PresencePolicy.TTLSeconds = TTLDefaut
 	return rep, nil
 }
-{Ϳ

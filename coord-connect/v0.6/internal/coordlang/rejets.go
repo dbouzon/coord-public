@@ -52,4 +52,3 @@ func RejetDestinataireAbsent() *Rejet     { return rejeter(CodeDestinataireAbsen
 func RejetDiffusionLimitee() *Rejet       { return rejeter(CodeDiffusionLimitee, 429) }
 func RejetAckIdInconnu() *Rejet           { return rejeter(CodeAckIdInconnu, 404) }
 func RejetAckDejaFait() *Rejet            { return rejeter(CodeAckDejaFait, 409) }
-{Ϳ

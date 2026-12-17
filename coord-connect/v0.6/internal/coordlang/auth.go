@@ -71,4 +71,3 @@ func (a *Auth) Couvre(secret, adresse string) bool {
 	j, ok := a.parHash[EmpreinteJeton(secret)]
 	return ok && !j.Revoque && (j.Exp.IsZero() || time.Now().Before(j.Exp)) && j.Departs[adresse]
 }
-{Ϳ

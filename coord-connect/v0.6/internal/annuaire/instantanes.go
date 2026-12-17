@@ -141,4 +141,3 @@ func (inst *instantane) rendre(id string, p *participant, inc *Inclusions) Parti
 	}
 	return v
 }
-{Ϳ

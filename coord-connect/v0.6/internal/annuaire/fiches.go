@@ -202,4 +202,3 @@ func (a *Annuaire) retrait(requester string, req Requete) (Reponse, *ErreurAnnua
 	rep.PresencePolicy.TTLSeconds = TTLDefaut
 	return rep, nil
 }
-{Ϳ

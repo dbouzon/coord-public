@@ -147,4 +147,3 @@ func (a *AdaptateurLang) Traiter(payload []byte) (reçu []byte, ok bool) {
 	a.mu.Unlock()
 	return reçuJSON(p.ID, p.Empreinte, StatutAccepté, CodeOK)
 }
-{Ϳ

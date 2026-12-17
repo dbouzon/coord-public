@@ -302,7 +302,7 @@ func (s *ServeurDeporte) servirConnexion(conn net.Conn) {
 // Rend la réponse et true si la connexion doit être fermée (fail-closed).
 func (s *ServeurDeporte) traiter(req *requeteLocale, authentifie *bool) (reponseLocale, bool) {
 	if req.Op == "auth" {
-		if subtle.ConstantTimeCompare([]byte(req.Jeton), s.jeton) != 1 {
+		if len(s.jeton) == 0 || len(req.Jeton) == 0 || subtle.ConstantTimeCompare([]byte(req.Jeton), s.jeton) != 1 {
 			return reponseLocale{ID: req.ID, OK: false, Erreur: ErrLocaleAuth, Detail: "jeton client invalide"}, true
 		}
 		if req.Identite != s.identite {
