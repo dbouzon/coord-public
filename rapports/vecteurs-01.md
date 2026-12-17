@@ -9,8 +9,12 @@ Base examinée : `66974a44648ababeaffb6d551290fef37f992f86`.
   après ajout des cas RFC. Voir la CI pour le résultat du clone.
 - `python3 coord-rail/coord_rail11.py` : 68 tests, OK.
 - `python3 coord-rail/coord_rail11_stack.py` : 23 tests, OK.
-- Go et `-race` : non exécutés dans cet environnement, compilateur Go absent.
-  La CI du PR doit fournir les résultats effectifs. Aucune réception acquise.
+- CI du SHA `750f0390a0eb5de0928f34899076eb36d867d6e8` :
+  https://github.com/dbouzon/coord-public/actions/runs/50173728755
+  `go test -race -count=1 ./...` : succès, packages coordconnect,
+  coordlang, coordrail et jcs. `python -m pytest -q coord-rail` :
+  4 passed, 22 subtests passed. Les tests Go ont été exécutés sur le runner.
+  Aucun verdict indépendant de réception n'est encore acquis.
 
 ## Écarts et limites
 
