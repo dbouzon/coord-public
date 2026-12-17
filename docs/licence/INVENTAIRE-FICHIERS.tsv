@@ -1,0 +1,1067 @@
+chemin	sha256	type indicatif	SPDX 25 premières lignes	mentions 25 premières lignes	auteurs Git observés sur ce chemin
+.github/workflows/ci.yml	b6cc80b9bcf1dedcb5ef51c3657da0399a1455a698c11189ade1b26b7a9bef83	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+.github/workflows/coord-bridge-ci.yml	a11dcb2e9be5942ffda86f9f8516948bfc04b6803142f725212def0d5285674e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+.github/workflows/coord-connect-ci.yml	56e4f7ee033e6c15ddfea76d6d57f2c4ab177d3faca24624adb562a5032e38a0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+.github/workflows/packaging.yml	f6f19ef1f0e6ce64b2b9958436f36eb5ef70fd0a22655c5e9aace0ca464c9ae6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+.github/workflows/vectors-ci.yml	f08abb47e7201a7728cc08b58c03d1ce3705a118855670ac7505fe2d8b3c5c2d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+.gitignore	d9a2172f94c7e6db1e1f2eedeca5576fa9df3fb72abc6176f4f94137afbf8a92	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+CALL-FOR-IMPLEMENTATIONS.md	15202e55bb0b212206eb1fd2d3762867a8ac7b31fa34d115fd1795def3c565f2	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+CHANGELOG.md	09407fc0d68d35371a9c059901a16f57e7e21211d104d188e8091fc3549329c3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+CONTRIBUTING.md	ce36a4697933f96f4d4699a66d4f91488df6b7343b2e87d515e4f8498f0fe78f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+DOI.md	d98f1779a1bec84e2ac334614273d4491112ca9574d56143e843e815de7596ce	donnée/document/actif	absent	AGPL-3.0 | Business Source License 1.1 | CC BY 4.0	Osnias-clearing <contact@osnias-clearing.com>
+LICENSE	0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+LICENSE-COMMERCIALE.md	906d199c59fd2a7d8190e0ecb32ad2111bae9cfc57e7a1e846e138fd64af8d18	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+LIMITATIONS.md	7bf75ad6f130c24fc8457fa74ef9b916650c2f9e1a9d0e047fa8780d6c0b548f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+Makefile	1a33e6089a6a00fffd3e104408d5cc70155f50ccd8e23c467315d70e573ab60a	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+NOTICE.md	0e681a00d53ce1085353fab4887d1788c89ff67914787378a2acee6dc98a6e35	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+PROVENANCE.md	ebd7451f510177acb3564bdb5d0c850e7016b3b9f239936be0224a8460efdaff	donnée/document/actif	absent	AGPL-3.0 | Business Source License 1.1	Osnias-clearing <contact@osnias-clearing.com>
+README.en.md	1c23789a541dadda5c597da2fd31a31d3be0336a348c27be9fe5ccaa69b489a9	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+README.md	059bc7d9369b72f230fd33a5445a87a93d34da3ecbe63dda6b04bada3a8aa9a7	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+SECURITY.md	c1fa532dacbe197b0ca1375ecdf19e1c78e275288eb04a90a8f7acb5705b9c0c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+SHA256SUMS-binaires	a50a79765307cb4a7b41f40427d768ffa4fa6b0c09f140200cdb8074fa1f7ae6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+TRADEMARK.md	12f72f4d11ad005a91107352666631d1e9b6176c8f63c0cb6763cca966528011	donnée/document/actif	absent	Business Source License 1.1	Osnias-clearing <contact@osnias-clearing.com>
+a2a/README.md	8cddd1cddbc207fd9f11ad8a57dba80cde41871cd9b6524fe5bbea3ea6bdd85a	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/agents/factices.go	a847bb041521faacd759a8cc5f9dcb0f3030bf064b39191b3cbf30696d01c123	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/agents/inference.go	b30e1d80c07ce3a61a412b28b35f5fcd9510262b48a3c857fb2027b86d9c54c1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/agents/inference_test.go	17dfeaee3f22f7f27a529d514c1dfc9ab8b623a62c1f77f7afe664db30a857dd	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/agents/serveurs.go	ad5d025d51b13df0c6e4debeef96a446410f19cabaf61e62e0a1a799b06d0153	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/agents/tranches_test.go	dd8b00b8d805eb401cf40463608b3c195454cad23542cfda7b075ea8f41c34ef	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/annuaire/annuaire.go	31369ea3940ed3c01d0eefd16cf84810bffcd51e8ac63888b9f4401ce8734fc3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/annuaire/annuaire_test.go	6a35594ce53bb1cd42903a563ab9f254aaf345533216686854eda96b086fc8c3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/annuaire/e2e_bus_test.go	d7b0d48bfbc7058ce030c4fa68fcdbefc0d7895fd5b271f1e4368b15b74c9943	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/annuaire/testdata/config-bus-atelier.json	88f01d59736895c85e48bfe1cb3f20fd70c7581155077b92e09eb627e146987f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/README.md	909f0d6202a6fb5edac0535b7bae9679e53d5e1a0dc1dd16293f0a6ce65c1e04	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/claudecode.go	51c399d6b101fe13e6506ca9ea3c096a996a8214f1704ceceffe6122f99f73f6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/claudecode_test.go	1b617042243b6cdcc586537fb25add67119b8a3d1483d3888a99345291800e25	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/registre.go	e9fce239c81b635cf28f0c9873c38be0b20d0cffc82563dacde62333b092d600	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/verrou_posix.go	4ded6c48b0436cc9503f4dc777029fd5d819f7e058ff1543b282eba5349b1a35	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/claudecode/verrou_windows.go	16607e2261228f0888935af370931e9f0e28342d2c76a49c02e72027b91f796b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/claude-factice/main.go	f9d51c16700a5e4fa83cfa12ce933554348b575606fc2d2ef24679fe810bb37c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/claude-factice/signaux_posix.go	9b33aa7c231f60da1e0f411ca1a0614cc6c0f9eccce418a346b617392df8a6e6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/claude-factice/signaux_windows.go	0e30ac283f8936e224f051922ac8c64c8fcbd14eb326417e49c91e2ba977e3ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/agents_llm04.go	59c0489791627a387d4a2486374f76a468b666d43c5f8da3e121f98375991f3c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/annuaire_pont.go	96a079f632e429900188982ab93eadef24f87bff37efa5a0ce6d1e2defc3fd29	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/claudecode_agent.go	e2fe9d03a15930c5d8cfd0fe4d4c078c7d4ee81f3f514d43eb8d20bebf52a284	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/gemini_reel.go	69ea9f64ea87777b5057c772624c2e6e25f1845e201a6f3b95cc13e5f4d07e55	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/gemini_reel_test.go	9ef3a573cf0f48f71e8039e0f94ca00e2b9ccbf43b99bbe82bb3286636e40aa0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/coord-agent/main.go	1fda5da6e5b0c7c67f5e80d200bf74a0988d7f06b4f40c6db2325c2e604352c3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/cmd/vibe-factice/main.go	aecc92cb63a3eb36634d403b5b635f2547997544cc2236a0ce9a78188c9b1c47	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/factices.go	1a4fd221eb25b759d67251deb2caeae1bdae8856eb662ac5263877d670fcaff2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/go.mod	91333148c90ecf07dc493e0222f5f871a830bcd11cf38d24b564ac5bf0f563f5	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+a2a/go.sum	9cbb0c080b39f90d33cd22ea2325f896d50ddf15408b9ff1903e7fc0a854b950	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+a2a/mistral/mistral.go	cbaed9a763aeedaff5ade2946d7d122c1cb201fc3d601e640b24da8a5a9a0930	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/mistral/mistral_test.go	760d71b91b9a3ba981176f76d9b763a2f4505020cbcbc06c4db5acd1f9ab190e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/rail.go	f51ce15b8125fd4d6bfccb741e0f7b26b17db47c78294d1b259f4391bcddfb88	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/rail_test.go	447ffb9e143d88c215a987675ee5d76eb6a7a0a32d976a03be8b8c87f1ed011c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/regles_imports_test.go	d2a95d8987910ede042451d3311761eaeb49e262a35226b31364c0a68c1c0a26	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/runner/group_posix.go	80c26cb7068f03b6197a114f34aaaf2d14958dae469ac86f575cfa94c72f0294	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/runner/group_windows.go	0a43bf074559160cf5ed21146a9cef94eeb21b1d69c48987920763fb12d3c1ea	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/runner/runner.go	63db9fbcb58160fcd202907105596c9fd7a609ad1079c5864357aaf8f8cd74d8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/runner/runner_test.go	d24af5d296df0cd8c0b220dcf0f3a642015f8e4f41d4b463f7c6c4480c18fad4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/socle/socle.go	4607521fc30402a6df95ccf874d2081ca4c039e6abe85a9ddd5a338da5749dc9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+a2a/ti06b_test.go	fdc3b4f37fa4d269c08584c9bdbb847da624b8409b35306987101ff44ba895a8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+assets/README.md	d65d24183d157df0c23927784a8c61090c795409c617a2d7fa568d9d47f915d3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+assets/favicons/apple-touch-icon.png	82575761f03bd96ccf4dbc08f04b0a6f6beb530afe7d25402692c0d0e14c56f2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/favicon.ico	91594887de663dd0dc723f1fa31e1e2e61b725084735a1ad20c76db46003f1e2	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com> | vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/favicon.svg	80214f4fbba3117f0c5fc69f27d0aefeac29b64855be87f743a2a3a7629b9984	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+assets/favicons/generate.py	8c7f0d0cccc2dbc260b26cc9453c484fed4d27580f95d02e95cc646b0b0e6ff5	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+assets/favicons/icon-16x16.png	82df24603880a165d74c50c56dba5c27a1ec2d4f5fc3c88336dcf82d6bb12b36	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/icon-180x180.png	82575761f03bd96ccf4dbc08f04b0a6f6beb530afe7d25402692c0d0e14c56f2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/icon-192x192.png	99974c3a86cdb1765726903f5d93ed9af206701a4549fcbf26ee345d4505e5e5	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/icon-32x32.png	ff2281d66fe11c4fde8405c0e7aa019e84938aab5ddc35fc6362ad599e0d2c9e	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/icon-48x48.png	1cdc3068eaf80006971850275ca006ee0c0889a01f9ed6754fc0df721d605146	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/icon-512x512.png	c652b368a86e59544c0cbda62cf74321947f279e1df16e5eecb4066d729bcef4	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+assets/favicons/site.webmanifest	00d97eea8cfc5b75cb46122d88fca8eb067be7480d10ffea2ddadedbcadbf44f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+assets/og-image.png	2a8c7100b651c2e0baf4ba2f2db4b23172eae888da7f22e14809bde1e550184f	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+banc-bpe/banc-manifeste.json	953dde56cbc184e81b5145fe4f297b97a2de170f31896489a798ae731a62289b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/banc-rapport.md	b7cf32b03ee0e9b8710c0e831f10e9359250b25b72bdaa667f585707d8e9822a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/banc-resultats.json	f186b5fb0ab3f7420fbd57e0a0209272887a40fe81498dfb14052d7d17925a2c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/banc_bpe.py	7aeca77f68775a14d9933dbdf7ab0d43015666db99298797b93d32d877cbbf5c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-01.json	e63710977f514b0b38b75c06f8b95689c5ab64120bb6682c0dd07b306584daf4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-02.json	87359001db8fed3ea9ae727c5de76a3cbaef5a5f62c57775663b3445f58335ef	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-03.json	a2fcd68b8ed7d2c11ed2043eebf36a4d852712e5578f03a2be3f7d75c1a128ce	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-04.json	304a1b9af6ccc25264a4a6b6d375004444a05ba066e18512e5200ebd52ddd6e3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-05.json	2f0708d57ceb2b6ae00516fec1422ab585145b8d84fa89d29e17c418a45f402e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-06.json	a6813ee4af36abbf39622825356df7f4c7ced38ce68bfa0bcfbcca9f0438984b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-07.json	6f486a48c72f7b2384a1a0805397612f8624d1881567d35b8d316fd5390bd8c3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-08.json	102fd47771097b0ed37df481de3efc7eb7439421f219f221b15eb3a3d5471339	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-09.json	ac56e2588e7125443c2f7b227a34f2dfb5e51d3caeea506eaf284aef874796cf	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-10.json	92f7fc909d0325b84c5ee81d6bf55759774072efafa66950732a05de67d5bfe8	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-11.json	9bc585b8b46a8b7e6577ae0787aa5029f89804d9f17a90f19c6dbd98517cca54	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus-public/atelier-12.json	160a753957176c7c5f12edf6685a99447cc1c0bc14985862959debd22d197861	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/corpus_public.py	735106a769ab0ccf8a68c40a3cc200d3dd0b630b914a1a7393e7ff4cd07d07aa	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+banc-bpe/mesure_bpe.py	69020f453c83d39018ca015fcf67c69c2d1ba377efc905df34e6940ff1d75382	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+clrc6.py	56b36cadd316fe2513246b5b63259331ea76a35c40cf2b2d75835b5bdef94585	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Claude/NOTE-TECHNIQUE-SDK.md	2f8498970f020a002a1bda76dec05c0cb9866ed50f278a85999df35d9452d982	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Claude/README.md	5f56cf7b5f30677a31b43b7c9ca4cbeb2cadb8cbe9440a3a79c4e1853420f747	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Claude/exemple-config-claude.json	ab1b95de2d4d2d7cdafd3476f32b7e27f22bdd78d6094fc2bc0a3559049e2514	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Claude/exemple-config-claudecode.json	d4cf6e90b1c2c49d705a6277b098d2ee8b876787a3b5400e8f76f73ac149094b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Cursor/README.md	73a6fc749dbed10376d2a44ab54d26ad1aa5f6e7db09f91b072f65152d937ace	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/DeepSeek/README.md	68d831ea592655f810c51592c41f284bf67f48cbfcc4a0039258a66ff75f4591	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Fireworks/exemple-config-fireworks.json	fc9be68434f3ab5c0264cb3eb30047a5282b7675a25904a985f3e11cf5c9d876	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/RAPPORT.en.md	da98fb879edbdf6f76487a58c3d7687d43225d5c1ee021d91d25674bc5a2a9ff	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/RAPPORT.md	2cac1b8bdbc76e6e3cb4f1535795e58627feb3d549cc92042b1f1c87f311ec8a	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/README.md	168a90ec8ca78990c0e41e8dcb30d893994384d06091a7b18d8dc602b15f504f	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/config-reel.exemple.json	22df65c238a9cbb7e8a77b23e0b6bc3034d8baa1bafbb0f305da028611933c46	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/exemple-config-gemini.json	b9f1f875ac523971b09be5e9b83cddc61e694ffbfe321a675183943ab230a62f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/recette-reelle-gemini-resultats.md	a8a0ec7fe5efaa98cda2f1378e891fe177180d2d6e977c08fbf2617f802901d6	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Gemini/recette-reelle-gemini.md	7fba1d0cb6700e9492263a5a11ce73ab5f55b4d585653b9ec5ccd560435a932b	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Grok/exemple-config-grok.json	ffdc01bc5e1f9353c64e59d11ae15b5438e1dffd7f427a7c32b39d582031d155	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Groq/exemple-config-groq.json	063a6a34a955d09498df357b86460a94cd6ca1efbb2d429d342760cb71c4dd37	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/HuggingFace/exemple-config-huggingface.json	3bfcf84f51d5a845c487dd4c5be7ac92553975b4ac3b7f11cbd2e082f79c6cce	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Kimi/exemple-config-kimi.json	09c286bb1615729d955641b94bd77121f8d9b597263499902c19adab3570fee3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/LLMBridge/exemple-config-llmbridge.json	2d8454aa90476f758c9829f310abe7f7fe641b5784172942823606934a455a8e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/LLMBridge/recette-reelle-extension-rail-20261202-resultats.md	2dcfb8ca16b29e8898dad2fbfd602adf07b7f7626f7e98720e36d9dd3a356138	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Meta/README.md	1a321ed83034b6983b60f1ce16d58d486607d1b84598974c9cec3340319cd5ac	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Mistral/README.md	d5b380e2fa009c5f338c484b1033672ba99dd4c3ef1ecbc92f9127e1f44ef374	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Mistral/exemple-config-mistral.json	d597e6fc67de2faeaa4ab85db73a1903cb00a1ed46ac52a9e4a4706ec910c695	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Ollama/exemple-config-ollama.json	16309802b16899a477e86a3c81886c807051bee6ff05b4c308d7ffa829df7d56	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/OpenAI/README.md	d770d40efe0b9b37ea83cb684cb1257d67231d05bdb2872e13e120fb09549d55	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/OpenAI/exemple-config-openai.json	604691ca363e0d362e6c1cc84c0573da76f8c09ec0a039abe9a01a9f61ad5db0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/OpenRouter/exemple-config-openrouter.json	05b9c3d269405d3e4cb00143812318395283129059056872f80ef0857414d875	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/Together/exemple-config-together.json	1e79dc8044c3998580b297aad9fdce2466ee454d8fc01226fe4c796bd489cb07	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+connecteur/ZAI/exemple-config-zai.json	757a5cd0d2745f708274a1a00a4b8b8e172e5fd2674f66ee9ecee5513d43fac7	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/README.md	0423d6e45ed19787b74c0dba4a502f88e98702308ddbbd7d5332e017dafdd006	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/.gitignore	18f4d6c9aa18a67e24c7b8d850d46f474b9236bff2cc988fdfd9f9f9795080fa	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/LICENSE	0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/PROVENANCE.md	7a6f2430f7252d86bac6d485c4a89f5ebfdda0301a510abfb1ea4dfd8ccb586e	donnée/document/actif	absent	AGPL-3.0 | AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/README.md	a8ab538b86abf4d3789d8a3c7628925bb8717ea29dec2d7cbc569502a576667b	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.0.md	a8522945e0894cdd7d104c278c3dc0f0ca5c3316f456f49ee5b19826f62485c6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.1-raccord.md	43816614cc702d1ffc210c9ba9aa2bd3c067cb7d15f25f20e604d5e930d72685	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/VERSION	54938919988131a6ead97f981c42c10989a94fad0503faff1cca1d6c984515b9	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/agents/factices.go	a847bb041521faacd759a8cc5f9dcb0f3030bf064b39191b3cbf30696d01c123	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/agents/inference.go	abfe4ed62e390490f2a88141138a8f3276caea9b0ac2fbb639b298031b544772	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/agents/inference_test.go	20ee2e6209f5d217c889d013afc80d464c872e85aa92af9120011a96144aa938	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/agents/serveurs.go	bc36ec41a4e1a9996ee01ddb24a578f46780e5560935efb790d12dd051efee11	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/agents/tranches_test.go	a28100533a0a61a9522ef6ffab604930e529d8139dd7f9e1c15eff716a18587d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/annuaire/annuaire.go	830138a485987b5bcb21a517facb0da4ccd01e10bf09712bb431b7cfcecbff8d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/annuaire/annuaire_test.go	6a35594ce53bb1cd42903a563ab9f254aaf345533216686854eda96b086fc8c3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/annuaire/e2e_bus_test.go	d7b0d48bfbc7058ce030c4fa68fcdbefc0d7895fd5b271f1e4368b15b74c9943	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/annuaire/testdata/config-bus-atelier.json	88f01d59736895c85e48bfe1cb3f20fd70c7581155077b92e09eb627e146987f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/README.md	909f0d6202a6fb5edac0535b7bae9679e53d5e1a0dc1dd16293f0a6ce65c1e04	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/claudecode.go	119bac77161a989012dac39b5c1d34b38c218c1443ed27c555028892596e894b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/claudecode_test.go	25f2981e1bc7fbd2d614fadc49b7aa66523f24f6436f5c0a10d7d867150b5d33	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/registre.go	e9fce239c81b635cf28f0c9873c38be0b20d0cffc82563dacde62333b092d600	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/verrou_posix.go	4ded6c48b0436cc9503f4dc777029fd5d819f7e058ff1543b282eba5349b1a35	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/claudecode/verrou_windows.go	16607e2261228f0888935af370931e9f0e28342d2c76a49c02e72027b91f796b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/claude-factice/main.go	f9d51c16700a5e4fa83cfa12ce933554348b575606fc2d2ef24679fe810bb37c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/claude-factice/signaux_posix.go	9b33aa7c231f60da1e0f411ca1a0614cc6c0f9eccce418a346b617392df8a6e6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/claude-factice/signaux_windows.go	0e30ac283f8936e224f051922ac8c64c8fcbd14eb326417e49c91e2ba977e3ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/coord-agent/agents_llm04.go	de585aa36caa8357a128bb14673e2917de12b93679400f82e2e64463b77cd8ee	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/coord-agent/annuaire_pont.go	f3c7fd3d82561b98e89362fbf116d826f44ac296ac38d477b4f87c7de8af8536	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/coord-agent/claudecode_agent.go	90fd83475eca5c076cc87cd6e9372968016d6753c87cd6b6a3767c3aafc84311	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/coord-agent/main.go	fdb36c296a391d4242b13a1f2dedc471e9942bf9690de4889775c130f24fef36	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/cmd/vibe-factice/main.go	aecc92cb63a3eb36634d403b5b635f2547997544cc2236a0ce9a78188c9b1c47	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/connecteursapi/pont.go	89a7a3e172baa9aea27397799886f96e3dc9294cfe5da568dcea2d514b1541e2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/docs/guide-branchement-app.md	a6200a7969cc9356c472e72c51d78f2697f6dbcd0191f4fa51d2ac68b572906d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/docs/spec-coord-a2a-v1.0.md	0de03752aac99e450ea5f8d5c1016ef662f9b05ea9331ed5b32aaf7ea0ec866a	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/factices.go	1a4fd221eb25b759d67251deb2caeae1bdae8856eb662ac5263877d670fcaff2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/go.mod	018bf5c9c77970cec535a2ecd0d769632e74e1f748c4485eae5ea85d22e92dc2	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/go.sum	b4fa1e41cc65107435f02126e2b6eb7d3179e19144b48a17d000712b8c3c48f3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/adaptateurs/adaptateurs.go	3d866632ba37650205161f983d09d1f75132cef81d3b409be2bf3075859f7ce5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/adaptateurs/adaptateurs_test.go	4fcd455e2f97d0a5c934c0a832084bfcdf37e5ec71a5fc599c54ad28411f7b94	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/anthropic.go	35290cd2dbd1806efe82105b1725ec7bfd19e31e7a202b72cd7e396129916491	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/azure.go	48856b8f3000d72a026993f6b457c530aa412c2386c590e6245ca5cd1008130d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/commun.go	b40fe50580e4747092ba4d97dabaa8ffb220ffe400319885162b02832e1e33fe	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/connecteurs.go	1e25b365a5000bc8f513a19049dede3b878e2199b4ecfa15eb5dbc92b9f96544	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/connecteurs_test.go	614baff9416d46eae1715290fe7d6fd3c1198d627aeb3e8041e12eec70b26b91	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/gemini.go	a99db3088ab199f6b8ecb6da4fcb89278f172fa2fba2ec4cbc6123244aefde77	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/internal/connecteurs/mistral.go	5c58b0c29593d88a04aca0058e419c2f69173053fd0d688a4c5b7dcb3ef5421f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/mistral/mistral.go	c8547e0bf061204285635c1f7001447004ee7dda026ada07496f78fc012e61c8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/mistral/mistral_test.go	0588a9f2c10f8a31bd77b423af28830fccd384c0ef3d23314a16bbb2ae4270ab	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/raccord.go	2b907c5807248cf1a35289568915dd70e644c12056b584d8a5a7ce6f188f23fd	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/raccord_test.go	2e1bf291c4318459c6027f47f5a1a5424c30dcd5c2ac42e9f3361653632ad1a0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/rail.go	403708e3097c5f77e5e556c96857cdae7cdad542895d70d34df80f0e656997a4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/rail_test.go	6c177b9371d772398f31f0f86243f9ca1fc44920c46438388204042900ad1e6b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/regles_imports_test.go	3189daea33190465cd0ba91ef66590f5901a63ff4507278351d830ecae3bf695	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/runner/group_posix.go	80c26cb7068f03b6197a114f34aaaf2d14958dae469ac86f575cfa94c72f0294	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/runner/group_windows.go	0a43bf074559160cf5ed21146a9cef94eeb21b1d69c48987920763fb12d3c1ea	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/runner/runner.go	63db9fbcb58160fcd202907105596c9fd7a609ad1079c5864357aaf8f8cd74d8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/runner/runner_test.go	ff5ec96a6136d1064cd94d034c9f55111a6e7f57833c06267873fb800b5593b0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/socle/socle.go	ded7b5a8cde92db8cc64b8d21b8f47910df75ae5ee71ffa0047cd0e95f229b6f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-a2a/v1.1.0-raccord/ti06b_test.go	fdc3b4f37fa4d269c08584c9bdbb847da624b8409b35306987101ff44ba895a8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/README.md	8bcd31b6ee773a7b4498ace670bc9bbccd9084233c70fced17ec3e23431e17b4	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/README.en.md	9ec02e7dc1d5670b0e46d4a0a4a633749028263f2bcbd814bdf68a94b0a0c601	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/README.md	76b9111105120a98dccb950e8234aa71426b493a87bf079c3e9b3a922584a3a6	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/backend.py	77008b51d5e9e2d5e51a5c929005d69ef4afd3bf0fd2c4a242136c77172099b1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/bridge.py	f7e92b7dd5cd58d9942a56240b746f8a1e9f3daebb6e021a90be2a6515781732	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/config.exemple.json	2f2dfa9882bfafe832fa798c06e7518c1ed87bcb3dc6bd511dceabef089bd83b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/contract/coord.llm.v1.schema.json	1beec347bc80f07a803d8e738749a9fb5d1f2350270f4a31bf61c13869930372	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/fournisseurs_factices.py	4f8eb7f097163a0298908cf229bf3491cd66f25c044339fd86847560c87e11c6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/mesures.py	d9b16d5f131a4c1cf845e51ef4152f5ccf3585dca79237d28d57157d52656203	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/rapports/rapport-m-coord-llmbridge-01.en.md	44fe200ea49452464779dd47597c06eb9c197a1b8db6b82e9408ac039bbc08ff	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/rapports/rapport-m-coord-llmbridge-01.md	7c7b9c70f5e3a5be814c7020b3b3df4dca6c93674c10e7ec0e72061cbf62fd40	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/recette-vps-2go.md	4351ccc12cb774c95408c51c3209788165ff806619da0ce2ad31b7a77626cf0e	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/registre.py	503cd0878fea065bf53251d18ba74b2d90b38cdfd4c10f599cdc5c08d0e85ff3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/test_ci_sdk.py	bac717dd69df92dd66449a87faa6a7c2bf320c47bc20c5ebc64297f5a90fa737	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/test_llmbridge.py	8c82565477be5a515046ecc140e02469864b4523a3597016cf41744ea91d2ea9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/test_pont_registre.py	1ed9bc218d2901a6fc2fe5f73121d114dbd624223292b8ec7982d412aebddbc3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-bridge/v1.0/test_registre.py	66c1be711bd6ef696df476500ca2162dbe23a050f58e208e7b9bf69bdd61cd9d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/README.md	1402f38f58f29e43bfb6a0b321fb8843ff5ac86a22c4c625bbaf60f5e42e349a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/CHANGELOG.md	193860d46addbee8311aceba649bafb544f07f747a16399872374b0742755bad	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/LICENCE.md	f97e670aec4147fdf653792f0b4fea12752a62eb765bf7d65bd25edccab21521	donnée/document/actif	absent	AGPL-3.0 | Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/MIGRATION-coord-connectd.md	ebe7a03f7f2424fa48382e386732a1e372a47e2d1ddb60e5e2e0534f84f268a0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/README.en.md	a4325f36ee1aa57e5af8dcbe8ded4a51296352defbe5ebfe69f20012ad7f7912	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/README.md	74061c4de7853524133520ee2e1efb39d870fa7a26c56021a1b2ad15f12a81d5	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/cmd/coord-connect/main.go	d6bd358d5a43bd6c5cdbc1f22010e6d948dd25310b426e053d0ec2302707b39b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/cmd/coord-connectd/main.go	ec25a7b8fd35c767acee0c292bc9edf015c4bbbe01521c8be44018f7f7625149	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/coordconnect.go	e399dbef0979e6108cdd53bef9cf1c640282b9b18ebac6eda515a2d8898ca6d8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/coordconnect_test.go	12f53c00c3a754abdb2bd0af4619ff024026804b25413ca5eb9802ecd2ca22f6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/deporte.go	ad3e4becdd1c73a64747705fac10cd99cfbd544188dbfa7aeaf198fb2186c1ca	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/deporte_test.go	df464164d5a817e38af89a19fc3d5edf8a79f0bf3f57c2ecce6a876f578f9641	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/erreurs.go	053dbf35a52348d8da5f2b5a2eb60cf64b972a8d25dd92be87a0de3e939de418	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/facade.go	d19640286955896b1615db4742c34ae1bb84ff51edc4876e66bd5840622d800b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/facade_test.go	c8e35888631e3485bdfb6f3b88f261e32c7c651ef5bcbce1bbf4ca4f8865678b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/journal.go	c40c21996a4dc46bd498d55cf09a3ea2d2bb4619117cc79d3f2436e0bccc5690	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/protocole.go	6a8a9a50583262f2c8eaa10a080af01f8067b5a88dc1c4cfc7d4a84e2ea301e3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/reprise_locale.go	c4b95802b66e92ac52ca8aa3e2dc0638e784b41cce6cd8edae39e8f332efcd54	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/reprise_locale_test.go	bc52e67a9aa18c98680e3ebab7d27c6aa56f76f2dfbafca3c0da01fa3cdc9072	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/session.go	29ac4d27145f8370541d8c38029329cd4b8caa6195059b1a382270cb66cdf2cf	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/session_test.go	19d2ba0e9de8c20ba33622b7d4bc4c42ba8b6ee1518c77c13cf5408c1680fb07	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/verrou.go	9247e9f8ab81f54e986633fa1d4166e2d785d5a2523ddae02f4c3d05f42c97df	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/coordconnect/verrou_windows.go	4dd7542eb4755ff83bf92469084814a78ebd9a82bddb7e914802e5445681546e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/go.mod	30f0d77672a1d2fb4be241eee52aa0d0221decbbeb0fef32f53871e112c7192e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/go.sum	f1329eefd2eb8db8b8686739d10519e0fc2e788c8da652b3f7df3091db29ca68	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/annuaire.go	fb353133736aa50e53fd3d290d6e539eeffff844fc8dc17be9ce40b75ef7acd7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/defis.go	66f4af7434d2c0c85814f9d5a5fa3b11b17b5b9eba909a3c6cbccac9c330c90d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/fiches.go	ee1bdef5620140fe9f309f4a3e0cf8553e008600f945db86533d49061c0dd9ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/historique.go	69f572375c5d5d1625ce74742abece798de4617a62c5ded239ee44a9e7b62262	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/instantanes.go	34730b11a7347c27965573fb0b8bc147b2b4aff427fb1515ce2d3a9ca275efa3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/persistance.go	e9952c4e284f59b43749d661579fd770c01dccacb7ce625b607a1f53b158feda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/annuaire/types.go	70a67f038c0633aee56c4449ee22d44989c39d53386c2832d4c6140e1ee51164	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/adresse.go	01df11f1d0f72c57c4d3cbb9322086b983c249c1dff3acad9e2945d0844db0f2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/appel.go	5c8b4c79787c670951fd5b60ab496d465390ec5cf2f1cc033fb906ead17a4560	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/auth.go	83ed370bb5d924c6e654fcb543dc92ffe466b68a3c9f446f4521a349a85a3584	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/bus.go	47c53cc4cc44291c3ab3128253158d81cd9a60213f5a6436d74914764c5d982b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/compteurs.go	bd3f157c8bdac9fb89771657c0dc5693ae68d9deab6277cd6c6f275a787d43e8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/paquet.go	b295e40012abe31b4624a7cdc3da1c2d47d6f26ddd92b1810ae8065f725a374e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/registre.go	62c2a1b15f051f01e5247e9be50805cd00b9154dc57111c4d156d6a6c9f60e66	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/rejets.go	8aaaa107e12e4677da4267e174d95f3cada884f3f57fdd604d3668e5e1ccd8ea	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/serveur.go	51fbaf8e85122b0a64221e216e4106f60fb703af71121a2f780719feee1a1145	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/tour.go	3cc9f6a69141144ef21127c77c4e6492c2ff12bbe9b9f800bf105b144e7d0cda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordlang/vectors_test.go	2122a8cef83e9eb460aab1d934bbf138d9b0147d53ea0587924071ffea11f73e	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/adaptateur_appel.go	49314faa9dad21ace11e877dcd15480c43e665ad18796363da13879bc09ba9a4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/adaptateur_lang.go	6b21b59b9248a722e5a45b5483dabd4e7fbabe94f89f0b28eae728579759d78c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/cnetv2.go	d2d56d030c6d88f3a6766dc00a75e72f1a707391e359e04599a4b7413fe1c47d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/coordnet.go	edf37c66bbb1b372408bb5cb1ee17a1deb51c9455f383d8c04da4825944cb62a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/vectors_json_test.go	daf6e7035494f04223581057f2f8ed02f91067cb25be5ed9f6252866cfc03061	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/coordrail/vectors_tcc_test.go	34fb366e06a0ccbdf1ea17c1da77737e82e53d48cc82534b110aa974fc075840	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/jcs/jcs.go	e95b404e6e2d39c36cbfcff33b78047dd3c6f3be2e240e079e19462246f9351e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/internal/jcs/vectors_test.go	a28a9b27ab086ac7864b65c336e5f7d2155c0ed10ce6ad67c5c113c8b0a613a1	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/systemd/coord-connect@.service	ae2622d4ea42e8b6e5a0f6268a157e221c1b806d3ad77319721de472571507a4	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/sdk/systemd/coord-connect@.socket	658c83f461b44f3302e6c28ccf2cb104dc7faddfeae421c7f9cfcd65acb28bbf	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/v0.5/README.md	fa97f1f5405534992cfd26365320e394a5587f015c1fe8d8dfe2be57b53c58ad	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-connect/v0.6/README.md	941a79654c0bba19a740a15d3055b047a44691c0f8ce23fa35f4e6f3091ea591	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/README.md	35241d025cfe9d6a03bef778498b9db2cb503a2642610f765e02095318ddc3bc	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.5.5/coord-lang-v0.5.5.md	e402a68a874a87b9fa3e60e210613b6e822a06fd8bc8ebff80db3e9de1d19aab	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.5.5/rapports/rapport-stress-v0.5.5-2026-12-10.md	a1514e07f4d1c1cefc72b9d9d30f88b379b145445d4408137f2a3c972f2d5f33	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.6/comparaison-coord-lang-v0.6-vs-a2a.md	c5dd93bf680506abf98728401135a2e6157dcaf9802c2e9c87cbffe4278eb193	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.6/coord-lang-v0.6-release-notes.en.md	1368d6bb52963e57359f40cbb0b4f16d4617ca6e20e4e12cd6f991614767f842	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.6/coord-lang-v0.6.md	fd8d13c67be01a0bbd4caf4d29482ddb224114f3331ee111be1ff41d29e69e8d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md	c54f536e0175ed17f57f7c7e11c48d43b357444421cc281d6e221d13beb526bf	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/README.md	3173fe38073cac2f3cfea6a3a0ab3bb5b8274313ddd3cc48d9db287dc3816a21	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/annuaire.go	fb353133736aa50e53fd3d290d6e539eeffff844fc8dc17be9ce40b75ef7acd7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/annuaire_test.go	35e198bbec800d3f82620bcfbe53f3a99e170f3f1bce22c537b8ebe6a68e6eaf	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/defis.go	66f4af7434d2c0c85814f9d5a5fa3b11b17b5b9eba909a3c6cbccac9c330c90d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/fiches.go	ee1bdef5620140fe9f309f4a3e0cf8553e008600f945db86533d49061c0dd9ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/heartbeat_test.go	9fd6018e214ac1fa902e5eaef4cdf34e06986c4c720624a60a9dd60aaa5e6e56	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/historique.go	69f572375c5d5d1625ce74742abece798de4617a62c5ded239ee44a9e7b62262	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/increment3_test.go	fa27823b2a8c4e397257eeef3a106dd5c73a23bc4b56e1300e2b237ebb9168b0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/increment4_test.go	a4215595a36826f7fdb2d9a0742e3e00a995aec286f4102174e054cad24cb79c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/increment5_test.go	50b08986d7b5dd0bba3436e8ffedfcc3c5d389c43377a5e3403b39b34142ac45	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/instantanes.go	34730b11a7347c27965573fb0b8bc147b2b4aff427fb1515ce2d3a9ca275efa3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/persistance.go	e9952c4e284f59b43749d661579fd770c01dccacb7ce625b607a1f53b158feda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/recettes_release_test.go	db438854a56ef97418078e295fb652c98db314b86004b1415c3aeb9bcdf3ab60	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/stress_test.go	d9afe82ea76887656eb8dbedb43270a5e5642d93e69a1c745e71af4d0d71714c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/annuaire/types.go	70a67f038c0633aee56c4449ee22d44989c39d53386c2832d4c6140e1ee51164	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/docs/LICENSING.md	8c258c64f24c269c4d00b1c0c55c34ae798c2ba17800960a5a9852913ffa028c	donnée/document/actif	absent	AGPL-3.0 | agpl-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/docs/coord-lang-v0.7.md	9dc24ec128fa4fd5807dd3ecc7f1d86d5ebef50802c253bba8c0013caf72d029	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/docs/implementation.md	a585684f7f709f56895e773e3f68cde31dd864785bf23d3e3389c25617dbc6a4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/docs/release-notes-v0.7.md	34599cdbd171b2b5f3854a7695782fc35f47dc2510b7d9729912c36f782b62fa	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/docs/stress-test-report.md	8d911b2fc27bce15e994e1032e443e736a4496310da9879be8c54d5ffec1741b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/go.mod	9484ec70e4fdda1e370d1da2dee691f674f13ffeca4251962a9a13dd880cf9ca	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-lang/v0.7/go.sum	007962f8674a74689cbedaa545c65dccd7d000d7dd129a216dff538a04c93753	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-net/README.md	356c017e3ef8c69e801f7b7af77ca23ffadeef0b456c927c247003fd96ee630e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-net/v0.45.5/coord-net-v0.45.5.md	1efda5eb07f972ad6ced4231410277818a61d2c8b33f219cb407c32f20ea94ad	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-net/v0.45.5/rapports/coord-net-stress-p1-p9.md	1d5bfaef32aef00d41a10103b2b8da9ecf54a5281622852e35ca7be4945b9784	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-net/v0.47/coord-net-v0.47.md	5496ec076208a0bb4a81096b58f60be5118182813b2f13a8d2928bc5ef339d46	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/README.md	641f8a308dc5e6b7a39d9e17f343152e21c863bc41762145ce4ceb5f82543d34	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/docs/adaptateur-interne.md	9aaac5e996a2fbd92bf1a292c5082bbb7328f614da1e67e6285a07de2d22e102	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/docs/conformite-v15/ordre_cles_utf16.json	5ec8d051a4a0ed42ad233f679cf66fddba5c0809e955c55fca448ccfac0857d5	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/docs/contrat-profil.md	8a2b07f0db1b975663792a26e974c3f3ecf71d053ad285a52bf6c6e6e9cef9f3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/go.mod	482233a1493abc826549d5d2dc48da64b4a03f7c6cbf87da212450b0818c545e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/jcs/jcs.go	e95b404e6e2d39c36cbfcff33b78047dd3c6f3be2e240e079e19462246f9351e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/jcs/jcs_test.go	21a3f876edba82cac13235b86ccdb58c5404188754ff51bf53ed127218dfe527	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/persist/persist.go	365ec20933778a594b04b335ba181405ba848ea67a4b3df033ee1d2f85dd5b35	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/persist/persist_test.go	b421d068715f909c487ccecb52baf0a77ab63463a833ecfc02c0aea57bbd6598	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/appel.go	4e0d65acf61f4ad4dc7a072d395407bd11b9bfd6cf95f52eff5e55a8072f1628	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/pivot.go	76bb7b384093da189c581b6fb498a5233860199c39178403b2cd5a34157a6e80	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/pivot_test.go	f712da28c9786b60db536dd48565709ae7fe80d230bb0f467c742f49e3810718	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/profil.go	527b2aefd1279e58c7d675a295f8a8bf73093cc9cb8bdc8fe510866f9cb8e579	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/reponse.go	7345ba8882acc2dc2a330a618b055e45048bce5dc0d992e808a339f2cc361335	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/chunk-delta.schema.json	3d3100c514f4786e577962b64e4d15e2a9d7540e298ebd5c118e11d79c91bcb0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/chunk-terminal.schema.json	da065829127f4c4d1b0c393953cca4e258afe383efdb1e95db78666f09050e8c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/chunk-usage.schema.json	4e1c478e6990aa7d5289762f063dbae8b369a6cd66b1499dfaa8e8623956e47d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/manifeste.json	44419b808575fef8639a23f59fe259a53268349c5ac96a832df11fdfba99f975	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/reponse.schema.json	393c372da2a2441b80ae7cedef69221fd20337d24f1630cdb567909f7b25e78c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/schemas/requete.schema.json	30baca4f133324f5156eac476dfd7f27201be46987a8d4438a76a5a735a89006	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/sse.go	333aa16061b6dddf5d1609981e317f23fc0d7283163c0fa4f9ea7e4270d4b310	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/sse_test.go	863d98f4450a2271cd194c94878f093fa5e66db955a35b933225e56941f7e26a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivot/stress_test.go	c522acf836ac0b359b504bd10df56b6b0324f5a050fed71373c6628ded1aa2ef	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/hub.go	e32b002c92d3077fa4776e705d06599059e5b9ce7710b5b00bc470ca5447f87f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/multiproc_test.go	2a56ff7cf4b6722e7f3542908bbeaff4a7639b790f0c220d9883bea7576f6517	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/pivothub_test.go	9d3aa86aa2039e0456517a14c99e12a866d9cd62e977ef6a60a9d44cc70645e2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/registre.go	18ff6d028dc4c51d23a6d3f6b8ef95df135a631f558cda14c69ba6c4090b2a45	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/verrou.go	de3d5e7aeae5a6f39da84a8b4047ad7724a592825fff9de98314d01ab9c638f9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/go/internal/pivothub/voute.go	151388893b033ce6b3aad6585ec223c17b1b1f86694637a04f358df392fa2757	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/recette/recette-stress-P1-P9-2026-12-13.md	6d15d2cba3733d4e266f9be612ed752f19de35a70173d89376108703d4d0da4b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/spec/spec-M-COORD-PIVOT-01-v0.3-figee.md	f36802f0c41a6be884cf2e07b640579c8af76cb854611085a0e39305862d0e2d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-pivot/spec/spec-M-COORD-PIVOT-01-v0.5-version-de-travail.md	98e8a3d677ccd2de8cbf7d31299069a367a5892cbd1dd30e137e176579564b21	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/CHANGELOG.md	3c75ca8b8061e73571ed4023463604c29e27a60d1d6ec1d79af4ea2630a7ebeb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/LICENSE	0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/LICENSE-COMMERCIALE.md	906d199c59fd2a7d8190e0ecb32ad2111bae9cfc57e7a1e846e138fd64af8d18	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/LICENSE.md	a9074f39bd0067ca8a4e04c53ae92fbbfe7ac2f1b70cf67efc80129f62da62c8	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/README.en.md	dd5d33f307c94a10369e5c416d1057dabeabc404e35149c64bbf6831d06fb288	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/README.md	faac40bb9b98b706fba2970141f34b9db128cf74187947caa555e6db3627d106	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/coord_rail11.py	cfdadfa18799316b6d406be6c083a90c3d56212f90963bbbdc777e44077ebb44	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/coord_rail11_stack.py	a8680aaf59f36fc2c048b5d471207f059d8c3cfc592e54abb7cfd04298671637	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/pyproject.toml	72c82599b7ca48ba670eb2b5387e7403639746b528ba2200575675a60b41d417	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/spec/coord-rail-v3-9-integrale.md	596f058286520c046117d8fc91fef7a4913f6cc6f154cfd3f5e998d30056adce	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/test_vectors_coordlang.py	8b0e3abfe4f0f60343d8c28930b7df9df7a6c0a10e8a653cfad262ff8b8f816f	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/test_vectors_coordrail.py	471500bb98ba6e39f03d60c1fbec7e0a06c637ed73126c7253ecafb3c6871c7b	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord-rail/test_vectors_jcs.py	eb0c124b0af02ffac0576ccff12ee6e5099ebe5bce00f988f10e9499310db60a	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+coord06.py	1ba8873004bb0eaf102e7787bc07e28fcb142d6db0c3eacbefd9a946bed61826	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord06_v12.py	db40cf184058b57f715b425a7c050db4de9a0fd0a89243ab0cad2c61e4c2f466	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord06_v13.py	7da3dae25943b7e5045e655db76ae8db38507c2350a52b16776075b5ccdeabb9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord06_v14.py	f5f998bd63d1d41b366bfa991e67a2ce53bc3b50f661d932993ae68625ed401c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+coord06_v15.py	81b9d8c1704a33172a051715d3a76f60d1ed30e0bcab35ce1d96ccfa670e4dc9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+demo/demo_v15.py	195ab21391c0ac2898810142cc878db4cdb6cd8d29c5997bc1ff7b856f29499e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+deploy/coordnet/Caddyfile	b4f5472fb5b667683141c743bec597dc7aa80184247dd0d4cf1027c6b30d5331	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+deploy/coordnet/README-activation-pilote.md	277d177bad4b4f3a412d73043e2fb3e2cce53d6a300ba969e57efb9b0d01861b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+deploy/coordnet/coordhub.service	67bda24023b28aa8c0d4533b412da0d5055ec70eb4a62a3fd33892adeb3fb1e0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/CONFORMITE-A2A.md	a16102bf44f5ecc009eefc10c028d61e488513d9c6fd7f4b3c50ca1ba888428b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/activation-annuaire-v07.md	047ba9f951a7c75fb6d4c5025cbeab892304f8bc42b2e653408a153ad7225a98	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/agent-coord-agent.md	77e2ffac2a0014a2a6c57bbfb1207eafed1ed71cbbbce0ea394b415cde9656af	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/architecture.md	a9505319dcc3540c9771c9063d2cd271944455074f13ef728d8e66e3b2f6f4ab	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/banc/banc-bpe-v1.md	8a5aaa18a3511fcf3291a1715c84db45bb42ea2c0e6b6c19dc57987ebf53dc41	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/banc/critique-openai-v11.md	1dce9b6c79a4dc63c0c200afcd8d37bf821501d26854f79e4ebd8404266deedf	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/brief-vibe-code-m-coord-a2a-consol-01.md	bc667d0511b85b321c9ad58c49c5463142b4b67b111bc349ddb6e62958cf8da3	donnée/document/actif	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/catalogue/api.json	4474becd54b8a97830f70a234dc9960ba7b1b4ca6cacab9de4ec0cf6d9fd86d7	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conception-coord-for-gemini.md	2bdb1ea98068a4af14b48d35aef1a4d0dd919859cf0ac67b82895d36003b0e62	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/habilitations.json	55a38e9f1bed0655530cb0daebe58b6ab3d9f7f356f58b7623270044b796da26	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/manifeste-historique-main.json	58661f17772a42813e3aee962c449121f8d44077b532355194a89ad34add380c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/ordre_cles_utf16.json	5ec8d051a4a0ed42ad233f679cf66fddba5c0809e955c55fca448ccfac0857d5	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/reprise_conflit.json	d88cda5b228046ae581b297d25683205c86e0ba8ab15d96b0347adb4d1c26178	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/runner_conformite.py	c6e6718ee1988f8668e48e6c6ed4209e3ab8210945e773304e4d3a5ed0021ae4	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/transitions_invalide.json	e5e66c8d7009d847b3129f24c3975d0b193b802e6599f2fd0131184c3a928339	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/conformite-v15/transitions_valide.json	0037a98775d2e90e5140088cbe7e613af1d8a48d22c73c580aacd9bd2d68f6ae	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/contrats/coord.facade.v1.md	ec1cce3f49ff2dfcbda6e1b93c9199553fbf9dcf0671ecec0ca88a5daa1917d8	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/contrats/coord.llm.v1.md	5cd9c0b785eb36d3b5577064dcbeb195750202f80ed01264c34d7e756556f69a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/contrats/demande.schema.json	65e8322a329c3bbb2488d84e200a53c8f5ea1bdd74a722c11ad2b418aa64a004	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/contrats/reponse.schema.json	49bee07f1e9322d3e9a9afc94e858c6231dcec72a44bacffbf86abf8f0dfb929	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-guides.md	c392054be5f2e0514d2f4d8956a9a404dc1ef25302de6999ce0fa4ee034e730d	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang-v0.6-release-notes.en.md	1368d6bb52963e57359f40cbb0b4f16d4617ca6e20e4e12cd6f991614767f842	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang-v0.6.md	fd8d13c67be01a0bbd4caf4d29482ddb224114f3331ee111be1ff41d29e69e8d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang-v0.7.md	9dc24ec128fa4fd5807dd3ecc7f1d86d5ebef50802c253bba8c0013caf72d029	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-P5-REPORT.md	678a7097194a1a7c81a906569ca3e4c039c6b7cb799c882229cfd8c927413554	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-P6-REPORT.md	1a50a711b4f2894c876fd49b0e5b08f00b0088a8ef7da74019ec780b5d4d7a1b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-P7-REPORT.md	b8cf7e8996d04e3cb86c7f0ce4c45c7cf2dc654910374df986d7922a6872004a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-P8-REPORT.md	7de26e3d0eff323f3380758ed60c6c0e5673153ee40459d8c2f794546e11471b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-P9-RAPPORT-CONFORMITE.md	9271d62f8039277474c19455efd9adb0fe049c63687cd5c8eb462f8d8e979bc3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/CLRC6-VERSION.md	77138d8a447d7219bd5766539d0f79931dbf85eca60ee3407be75472bb56c22d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-lang/contrat-appel-v0.1.md	1a213f37962ec3df41897ec859aa1087abee7d4e08589bbae7cc554a408465ee	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-net-stress-p1-p9.md	1d5bfaef32aef00d41a10103b2b8da9ecf54a5281622852e35ca7be4945b9784	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-net-v0.45.5.md	1efda5eb07f972ad6ced4231410277818a61d2c8b33f219cb407c32f20ea94ad	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-net-v0.47.md	5496ec076208a0bb4a81096b58f60be5118182813b2f13a8d2928bc5ef339d46	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/README.md	ad97b0cf9b3cb0b954ddd6d88e7a76e581e72d8014b86dc7f0a61e1921f93dcc	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/coord-rail-v3-9-integrale.md	596f058286520c046117d8fc91fef7a4913f6cc6f154cfd3f5e998d30056adce	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/stress-independant/rapport-stress-coord-rail.md	97be8467368e784b9012dbaf5b7da260c61787a5f31c8d549474f1f285b42302	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/stress-independant/results.json	6e877f7f10a4297d4b8291989f3285efc8d6f3e8fed07c1c4ccc8d413454f636	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/stress-independant/stress_wire.py	162039c69890920f064f89fe902dd2f91550ed7d166bd3b35453c455645cc425	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/coord-rail/stress-independant/test-log.txt	179a1105829f2d81e1ba7161ba05ce58dd0e44d8619d3998988c204803514f1c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/decisions.md	da1afced87133c4f7f76ca21caa22b93657cd7c57eb6474bb5fa08fd41db8d53	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/etude-ergo.md	4d56dd111f58dc20ce7fc1d603ddd2433da444082b428e71f12c263f2c2d210d	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/facade-coord-connectd.md	0816934f38f0a7bdf7682daa5c8499599c6950a0d8f721ded1623f030f607ef4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/front.md	9a2193de87914e36bd506c61c7ee9131319f749a082bc5fb5f40ccd6c5aabf68	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/guide-branchement-app.md	a6200a7969cc9356c472e72c51d78f2697f6dbcd0191f4fa51d2ac68b572906d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/guide-utilisateur.md	564e5287d5cc15de4ea9089a1a498abb8273d809a7d34d8638fdf6a9ddb3ce0c	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/identites-operations-et-rejeu.md	b6bd8e53f28a6fb8dcbb02203aba7733eec1a2306998f6f98bd5ef8980f35f24	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/integration-ergo.md	ce6d083a5e837bec4aa7d4aa9d69f5d199ffc0734972397a6b29053ff0b7b4de	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/inventaire-connecteurs.md	1d2f698b3f69127e2839cd746951d455e1061745a275c04597ba775a5351a59b	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/migration-gemini-hub.md	ca910c4fada014e93efed0a42d7636ab074a702d7f5357e309040b2441a4746f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/operation-identities-and-replay.en.md	44580645af8b451787d9415b78419eaaea1cdfc514183ea6b3c023dfcc7b8828	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/propositions/api-status/index.html	39ccc2f484cb8221976c3c01557433938711f66dfa6c28eff5d4d5c39456786b	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/proto-coord06-v14.md	7b3c872d7fa79dc4d29a3e37c3296f28c132d7a72cb4cd68686eaae1b18d87be	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/proto-coord06-v15.md	d07ddb67889cbd7f44c4055f1e43f170cc9942cfa2848f77d9acf1c021811f79	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/qualification-m-coord-activation-01.md	dfe2e44dabf24c3a1bddcc9c79890102a46a4018cb1be583adb9c3b4dbfad54d	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-charge-m-coord-mode-local-01.md	91459e7688d472a12986e7cca2eb3e349b1e9c08648b29456aba0aa73566a655	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-conformite-std01.md	7e48a63a96939606017ad560cd9a8415369585961ab534c92420e978b4f0e71c	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-a2a-consol-01.md	3711e2ce75bcc15add1828e9702f47d4b8db56cfb9fa8925bbc2607cfddeda65	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-activation-02.md	5cc444581fe2739b67e6bf3cb938927c46df6199fa2462b26c0f43c8ff59ad34	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-client-01.md	95b34aaf8af6f8004bd07ec572973114d987c64b4fb61aad4e8aa61212044f85	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-flow-01.en.md	f5d982d1552e626b1f342b68c76c964eeec7056b7448a7241fd56bb65d286ce8	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-flow-01.md	10a8345b07a4473074d8461426e19b9b4b2fd81efa41c51fa662ab87423cedc0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-hardening-01.en.md	f58fe6b8fea6792be941695ec578987e3efbb4cfd80d41474f26c46706edbc90	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-hardening-01.md	d49b150b3f1ebc9145f561e2c6cff203c5bbe74ec1562d4a980f956fd440341e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-i18n-01.md	c255a368173bcf676dd98f473b774a7dd4ab1fd4dea65de34ef813a12e32454a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-jcs-01.en.md	5e012664a89302081fa1f2d02cdb1bbf441a5cb1f3ab17724b44825b6478aba4	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-jcs-01.md	65e02b3110e63a58f9c87a66ac55a9f29d5c0e215f75a6fedfc8baff74067739	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-03.en.md	c058555f8c1e6c6e07d3a1d3dde07508c401c141bd6f2ac44f01eb7dc8631f77	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-03.md	2b2a0bc8fd878697ddfab0ac7c3e8d238cf6d0a9c56a7f4b003bd166886e6482	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-04.en.md	259baff94de0b378735814aae341687e7a44979861ea70a827b25d40c5f8bceb	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-04.md	ac258bdd6a026d2a629bdcec889295f15abb96563a9b25d96dc6bc27112a27c7	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-05.en.md	81482c811fba214f6e4b66bd8231be223313f176e9a04781397e4642ce39ecf9	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llm-05.md	2c8024816f5d5ed8f5f20a4217772c03274ef2fccf2120358420382365772521	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llmbridge-01.en.md	44fe200ea49452464779dd47597c06eb9c197a1b8db6b82e9408ac039bbc08ff	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-llmbridge-01.md	7c7b9c70f5e3a5be814c7020b3b3df4dca6c93674c10e7ec0e72061cbf62fd40	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-maieutique-01.en.md	8be529133c89bf5cddf9cddbe10c86721c69cecfb2ed6950ce2be3a10b8d2c29	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-maieutique-01.md	bcf4971082efc142adf63102ddc530373b0402cdc373782a7cb10696e0bf6dff	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-rail-01.en.md	dddbdd693be1669e9bd51dc84118d6e40427f0829ed69ed2fc73b7c6a53d6389	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-rail-01.md	9cb143eda93cbb6d2731ee8fca5337cb500e6841b213aa71bdd2226b6070ee04	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-rail-02.en.md	c348a1cf10f0a8e3372922723aa478d798cc3c96284aa578743b4620714f0bd5	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-rail-02.md	113d144b47101b78e8bfa8f5e3ff94d9701b01d882d58a536b17988807169fc9	donnée/document/actif	absent	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-release-01.md	9c2115795cb913a76759d3bf0091ec697a0eaaa877b2b02bd53f86e88851ecde	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-m-coord-seo-01.md	a4e33cac61aa56e8ea03298a8a461f343a72688624a23a1b61e93674890e7161	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/rapport-stress-ab-v06.md	c54f536e0175ed17f57f7c7e11c48d43b357444421cc281d6e221d13beb526bf	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/recette-m-coord-mode-local-01.md	205aed09c05998118587c8b0fcb3a7607b7c789893cda06051d6656f22981213	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/revue-licence.md	101b019d12db5db8b81346b3720c0f3ed536d8dffed5f1c28481e81f134e84b1	donnée/document/actif	absent	AGPL-3.0 | BSL 1.1 | Business Source License	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-arch-hub-01-v0.6.md	5cb7a4a121d6b1e8f2a5cc321431316ea56858ed8a7ce5c4de7c5d47906175f1	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-connecteurs-outils-v0.4.1.md	b5db963d4b74319c094eb8ad8a97c8c628dd470e8f3e804bc6ae6e01f1933d6f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-connecteurs-outils-v0.4.md	8ffc0998c29f46365ca952ab7ce5881ff4655a34c38a8869bbf5a6b1a198a03b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-coord-a2a-v1.0.md	0de03752aac99e450ea5f8d5c1016ef662f9b05ea9331ed5b32aaf7ea0ec866a	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-coord-connect-v0.4.12.md	6fc25d42e0e587f30c013d811f1f3a229db87452b9e410f6225bf65cb7575729	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-coord-connect-v0.5.md	3e0318ed227c93c2e612e015dfe3296f66f36b48e19021e547cda8806150efbf	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-ergo-01.md	d3dcc79ea8aa4b8a7b10782035bc6da97eb002f50ad6fddec9c26931e52ba284	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec-parcours-cadrage-redaction.md	b5a9c3c5d5b7830c2c7187e9f2b847c4f3fa577c9313343e428238ead29654d2	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/coord-lang-v0.5.3.md	f47152412f83c9981749c5d9bfa566d1859373e9e6c547084980e8d042d305ca	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/coord-net-v041-plan.md	7c10bc32e1b2c787e4de35a26d1e36bb58726569536fe675c94d4ff4451037d4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/coord-net-v044.md	0e41ce4630bde998b7c3953be13ff924e65b277191c6c3756886b86471bc2fa8	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/coord-spec-1.0.md	13821ce0149828370e298035651162ea3a6af5f78f5ccb234963d6be34aef184	donnée/document/actif	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/patch-coord-lang-v44.md	34ff3e605e9bbafb1609437f6ef8225a2bc8ff3c45507b73f9513aada85a0582	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/pivot/adaptateur-interne.md	9aaac5e996a2fbd92bf1a292c5082bbb7328f614da1e67e6285a07de2d22e102	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/pivot/contrat-profil.md	8a2b07f0db1b975663792a26e974c3f3ecf71d053ad285a52bf6c6e6e9cef9f3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/spec/pivot/spec-M-COORD-PIVOT-01-v0.3.md	f36802f0c41a6be884cf2e07b640579c8af76cb854611085a0e39305862d0e2d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+docs/stress-ab-v06.en.md	5d3b8d57887d39a67bfb2a3eb1dada215671442aeb9271e526be39439ec01d79	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+exp/RAPPORT.en.md	9b6f8841a21a60832bca9759d44d82283fe86a396b23828a0a4d44eaa9d97715	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+exp/RAPPORT.md	e2df227d1db8493ec3d74fcb654b416c0d050f54032e749803e05916c7d3f93d	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+exp/README.md	5bb3e4027267f50b6b4e2d419e5e187f4997ee6ae5a313c539cfff35935f4aef	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+exp/agents/agents.go	5398c617258ee4b9ad61b0ecf78ef7f0e3784d32d535beb65c5cc8d544a57002	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/cmd/coord-exp/main.go	c1412c8a456b7246728913b10d9a1e515131f84db246cde3cbb05c6e35e12fbc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/conduite/a2ahelp.go	6f9204f591f8f41249c03873686b33d8510315645a42aa79d0a0587ea682d35e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/conduite/conduite.go	ae8abf2e83c6742866a359818dae3b1f627c83548cb96cff7227ecdd94e1fc8a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/conduite/conduite_test.go	86ebcbafede921c37cea685d9b938d2645cfc7f48e7e7edb3181580cf49a8f9d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/conduite/s10.go	2fca7cd8d4f46d118a9cedd6f388df1b47b18a740f51ce20d2bfa24a3c815e55	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/conduite/s10_test.go	d3dc2e05ca52c0686bc74eb74ec231165a3ec31be31ea8b6178426d6aefe818e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/go.mod	986218f0013332cff014cfdba2318592d89108da0b1a672815cab4f6329b20bb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+exp/go.sum	bb9511992d25a930012a58b21a267715fb935030df389784989f6524af2208e4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+exp/modea/client.go	fbc2c0efb313c94059ef9a983d9f4e87010d76df7a65e5c7644bdc5095122bb6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/modea/modea.go	86ba12b6841190bcc02d13b8d4f3e5c3ea564ff1846a0a399eb70d4c81e1c612	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/modeb/a2awire.go	d029b615da6f5bc0dba1bd2c4595e452334e95338e2f44eb21cba80faa2e54c7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/modeb/modeb.go	f92f61cda73a4277aa09214783cf60581a50962a6b0f6a76ff2e06ba7a48da1b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+exp/preuves/README.md	87fb7c9f54bd270998835808abc4c034e7f446f92756231a01f1fcb653a08ab1	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+exp/preuves/conduite-s1-s9.md	5cbfb159f96917ac73987e5c4b7334b1c8f82405849c19f5261e4874beb29d57	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+exp/preuves/gouvernance-s10.md	c3e92cd208ddcbe2ef07d312d866f6480451b16b9fffa4ad04501f5937c5030e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+exp/preuves/reception-openai.md	fc9fcb48e33ddd121744d1afa9a1ce7315827c1acaf5a974f6f930cca4693525	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/README.md	145b8eefd992682d508c39eb259995f0b9895fc6880de6035514eff2d4515c9a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/atelier-fusee.jpg	2fe3e03b8cfdcd42cdb945be6200dd9bc35c4563ce9552cc65ff7273514a8a16	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/bar-huang.jpg	5e2b88dab6fe162a752f73de1bfb935048e0ccb7ff1988a812943fe8912c8e07	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/coord-by-coord.js	3d65bffe16adebf584c29fb323fe6fffd869f9b26023b4bf0537c85cc113971f	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/coord-seo.js	f95a91a506cf0aae1e05a9dfb45d65cacfbdc069ab6d1c1ad3b92798ab3d1126	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/coord.css	5e4d5f05b982b7d91919eadccb1bb5709263688ef1029c72603b2d36b8517087	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/favicons/apple-touch-icon.png	82575761f03bd96ccf4dbc08f04b0a6f6beb530afe7d25402692c0d0e14c56f2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/favicon.ico	91594887de663dd0dc723f1fa31e1e2e61b725084735a1ad20c76db46003f1e2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/favicon.svg	80214f4fbba3117f0c5fc69f27d0aefeac29b64855be87f743a2a3a7629b9984	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/favicons/icon-16x16.png	82df24603880a165d74c50c56dba5c27a1ec2d4f5fc3c88336dcf82d6bb12b36	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/icon-180x180.png	82575761f03bd96ccf4dbc08f04b0a6f6beb530afe7d25402692c0d0e14c56f2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/icon-192x192.png	99974c3a86cdb1765726903f5d93ed9af206701a4549fcbf26ee345d4505e5e5	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/icon-32x32.png	ff2281d66fe11c4fde8405c0e7aa019e84938aab5ddc35fc6362ad599e0d2c9e	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/icon-48x48.png	1cdc3068eaf80006971850275ca006ee0c0889a01f9ed6754fc0df721d605146	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/icon-512x512.png	c652b368a86e59544c0cbda62cf74321947f279e1df16e5eecb4066d729bcef4	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/favicons/site.webmanifest	00d97eea8cfc5b75cb46122d88fca8eb067be7480d10ffea2ddadedbcadbf44f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-anthropic.svg	a3101f3047a119aa11825ad9369510f0c472428c8c52d420e31bc62db44a8364	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-azure-41.svg	6de92762f21cb4ba122d92a92930b1d73ba6057de97986202993359d67cb275c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-azure-4o.svg	7051e54aecbb80c3976ffe5ca6722cd525c0237d92aa064a05bad4386bebb3b1	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-azure-mini.svg	76d8064d685cfbb7bd00928e65dfc3f0165dbec2902cf3562f73f240e1d38eac	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-deepseek.svg	deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-deepseek_codage.svg	deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-deepseek_raisonnement.svg	deba5f98a5c1796e20fcac3149bcd7eb8a32f0bdd04d048819400b1f28bd1439	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-ergo_codage.svg	e2d6c36d6c24395b5dc16049f9578df1cbcf0be815cc49534deb533862ec7713	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-fireworks.svg	9991ab2a8331096d3f408e07a5f2e1cb54c369143dd9fc7a97f6458478b33fe3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-gemini.svg	8ab0a9bafec11f7e69bcb9fc4ffd8f1bc927d1ddcbbb6ff36dee5ae8b5a9d602	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-groq.svg	078d5cf6e7a54905040c15ddacf5ea33c13042fe7739e820cedc2096e4406651	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-groq_raisonnement.svg	078d5cf6e7a54905040c15ddacf5ea33c13042fe7739e820cedc2096e4406651	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-huggingface.svg	de7f2c60f974b75b385116ef0dc6a9fa62f2fd7bf58156b5623301a5436b91c4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-meta.svg	b1ef7a8890f0b1c6b09ecfdab87279363fb6c56391d2fb6488d4232686d537aa	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-meta_codage.svg	05ca8389f97f8cccab590c7729d0065b8127140401d581ccf0d06a6674ea0a97	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-mistral.svg	722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-mistral_codage.svg	722f74b289d95486b43662fe24fa883b333701296f618406cd0ed502299170b6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-moonshot.svg	435f41b74e6a87639b6bf860e9628f20cbe7d6229bece412d548f4cea3081852	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-ollama.svg	3a268218fb2e6e81fa31df70f70b51331625047794db81db21d35359428fae7a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-openai.svg	a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-openai_codage.svg	a595df6b423920c67a7f8f73c063e4bfb72d415948097b6cac063a2366bb5186	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-openrouter.svg	ae671cc83de9bd45db97a47ed5e38a4e1bd9f93a12be495ba4b4f8b284026bca	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-together.svg	b3ec218e7e0b0432a2ce07f5ec98a1dcd24f808c74d5fee624ab31e4947feef3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-xai.svg	c5fa2fb3dfed586768fed46b65a7377fab5436b334a3a8394d744ac5cf62fafa	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logo-zai.svg	e748cb5108ce37b116d7a5ba97d37e0ae97eadf6849b0de11afb248e244a01e1	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logos-notice.txt	1d382e29e91da539576ade028ebca044eca96e41326776be367940d4e7fb3d1f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logos/logo-cursor.jpg	f46a2454adff06c5d4f75fc96b4f48d04e1197674f230f1379e0b209d5dd6b5c	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/logos/logo-drive.jpg	fd47b22fbdfd3257a0f8b4d4a9656d6ae745e124a9a8a1b7123a7ae2eaffa872	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/logos/logo-explorateur.svg	5599bdc744787e576bde2501abc69418584728f6e4b4d6b9c16ef24cc63fad2c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/assets/logos/logo-github.jpg	6009901ed192973c243c39992b7feb22d80ada6fe02c4798eaf7d6567468a27e	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/logos/logo-jira.jpg	e604e846cf40a201f832a564c0c9fdea58fa53c9d58432da6e6a01a47c299d68	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/logos/logo-linear.jpg	5454cbf3a5c80402496b190c315a03e130d1be2e8de534e6419ef9ad49c7c8e6	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/logos/logo-notion.jpg	a6716759bee84195f9b50463029d4ee9c8a3e82f9d8eaa505b413c166071b227	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/og-image.jpg	9fbd9eca29a27c2bfc9834cdfe1659547f30e1c10fae9c118f2bb75ffe3787c8	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/assets/style.css	948050cea01267856b931e5a18e17c209ec399a4b0ff9f4c510ededd88ba88cb	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/favicon.ico	91594887de663dd0dc723f1fa31e1e2e61b725084735a1ad20c76db46003f1e2	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/index.html	431e5120a789707451671029db31ef00eee8daf8ed0eccfbc41e96704f26e968	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/app.js	949a4dbf920160a9a51e7d888564a26f60b253401ef270c23f12a04efad9ccaa	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/colonne-missions.js	63bd401ade74c9a985534cd5674ac3347f127f1fa382f5ac7e889ddddcbef718	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/accueil.js	2c6000ed879f9818f32c1ed71e1c2c0c962a4d9cd8074d4a49126170744bdc14	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/apropos.js	b92999347e5a6aeecf7cbd36891aaaaf5d743c10a95bc153ee5c1331caca72d1	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/bar.js	cd56fe968a09a35ad2435654ba3b35566ef4616f50911846603c2b34e2c1120f	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/connexion.js	9b1d6cf896c9c76473080dd36adf27955e076394c6f7de73949b8aba1247c43a	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/console.js	0ba979016afe1f085b66baed9a4d09871a13608d09b7c74dbed0c59901606634	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/creation.js	704bb75ac19aa9ac768bd9fb32217af0d79974dad2135735660b5390f583bd8b	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/demo.js	065a3c523b4656ee20056953831fda16258e66523307b48e83bad2841ad1a10b	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/github.js	155232a7591230fe090063e3fed59d734e7c6d243ffdaf54ae6c3160499561d5	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/historique.js	362190a9935f0006bc189aec31bf5125797754b4906d645c52dec41414ca3a73	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/mission.js	63799bbe43a2c6de1f73ce2e849dd95bf264b7eafebf5b2ae742bed552a8aa44	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/modelocal.js	66764470b707c31cc8ba17c3419d5c82ea5c737989f1bf2f5dc37469cb48d53d	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/outils.js	df4c146cc19ec7d3a8ccf626af1011068f69073b42b99f7c8b68499d9b7b701b	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/presentation.js	e43c7f811635c64b2e62102e209c31b8ebfa24a4ac777d748194741bc0d1090b	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/projet.js	55a85e1c0fd4bf8193915279581a0b2069954f5fe552ace702b596c7569af21f	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/ecrans/tarifs.js	0ba111aba513e8f54b826ff33eca5e0ae3fc6bd9d342a56b9bfa55bd2bcfd5d9	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/langues/de.js	3fb1a1ada91991c3bd5350f569f50db6d21661e9dbd6b3ecf8074b19f7917b19	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/langues/en.js	2831e69ad02ce7d06343c99769edb9fe9f4ee8aff91c3fd1f2c1b0cc0794ea49	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/langues/es.js	acf798d19b327eb9362e6512f699fe5ffc6ce94e3117eb7471521cd6221a80c8	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/langues/fr.js	ebfbf7568f83360ba5079ccc56b349ae9e5f983e1f88eb926091af71e9bf0324	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/js/langues/zh.js	a206b13b6e68b6aa73368a725708377e69b41459434c30937b8b12b5fb052440	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/outils/creer-compte.sh	c9566b94e32fe0d68080966a669d236056fc2a842cc575a9dda1b603f957b9b6	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/projet/deck-investisseurs-de.pdf	75177baa93ffb9937eef2344a1d91edaa0d600f9b0ca9910a3a779d27e5f0f48	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/deck-investisseurs-en.pdf	41b46d41cbbc73335875bc6eeb839eb4f3118d8c84ae898882356b964fee2460	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/deck-investisseurs-es.pdf	b8e9e0e8747270e57b3a98a6e521ed09132330242031250906cc8cafdad60ed7	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/deck-investisseurs-fr.pdf	76472f6715fb88d99e48452419ae444c779d63f148092149301de4360fbca90d	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/deck-investisseurs-zh.pdf	2db55773cb7b95da3d9c832155bcb7a2a55e7f0b2bc13b03530dd40e60b40f4c	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/etude-marche-orchestration-coord-de.pdf	a3cb7fa0dde67a1b8b80485ad8d43eb5ed2d65e1f3bfc74b5f071026901c6bca	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/etude-marche-orchestration-coord-en.pdf	8e917e67976fd0cc905f49b8b0ba8989eb8563a699507a094a334d7e0e15861c	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/etude-marche-orchestration-coord-es.pdf	ab4ef7e0166db572734f195cd42a8bd96c9dbecbc56492355f4aaa508ba03dad	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/etude-marche-orchestration-coord-fr.pdf	62af548a6e72f1f0c26500910c4101769575ccbd94c140f86ff52985bbb4b437	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/etude-marche-orchestration-coord-zh.pdf	e860a0c087a8af9c44f3e09bcbcf747c2082e919c4de3bbd90fd59be05bb556e	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/stresstest20261207-en.pdf	b231c2a890c7325fb027341bc42daebd158cf7d871255cc555076290abc95866	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/projet/technical-comparison-orchestration-coord-lang.pdf	84b0d9f7ccaaa21955458728c9d147482b381817fa710f78ecdf60d942389a16	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+front/robots.txt	2e5ab5aaa93b080148d3f40623814b8012368ae5ed4c1bb408fa8a3f0f56e7dd	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/sitemap.xml	c406f8201755866adb6e7a086e4f8e7486ee3d57e0c976123075ad328e2183a3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/tarifs.html	6bd0c8b592dbcbe31d6350dcd517d1ed31fd3cb29d88349abb4e07791fb5f028	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-bandeau.js	0f6ff84504231283a7e43ac894abf1ee62b8bec4358d3049e00b0a951898f1db	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-bar01.js	9c635a3c9d54b9ed473b599de666117d1d5db34c01ed349334a2f41972cf74ed	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-chat01.js	e63eaa7bcd673fd92353fd446625e7364e5ec4b47e897488f8924906a4c1cd87	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-creation03.js	34731b6d978525c1055fcc9c8be08fd00014dffcb623a693d26ce7ff23713adc	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-demo-bar.js	bb5eca9f46221a29c06f1e7beb98913ab68a76d0a7e9ecf15afd8142f6d751f5	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-demo-doc.js	cd1550836b1877ab040010d8c0153297e0297547225d809685a775cd0c1a3c91	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-exec.js	e8ba28304d9bfcad9d3034716741d683d62953aa1876e8c687909217526b6f10	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-github.js	55f87841d0a27484b3153ca0e0c01c9a4d343b464d799c176e5dec9f8843c971	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-modelocal01.js	a6682dc81daf5581a27408af06b7b4be68ceeda0d4069527ad9f6b91aa321e98	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-stub.js	0c2f907e6c4000de4d5a747c4d94851b01488a23e2891ab516e839ab8f21a95b	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-tarifs01.js	169e05a826cb756d9d9a6486205dce40ae4ea9725413e8dbabbe31a42c70516d	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-tarifs02.js	43e417ff1852bc00726ea7a986b44d74280e53ea3c81017dac8285b04a1b9635	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui-users01.js	24963c49b1323f7094e776c788527cc4acbf58ba3b035c87ec2042a83a51c38c	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+front/test-ui.py	347a411d885a8211cb730b2f8e852ff29704c7f0bf7d803b0026f7c7ea46b3a0	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/bus-stress/main.go	1e6c1230874fc8620b3222970751202aeff34249667a3ea86f48adbb127b1b92	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/bus-v06/main.go	51672d51b38907a3415e8c447216f002cf59cbd1169629cc6b2f9e788531fa67	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/bus-v06/wiring.go	39629e762e91e537e1720844011c1472f7751dca28122fb6ad6b198e37cdece9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/bus-v06/wiring_test.go	501b7e23d395eafb6bf17e63eb2a9d1ac0f701f41ab47908917a610914e1b453	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-agent/main.go	68f892a49cbd13bddf33a5bee9c9c51ff3452e8906ec4f5fb992a72397126b01	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-connectd/main.go	c6343ee9a4c673c1c0000d77f17183cfad06a4241f914f550a4e804ed7dc2d50	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-demo-connecteur/main.go	028a368c4fcc5c355038caa9e14e7ef019331385d4d27278a0140eccc9d83098	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-demo/main.go	877287805c3f603d3d9b70b60b43a1b999e91e71414f2f953be4c2c4db4910f9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/atelier_parse_v443_test.go	2e07f7054386e731351ab7eadcbab47595ec00fc64c8983619ba5c65dcd03cde	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/atelier_parse_v444_test.go	644c5d2eb3a75ec7f6b995edb7f03bef0165fd638a7a6f9df681c6bd4591776f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/atelier_stress_test.go	7cca316b967a6ac3c995e3a20204f9aa4f6335fa1eb5e5250bcc56f4c2a02523	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_email.go	0e3ae331f71b60cb8e67fc7e7bd49dc42946137b4507fa8297320a425fde5f44	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_email_smtp_test.go	61ab442e4ddd0a8588468e5fa3460acef069e89ca405795a3d559cd04d2d32d6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_email_test.go	143f1fcd73d3c55f6beb09525973506440055bdc68dc8ee951db009b1d323208	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_github.go	6c4358c55d40b288cd60bd45bb8af90e230ed1aaaab740eb735b5661df89a54c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_github_test.go	e40ba0880403b65f9c9d1975fa6b13fc1cb399e79ba107403a6f8f596710e00c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_google.go	50b3bbf7286c52322e28cff9dc648cff7e4930cd01a6ef6478edd295d9ec0f9a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/auth_google_test.go	3c44f70c826e11c3c66259be0d69126eb1d55af960d1fe285a5280b55553aa50	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/bar.go	d006872a8ccc85b348ca44233e3d1f8a5a9fa7f4c65aed7b924619e2ff6ad6ca	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/barSource.go	f2817032ccc5216bb73d74e70bbb5e0c7ec834c36b04d0ce9f931dc8f83f43ff	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/barSource_test.go	08c6dc62fa9fe45adcaffef19c0e34161990abd064b3bee405cc49a7f9a2d928	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/bar_test.go	4be55c498bb2650200cd6834e6dc925622061435e049af3917682f48cd830f37	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/cache_auto_test.go	9f12c2817953fd897fbbb5214ef14ecd4d5a90a72036662da835b46a906edc27	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/catalogue.go	8024d2f0326572f63f3e2dcabd20a9f1660d467d8eb5eec00dec9b3539fdf229	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/catalogue_logos_test.go	bca05e10d63436d79e0c65eec2928546b6145079e2b5cfd15d31c6e05290cb3f	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/catalogue_test.go	bd5759693064932cb84b010083a993dea2ed9a62ae5d704d5183e54500ed25f0	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/chat_fil_recent_test.go	b6ad6ad47b8b0a8a171291e197b53bed3d891a2ae895f3cb0e4bfb4d1ca1f707	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/clients_test.go	229102f145d29217231f2f1cc47fd3e1ae521e52552e955c8b89b14e0d436e54	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/console.go	cc9db82a8031648d84ee9277242970dbbf2fc0776dd502eb3b65d54923f9de40	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/console_test.go	edfc8942253271685017ae3ff0f9db12c3883b2b9fe2209be4e105bbdadfe805	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/coord_c.go	125af2e25754eedf9c556a6d88789d0c360b0d37d78587a5c1bcb1d343ece246	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/coord_c_test.go	30c06fc0dfadcb8012e78e96d6abc55dd226c72ef0d0143396456cdc5a9ddfa4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/creation03_test.go	1ee79c149c53c44d20e3c42993210e4231c987f761e1b022ca5dd75c05a655b6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/creation_test.go	558b6311068b240a021c8bd123897f2d092ed59440957bbfd51e89c543d65236	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat.go	dca7ed54f8fd5697e6fda5285d02c50a3896e9d8eaed38b81bc2d5cf7b6d8952	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_atelier.go	8f9124e46362f184bc317ad06abe1cf7e72bb3ff12dee90c53d8a6ac49d25924	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_atelier_test.go	50a48baeec5f2eaafd45bb8b497604690142e88734ff3d699aa174e39a2313d1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_convergent.go	b8c418c4ef03056bd1d8dae1e753a71c8c7aba3dfa37cd851830f748d9cf944d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_convergent_v041_test.go	501684a3fca1c515fd67c4eb25a4bb5d4af92a3798afea1412d94b314ec36314	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_fluide_test.go	28552b31e94c4f3f278b6782e91c8f8b5777545982a5fd13b643ac07e7062d9f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_reprise_test.go	1d4bb844058dccd93679d175fa90ea831b38739aa073d579886dabbf6b266bf7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/debat_test.go	bf9839a70dfda8552e86cf0140b858b582dd2769ea115db66d49c4aba00a82ae	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/deepseek_test.go	05ccaed4e464b4f35aff6c1727b9a33d186dad4bbeb8f6808a65c89a5fca9ed0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo.go	3b76acf6f5fcf48f238983dd36deef0aed8bf90bf80d0d734744604741d211fe	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo_bus_v06.go	b45d2dfc34d7e48821ff36048b3f2a784c7ef4b937fb93d375a9143682028146	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo_bus_v06_test.go	84c0272e560eb12cd37d36e0c80ac3ee8958b8224e7ba71a0dcef1d161f41002	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo_chat.go	a795c0ad0942f6769a6e845fdb1312c9e01d96feb2b3c8e03db9afe5419c19b4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo_chat_test.go	1817ade6cf7d4419cbd08904376e8badb14fd5d981b8569aa14bada7e32a6563	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/demo_persist.go	ae28ff8e17b0ca838d5aceb89b7124b51518459a277b2aaba6728a7c2c7081e4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/drive.go	3f5a9e244771ef35003fad916e28e685f6d78cca71fe286f7e8845aa95573f6d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/gemini_test.go	1a025546f2a77d48e753301f8f4179b4aefb5e9df52dfcba51d0ad7ff43c1b1d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/github_lecture.go	a7b3fe85928e7522742d5cef377d8a40cbdab2a7939ea30c0194e1d411395123	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/github_lecture_test.go	4c2b27d0b00a44c7cec34b6c4f2bc7ed11b8faacddbe507e4bb7593cc43747ab	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/github_token.go	a49bbd7394f7d8ec42fcde9bb7a7d49abcf43e3ab6a5f6244a45e9db96b86cad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/github_token_test.go	89bc54f60796cf7c119c1806100505f4d9ea86a96070f768feeca5bc3da58aae	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/i18n.go	57d898bee5d6973ba1d53954867848e60beb92bad0f692754b0197a898bf7d8f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/i18n_test.go	6a3c3fc215d78dc24189575112270eb9537646dd9e27d329eb79b93e108296dc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/limit01.go	a6afa4a9e8f9fa93e1ab93059c57f7c9b8f02e03dda3eef7e1ff4c9f95ce7c1c	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/limit01_test.go	b66d1f83999870fab641ff27728e7585188268ea5d57b0b307f0b49863579176	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/livrable_docx.go	f52bc0d95416ca25a303489d4c5429fbe76490e23c55c7264c2c40bc5eab8d24	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/main.go	0e79f417afaaf054bf422d0871ff350707453e07a0b369a1b2ca451df35b3b71	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/main_test.go	f866cad172ac71a8e5799bcd8812b34a214251c3f954c38fb173d6ce3c012f89	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/metrics.go	f66b4b6509009a10acdde4e74261a8896d9d8dac2be5e8b4ce9ce9f6a64f8cfc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/metrics_test.go	68852258eb880de62019507d4d36d2b96ca581b3bee54e7616f86c776436452d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal.go	60b5bb231bf4007f6ca8582d685a93e1d9d89f49159b27c5ddcc2205aa7660ae	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_drive.go	1ff8c4846fb75de3e5d0e32b640576948426aee30d9a4690c09af62b4af90fcc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_drive02_test.go	0137101668ee0d17dbc7a9922e9aa1115d79e1debfa4b4cad3ba0e3fe2fe9fa0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_drive_api.go	fbf4fe124431057ef2f420da51daf06ce0adf6db47c10674eedfd49112e50faa	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_drive_sortie.go	677f99b53d1ff83d84ec44aa65ebecb1d52a783f0e8420aadf1107280d4e4734	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_drive_test.go	74fddd81ed91838e68ba3ed1517cb9b8e372b1216e101df161dc9826a80a3710	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_entretien.go	bda4e24a9fbfa9c53b39a95391fd37ebb72860d470caefa3d4d6509c50d5cb7b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_entretien_test.go	606cdb18becf30d5fbefcc98345a6defb3bebaf20a250b9566a1767cdf8a2777	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_ocr.go	1b403c4dabdddcee0641bfed9253bfd9ed8cc9933802ca7623313addf00c28a9	code	AGPL-3.0-only	AGPL-3.0-only | Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_ocr_test.go	9183e2d2cee586a4de49ceba0dabf9f18f738e6634bd8995e02efe64e3e143e6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_scan.go	829625ada86cb1702d7c532bffa5d0bd73470f9b561dceabfb1c9a81c11a90df	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_scan_test.go	9e334cd2461179909ee83648bf61fca85379fbad240712ce83e1fe9b104f1c6d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/modelocal_upload_test.go	cda58c98fba984c7f0e1e5aabb4dcbcadfe7e0dcf94e7a3f13e2fb5d89f6362f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/moteurs.go	c9ff3fcf02230d584646f0b25d72c83458b4130ae03cc93de95437237008c041	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/moteurs_test.go	c2daa9abff50ca30a8f565464f555bbae294dafbc196c7397d18cd370399fb9e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/pdf.go	cd6d2e12a9a8b0c56d86f2e934142558bf66bbd2a0fd1d1b1193b85e5549bcf2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/pdf_test.go	a1983393211395045554143fe483baf54b667cb5aa0f8a4913bf256fb706fbce	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/proxy.go	d658b22a94a8f213ab0522e29b82765d18feef42421fca430e64948cc427721f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/rclone.go	1e81d87c578326c2caad60fe7a7f9f68bc055a154e27a236a4bf3c3ebe629978	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/rclone_test.go	61b1a202e8e38e5f461b5e9e510b7a11a1695f1195a51bc66a0fd75d5d9c0438	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/seo.go	6bf64eb896af2570a7de3fedfc7c646702d4a2d16eff902da923dafe282fbb93	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/seo_test.go	585a535ea88eef7315b0ea841bc5c8de4e859ffed7058b2421a2ca5485d1c082	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/session.go	9ff3753b89f55ad2797d71d864d86280b6f16628c402568fea51e54911ba0e72	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/tarifs.go	8ea79e017fdf515c09b88534bf91e58f4263694889472fdb4c5b1d3dd86cac57	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/tarifs_repli_integre_test.go	f847b045aad067368452b8c5d6f0b56a6c8fae5784d1dbd577322b38fcbcfb01	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/tarifs_test.go	5f603ac785eb353bb2a26c672d3ff1ea73058db7b60c62a8ae25efe21a8143fd	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/users01.go	6b7dd048d88c97022a90c4853124dc85781078df7ecfb964b7df6145532a731a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/users01_test.go	13cdb99a43b8871dd91ffdbbfd48ae298c10974103a6680ceb895959f3c93cda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/version.go	e93e9b9d47018ca7b23e22c1bc930e990463975a639fec5ea5fb1746854d2eac	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-front/version_test.go	01cb9ba70ee2662d8447d455f753a2dedf62c267e677e96f08f469f449de2bd3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/chat.go	d85add5b7b443173688c8a84a65ab4ecc2845f509a3ffb156448be529c793243	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/chat_test.go	751f93a92387aebe66d6bbd9fc1b889f074c1c038b8c86e40a730eecd5968936	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/harnais-temoin/main.go	714cef4ae0e22e9c1b2bdb886f3fc228326b394f74a9d5a7ecef8fb60f5b39ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/main.go	bc9b990bad961e6daf73bedde214c3b87f2adce41c07587c1e3685a2348d6b21	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/main_test.go	985bf074ff50819fdc33d50da232dec6a3a33da9de28f852eed00b49e2b58fbd	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/recette/factice-directeur.py	841df58db78176ca683c1c457dc11bd2fb4e7b2667683b8333708b624ce72893	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/recette/factice-exec-temoin.py	141feb0fca3919c3f57ef1e5ba989593f9d9ec590640c0739c9c16512798ae11	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/recette/factice-recep-temoin.py	59c652c8ba323376e7b30e3edf2e7f1a3afa8148e01e48091f372499f6a223c6	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-maieutique/recette/recette-temoin.py	a1e490bad8a99481a2fda14192bfb742785a69e8b5c6d1a3f3d4f347bb34ac36	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-mcp/main.go	b3e3855f1e7124232482241af736936d9f07bea71bc6be08526ec524fb4dcde1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-mission/main.go	7d4026ea5cd4afa61c52021809b4dafdeedeb3bf604d002c5792e7d4a4355699	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-mission/main_test.go	b6a8a416270756d8f8d8fc61ee50ea486d3feae9b44e1a34eff12f53e943ee2f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-pilot/main.go	1bf09b61e48c03b6ad8338fede653a0de80243f710d1e2d44f8616e4c6bd4302	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/coord-pont/main.go	25da31193325194be1431142ed0c9cda42c60883053cb5129a2c18b4d5c335a8	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-clients/main.go	5c5b6e56a9b623c94a9ad5fc9208b82fc0228b92bc293b356a43746b359c748b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-coordlan/main.go	2a101104aef06238139e3a785b42285b4281231488771d2f1b57543041f028e0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-coordnet/main.go	22502fb3b79802a5febefe2e6b4912830ee349b78713d253059c6fcdc04d8cd0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-flow01/main.go	10d0dc3c6c080bcd8b48ca9191be4fdc2273c26542e1139386755ea8e2573f83	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-flow01/pgid_unix.go	1a0a055d52202a7c4aac09e8c9520abfa9d763c8dcf1c196b09561c3f12e8c39	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-flow01/pgid_windows.go	996a613c05c4ac385df9f45c327c1a9e99a52ee1b9fe4c11fbfab9be7d0770c4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-mvps01/main.go	5e94414f1cec61537cdf23d854b8f5dd7186eb2d4a532320a99addbef8264aef	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/harnais-oa81-reel/main.go	2edef0d8aa12a8932c2791ee53eb4bbe00937d0b536e6aa95795dd6cff165e7e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/cmd/vector-runner/main.go	ba3cfc5a48fe181e59efb606c635cf98501cc4c41df19558511793038bb5a2ef	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/connecteursapi/pont.go	3d6beba98ea1d04f2695a5371efc7af204f33c0d99e2b5a351ed1ab1d35b5179	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/go.mod	0552e3e71165f341769579373ebd36bc87b00674cff04b0a5794801799671280	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/go.sum	d6f6f43b8d201723bf0235f9298a158d1f7e987f9d5b677da927f8d09be27165	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/a2a/adaptateur.go	e758d93689fde49352fba6c78a489036f5428258d90962bbc98c3c858928181e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/a2a/agents_llm04_test.go	ce882711de3d15d1700f138b1718ac84023adab0c6af5f2fcc323222a60083eb	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/a2a/claudecode_llm05_test.go	3ab9db1e27f646733b6023b937dd037f27e0438fb1076786e52d661d6bc6f0a0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/a2a/rail_test.go	3ee9bb14bdb628a9d0f3af1814b3142060ec7f65b897106e6bed302149c1fecd	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/adaptateurs/adaptateurs.go	3d866632ba37650205161f983d09d1f75132cef81d3b409be2bf3075859f7ce5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/adaptateurs/adaptateurs_test.go	4fcd455e2f97d0a5c934c0a832084bfcdf37e5ec71a5fc599c54ad28411f7b94	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/agent/agent.go	b3948cf7bd00eb2f4f262a9df52aecaf6b64c814d0d218f5b431597725dc1979	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/agent/agent_test.go	eed3e851a966e6a46f079b543cd9f9971268cbda535e0f00df2cfb7b64264773	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/annuaire.go	fb353133736aa50e53fd3d290d6e539eeffff844fc8dc17be9ce40b75ef7acd7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/annuaire_test.go	35e198bbec800d3f82620bcfbe53f3a99e170f3f1bce22c537b8ebe6a68e6eaf	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/defis.go	66f4af7434d2c0c85814f9d5a5fa3b11b17b5b9eba909a3c6cbccac9c330c90d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/fiches.go	ee1bdef5620140fe9f309f4a3e0cf8553e008600f945db86533d49061c0dd9ad	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/heartbeat_test.go	9fd6018e214ac1fa902e5eaef4cdf34e06986c4c720624a60a9dd60aaa5e6e56	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/historique.go	69f572375c5d5d1625ce74742abece798de4617a62c5ded239ee44a9e7b62262	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/increment3_test.go	fa27823b2a8c4e397257eeef3a106dd5c73a23bc4b56e1300e2b237ebb9168b0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/increment4_test.go	a4215595a36826f7fdb2d9a0742e3e00a995aec286f4102174e054cad24cb79c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/increment5_test.go	50b08986d7b5dd0bba3436e8ffedfcc3c5d389c43377a5e3403b39b34142ac45	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/instantanes.go	34730b11a7347c27965573fb0b8bc147b2b4aff427fb1515ce2d3a9ca275efa3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/persistance.go	e9952c4e284f59b43749d661579fd770c01dccacb7ce625b607a1f53b158feda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/recettes_release_test.go	db438854a56ef97418078e295fb652c98db314b86004b1415c3aeb9bcdf3ab60	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/stress_test.go	d9afe82ea76887656eb8dbedb43270a5e5642d93e69a1c745e71af4d0d71714c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/annuaire/types.go	70a67f038c0633aee56c4449ee22d44989c39d53386c2832d4c6140e1ee51164	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/arret/arret.go	a35f27bd83c13a4361e2d1baa6c6f4ee8e0170df81436c0ecda5488ce27ee242	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/arret/arret_test.go	57170a72afdadf7c425978813c4814069ee2736ae7c07bb3aef8a6194c6e1752	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/budget/ajuster_test.go	8e02e4af7b38391244684a6b49de89aad5f9b1ac5126e61ff62ede6c6299d163	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/budget/budget.go	b2d466b778d637afa5fb78e3379659e3d1ffaa6998c718fe901e30ad30d532c2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/budget/budget_test.go	22f0dad781f8d866e3d33d92767f1c66606094370ebcb81fb67e6f348f3417b9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/budget/reservation_test.go	aca761b63f661b23cf17932ee424355c9defbed6a918d12eb7079b1de7e42e34	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/clients.go	2388d73eb45425202808d665be583d3444a275ffb7fd523b8ce9a6b3bc21169c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/clients_posix.go	eed219b8cde2bb769d8340e636bb4127128ddf13df746d35a5f8991dd1dc739c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/clients_test.go	b1d94911de76b6e98718e77e393fa0944f64ea68fe0ae0df129ed8193ae6f78d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/clients_windows.go	0dbeef04d396141a8e683b97cfd45c8de97c72fa83847039ab4e8f64ba419a51	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/liens_email.go	62f08e168887fc8a60b95357a495a0a1dff7699634f84be1dd0c0412a3199bed	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/liens_email_test.go	01df54e305fe77cbf1e29774b4bcc6aff9c971d742d05d77642bea30bce5e5a8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/utilisateurs.go	9b51bb159d25722bb621aa2ed45200f6eaf87e9fe898d4689efd452bb2a6e646	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clients/utilisateurs_test.go	a7cc67fb7f68dba11862cc67e3cb90547bcd18a47611b8113025688ac0939c6f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/audit.go	a6fe9cba2583687ac6841b877e1484392d4da1a47c11c6d15a6e0c5bd737e715	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/audit_test.go	889b629354eb4b0c568a8948437494795ae63ceec25ffe5c1acc26a0bf10de78	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/envelope.go	32e2f2337c25d44da56414fb17f302ac95ccda23398a4535f7c3939cd7bbc954	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/envelope_test.go	b613143a36db47c513870849372c0c767b3fedfab14b30df5dec6d8cf6c6c1d8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/frame.go	a457dfebefc4cdb03de2c08cdbf86168320b4c37f1bf5fe457d00f8e8f5de273	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/frame_test.go	1b23b8550ad8c2cf3914d3df01181f59299ece297492194f865bcdb329a3d152	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/gel_test.go	cc05320e07b1ca762fa1f9eab5b6afe6a0957eaac81da4ae2a1338148cefee1d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/hub.go	70002d38e6e77713c2ec4b1610ed416c2f8733f5c041e6e6185d99131df286c6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/hub_test.go	2a1f025cb8f38c3fbfb15b98b9eb83af7b39b1f1649e3fe2365775ebcd017f9b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/opcode.go	8ae3167b9f8c873e468bf2ddf438de7034ab23aff9c44b0b515bb39d2c37c72d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/opcode_test.go	d992e18e427c71785901191233a3c3daf51293cb40cc97a01b2431fc94ff0c01	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/payload.go	19ed60d6da800b3cb2324cdbe616a2151c658bd9448ca3ecc3c02897e0dedad7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/payload_test.go	789af1324efb7862958d44463da7d11a58a1679105049f9e4aad5562f10c5b4b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/peercred_autre.go	c7865cacc7d6d8fe2c89c54b7406ef4d70b9eeb3f4fee631ed4448b1fbf52d1e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/peercred_linux.go	ada7a1836bc5832d838c273a0f6a8235f5e3ebeb24e5e352b17d889dc25058a7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/phases.go	99f92cd6785973c97e23a351d06b83fd32a073d0b7be2bb75fc61b977df3cc18	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/phases_test.go	f2466b645a3ad4c45c67b1df02bd6f0c6cd52aee395f827230bafd44be07de00	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/rejets.go	37a8e762bf338bc1c3e715d31e1d7ec2a9f3a9655332d2a2d5575c1c995933e5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/session_distant.go	5f96295bca667b795d3b133065423e36bc8c08fa28d1a06f5ce8799c54328a07	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/session_distant_test.go	dc96f20738447a0a497e3fcc309187e05187b52902b01d81cc990b954a283421	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/session_local.go	bd8c4d95fc2588d83a05bd087ba18670e505969cbd9d919b8e21a2ea816b9461	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/session_local_test.go	7b06804560aef1788c35c01b706835948bd6b360274758a8d816ee0146cab1f3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/sidecar.go	d3b2c4dc384bf75ca959cf8151cbd26ab2eeb3a6485b5ed00be095a73260036e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/sidecar_test.go	7675235ca27f88e9d3a67b79326d0713d37703e7976919a9e336ee2d528cfaf3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/stress_test.go	aae781bc8ac8ac1ce3c3a4a7231cc38bb8d5d35f7c8edaaaa4622e7f5ed2b409	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/vault.go	f8b9b6f41255727d43ee3040887ffeeb6135132609219e13ba018c27215c17b6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/vault_test.go	a295b99fc5412a9dc30138badb48cd672f792bfd901ea2293e3a8fef281f7007	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/clrc6/vecteurs_test.go	9b9cbc2fcfc0f7c16edad595eddc9c446a03154cb73f5a82acf4a98174ada278	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/anthropic.go	18881fb28356106be6bf1a6ff30bed8d4f2cc23b3cb66a2c6d60dbc8948175d6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/anthropic_test.go	3f396a310d397c7c1da4265b9f225192b11e312e52014dd878fe299bab2ef474	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/azure.go	5b82bc5314a5d8c7a5f474a0b95d4f92ed8f29fedfd92fd5b1890d4a205a025b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/azure_test.go	b692d92ca6f089697552def7fca789869a17c3a15f1b4fb3e296b443f24d4438	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/commun.go	61813e86ca9260f0625ed3ce8033d02c69d24980487c3071afc8a3f0a27e6db1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/connecteurs.go	8498edbf780fbc2bfc32dc6eced3217cc9fd281596220bc036373c383cf3d89a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/connecteurs_test.go	614baff9416d46eae1715290fe7d6fd3c1198d627aeb3e8041e12eec70b26b91	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/dep02_points_test.go	984504822355ff5fb33a41b2ee06623294828e937c8c9d0f5bc97d6b79dcd383	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/e2evps01_journal_test.go	53889ac066990c50f2b1d36b87fb05c25456e72d45509110671cade0b97af60a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/flow01_operations_test.go	f71dbbc247d21854efd9321ad1d83507f0505b1b7f7e7df17876fe3c44b94cd8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/gemini.go	5d7b7407f487d56d70a6c71cf2967f3028811d016dbbe4d65cbe397da29be41c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/gemini_hub_e2e_test.go	2e0542ae11f33fb60db42f7d5047023da580efd9b08b7533ae0a5844f24fb2ba	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/gemini_test.go	5db041afed018e27956b72b2b5f32e9a62b966db1ca56359d832d3a6a1d72fe8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/hardening_test.go	da9f37d9d10aafcd1481927a413ed61e76c847f5b2d98a254e9ada8e221f1e00	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/interop_test.go	87b0f88314a8305b2b56f7f4d0253d0a97bc70f38e7ae5bc72d398c063df28f4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/llmbridge_e2e_test.go	8917b64bde948d5f825d6aea5cdfa4786e8e00bfd65f7da7d1ab2e9b536ca416	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/mistral.go	50550bfd072462450091de4a15d4761f0acb9e64e073d8b868f2b00620dbcc33	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/mistral_test.go	8014aaae0b870af1ea3601e2b80f1cce5444a26edf813dcfb817a378d8ac8226	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/operations.go	431982cda98f2a04fa4b2582e9035d84ea0374ea6ecc2291fce6c8631c963042	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/orchestre.go	172d3c63669a5d7ff733ca8a6ad9d0feb082ec593b625182adef67657561f393	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/orchestre_test.go	11981f00d8aa0e5aade30c6ee6b4a17da9f389fda5cabeb075a32d3b567f6e0e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/outils/github.go	d2fcfb2da994f2f4c99800139116e48efb8510560e95421ad0a05fc53d3f8ea3	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/outils/github_test.go	8a3cab2eb60e7d59ac630b1817dc5b4c6a56e7e28d87f562f311af6d89e50cce	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/outils/outils.go	ff1e46340b13a486e64710497afa70a7131cd935db15867e44cd0048818cf532	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/outils/store.go	b2a691302edb8ce1590ad8eda19f087774b3dd661bf1979868d8b08c38991ef4	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/reel_loopback_test.go	170fc416aeb8cb101f3c6a37caa63f17b05900450f2741dd270068f1610a1005	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/reproduction-monetaire_test.go	7f491e0b2fb4e041bb804354b2ae1864041cab103e95077098ccfd0ff53ad794	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/reservation_monetaire_test.go	133b38a1a7e7cefece66f3f89605ff235c0787c332d6f97de887fd9b42c76b7a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/roles_test.go	5a753a314343d29074631439e679cb37855669d233a6b769258cf39a4e1e7772	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/sec01_attaque_test.go	4b4ae7af3c194703960df50db125857157beab8543e87c0f96db6c5581d232ee	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/snapshot.go	a33316e1b688d98b030b113936572666416be70f1fed9b2ae1a1f8378fa9fd22	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/connecteurs/snapshot_test.go	af2230d9bc2942f90348b3b381e8044dce4bdb673b1f3b55851eea0d419f849c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/codec.go	6f096f18915dfc3d6683f09f68cffa95f5ac5b59d778d98d061b53a137e9c8a1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/codec_test.go	de21fc0f119fdfe72b18c3409d9b4cf956e60fa4223f36bcf378d45e7a16a9cb	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/coordlan.go	a74abb3d21af25ff67e03dc705711b0383326189f3ef6b8a8557b2a85d3a1d2e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/crc8.go	990258ef85f145ebbb154228655dffe77375e282bada38bc24b0551071c2c148	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/examples_test.go	7c773094d8e083f6b4aab725f937b79c4aebc0c00beb7fd63a0d425cdc609a69	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/registre.go	75efc0a5e6c60fa6385a73b6485b1e8e81ff27b13d66dcc99b755b46dcb0af8b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlan/transit_test.go	ce75c3ba1fa616020ebf629c5ea488273e8b876c2f3a24843ac9cbee4ff41268	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/adresse.go	01df11f1d0f72c57c4d3cbb9322086b983c249c1dff3acad9e2945d0844db0f2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/annuaire_test.go	8dbe619fcb2da850c1bf3d8b6d49e08d519278cb394f1a4d61a83cb6be4e53a6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/appel.go	4b76d2e6c15ad07aa1a28d12ec85296349c6c5edbe6602198c6a489b7ef8455a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/appel_concurrence_test.go	5898bdb7fbeb4be6aef4159a204edd7ddb2e9be4dfa28587ec9c6d0c0c8c98c9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/auth.go	83ed370bb5d924c6e654fcb543dc92ffe466b68a3c9f446f4521a349a85a3584	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/bus.go	765dd2d92c2e7a45da9cbe9a24a99763261cc4956ba5ff786b4de10f18be060d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/compteurs.go	bd3f157c8bdac9fb89771657c0dc5693ae68d9deab6277cd6c6f275a787d43e8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/coordlang_test.go	5804c522eae597392d2417c7164a332fda703716ab37334a905281e8b84d4dc1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/paquet.go	150c26f31727a682b08031744bba3388538de651f60c4ae08d64a7defc7d91ee	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/registre.go	62c2a1b15f051f01e5247e9be50805cd00b9154dc57111c4d156d6a6c9f60e66	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/rejets.go	8aaaa107e12e4677da4267e174d95f3cada884f3f57fdd604d3668e5e1ccd8ea	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/serveur.go	51fbaf8e85122b0a64221e216e4106f60fb703af71121a2f780719feee1a1145	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordlang/tour.go	3cc9f6a69141144ef21127c77c4e6492c2ff12bbe9b9f800bf105b144e7d0cda	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/annuaire.go	044554eeabf6256023debb9010d5dfe039faac972d1d3645b7838eb3a1e368e8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/codec.go	ffc299b2d7e886cc3d8910c98b822eb5f3083cee339160746ca6ebcfb7b7bdf0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/coordnet.go	99e6b04ca57de91e2e0b7c05e182d24f224c57d3676a9a90fb07ccd4320b08e5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/coordnet_test.go	437c2b20c45569846c12f8f50e3e749878c829a408adef37704cfaf9ea93b0bd	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/etat.go	81f47425a01437fe6c8c9129529bd2407595c26ec168e2557f60a9dde7c82a42	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/hub.go	6ad20723bbd42e0edfeba10933a7e4cff48acc70ead17bc8c90de01f85fcfe28	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/hub_test.go	5868e09cdab617e9b44f3889dd5165090cea5048f60b56f42ea77b9ce02f6450	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/noeud.go	03d481fc06f4e0bf86526ec04cd423274a7da36e22abed1b13202ced04f15147	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/noeud_test.go	0dabd26ff77990ed0ab58942fcb73eb897408e037d9dc658eb1d29ea4a19f4b5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/pont.go	cc28002cdb1419feebd800312c2491dc4c2163c2b7ff79635e7f7e6cfdb0b307	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/pont_test.go	f2d0e0b2c93fa9a44f31dc58893d5dc02bc0c1bae8f603729f97e036491fe96e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/registre.go	e3ff63d200cee3e2a10714c18fd4adf0632761f1a12e95a4970dc75f5fe7d5d9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/registre_test.go	48d1cda83dacadb33d1af082d4b8b9c33d3288f86aec639fbdd597cb697e11fe	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/resolution.go	83b27578baa9b9d070716842b82aff1399981095329e1575ed909f03b88bac4d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/stress_test.go	d9e373e78503fd93eafe8dca595bf7ac6e6f010cd06f9629f6cac88de7b3d3c1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordnet/transit.go	acaf5490f5e72b17692ff28ea9d140713a77643f9ceef3e4ea0c3f497b62e1e0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/adaptateur_appel.go	0aad3e7f332aa67a9d60e2b130c693715ee9077364a93aa287fd8b479bf4ab73	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/adaptateur_lang.go	7add63b83b92627afa48064e42f2c9a280f8e482df3bd2e9a639a5635a8b0f9f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/appel_test.go	f0b180d13cc8981bb258b32cc4c340e9c6ca8e8881585dd3f1faec0e25b51856	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/cnetv2.go	d2d56d030c6d88f3a6766dc00a75e72f1a707391e359e04599a4b7413fe1c47d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/coordnet.go	327839d8490b7f36886ef90fe91f61712d744b12ffca80bf7d4a7693033c2ab3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/coordnet_test.go	25e32abd39353503bd319a38e663b7207b6e7f5ef40f2bb8a733f8e3e52af076	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/stress_test.go	6505076583800f9eb51cb6c823c6b105642687e3f4feddf5a1256d24a076eb22	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/coordrail/torture_linux_test.go	64e6dada3733b866b7c44cb7f53e0c29bfa7c6423ccde837e59009854235d759	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/ctxcontrol/ctxcontrol.go	3aed0336e90b5889533f79e7a35d2fc30cb2ae0d1fa7a66bf10919b0d66b5b1c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/ctxcontrol/ctxcontrol_test.go	dfe224931fbc754818004e76a01ad257c34824680268f296f09f2e18278fee7a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/engine/engine.go	4f2e41790edb8869973e89973ec1be3a48c9394a309ce1480aa66fa20d268d4b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/engine/engine_test.go	305d9693720af578d5133525e8379e26a01023d2c6204be1998ab999587c8e81	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/facade/facade.go	49ce313459d545d5e57cb43eb060211e0602cd90546d639580ea438f032fbdf0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/facade/facade_test.go	07206c8770f7a83285f15cc20aac33b06ee3827b652cae4129273d87f3c73f4c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/facade/handlers.go	062f15aa5bd32dda231c0e3782f92b5416a4f664544888dc6e8669ea5c0203ba	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/facade/store.go	647de01fd7fc5d937cc9ca1c42ae73e9bce64a66f690a0601835b7fa94157dd4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/jcs/jcs.go	e95b404e6e2d39c36cbfcff33b78047dd3c6f3be2e240e079e19462246f9351e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/jcs/jcs_test.go	21a3f876edba82cac13235b86ccdb58c5404188754ff51bf53ed127218dfe527	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/actions.go	e51d1a2cd3bd1e7e64643f7a4f480cd655ad93bfc4051471155392c3e695de65	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/dialogue.go	70d1c664130f0be3d78f36abcd030813f9410918f9c0d6fc1dcb6679987f3add	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/dialogue_test.go	3f57734527af48fe1612f43d0a63b9dd7d046588c32d50996793d5e6da82fcd0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/documents.go	3c7ab2e137f110abd587a937dc5739f78e2aed02757356a366f2c6e062cc4f24	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/documents_test.go	3e47fd01be80cc98481161553af8c81cbf768ea5fcd22e68d4696e2342ce2588	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/factice_directeur_test.go	562161acdb21d22512846d007973d9421c85b1b03ba427079d99fed37e221a4c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/maieutique.go	961719d4d6c974c6cf1d6f8b075f4eb17137242099017dfa7a6970bb2e4f653e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/maieutique_test.go	3581c22e6a739ba50eaa1f5ae7518133afe04d7b76bfb76d404814fd63514555	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/methode/v1.md	64fc30aeb7f9ab6e6e00416d6e2f721d32f5d6d280c007a125dae9dfefbd0357	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/operations.go	db6116f2aca5d9634ec9e4d3460717f997cd2c06744208baf44d848266826d7f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/operations_test.go	efefb3b828c0f4620e26ec3c019668b225412543ed1ca5ea7f4dc99fe90b75d3	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/ordre.go	bfcfe94bcb84a5a1e62a15099999eba325196dbc80aba19c5df2b2a6ea51df69	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/ordre_test.go	5df3e0e3dc880724fe2c2b948664ea6a1731b961d953597e29357ad0cc017fe2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/scenarios_test.go	490531a84143ddc8385deac10f50d707b34f138d57c9f44e927b258322b4e18e	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/maieutique/sources.go	68df1b488904645806919658a2b89a4ff0f62eb705bccaf9b9f1883d191c0082	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/mcpserver/jeton.go	3bf4f713ef4242d21db503b4aed7a15cdde4e32571a9e8daf6e769e2b7607e01	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/mcpserver/jeton_uid_posix.go	e16c87703dc8a424d5e0747d7446761e736ff5f76bdcafb864e200b8986d2218	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/mcpserver/jeton_uid_windows.go	12a2f0c37ef9efa8bc87f4829c67dbe91ee59aad23970b27fda012b01474158a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/mcpserver/mcpserver.go	fa98d25e8007c7304ea993e19c46a46bde30351cdd93dde11bf3153c0f233ece	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/mcpserver/mcpserver_test.go	5dc3529c7b9cc167a019b60f5486e5f500f132ffbe2181fa90caae73f831b4ba	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/missions/missions.go	d4882a29758e717260fe8434fe3c4bf42b0618f387d74c937c40f3170e266172	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/missions/missions_test.go	96cd3c3f0c8a55465bb4763a9a9c7cbc433495596fab93fc0baceb242c00e399	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/bench_test.go	472d18ed471eee06d7104c16388b018141093c39a910f64805f1dd416daf4426	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/contrat.go	620dad716e3a3ec88c76b3171fc775a0c46fe1385ab53b7a10c2dc796c6eaef4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/contrat_test.go	c2c86b3993b6a81b1e27c14a11b66bad90cd93a748bed973db5dfe8edbe6d8e5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/factice.go	6da5185935f6b0e2ab4f128bf8ec91e0a4c0d849a9498baf7ee24e3542fde13b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/local.go	7b079fad06b4fa49f5ff5d33cfd03b80b1880644d319eea5b2ab49a744f17e7f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/local_test.go	a16f3a48e2eb809fe135132ee09856593acb90c7e9dc00827c6524a3499439fb	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/mission.go	eaf39b36fac0e26cef9318fbf828a27cf905300371828e96d8aed413c4e4e2da	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/mission_test.go	a453cdfc3022039319db110171fab72470a696e314ceda792c699d764fdc46b5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/quota.go	1929d754eacf98d01be3f513b42c2fd63cb8e7e22c5329db8ab7b440dafb58cf	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/modelocal/socle.go	eefe68ca9f1d6bca5517dfdad65ea9a5de5a9b86ca3d747ed7a756bb782bf68f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/persist/persist.go	365ec20933778a594b04b335ba181405ba848ea67a4b3df033ee1d2f85dd5b35	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/persist/persist_test.go	b421d068715f909c487ccecb52baf0a77ab63463a833ecfc02c0aea57bbd6598	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pilot/concurrence_test.go	d04d2cde953d8b1207c142cf6dd1c7c2940c3f43b194f614095e6a62a135d1c0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pilot/jeton_lecture_test.go	5cecb60a8205fb4424a3880386201dcc2f1a872976e2303b615d59e48cd01793	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pilot/pilot.go	44e4146d22fe40339856c072501f6f6f36f5f851f609fea550be50ea6f9418cb	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pilot/pilot_test.go	b3db28c93c2a21521d8bd7a995fd033a91143d244412625c536b63682259d01f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pilot/sec01_pilot_test.go	4ce15d7ca30cdc52c3e624afed6d8986d6feb98607944194fcb5294bfb607220	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/appel.go	4e0d65acf61f4ad4dc7a072d395407bd11b9bfd6cf95f52eff5e55a8072f1628	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/pivot.go	76bb7b384093da189c581b6fb498a5233860199c39178403b2cd5a34157a6e80	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/pivot_test.go	f712da28c9786b60db536dd48565709ae7fe80d230bb0f467c742f49e3810718	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/profil.go	527b2aefd1279e58c7d675a295f8a8bf73093cc9cb8bdc8fe510866f9cb8e579	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/reponse.go	7345ba8882acc2dc2a330a618b055e45048bce5dc0d992e808a339f2cc361335	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/chunk-delta.schema.json	3d3100c514f4786e577962b64e4d15e2a9d7540e298ebd5c118e11d79c91bcb0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/chunk-terminal.schema.json	da065829127f4c4d1b0c393953cca4e258afe383efdb1e95db78666f09050e8c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/chunk-usage.schema.json	4e1c478e6990aa7d5289762f063dbae8b369a6cd66b1499dfaa8e8623956e47d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/manifeste.json	44419b808575fef8639a23f59fe259a53268349c5ac96a832df11fdfba99f975	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/reponse.schema.json	393c372da2a2441b80ae7cedef69221fd20337d24f1630cdb567909f7b25e78c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/schemas/requete.schema.json	30baca4f133324f5156eac476dfd7f27201be46987a8d4438a76a5a735a89006	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/sse.go	333aa16061b6dddf5d1609981e317f23fc0d7283163c0fa4f9ea7e4270d4b310	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/sse_test.go	863d98f4450a2271cd194c94878f093fa5e66db955a35b933225e56941f7e26a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivot/stress_test.go	c522acf836ac0b359b504bd10df56b6b0324f5a050fed71373c6628ded1aa2ef	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/hub.go	e32b002c92d3077fa4776e705d06599059e5b9ce7710b5b00bc470ca5447f87f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/multiproc_test.go	2a56ff7cf4b6722e7f3542908bbeaff4a7639b790f0c220d9883bea7576f6517	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/pivothub_test.go	9d3aa86aa2039e0456517a14c99e12a866d9cd62e977ef6a60a9d44cc70645e2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/registre.go	18ff6d028dc4c51d23a6d3f6b8ef95df135a631f558cda14c69ba6c4090b2a45	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/verrou.go	de3d5e7aeae5a6f39da84a8b4047ad7724a592825fff9de98314d01ab9c638f9	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pivothub/voute.go	151388893b033ce6b3aad6585ec223c17b1b1f86694637a04f358df392fa2757	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/policy/policy.go	4bd0d2f7619cf5a9af639853f7b8dc2c580e2b8a812f5b69f0b29377ef6a4d89	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/README-pont.md	2a1b5e95d5f02f0bbcea9b4e11ce4b34b8958b5b9ecdbea41f4fa7c5d82439f0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/boucle.go	27ec2d090a2154d740a7d933eb01caf908107a2b4711ebba7eb9e17096fb9a92	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/clef.go	937d71f7b6254e899deb332b59b26541d72645f3e3ebf0dea19e867909628d7a	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/clef_windows.go	e3fcfc9328dba737c173a05897c86c8dff430e06b781435c5a9ea33f7848455f	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/journal.go	e6dd71368dcbaa1c765053e29665b021be4ca5936515eeca1810d21bb76a41a7	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/outils.go	d056c29fe911cd682787b665d2a7583ebbf1b40e8b589210b4e3760962143ad0	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/pont.go	9454eaa37d89205397796b5336227cf5feb037bd9dcc6bba9bd031c3497c6573	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/pont_test.go	fdf0b9467a8115b77390b040122f0b649f7e7307275eb175e3c47529f353032b	code	absent	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/pont/registre-fournisseurs.json	8ac6f7aca9bc7fa754e96dfa2bd91dd869abfd41138b30194739d9944bb9cce5	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/resume/resume.go	8b3b2e4f8de69f30fdc5b98754bed6e43aabfabd91e9b1507eafc411bfb93800	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/resume/resume_test.go	c599fcaeb36e6ac1e29e0ea3b4f72fbd4c69d7d0c5c23ef8fb1d8e7fca5b631d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/internal/spec/spec.go	0900ebb8f390e824fd413e87c228d526f4eb65fc80d061d06f815b84fcc242d6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/alertes.go	f0c0baa8913b1dbd979afb433fc5bfe8b02763b584487062d2a3ed43e91623a5	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/annuaire.go	f08b2bf108ee9a5ee698f24308df50baac8257da03fb983c9aca0472440a2635	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/annuaire_test.go	b0941493d2031bda11ead4c326c5d615943651298cf19f4463a85cd5aa695692	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/autotest.go	6b958707643a0c08a4710508811ea838e84606718f02017ec17d1179a6e7bb8f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/boucle.go	d0101a92db3be0228e25c14228e7bc9c223097f9e13fbc6d7b3afb48e30acc13	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/boucle_test.go	6e4ae10955d4205ad65a271a56faef6a8a0a5af7054d59dc5df6ebb0903cbebc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/client.go	315e640d59b3fbd4e63d39bc7e494639d46140499eac95e3be3a59a461bc7a92	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/client_test.go	e79b94362941f9b0381effd656613579913869c10b599a6d8b7aa167438513a8	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/config.go	aee0aec7bccd42a55db7dc014cd7bd923966bbd54a47769b4ae5a3715050272d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/doc.go	3506d8e0ecda72e526b7022a0367da678516f8d301b9b319436e71a291742011	code	AGPL-3.0-only	AGPL-3.0 | AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/erreurs.go	53a6bf508b2a7619230f0a730256a24eb0b5f21fe9d11d736df703b048add231	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/horloge.go	13ba027713926c66cb7aefda85b4c1b89b9fac17516401b8d9311f93ca6533f4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/jeton.go	267ca49bfa2d8fbd97e96b965f89fc8f09682c39cedbdc878391abf5f9ce855d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/journal.go	fe2add2104fc1a5c20dc216e5175a898dff466a05c496f0015cd1262b79c18c6	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/testdata/vecteur_3_2.json	0bfa50be42c2b8fc7cf603b06807e7c319c9df0d35ba8f3f7fdcbd53f4b42904	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/transport.go	03f5f291cdb409a23e8fd19d3c42758125db1549a50ca693f4563d6c263a3b79	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/transport_test.go	5c8753492149720950b3db4ffaedcf0bb06dbf8ad3bb80690f844970ccc04a11	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/types.go	7130f251740a6163e4abe5ea6df59c96826e9f1dbc0b3f8d9f2acaeb85902cb7	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/pkg/coordclient/verrou.go	cca11a1a461f222b64e128e7553d69cffa217138749624ff9d03aee7f37f3c5b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+go/tools/verif-vecteur/main.go	8c95e982dbd22951cb82ca513ee2de5d0ba5ca3e7dd580a56b1c6c502c6e7a65	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+implementations/index.html	51b25d3d14efc4e3fb30b00896e49be4db81e6f75d168988372260d1196d0fb6	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+index.html	1f5332cde0d38659cc09af71e5bb699f6795c495637d222d6ebafd0f2c450c9e	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+logo.jpg	e363610c146ceae200d258077449d9a2a8c55ff8db576da381d28c8c4a0912f6	donnée/document/actif	absent	aucune détectée	vibemcp <vibemcp@coord.anhydra.fr>
+mcp/README.md	2b42a0b89a639a992e0540bf8cbbff9ff51c1e2c7a8402288312696880c73b1f	donnée/document/actif	AGPL-3.0-only	AGPL-3.0 | AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+mcp/preuves/demo-mcp-locale-trace.txt	43b8a07d9109a46f9235c61f81177670a7cff375b05aeefd6181433dcf94e208	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+mcp/rapport-m-coord-mcp-01.md	0d43953bc73b9ba4f2740942f4ac4f96f4667cd35e94169f0a72e864c0be9eee	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+packaging/README.md	9e8a284436904a80555211da05c5904a7b998338f01c545d5b2395b870a51cfb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/gateway.example.json	5985e9c02ca0a089de9eeee4c8d35802c49c914c6405679223f0dbc494556eec	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/module.schema.json	ed042982b13902ac31a5b4eccb6ea91ff9ca52b7e17e82934f9adfced7a95273	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-a2a-legacy.json	46496ff0193c434317fc410bd5c38819df9e1e1dfb0cfb170d9ceb001cbbeb04	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-a2a.json	71ea0000b15af255717dee94473dfea99d090a4a437dbb4bc69fe02ca1fcb739	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-agent.json	20fca97d81e48d4c38f0dd6c2ea45cc1faa748865dfd0b7185624131a0c007a3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-bus.json	8f26e40c9f262742f2dd6de3a02bda07666f856efe4c2989a27ea51cd93b375f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-connect.json	4013f66e68d627e98c9b1802d419b599b553a98c8b124dd6feb7c41a89f2dfc0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-core.json	5e6e0aabd1cd9749ddafe2a975cbf58f08b4be3c5a409d813b7eb7f813323587	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-exp.json	47cab8e6ec8e05005e6e0383920674c67a6c15ee95cdf5761333299ee3ca405e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-front.json	495a81f502d539abea92c072645671093432be690f3c9e5493fbec499dd5ea1c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-lang.json	0a98f2855235262175133c93ab5719c8b0a72605c299575bcca55671c55b5651	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-maieutique.json	c6bceb10d7ce19b4cf1aac3900910ac47f31c63f7a971e098502d705f94126a2	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-mcp.json	eeacf5a8472f01e1624a9e519da4666706c53904c01a58f19da080546c7f9a07	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-mission.json	1631f93ff8b1f7124f690d7f77e319a18d9f1a67ebf12855b60c0541df0ea6c2	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-net.json	dee552470baec1232cf8110289a53b64ed4f27bd580fcf4fd31255abde7f7c98	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-pilot.json	53ef1587bcd9d02377af563b5504525d6aa2965c04a6d467dc461f4085683e26	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-pivot.json	39a1a03233c349f366cf2ec4c09f99236c388d12ec3b8ed2f3028f34e7fe75df	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-pont.json	8ebe104aa485cc0b8381499f067b294bbdde8518f77903476a6b29494eb84752	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-python-v14.json	d031e08fbb280b2da6a7bbd6df8fdfe0de481a6969ac3e7b59044e28c53e502a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-python-v15.json	9fa6eed0909690a95ee6ccaa4dc5a98fe4f166a03328dbf3883eb9ea16f13da0	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/coord-rail.json	0490192390bb965668c267e2df384cc977fd359db5f0ffe79cc460ebe5d945ea	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/modules/llmbridge.json	4fb4abae6a314747f2997c82f9a94d4ba4cb30135d3e56f8372adc0052d763da	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/requirements-llmbridge.txt	ec20e4b25ca56f7426e51e22014e4563ac78e7c32dfc4639aa082b97c08d282b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+packaging/systemd/coord-front.service.in	9a7a7f10d7cc5aa2fffb63a35642293f07b07324475d7d6c9d13f0f9fc3d13fb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/README.md	43f07f948519be52ec7e70513f719516676c2866d2ded6354bf13639a3ac9062	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/conception.md	e5bce9461faa8f5968e6c44370ea8aa4596e6ba977ff6a13a0563a2feab5ebc9	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/README.md	07e9e40453aaca1efbf2cb23923f7395670542d37597fb92e57d2184ccaf2b28	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/exemple-anthropic.json	c41ee4ffa3568489af72d1d9adc5a57aa7d8e97d17b0cc0452a7717c9e39eaed	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/exemple-config-reel-azure.json	5e3b370c668758e9cafe2709aad343a50d57987dd128b8bfea517d3f95ee7d5c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/exemple-config-reel.json	4ed0d9a36f5aced917f53d03e71669c097637a2d2cad3f659e0fbaea2419ed1e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/recette-anthropic-reelle.md	b67bdbcbaa083f52fd76b7cb954516e85fc77925dcdcf5263b4e7f1cd7fcffb4	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/connecteurs/recette-connecteurs-resultats.md	8ef6a98aef56d3bedaed4ece370f910fbed6c44fdebd9271d9fe877d44be5e82	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/docs/analyse-a2a.md	68816c635037dcff604878553fa4e39d4c365efccb9df7e9187bb04e0062b201	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only | Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/maquette/README.md	fb393d49175d61750591bf022c6a3e93c276dc409b99bfebd484b7e5ae554eb5	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/maquette/index.html	19dee69738bcfc0d81ddaacf9446d3bd0cb09cf0c7e2920a29f5855218bb0d84	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/maquette/recette-maquette.resultat.txt	529373dba2f9ad0c27eb20b6b85e43b0ab38a0a6ed10538878c3b4636282fff3	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/maquette/test-maquette.py	2788166a076dddf1f6b9a3acb839d71d12afc131424221873b28f6fad0c1d958	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves-mvp/scenario-mvp.py	bb22f3509edfd5e58c2971a2744790e1915a5b75f604ec455d580349bed331a1	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves-mvp/trace-recette-go.txt	0368685bde1618267e352b69d20a22bb60d535f8e75f4d3e82797a739a20dd21	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves-mvp/trace-recette-python.txt	9849bd09984e4ef778b860708f9620d839995614975cfc60b39fa3f3fc21d682	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves-mvp/trace-reproductions.txt	f41627b48456352dd8e2d670e7f077c82dcd6fb6da46a7a4d57ba23e638f804f	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves-mvp/trace-scenario-e2e.txt	d47ef8c8c7f3bdb3e973f354d20120aaade9ab46e80ba3287d38170fa511137c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/experimentation-trace.txt	030c8d9eae34e98ff1ee10e38b24b146913f49d7108a2c5af20d200aa5df09fb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/experimentation-v15.py	872b352aa188605a4c3db188062c9c2fcc1bbe031dfb4414674340ed01885a36	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/journal-conflits.json	67408926cba6c98a7ef3c07c1c6f21b4cd586b54e383756c6a1689247b029757	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/pilot-plan-v1.md	c168a86a7e623c62dcd855687f299879b8e7c90b2cda2c170bf3e844751595a8	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/pilot-plan-v2.md	2e26cb14b74291d028cee7e65b0e6f07db939283aacb604a72dba47661789e2d	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/preuves/record-m-coord-pilot-01.json	400302a61141cacd6f3178d9d13afc792bc3e0f3b4ba9cf84079d149d3c41520	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+pilot/rapport-experimentation-v15.md	0f5c7db4c958db11a2bfc3c0774ba922f83480604d3571faf56d57be9e178688	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/rapport-m-coord-llm-01.en.md	431f07f1156dfc339d2881e7c3028fb68ecad28c52d2aa419b56d290a4aa61ea	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/rapport-m-coord-llm-01.md	0ac4bbf7afc578479404c789c05a79f7d7057b497e7e2753763767483ef9642d	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/rapport-m-coord-pilot-02.md	44a6de02f844879ba7c9425cd929586e234386693270a1f2a09c0e3a7465f663	donnée/document/actif	AGPL-3.0-only	AGPL-3.0 | AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/rapport-m-coord-pilot-03.md	dd8a51eb8e15c66bf62aeddff3f15693fa7fc82ea4b161f4c1a281094856b152	donnée/document/actif	absent	AGPL-3.0	Osnias-clearing <contact@osnias-clearing.com>
+pilot/recette-mvp-resultats.md	e4f8b283bcf3ce4ae36b93f6db4ebe7ec3a19c34bbe167cc748ca1fb84a669e0	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/recette-mvp.md	604d155a94d4057c31b58d22816ea09a488fa4de9fd873f4484e123495172a8a	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/ui/README.md	3e392e1ac6fd27441566a6c8f600afe89345c393cd813e33f4dd6d0bae70dd3c	donnée/document/actif	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/ui/index.html	c3cdf409aa22d0c4e86ae47c1478f881265d1d5ad0583340b62a29236b0da158	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+pilot/ui/test-ui.py	6f6a4d0e9a02c0cb324b6dc1adac5d5dc3e602871bab620515812850f3222767	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+rapports/load-test-report-2026-12-10.md	075ab4327ee0b8be1dbcdeb0571bb280e68a53bc8a5fc6fccdff10929cb93f3e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+rapports/rapport-stress-parse-2026-12-10.md	93a2f0da22e3a2b6361bf55338509dc8a91e9c1c2bc7da27abbf1ff6cfb1b64d	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+rapports/vecteurs-01.md	3dfaabdb1ee25f1a846ececdc5aa78f73a2b1e77e9f916e418de707bc69a2587	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/runner_concordance.py	f471df661bfac208de59457ebf40c207e1a23d5cb7258e5aaf420fd45c34b00c	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/schemas/enveloppe-distante.schema.json	eac3633d76440f62f3a5329c67abdbf1281d0e4087e9fc4359cd0b3c59994c46	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/schemas/enveloppe-locale.schema.json	119a70bb6c4fd7d35fca26fbd19bfdc506fe37c4bc13ee03469a8ff708c2f2cb	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/schemas/payloads.schema.json	95efea3373f18b2ee789cdd42f25d9b5554108fb35d80a6ad7b6da90df66733e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/valider_schemas.py	830dd8e209d84b99dc66416dab3b406faf6e6d959fbab4ad81779be1114e9078	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/clrc6/vecteurs_codec.json	93f163670e155ffb582e7ab06499e686170bc9215705169ba6b0be78077b352c	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/controles-flow01.py	a1c30610c2343f811227e910431200938d712cada5700e4a6b78db3d710ee82a	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/factice-exec.py	af7eb0f734dc8eb8fb7dd42023f5ef7e2ee639e94d66123c03e162a23f52a18f	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/factice-recep.py	a6a6e99a5a775e30ca17207aaa45c43b8b126297229dec201ce4bcd613f4a67a	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/mandat-flow01.txt	7664e6cd9420cd84f4b2b8521ac59d4d35e443f7fe3e4cf38e87e5b3d94d4214	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/plan-flow01.txt	77a771885abe036ef81cebd27b82d42c31311bdd77557802272d99326f0b3207	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/flow01/recette-flow01.sh	0dbb38f1e0de65d4b8851e26224fafff89230aeba8b84152a069fed654b9bebf	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/mvps01/README-recette-mvps01.md	b3f48500d67fdb21d6199890bd0107d10b0e07c0dba43763523427013dd106a9	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/mvps01/config-mauvais.json	e7f7f608dcacb8228fda2f8248e08e86f7ddbe5248a99eb57a8bcb1b66c02a66	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/mvps01/mauvais.py	3a7ca2e299edc0007b8cc3409b73863ce835a22fb3d639dce22f826b973b2097	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/mvps01/recette-mvps01.sh	e066be6d6de29e1470fd3ce51e2cb67baa1626bc84d318301b86f047ff245707	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/README-recette-oa81.md	dba33852fbd38e2938fe00cfdcc9bfc1459619f36e4bd99456cc4f9ead1337c9	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-mauvais.json	e7f7f608dcacb8228fda2f8248e08e86f7ddbe5248a99eb57a8bcb1b66c02a66	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-oa81-vault.json	3ec698975986dc5aba19642a715aff8147b4d3b074825c2df17868a7c93dd9d4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-pont-essai-reel.json	ed5172907b10d5c4b5ba4e5cd7ba9336c1ad1c81c9808904d7bf14f5401f1966	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-pont-essai-rep.json	eb421295a3de0b42530da823bc402bfaff716d7e9ef0fe27118a66616bb6e716	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-reel-essai-oa81.json	d5aa6989d182f82a727ab1e1f3f5dff5e8458a5077edbbe4baaec0498c85c220	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/config-reel-oa81.json	c0b2286b9cf6c9e7c562631e3b6c761ccc82a5003518014b6fbea2ea6004d6ad	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/essai-reel-oa81.sh	0c65fb889e476542a2aeb8e7f785d40b660e8af2cd65d58003879d5a3c4312b4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/livrable-defaut.txt	2af42fd8117e7895461149fab4bf7d67a105fd5b71c42149ab3429cd3902b20b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/recette-oa81.sh	ec7da365d4b893a182f3c9f9f0567f2364e1ba831870ad8f9232d9efe3920eb4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/recette-vault-oa81.sh	ee66696bdde0e08de0ea27d5f35a3637af662ee96b66c49703d4e934a5dcf8ee	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+recette/oa81/temoin-oa81.py	c8a8db194006952ce41db3164e6776b870939d9155d18b1d8c0230c11a5b80bc	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+run.sh	d4063d736d503eb25940c1d49569e8ec2be49072741efc2e277ba752c46057f5	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+run_clrc6.sh	944d762ca25019b470c74c471dadec9c484462bc982b9895e17a9171902eb97b	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+run_demo_v15.sh	b1cd7c772b24b86eec3251304c9b652ddf2b8a8976070a8e4b3d6ac7b0af05b0	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+run_robustness.sh	2cd5fd9daeeb65265a8e2abfa0dffb5bb4b2d0528b84dad2e213007c80cea491	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+run_v12.sh	18f3caa8a20b45404baac35bd8cf437553c1b68ebfa45dd03d3f9e24f9bc47dc	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+run_v13.sh	ac57bf4b920f8385a1ac4c5fc0d795c9baae81fae98c29c9ed82ca40a6f119d1	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+run_v14.sh	dfe67caed8614fb339234d89ce305dbe9bdbdd363698912abe505577a5cc3635	code	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+run_v15.sh	86a1c1222ba3eda9bb28dd85e27c1e1f424d663642d8f4a5fadfcc3cf5a92d3a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+schemas/call-error.schema.json	e2988dd0f0e4c50d3eb0fc81053959e27aaa4188e00266248823d3f01b99bcc4	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/call-result.schema.json	f125ea02c35bb6a52cc32a055fa6ccf5723fd5042b79ffb8b97dfdc5afcb1368	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/call-state.schema.json	598b45d87043a9557447cb4301f3d8f41e891296e0ddc8d13f7ea7b65eaadeca	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/call.schema.json	38f762e6278f5b09595a5775d2285a821b5900ab35143dcdc882c6738591c2a6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/habilitations.schema.json	5b74242115fbb4b58a1eb6f2b8f0035ba73111df955d2bf565cc7db301da9e76	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/identity.schema.json	26666a510b94a270e7bf54c08f9c9288b111b134e29dae0b9581a391a4c45d2b	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/message.schema.json	444f7582e2aa39ce20dabb6c54a0bb6211f53e2eae46d54e8c877410b8333fde	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/ordre.schema.json	9d6842a649e883e4b9df45c8147d06c5d37fa61e78c423bcca04e166cbb866a6	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vector-jcs.schema.json	93d10d303db41a623c981dfb5d7891aefc1317e06f14ebb71d30beb3cf95e77e	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vector.schema.json	bdc9d65281e82ea7628f98e099c666cf557472fdc6ab5675ad7d1cd0464b63e3	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vectors/README.md	69fdd1b4da77dd3e5314a3feace2e58109a4aa1cfc3ad61ab31c72fce3dc07c8	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vectors/coordlang-json-v1.json	49afdfe339c5b97fbcf26cb281c7798082aade927a42a7a2685335f3804b2afe	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vectors/coordlang-v1.json	3566edd7894b2ad3d2e3c009318fc0df72af256a0e24bd661851e55e964cb7ba	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vectors/coordrail-v1.json	40e4c3c2a7d75614595d0ebcde04b067bac3c180d887968451814d78aafa1424	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/vectors/jcs-v1.json	1dfb82b0c167a0d03981be48a97cf88b458f57c407a72bbac7e546e1a8b58ad9	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+schemas/verdict.schema.json	3302d17a54c706972c78625c2ff2e1a80aa88f9fd4e4c8012afc563eff381ec1	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+scripts/coord-pack.py	77720dcb76b612b4365806f3e4e68bb510200f3a937d544c004d268e67de5fd7	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+scripts/smoke-coord-pack.py	eb08228b6efa53efdfb74dff25f7c2dd589fa6b458c3515fd6c92a9ad4c40451	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+scripts/test_coord_pack.py	982890d75953b1cc128a21141fa79591323e17b8af7775efd1ba6e62b7c8c26b	code	Apache-2.0	Apache-2.0	Osnias-clearing <contact@osnias-clearing.com>
+specs/coord-lang-v0.5.3.md	39fe36b95158501721e38f2574ead597a345078901be8529515874c5a3ab577a	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+specs/patch-coord-lang-v44.md	34ff3e605e9bbafb1609437f6ef8225a2bc8ff3c45507b73f9513aada85a0582	donnée/document/actif	absent	aucune détectée	Osnias-clearing <contact@osnias-clearing.com>
+tests_clrc6.py	f2b6a04751a545ec84758e19e883e47d05a7f444f88a1a61d09a38f3d3794784	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06.py	9a99b19b0c858a131ca7f72053a23209d655ccc8204863d250437497452b75a4	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_robustness.py	90a85610a481f37688df862f7b43d9dc25371bcc4a2968792ae4df252d8a0315	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_v11.py	aa1580376b27e7c4d8a1cfba86fd1bccf9e2e5586d1a0d11d8b29939c0f4692f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_v12.py	73d453bbc7d550694e1a3ed2e4a413c9b72e624bae9392b2cf6929a24406c14d	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_v13.py	afe89c047a17e4119bb3c14b5dd069558afd3038ad9ac8e0bf216325f5a29a7a	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_v14.py	e81884a5676805c93777c35e3cb111c47b4a07ed42f9681bf9b02834bac2bb16	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tests_coord06_v15.py	736f19db005775993a397cec7d16fa57b9178953069863181fa294949067a088	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tools/livrer.sh	86f977363172accdf5ebb868bba2afec83c32af0b03bc3dd6c4c8744e53001b2	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tools/patch-sure.py	a43cf923bac87adf9bf1df9cdab6d3a3555c54d6c347cf835c9c159fd9de5934	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
+tools/recette.sh	dceeb3a4aeb8ccb244fe01d57ecff899bdbcfd1abea48083cfb709c12bea596f	code	AGPL-3.0-only	AGPL-3.0-only	Osnias-clearing <contact@osnias-clearing.com>
