@@ -1,0 +1,30 @@
+module	version	licence déclarée dans archive	source
+coordengine	v0.0.0	NON VÉRIFIÉ HTTP Error 404: Not Found	https://proxy.golang.org/coordengine/@v/v0.0.0.zip
+github.com/a2aproject/a2a-go/v2	v2.9.0	LICENSE Apache-2.0 sha256:c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4	https://proxy.golang.org/github.com/a2aproject/a2a-go/v2/@v/v2.9.0.zip
+github.com/dbouzon/osnias-clearing/coord/a2a	v0.0.0	NON VÉRIFIÉ HTTP Error 404: Not Found	https://proxy.golang.org/github.com/dbouzon/osnias-clearing/coord/a2a/@v/v0.0.0.zip
+github.com/dustin/go-humanize	v1.1.0	LICENSE MIT sha256:a973b4498c13eb74baa2a8e5c351426a6826f2fcdd909916dbe53ee2e755fd71	https://proxy.golang.org/github.com/dustin/go-humanize/@v/v1.1.0.zip
+github.com/fxamacker/cbor/v2	v2.10.0	LICENSE MIT sha256:78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841	https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.10.0.zip
+github.com/fxamacker/cbor/v2	v2.7.0	LICENSE MIT sha256:78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841	https://proxy.golang.org/github.com/fxamacker/cbor/v2/@v/v2.7.0.zip
+github.com/google/jsonschema-go	v0.4.3	LICENSE MIT sha256:2d56c53449691d85d9aea245eb8dac12713e9075d70d5557b82ae1e94805b357	https://proxy.golang.org/github.com/google/jsonschema-go/@v/v0.4.3.zip
+github.com/google/uuid	v1.6.0	LICENSE BSD à préciser sha256:0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d	https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.zip
+github.com/mattn/go-isatty	v0.0.24	LICENSE MIT sha256:08eab1118c80885fa1fa6a6dd7303f65a379fcb3733e063d20d1bbc2c76e6fa1	https://proxy.golang.org/github.com/mattn/go-isatty/@v/v0.0.24.zip
+github.com/modelcontextprotocol/go-sdk	v1.8.0	LICENSE Apache-2.0 sha256:af679003d933f045393a6a029f43da113f9ae364eac651d9ae268392985580f5	https://proxy.golang.org/github.com/modelcontextprotocol/go-sdk/@v/v1.8.0.zip
+github.com/ncruces/go-strftime	v1.1.0	LICENSE MIT sha256:38ae43959daf953a393a585b2988672cb65a5a541aca0d0be5e72595a0a16883	https://proxy.golang.org/github.com/ncruces/go-strftime/@v/v1.1.0.zip
+github.com/remyoudompheng/bigfft	v0.0.0-20230129092748-24d4a6f8daec	LICENSE BSD à préciser sha256:dd26a7abddd02e2d0aba97805b31f248ef7835d9e10da289b22e3b8ab78b324d	https://proxy.golang.org/github.com/remyoudompheng/bigfft/@v/v0.0.0-20230129092748-24d4a6f8daec.zip
+github.com/segmentio/asm	v1.1.3	LICENSE MIT sha256:e2a78de21d6d8ded2dff0f3189cd32e011630d785da127ebfbc8949012c0947b	https://proxy.golang.org/github.com/segmentio/asm/@v/v1.1.3.zip
+github.com/segmentio/encoding	v0.5.4	LICENSE MIT sha256:d6d71a1f7dc6539e371120cc7af6e3257e55ca79634d473211f217b8965b0f16	https://proxy.golang.org/github.com/segmentio/encoding/@v/v0.5.4.zip
+github.com/x448/float16	v0.8.4	LICENSE MIT sha256:a555f1194fdac34da70fb416968f7e2217b02352c26c1eac2fa45fcb4290ae8d	https://proxy.golang.org/github.com/x448/float16/@v/v0.8.4.zip
+github.com/yosida95/uritemplate/v3	v3.0.2	LICENSE BSD à préciser sha256:0761aadfb1921103752869ee942d4a71bdd54494697684d4b13dc17ad9781191	https://proxy.golang.org/github.com/yosida95/uritemplate/v3/@v/v3.0.2.zip
+golang.org/x/mod	v0.41.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/mod/@v/v0.41.0.zip
+golang.org/x/mod	v0.42.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/mod/@v/v0.42.0.zip
+golang.org/x/oauth2	v0.35.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/oauth2/@v/v0.35.0.zip
+golang.org/x/sync	v0.23.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/sync/@v/v0.23.0.zip
+golang.org/x/sync	v0.24.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/sync/@v/v0.24.0.zip
+golang.org/x/sys	v0.48.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/sys/@v/v0.48.0.zip
+golang.org/x/sys	v0.49.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/sys/@v/v0.49.0.zip
+golang.org/x/time	v0.15.0	LICENSE BSD à préciser sha256:911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad	https://proxy.golang.org/golang.org/x/time/@v/v0.15.0.zip
+modernc.org/libc	v1.80.1	LICENSE BSD à préciser sha256:95ff867eb55a56935fa7492406cfa953fb7c13ca73f4c0a86ae05756b4605600	https://proxy.golang.org/modernc.org/libc/@v/v1.80.1.zip
+modernc.org/mathutil	v1.7.1	LICENSE BSD à préciser sha256:bfa9bf72a72ca009fd62a8f84fca3dca67e51d93af96352723646599898b6cf5	https://proxy.golang.org/modernc.org/mathutil/@v/v1.7.1.zip
+modernc.org/memory	v1.12.1	LICENSE BSD à préciser sha256:59895e669f48f168b6b858358f6005779cdf40a265f7828813061b56af67b496	https://proxy.golang.org/modernc.org/memory/@v/v1.12.1.zip
+modernc.org/sqlite	v1.63.0	LICENSE BSD à préciser sha256:c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822	https://proxy.golang.org/modernc.org/sqlite/@v/v1.63.0.zip
+modernc.org/sqlite	v1.64.0	LICENSE BSD à préciser sha256:c6fe05491a60ae13bcd223088d2705e36dede24e5587226231d2459ada5c4822	https://proxy.golang.org/modernc.org/sqlite/@v/v1.64.0.zip
