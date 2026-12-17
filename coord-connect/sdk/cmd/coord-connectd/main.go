@@ -30,7 +30,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dbouzon/coord/coord-connect/v0.6/coordconnect"
+	"github.com/dbouzon/coord-public/coord-connect/sdk/coordconnect"
 )
 
 // configDeclarative : un démon MCP raccordé (interface de pilotage COORD
