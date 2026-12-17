@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "famille": "coordlang",
+  "cas": [
+    {
+      "id": "valide",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "OK",
+      "source": "Coord Lang v0.6 §3, empreinte"
+    },
+    {
+      "id": "id",
+      "famille": "coordlang",
+      "entree": {
+        "id": "invalide",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "FORMAT_INVALIDE",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "tour",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": -1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "FORMAT_INVALIDE",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "depart",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "invalide",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "FORMAT_INVALIDE",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "intention",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INCONNUE",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "INTENTION_INCONNUE",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "algo-inconnu",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "autre:00"
+      },
+      "sortie_attendue": "EMPREINTE_ALGO_INCONNU",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "empreinte-invalide",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\r\nligne 2",
+        "empreinte": "sha256-jcs:00"
+      },
+      "sortie_attendue": "EMPREINTE_INVALIDE",
+      "source": "Coord Lang v0.6 §3 et §6, cas synthétique"
+    },
+    {
+      "id": "normalisation-lf",
+      "famille": "coordlang",
+      "entree": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "lang_version": "0.6",
+        "tour": 1,
+        "depart": "a@p",
+        "arrivee": "b@p",
+        "intention": "INFO",
+        "horodatage": "2026-01-01T00:00:00Z",
+        "payload": "ligne 1\nligne 2",
+        "empreinte": "sha256-jcs:fe779ef055815efee366c0836ed074a589d79f1f8483272280711bdd549c2261"
+      },
+      "sortie_attendue": "OK",
+      "source": "Coord Lang v0.6 §3.2"
+    }
+  ]
+}
