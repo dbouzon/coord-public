@@ -206,4 +206,3 @@ func (a *AdaptateurAppel) réponseEnregistrée(ap *coordlang.Appel, requestID st
 		return &RéponseAppel{Opcode: OpContribution, Payload: res}
 	}
 }
-{Ϳ

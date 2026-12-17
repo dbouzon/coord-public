@@ -64,4 +64,3 @@ func (r *Registre) EmpreinteDe(id string) (string, bool, error) {
 	}
 	return e, true, nil
 }
-{Ϳ

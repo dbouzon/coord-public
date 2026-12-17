@@ -322,4 +322,3 @@ func (r *RegistreAppels) Purger(avant time.Time) (int64, error) {
 	}
 	return res.RowsAffected()
 }
-{Ϳ

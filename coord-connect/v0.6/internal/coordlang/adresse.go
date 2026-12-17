@@ -14,4 +14,3 @@ package coordlang
 func ValiderForme(adresse string) bool {
 	return roleProcessRe.MatchString(adresse)
 }
-{Ϳ

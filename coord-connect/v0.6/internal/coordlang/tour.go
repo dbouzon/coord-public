@@ -146,4 +146,3 @@ func (pr *Process) reproposer() {
 		m.enAck = map[string]Livre{}
 	}
 }
-{Ϳ

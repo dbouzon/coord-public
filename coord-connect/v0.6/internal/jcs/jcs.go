@@ -167,4 +167,3 @@ func hexDigit(b byte) byte {
 	}
 	return 'a' + b - 10
 }
-{Ϳ

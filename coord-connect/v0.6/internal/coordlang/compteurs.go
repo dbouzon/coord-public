@@ -78,4 +78,3 @@ func (c *Compteurs) MetricsText() string {
 	}
 	return b.String()
 }
-{Ϳ

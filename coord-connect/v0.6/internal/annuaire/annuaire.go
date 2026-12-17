@@ -499,4 +499,3 @@ func payloadErreur(requestID, code, motif string) string {
 	})
 	return string(raw)
 }
-{Ϳ

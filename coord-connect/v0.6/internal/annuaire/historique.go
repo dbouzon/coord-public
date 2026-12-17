@@ -121,4 +121,3 @@ func (a *Annuaire) historique(requester string, req Requete) (Reponse, *ErreurAn
 	}
 	return rep, nil
 }
-{Ϳ

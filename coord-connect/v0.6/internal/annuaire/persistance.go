@@ -238,4 +238,3 @@ func (a *Annuaire) charger() error {
 	}
 	return evs.Err()
 }
-{Ϳ

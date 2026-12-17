@@ -260,4 +260,3 @@ func (r *Requete) ValiderOperation() *ErreurAnnuaire {
 		return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "operation inconnue : " + r.Operation}
 	}
 }
-{Ϳ

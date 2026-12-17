@@ -216,4 +216,3 @@ func chargerJeton(chemin string) ([]byte, error) {
 	}
 	return os.ReadFile(chemin)
 }
-{Ϳ

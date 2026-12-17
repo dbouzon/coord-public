@@ -150,4 +150,3 @@ func TestRaccordJetonLarge(t *testing.T) {
 		t.Fatal("jeton 0644 accepté : fail-closed violé")
 	}
 }
-{Ϳ

@@ -420,4 +420,3 @@ func (b *Bus) jetonCouvre(secret, adresse string) bool {
 	j, ok := b.auth.parHash[EmpreinteJeton(secret)]
 	return ok && !j.Revoque && (j.Exp.IsZero() || time.Now().Before(j.Exp)) && j.Departs[adresse]
 }
-{Ϳ

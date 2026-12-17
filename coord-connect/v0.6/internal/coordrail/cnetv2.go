@@ -350,4 +350,3 @@ func ValiderEnveloppeTCC(t TrameTCC, session []byte) error {
 	}
 	return nil
 }
-{Ϳ
