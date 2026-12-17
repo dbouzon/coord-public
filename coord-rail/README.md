@@ -1,5 +1,7 @@
 # COORD Rail — module autonome (moteur de référence RAIL, moteur v1.2.1 / dictionnaire v1.1)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 **Coord Rail** est le module du protocole RAIL (Rail pour IA, trame d'échange
 multi-agents) : un moteur de référence en Python, autonome, sans dépendance
 externe et sans réseau, accompagné de ses batteries de tests embarquées.
@@ -29,6 +31,18 @@ dictionnaire v1.1 (et v1.0 pour les tests inter-versions), sur le rail HTTP JSON
 Le moteur est paramétré par `EngineConfig` : une seule classe `Session` couvre les
 dictionnaires v1.1 et v1.0 (tests inter-versions II.13/S8).
 
+## Installation autonome
+
+Depuis ce dossier, avec Python 3.10 ou ultérieur :
+
+```sh
+python3 -m pip install .
+python3 coord_rail11.py
+python3 coord_rail11_stack.py
+```
+
+Le paquet expose `coord_rail11` et `coord_rail11_stack`. Le moteur n’a aucune dépendance d’exécution externe. La construction du paquet utilise setuptools.
+
 ## Le code
 
 `coord_rail11.py` : moteur de référence v1.2.1 (dictionnaire v1.1), fichier unique,
@@ -38,14 +52,19 @@ autonome et auto-testé. Lancer la batterie complète :
 
 68 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21, correctifs v1.2 et
 régressions v1.2.1), tous verts, y compris les vecteurs byte-exact de la spécification.
-SHA-256 du moteur : `cfdadfa18799316b6d406be6c083a90c3d56212f90963bbbdc777e44077ebb44`.
+Empreintes de la version livrée : md5 `3551cf31e3cfe942cd9b6f818b6c9af8`, SHA-256 `cfdadfa18799316b6d406be6c083a90c3d56212f90963bbbdc777e44077ebb44`.
+
+Les générations antérieures (tcc.py figé, coord_rail.py v1.0) restent dans
+l'atelier VPS `~/wt-atelier/tcc/` ; le moteur v1.0 reste couvert ici via
+`EngineConfig` (tests cross-version).
 
 ## La spec
 
 | Chemin | Rôle |
 | --- | --- |
-| [COORD Rail v3.9](../docs/coord-rail/coord-rail-v3-9-integrale.md) | Spécification COORD-RAIL v3.9 « Intégrale » figée (source canonique) |
-| [CHANGELOG.md](CHANGELOG.md) | Historique des versions du moteur |
+| `spec/coord-rail-v3-9-integrale.md` | Spécification COORD-RAIL v3.9 « Intégrale » figée (source canonique) |
+| `LICENSE`, `LICENSE.md`, `LICENSE-COMMERCIALE.md` | Licence AGPL-3.0 et option commerciale |
+| `CHANGELOG.md` | Historique des versions du moteur |
 
 ## Limites
 
