@@ -74,3 +74,13 @@ Recettes exécutées sur banc réel in-process (R1 INFO admission corrélée, R2
 [LICENCE.md](LICENCE.md) — AGPL-3.0 + option commerciale, voir la [LICENSE](../../LICENSE) du dépôt.
 
 *[Version anglaise](README.en.md).*
+
+## Correctif 0.6.4 — reprise autonome
+
+La façade refuse explicitement les jetons vides. `AdaptateurReprise` expose le journal de session par `RepriseLocale`, sans dépendance externe à la gestion de reprise de COORD. Les réservations sont durables, l'empreinte SHA-256 porte sur les octets de la charge JSON, et une seule transition `RESERVE → EMIS` est admise. Une entrée terminale ne peut être modifiée. Le format JSONL reste inchangé.
+
+```sh
+cd coord-connect/v0.6
+go vet ./...
+go test -race -count=1 ./...
+```

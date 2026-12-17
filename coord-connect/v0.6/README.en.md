@@ -74,3 +74,9 @@ Recipes run on a real in-process test bench (R1 correlated INFO admission, R2 DE
 See [LICENCE.md](LICENCE.md) — AGPL-3.0 + commercial option; refer to the repository [LICENSE](../../LICENSE).
 
 *[Version française](README.md).*
+
+## 0.6.4 fix — standalone recovery
+
+The facade explicitly rejects empty tokens. `AdaptateurReprise` exposes the session journal through `RepriseLocale` without an external recovery module. Reservations are durable, SHA-256 covers the JSON payload bytes, and only one `RESERVE → EMIS` transition is allowed. Terminal entries cannot be changed. The existing JSONL format is unchanged.
+
+Run `go vet ./...` and `go test -race -count=1 ./...` from `coord-connect/v0.6`.
