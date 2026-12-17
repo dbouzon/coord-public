@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "famille": "jcs",
+  "cas": [
+    {
+      "id": "rfc-ordre",
+      "famille": "jcs",
+      "entree": {
+        "€": "Euro Sign",
+        "\r": "Carriage Return",
+        "דּ": "Hebrew Letter Dalet With Dagesh",
+        "1": "One",
+        "😀": "Emoji: Grinning Face",
+        "": "Control",
+        "ö": "Latin Small Letter O With Diaeresis"
+      },
+      "sortie_attendue": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\":\"Control\",\"ö\":\"Latin Small Letter O With Diaeresis\",\"€\":\"Euro Sign\",\"😀\":\"Emoji: Grinning Face\",\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}",
+      "source": "RFC 8785 section 3.2.3"
+    },
+    {
+      "id": "rfc-echappements",
+      "famille": "jcs",
+      "entree": [
+        "\u0000",
+        "\b\t\n\f\r",
+        "\"\\/",
+        "é"
+      ],
+      "sortie_attendue": "[\"\\u0000\",\"\\b\\t\\n\\f\\r\",\"\\\"\\\\/\",\"é\"]",
+      "source": "RFC 8785 section 3.2.2.2"
+    },
+    {
+      "id": "entiers",
+      "famille": "jcs",
+      "entree": [
+        0,
+        -1,
+        42,
+        9007199254740991
+      ],
+      "sortie_attendue": "[0,-1,42,9007199254740991]",
+      "source": "COORD sous-ensemble entier, cas limite"
+    },
+    {
+      "id": "decimal-refuse",
+      "famille": "jcs",
+      "entree": 1.5,
+      "sortie_attendue": null,
+      "source": "COORD sous-ensemble entier, RFC 8785 accepte ce nombre"
+    },
+    {
+      "id": "objets-imbriques",
+      "famille": "jcs",
+      "entree": {
+        "z": [
+          true,
+          null
+        ],
+        "a": {
+          "b": 2,
+          "a": 1
+        }
+      },
+      "sortie_attendue": "{\"a\":{\"a\":1,\"b\":2},\"z\":[true,null]}",
+      "source": "RFC 8785 section 3.2.3, cas synthétique"
+    },
+    {
+      "id": "rfc-nombres-hors-sous-ensemble",
+      "famille": "jcs",
+      "entree": [
+        333333333.3333333,
+        1e+30,
+        4.5,
+        0.002,
+        1e-27
+      ],
+      "sortie_attendue": null,
+      "source": "RFC 8785 section 3.2.2, rejet attendu du sous-ensemble COORD",
+      "rfc8785_attendu": "[333333333.3333333,1e+30,4.5,0.002,1e-27]"
+    }
+  ]
+}
