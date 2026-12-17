@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "famille": "coordlang",
+  "cas": [
+    {
+      "id": "objet",
+      "famille": "coordlang",
+      "entree": "{\"intention\":\"INFO\"}",
+      "sortie_attendue": true,
+      "source": "D\u00e9codage JSON strict, cas synth\u00e9tique"
+    },
+    {
+      "id": "tronque",
+      "famille": "coordlang",
+      "entree": "{\"intention\":",
+      "sortie_attendue": false,
+      "source": "D\u00e9codage JSON strict, cas synth\u00e9tique"
+    },
+    {
+      "id": "double",
+      "famille": "coordlang",
+      "entree": "{\"intention\":\"INFO\",\"intention\":\"DEMANDE\"}",
+      "sortie_attendue": false,
+      "source": "D\u00e9codage JSON strict, cas synth\u00e9tique"
+    },
+    {
+      "id": "suffixe",
+      "famille": "coordlang",
+      "entree": "{\"intention\":\"INFO\"}{}",
+      "sortie_attendue": false,
+      "source": "D\u00e9codage JSON strict, cas synth\u00e9tique"
+    },
+    {
+      "id": "tableau",
+      "famille": "coordlang",
+      "entree": "[]",
+      "sortie_attendue": false,
+      "source": "D\u00e9codage JSON strict, cas synth\u00e9tique"
+    }
+  ]
+}
