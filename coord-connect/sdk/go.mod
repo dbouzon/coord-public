@@ -1,4 +1,4 @@
-module github.com/dbouzon/coord/coord-connect/v0.6
+module github.com/dbouzon/coord-public/coord-connect/sdk
 
 go 1.27
 

@@ -18,11 +18,57 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: coord-connect/v0.6/go.mod
-          cache-dependency-path: coord-connect/v0.6/go.sum
+          go-version-file: coord-connect/sdk/go.mod
+          cache-dependency-path: coord-connect/sdk/go.sum
       - name: Validate standalone SDK
-        working-directory: coord-connect/v0.6
+        working-directory: coord-connect/sdk
         run: |
           go vet ./...
           go test -race -count=1 ./...
           go build ./...
+      - name: Test installation from a fresh external module
+        env:
+          TARGET_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GOPROXY: direct
+          GOSUMDB: "off"
+          GOWORK: "off"
+          GOPRIVATE: ""
+          GONOSUMDB: ""
+          GONOPROXY: ""
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          tmp="$(mktemp -d)"
+          export GOMODCACHE="$tmp/modcache" GOCACHE="$tmp/buildcache"
+          cd "$tmp"
+          mkdir consumer && cd consumer
+          go mod init example.com/coord-connect-smoke
+          go get "github.com/dbouzon/coord-public/coord-connect/sdk/coordconnect@$TARGET_SHA"
+          printf 'package smoke\nimport _ "github.com/dbouzon/coord-public/coord-connect/sdk/coordconnect"\n' > smoke_test.go
+          go test -count=1 ./...
+  release-tag:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the approved 0.6.4 tag
+        env:
+          SDK_TREE: "99b6d56375142bdf891810672d8517f79189c8eb"
+          TAG: "coord-connect/sdk/v0.6.4"
+        run: |
+          set -eu
+          actual="$(git rev-parse HEAD:coord-connect/sdk)"
+          if [ "$actual" != "$SDK_TREE" ]; then
+            echo "Different SDK tree; no release tag created."
+            exit 0
+          fi
+          existing="$(git ls-remote origin "refs/tags/$TAG" | cut -f1)"
+          if [ -n "$existing" ]; then
+            git fetch --depth=1 origin "refs/tags/$TAG"
+            test "$(git rev-parse FETCH_HEAD:coord-connect/sdk)" = "$SDK_TREE"
+            echo "Existing tag points to the approved SDK tree."
+            exit 0
+          fi
+          git push origin "$GITHUB_SHA:refs/tags/$TAG"

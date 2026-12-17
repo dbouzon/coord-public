@@ -1,5 +1,11 @@
 # Changelog — coord-connect v0.6
 
+## 0.6.4
+
+- Reprise locale durable et refus des jetons vides.
+- Module public déplacé vers `coord-connect/sdk` avec un chemin Go propre au dépôt public.
+- Vérification d’installation depuis un projet externe.
+
 ## 0.6.3 — 2026-12-16 : T5, portage de coord-connectd
 
 ### Ajouts
@@ -54,7 +60,7 @@ Go 1.27.5 (VPS) : `go vet` 0 signalement, gofmt vide, `go test -race -count=1` 2
 
 ## 0.6.0 — 2026-12-17
 
-Première livraison du module autonome `github.com/dbouzon/coord/coord-connect/v0.6`.
+Première livraison du module autonome `github.com/dbouzon/coord-public/coord-connect/sdk`.
 
 ### Ajouts
 

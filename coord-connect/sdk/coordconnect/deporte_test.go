@@ -19,7 +19,7 @@ import (
 	"testing"
 	"time"
 
-	lang "github.com/dbouzon/coord/coord-connect/v0.6/internal/coordlang"
+	lang "github.com/dbouzon/coord-public/coord-connect/sdk/internal/coordlang"
 )
 
 // demarrerDeporte : banc session + démon sur socket Unix dans t.TempDir().

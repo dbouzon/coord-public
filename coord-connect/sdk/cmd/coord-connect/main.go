@@ -23,7 +23,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/dbouzon/coord/coord-connect/v0.6/coordconnect"
+	"github.com/dbouzon/coord-public/coord-connect/sdk/coordconnect"
 )
 
 // configDeclarative : une application raccordée en mode déporté.
