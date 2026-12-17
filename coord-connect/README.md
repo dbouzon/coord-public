@@ -1,5 +1,7 @@
 # Coord Connect
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
+
 Point d’entrée du module de raccordement des applications au bus COORD.
 
 ## Versions
