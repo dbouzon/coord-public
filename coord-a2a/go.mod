@@ -7,7 +7,7 @@ require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1
 
 // replace : les deux modules vivent dans le même dépôt (monorepo),
 // résolution locale sans réseau.
-replace github.com/dbouzon/coord-public/coord-commun-v0.3 => ../../coord-commun-v0.3
+replace github.com/dbouzon/coord-public/coord-commun-v0.3 => ../coord-commun-v0.3
 
 require (
 	github.com/a2aproject/a2a-go/v2 v2.9.0
