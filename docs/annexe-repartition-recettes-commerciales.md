@@ -25,7 +25,7 @@ Exemple pour 10 000 € HT encaissés et éligibles : 7 000 € au titulaire IP,
 
 ## 4. Contributeurs
 
-Les contributions éligibles, leurs titulaires et les parts individuelles sont consignés dans un registre annexé aux accords signés. Les parts individuelles totalisent 100 % de l'enveloppe de 20 %. Chaque modification est datée et acceptée par écrit par les parties concernées. Les montants non attribués restent en réserve jusqu'à accord écrit. Une contribution ne transfère aucun droit de propriété par elle-même.
+Les 20 % réservés aux contributeurs sont répartis au prorata de leur contribution reconnue au projet COORD. Les critères d’évaluation, les contributions éligibles, leurs titulaires et les parts individuelles sont consignés dans un registre annexé aux accords signés. Les parts individuelles totalisent 100 % de l'enveloppe de 20 %. Chaque modification est datée et acceptée par écrit par les parties concernées. Les montants non attribués restent en réserve jusqu'à accord écrit. Une contribution ne transfère aucun droit de propriété par elle-même.
 
 ## 5. Fonds de maintenance
 
