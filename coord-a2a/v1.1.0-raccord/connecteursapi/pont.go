@@ -23,8 +23,8 @@
 package connecteursapi
 
 import (
-	"github.com/dbouzon/coord-a2a/internal/adaptateurs"
-	"github.com/dbouzon/coord-a2a/internal/connecteurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/adaptateurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/connecteurs"
 )
 
 // Aliases de types : MÊME identité de type et MÊME méthode set que le

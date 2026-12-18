@@ -26,9 +26,9 @@ import (
 	"path/filepath"
 	"time"
 
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/mistral"
-	"github.com/dbouzon/coord-a2a/socle"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/mistral"
+	"github.com/dbouzon/coord-public/coord-a2a/socle"
 )
 
 func main() {
@@ -111,7 +111,7 @@ func binaireFactice() (string, error) {
 	}
 	chemin := filepath.Join(dir, "vibe-factice"+ext)
 	cmd := exec.Command("go", "build", "-o", chemin,
-		"github.com/dbouzon/coord-a2a/cmd/vibe-factice")
+		"github.com/dbouzon/coord-public/coord-a2a/cmd/vibe-factice")
 	if out, err := cmd.CombinedOutput(); err != nil {
 		return "", fmt.Errorf("go build vibe-factice : %v : %s", err, out)
 	}

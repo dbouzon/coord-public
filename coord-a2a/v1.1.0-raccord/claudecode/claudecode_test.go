@@ -13,7 +13,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"github.com/dbouzon/coord-a2a/runner"
+	"github.com/dbouzon/coord-public/coord-a2a/runner"
 	"os"
 	"os/exec"
 	"path/filepath"

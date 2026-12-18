@@ -5,12 +5,12 @@ Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR 
 
 ## coord-connect-v0.6, coord-commun-v0.3, coord-lang v0.7 (docs) — 18/12/2026
 
-## coord-a2a v1.1.1 + coord-commun v0.3 (docs) — 18/12/2026
+## coord-a2a v1.1.1 (chemin public go get-able) + coord-commun v0.3 (docs) — 18/12/2026
 
 ### Mise à jour
 - `coord-a2a/v1.1.0-raccord/` : synchronisé sur le privé `0f80f70` — adoption du verrou coord-commun v0.3.2 (import réécrit vers le chemin public `coord-commun-v0.3`), positionnement « version courante du serveur agent A2A », `README.en.md`, `CHANGELOG.md` (v1.0 → v1.1.1), `LICENCE.md` (contact projet), navigation FR et EN.
 - `coord-commun-v0.3/` : `README.en.md`, `CHANGELOG.md`, contact projet (ORCID, coordbycoord@gmail.com) dans `LICENCE.md`, navigation FR et EN.
-- Adaptation publique : `require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1` (replace relatif `../../coord-commun-v0.3`, sans réseau).
+- Adaptation publique : chemin de module `github.com/dbouzon/coord-public/coord-a2a` (sous-chemin du repo, go get-able via proxy, tag `coord-a2a/v1.1.1`) ; `require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1` (replace relatif `../../coord-commun-v0.3`, sans réseau).
 
 ### Qualification (VPS, Go 1.27.5, après adaptation)
 - coord-commun-v0.3 : vet + tests race OK. coord-a2a : vet, build, 8 paquets de tests OK, `coord-agent -demo-local` OK (cycle factice complet, 0 EUR).

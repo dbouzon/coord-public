@@ -20,11 +20,11 @@ import (
 	"strings"
 
 	"github.com/a2aproject/a2a-go/v2/a2a"
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/agents"
-	"github.com/dbouzon/coord-a2a/claudecode"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/agents"
+	"github.com/dbouzon/coord-public/coord-a2a/claudecode"
 
-	"github.com/dbouzon/coord-a2a/connecteursapi"
+	"github.com/dbouzon/coord-public/coord-a2a/connecteursapi"
 )
 
 // declarationFournisseur : paramètres de qualification simulée par

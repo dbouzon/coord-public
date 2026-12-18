@@ -11,7 +11,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/dbouzon/coord-a2a/annuaire"
+	"github.com/dbouzon/coord-public/coord-a2a/annuaire"
 )
 
 // brancherAnnuaire : pont additif vers l'annuaire live Coord Lang v0.7

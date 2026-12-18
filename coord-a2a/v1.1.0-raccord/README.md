@@ -10,7 +10,7 @@ Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 �
 
 ## Répertoire module
 
-Ce répertoire est le **répertoire module unique** du rail A2A de COORD sur `main` du dépôt privé : chaque nouvelle version du module coord-a2a y est publiée — code autonome du module Go (`github.com/dbouzon/coord-a2a`), fichier `VERSION`, et `RELEASE-NOTES-<version>.md` par version. L'édition publique (`coord-public`) reçoit la même arborescence par propagation, après fusion privée, sur décision du pilote.
+Ce répertoire est le **répertoire module unique** du rail A2A de COORD sur `main` du dépôt privé : chaque nouvelle version du module coord-a2a y est publiée — code autonome du module Go (`github.com/dbouzon/coord-public/coord-a2a`), fichier `VERSION`, et `RELEASE-NOTES-<version>.md` par version. L'édition publique (`coord-public`) reçoit la même arborescence par propagation, après fusion privée, sur décision du pilote.
 
 Versions publiées ici :
 
@@ -166,7 +166,7 @@ Batterie dédiée : raccord_test.go (R1..R9). Factices et boucle locale uniqueme
 Ce dépôt est la publication AUTONOME du module `a2a/` du monorepo COORD
 (main `87e7bfe`). Différences explicites :
 
-1. **Chemin de module** : `github.com/dbouzon/coord-a2a` (racine), imports
+1. **Chemin de module** : `github.com/dbouzon/coord-public/coord-a2a` (racine), imports
    en conséquence ; aucun `replace` — le module se compile seul.
 2. **Couche connecteurs** : la fermeture minimale de la couche connecteurs
    du moteur (fail-closed : bornes, tarifs, expurgation des secrets,

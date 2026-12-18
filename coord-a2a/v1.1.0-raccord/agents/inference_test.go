@@ -20,10 +20,10 @@ import (
 	"strings"
 	"testing"
 
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/agents"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/agents"
 
-	"github.com/dbouzon/coord-a2a/connecteursapi"
+	"github.com/dbouzon/coord-public/coord-a2a/connecteursapi"
 )
 
 const (
