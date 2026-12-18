@@ -150,3 +150,15 @@ jobs:
             exit 1
           fi
           sha256sum --quiet -c SHA256SUMS-binaires || { echo "::error::checksum binaires divergents"; exit 1; }
+  consommateur-imports:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: coord-lang/go.mod
+      - name: "Imports depuis un consommateur externe"
+        run: |
+          cd tests-import/consommateur
+          go build ./...
+          go vet ./...
