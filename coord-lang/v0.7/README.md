@@ -1,5 +1,7 @@
 # Coord Lang v0.7 — Annuaire live
 
+**Coord Lang v0.7 « Annuaire live »** — [Français](README.fr.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 **Coord Lang v0.7 "Annuaire live"** — the live participant directory of the
 COORD multi-agent orchestration rail. This repository publishes the frozen
 SPEC, the reference Go implementation, the full acceptance test suite and
@@ -109,8 +111,8 @@ Functional codes: `OK`, `PARTIAL`, `INVALID_REQUEST`, `NOT_AUTHORIZED`,
 ## Quick start
 
 ```bash
-git clone https://github.com/dbouzon/coord-public.git
-cd coord-public/coord-lang-v0.7
+git clone https://github.com/dbouzon/coord.git
+cd coord-lang/v0.7
 go test ./...     # 24 tests: unit + SPEC acceptance recipes + stress (offline)
 ```
 
@@ -164,6 +166,6 @@ Dual-licensing: **GNU AGPL-3.0** (`LICENSE`) — use, study, modify,
 redistribute; any derivative served over a network must publish its
 sources — plus a **commercial license option** for closed-source
 integration without the source-publication obligation. Details in
-`docs/LICENSING.md`; contact Denis Bouzon (ORCID 0009-0007-8894-8902).
+`docs/LICENSING.md`; contact Denis Bouzon (ORCID 0009-0007-8894-8902) · coordbycoord@gmail.com.
 
 No secrets, no personal data, no customer data in this repository.

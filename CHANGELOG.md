@@ -3,7 +3,18 @@
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
 
-## coord-rail-v1.2.1 — moteur COORD Rail (16/12/2026)
+## coord-connect v0.6, coord-commun v0.3, coord-lang v0.7 (docs) — 18/12/2026
+
+### Ajouté
+- coord-connect/v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect/v0.6.
+- coord-commun/v0.3/ : socle commun publié (dépendance locale de coord-connect via replace relatif, sans réseau). Chemin de module public : github.com/dbouzon/coord-public/coord-commun.
+
+### Mis à jour
+- coord-lang/v0.7/ : documentation du module — README français, LICENSE (AGPL-3.0 + option commerciale, contact projet), CHANGELOG, liens croisés FR et EN.
+
+### Qualification (VPS, Go 1.27.5)
+- coord-commun v0.3 : go vet + tests OK. coord-connect v0.6 : go vet, go build, go test -race -count=1 OK (cmd/coord-connect, coordconnect).
+- Provenance : synchronisation depuis le dépôt privé dbouzon/coord main 0c5ebd4 (réparation de fichiers corrompus, PR privée #161 fusionnée le 18/12/2026) ; chemins de module adaptés à la convention publique.
 
 Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification en v3.9 : la v1.2.1 désigne le moteur seul. Publication du module : [coord-rail/](coord-rail/), détails dans [le CHANGELOG du module](coord-rail/CHANGELOG.md).
 
@@ -11,6 +22,8 @@ Le dictionnaire filaire reste en v1.1, la TCC en v0.2, la spécification en v3.9
 - Références collées : un token invalide en position de référence obligatoire (ANS/ADD/PATCH/VOTE, ex. `ANS #12abc`) est rejeté `E_REF` fail-closed, token consigné.
 - Plafond filaire : commentaire `RAIL_MAX` corrigé — la spécification fixe `RAIL_MAX` à 5 710 octets.
 - 5 nouveaux tests de régression ; batteries moteur (68) et filaire (23) au vert, vecteurs byte-exact inchangés.
+
+## coord-rail-v1.2.1 — moteur COORD Rail (16/12/2026)
 
 ## COORD Lang — contrat d’appel et reprise v0.1 (16/12/2026)
 
