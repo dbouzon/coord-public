@@ -193,3 +193,13 @@ Première version (jalon J1 de la mission M-COORD-COMMUN-01, issue #146).
 
 - T3 journal/reprise (J2), T4 cycle de vie (J3), T5 adoption (J4),
   qualifications Bridge et A2A (J5). Arbitrages A2/B2/C2/D2.
+
+## v0.3 — Documentation du module et CI dédiée — 18/12/2026
+
+### Ajouté
+- `README.en.md` : présentation anglaise du module, liens croisés FR ⇄ EN.
+- Navigation changelog/licence en tête des deux README ; contact projet (ORCID, coordbycoord@gmail.com) dans la licence.
+- CI : job dédié `coord-commun-v03` dans `coord-go-ci.yml` (vet + race, module autonome stdlib, aucune dépendance).
+
+### Qualification
+- REEL sur VPS (Go 1.27.5) : `go vet` OK, `go test -race -count=1` OK (paquet `coordcommun`, 1,2 s).

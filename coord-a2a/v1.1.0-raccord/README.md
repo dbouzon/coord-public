@@ -2,6 +2,10 @@
 
 Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
 
+*[Version anglaise](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENCE.md).*
+
+**Position (18/12/2026, décision pilote) : ce module est la version courante du serveur agent A2A de COORD.** Le répertoire `a2a/` à la racine du dépôt devient une **old release** archivée (mode REEL Gemini conservé en héritage, voir le changelog).
+
 **Version : v1.1.0-raccord** — raccord durci du rail (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages du pilote du 15/12/2026). Voir VERSION et RELEASE-NOTES-v1.1-raccord.md.
 
 ## Répertoire module
@@ -9,6 +13,8 @@ Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 �
 Ce répertoire est le **répertoire module unique** du rail A2A de COORD sur `main` du dépôt privé : chaque nouvelle version du module coord-a2a y est publiée — code autonome du module Go (`github.com/dbouzon/coord-a2a`), fichier `VERSION`, et `RELEASE-NOTES-<version>.md` par version. L'édition publique (`coord-public`) reçoit la même arborescence par propagation, après fusion privée, sur décision du pilote.
 
 Versions publiées ici :
+
+- **v1.1.1** (18/12/2026) — positionnement en version courante, documentation complète, CI dédiée : [CHANGELOG.md](CHANGELOG.md).
 
 - **v1.1.0-raccord** (15/12/2026) — raccord durci (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages pilote) : [RELEASE-NOTES-v1.1-raccord.md](RELEASE-NOTES-v1.1-raccord.md). Base : merge `a242beae` (PR #32).
 - **v1.0** — socle initial consolidé (M-COORD-A2A-CONSOL-01, spec `docs/spec-coord-a2a-v1.0.md` figée) : [RELEASE-NOTES-v1.0.md](RELEASE-NOTES-v1.0.md).
@@ -251,6 +257,18 @@ et compte par categorie (expose par `Client.Compteurs()`).
    90 s : couverte cote moteur par les recettes release, pas en E2E.
 3. Prerequis : toolchain Go (1.27.x). Aucune cle, aucun appel facturable.
 
+
+## Adoption du socle commun coord-commun (17/12/2026)
+
+Dans le cadre de M-COORD-COMMUN-01 (qualification J5), le verrou POSIX du
+paquet claudecode (flock EXCLUSIF NON BLOQUANT) est délégué au noyau
+commun `coordcommun.VerrouillerFichier` / `DeverrouillerFichier`
+(coord-commun v0.3.2). Sémantique inchangée : un registre déjà tenu est
+REFUSÉ fail-closed, jamais une attente indéterminée (CC-CONCUR2). Le
+verrou Windows LockFileEx reste local (sur-ensemble documenté ; son
+adoption relève d'une décision du pilote). Le `go.mod` du module
+requiert `github.com/dbouzon/coord-public/coord-commun-v0.3` avec un `replace`
+monorepo local.
 
 ## Notices de licences tierces
 
