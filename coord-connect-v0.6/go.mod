@@ -3,11 +3,11 @@ module github.com/dbouzon/coord-public/coord-connect-v0.6
 go 1.27
 
 // Adoption M-COORD-COMMUN-01 J4/T5 : socle commun.
-require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1
+require github.com/dbouzon/coord-public/coord-commun v0.3.1
 
 // replace : les deux modules vivent dans le même dépôt (monorepo),
 // résolution locale sans réseau, fidélité par blob SHA.
-replace github.com/dbouzon/coord-public/coord-commun-v0.3 => ../coord-commun-v0.3
+replace github.com/dbouzon/coord-public/coord-commun => ../coord-commun-v0.3
 
 require (
 	github.com/fxamacker/cbor/v2 v2.10.0

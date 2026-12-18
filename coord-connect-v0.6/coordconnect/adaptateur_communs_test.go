@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 )
 
 func nouvelAdaptateurTest(t *testing.T) coordcommun.Reprise {

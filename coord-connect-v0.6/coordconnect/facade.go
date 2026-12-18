@@ -24,7 +24,7 @@ import (
 	"io"
 	"net/http"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 	"strings"
 	"sync"
 	"sync/atomic"

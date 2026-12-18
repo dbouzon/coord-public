@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 )
 
 // Démon déporté (T4) : processus local servant l'application raccordée sur

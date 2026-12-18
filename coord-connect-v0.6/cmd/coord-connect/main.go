@@ -21,7 +21,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 	"github.com/dbouzon/coord-public/coord-connect-v0.6/coordconnect"
 )
 

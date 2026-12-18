@@ -267,7 +267,7 @@ commun `coordcommun.VerrouillerFichier` / `DeverrouillerFichier`
 REFUSÉ fail-closed, jamais une attente indéterminée (CC-CONCUR2). Le
 verrou Windows LockFileEx reste local (sur-ensemble documenté ; son
 adoption relève d'une décision du pilote). Le `go.mod` du module
-requiert `github.com/dbouzon/coord-public/coord-commun-v0.3` avec un `replace`
+requiert `github.com/dbouzon/coord-public/coord-commun` avec un `replace`
 monorepo local.
 
 ## Notices de licences tierces

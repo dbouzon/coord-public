@@ -3,11 +3,11 @@ module github.com/dbouzon/coord-public/coord-a2a
 go 1.27
 
 // Adoption M-COORD-COMMUN-01 : socle commun (verrou).
-require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1
+require github.com/dbouzon/coord-public/coord-commun v0.3.1
 
 // replace : les deux modules vivent dans le même dépôt (monorepo),
 // résolution locale sans réseau.
-replace github.com/dbouzon/coord-public/coord-commun-v0.3 => ../coord-commun-v0.3
+replace github.com/dbouzon/coord-public/coord-commun => ../coord-commun
 
 require (
 	github.com/a2aproject/a2a-go/v2 v2.9.0

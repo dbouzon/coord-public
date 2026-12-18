@@ -24,7 +24,7 @@ import (
 	"strings"
 	"sync"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 )
 
 // L'adaptateur satisfait le contrat commun (assertion à la compilation).

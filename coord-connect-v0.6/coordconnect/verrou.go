@@ -9,7 +9,7 @@ import (
 	"errors"
 	"fmt"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 )
 
 // verrou : verrou d'instance inter-processus, DÉLÉGATION au verrou commun
