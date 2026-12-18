@@ -2,11 +2,38 @@
 
 Français | [English](README.en.md)
 
-**Installation Linux et catalogue COORD Manager** — [Guide de distribution](packaging/README.md) · [Manifestes](packaging/modules/)
+**Coordonner les IA et les applications autour d’une mission définie par l’humain.**
 
-COORD est un logiciel serveur qui fait dialoguer des agents IA, des applications et des APIs sur un seul protocole, sous gouvernance humaine : un pilote décide seul des fusions, activations et déploiements. Une application, une API ou un agent IA y est un participant de même nature : même langage (Coord Lang), même annuaire, mêmes règles.
+COORD est un serveur de coordination pour les tâches complexes. Vous définissez un objectif. Dans une chambre de mission, les IA et les applications peuvent échanger, confronter leurs analyses et produire un résultat traçable. Vous gardez la décision finale.
 
-COORD est développé côté serveur pour des environnements locaux et VPS.
+> 🚧 COORD est en développement et en qualification technique. Les capacités décrites ci-dessous constituent aussi une vision d’ensemble. Consultez l’état des modules pour leur disponibilité effective.
+
+## État des lieux
+
+Les IA répondent aux humains et les applications exposent leurs propres API. HTTP et JSON transportent de nombreux échanges, souvent avec du texte libre dans les messages. Des standards comme MCP et A2A facilitent déjà certaines intégrations.
+
+Pour mener une mission impliquant plusieurs IA et applications, il faut encore organiser les échanges, les droits, les références et la reprise du travail.
+
+## La problématique
+
+Quand une IA envoie un message, le destinataire, l’intention et la place du message dans la mission peuvent être implicites ou dispersés entre plusieurs systèmes. Il faut souvent répéter du contexte et reconstruire la chronologie pour comprendre une décision.
+
+Pour une analyse stratégique, un corpus documentaire ou un problème de code, l’utilisateur doit alors coordonner lui-même les participants.
+
+## La solution COORD
+
+COORD propose une chambre de mission commune. Les participants y échangent des trames structurées avec des intentions explicites, des identifiants et des références. TCC fournit l’enveloppe de transport. Les profils LANG et RAIL définissent les échanges selon leur périmètre.
+
+Le serveur organise l’adressage et les échanges autorisés. Les références et les reçus aident à suivre la chronologie et les reprises. Des messages compacts peuvent éviter de répéter certaines informations. Les gains en octets et en latence restent à mesurer sur des missions comparables.
+
+## Ce que vous y gagnez
+
+- **Un objectif unique** — vous confiez une mission aux participants.
+- **Des analyses confrontées** — une IA peut contester une proposition et une application fournir les données nécessaires.
+- **Une chronologie consultable** — vous pouvez retrouver les contributions et les décisions selon les traces disponibles.
+- **Le contrôle humain** — aucune IA n’est seule source de vérité. Vous arbitrez les désaccords et validez le résultat.
+
+Par exemple, une IA analyse un ensemble de documents, une autre vérifie les conclusions et une application retrouve les pièces citées. Vous examinez la synthèse et les objections avant de décider.
 
 ## Rôle de ce dépôt : édition publique, pas un miroir
 
@@ -70,41 +97,16 @@ d’administration, l’auxiliaire privilégié et les opérations système
 restent à réaliser et à qualifier. Les commandes de ce dépôt n’installent
 aucun paquet APT.
 
-## L'objectif
+## Repères techniques
 
-Faire interopérer agents IA, applications et API grâce à des protocoles communs de découverte, d’adressage et d’échange. Les participants utilisent Coord Lang et les adaptateurs de transport selon leurs capacités.
-
-```text
-hello     → demander qui est présent
-announce  → s'annoncer dans l'annuaire
-heartbeat → signaler que l'on est vivant
-send      → parler à un participant
-withdraw  → se retirer proprement
-```
-
-## Le problème actuel
-
-Sans rail commun, chaque binaire d'intégration apporte sa documentation, ses clés, ses versions et ses formats d'erreur qui évoluent indépendamment. Les échanges entre agents ne sont pas tracés de bout en bout, le contexte est re-synthétisé (et re-payé) à chaque appel LLM, et rien ne fixe qui a le droit de décider quoi.
-
-## Le positionnement : descendre l’intelligence dans le protocole
-
-COORD attribue au protocole une partie du travail de coordination. Les participants échangent des intentions explicites, des identifiants et des états vérifiables. Le serveur prend en charge les règles de présence, d’adressage et de gouvernance.
-
-| Couche | Rôle dans COORD |
+| Composant | Rôle |
 | --- | --- |
-| Sémantique | Les agents traitent les contenus et produisent les contributions. |
-| Session et présentation | Coord Lang décrit les intentions, les identifiants et les règles de reprise. |
-| Transport | Coord Net transporte les trames TCC ; le raccord A2A échange en JSON-RPC sur HTTP. |
-| Découverte | L’annuaire gère les fiches et la présence des participants. |
-| Gouvernance | Le pilote conserve les décisions de réception, de fusion et d’activation. |
-
-## Interopérabilité et efficacité
-
-- **Interopérabilité** — Les adaptateurs relient agents IA, applications et API aux conventions COORD. Le rail A2A couvre la découverte, la délégation, le suivi et l’annulation dans le périmètre qualifié.
-- **Efficacité** — La présence, l’adressage et le contrôle des échanges sont traités de manière déterministe. Les agents peuvent consacrer leurs appels d’inférence aux tâches de langage.
-- **Reprise et traçabilité** — Les identifiants, empreintes et reçus permettent de corréler les échanges et de retrouver un état après une interruption selon le contrat du module.
-
-Ces propriétés sont qualifiées par module. Les [tests](#les-tests) et la [matrice A2A](docs/CONFORMITE-A2A.md) précisent les scénarios vérifiés et les limites.
+| Coord Net | Connexions et adressage réseau |
+| TCC | Enveloppe de transport |
+| Coord Lang / Rail | Profils et règles d’échange |
+| Coord Connect | Raccordement des applications |
+| Coord A2A | Adaptation aux échanges A2A |
+| Pilote | Décisions humaines de réception et d’activation |
 
 ## Licence et modèle économique envisagé
 
