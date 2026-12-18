@@ -2,6 +2,21 @@
 
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
+## État des versions publiques — 18/12/2026
+
+| Module | Version publiée | État |
+| --- | --- | --- |
+| Coord Core | v1.5 | Gouvernance activée, moteur de référence Python et Go |
+| Coord Lang | v0.7 ; CLRC/6 v1.0 ; contrat d’appel v0.1 | Grammaire et schémas gelés pour CLRC/6, reprise documentée |
+| Coord Rail | moteur v1.2.1 ; spécification v3.9 ; dictionnaire v1.1 ; TCC v0.2 | Corrections du moteur et validation PATCH séquentielle |
+| Coord Net | v0.47 | CNET v2, transport loopback |
+| Coord A2A | v1.1.1 | Module public, raccord et dépendance au socle commun |
+| Coord Commun | v0.3.1 | Socle partagé publié |
+| Coord Connect | v0.6.6 | Module Go publié avec commandes et documentation |
+
+COORD reste en développement et en qualification technique. COORD Manager est envisagé. Les commandes et résultats de qualification figurent dans les changelogs des modules et les guides de distribution.
+
+
 
 ## coord-connect-v0.6, coord-commun-v0.3, coord-lang v0.7 (docs) — 18/12/2026
 
