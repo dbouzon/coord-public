@@ -5,16 +5,16 @@ Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR 
 ## État des versions publiques — 18/12/2026
 
 
-## Renommage public des répertoires modules (M-COORD-RENOMMAGE-01, #166 privé) — 18/12/2026
+## Renommage public des répertoires modules (M-COORD-RENOMMAGE-01 privé + M-COORD-PUBLIC-RENOMMAGE-01, #61) — 18/12/2026
 
 ### Décidé
-- `coord-lang/` : contenu v0.7 à la racine, anciennes éditions et index en `archive/` (identité Go `github.com/dbouzon/coord-public/coord-lang/v0.7` conservée, tags existants non réécrits).
-- `coord-connect/` : v0.5 et index en `archive/`, `sdk/` conservé ; l édition go get figée `coord-connect-v0.6/` et son tag restent intacts.
+- `coord-lang/` : contenu v0.7 à la racine, anciennes éditions et index en `archive/` (identité Go stabilisée `github.com/dbouzon/coord-public/coord-lang`, tags historiques non réécrits, voir MIGRATION.md).
+- `coord-connect/` : v0.5 et index en `archive/`, `sdk/` conservé  ; le moteur v0.6 est déplacé à la racine de `coord-connect/` (identité Go stabilisée, `sdk/` inchangé).
 - Manifestes packaging : `source` mis à jour (`coord-lang`, `coord-a2a`) — répare la construction packaging qui pointait vers `coord-a2a/v1.1.0-raccord/` disparu (aplatissement PR #59).
-- `coord-commun-v0.3/` figé et tag `coord-a2a/v1.1.1` : inchangés (compatibilité go get).
+- `coord-commun-v0.3/` → `coord-commun/` (identité Go stabilisée, tags historiques non réécrits).
 
 ### Qualification (VPS, Go 1.27.5)
-- coord-lang : vet + tests OK ; coord-a2a : build OK.
+- coord-lang, coord-commun, coord-connect, coord-a2a : build + vet + tests OK (VPS, Go 1.27.5). Tests d import consommateur externe ajoutés à la CI.
 
 | Module | Version publiée | État |
 | --- | --- | --- |

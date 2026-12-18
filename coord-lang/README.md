@@ -43,7 +43,7 @@ Codes fonctionnels : `OK`, `PARTIAL`, `INVALID_REQUEST`, `NOT_AUTHORIZED`, `RATE
 
 ```bash
 git clone https://github.com/dbouzon/coord.git
-cd coord-lang/v0.7
+cd coord-lang
 go test ./...     # 24 tests : unitaires + recettes d'acceptation SPEC + stress (hors ligne)
 ```
 

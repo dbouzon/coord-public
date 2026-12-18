@@ -3,7 +3,7 @@
   "id": "coord-connect",
   "description": "Façade HTTP vers le bus",
   "language": "go",
-  "source": "go",
+  "source": "coord-connect",
   "target": "./cmd/coord-connectd",
   "kind": "executable",
   "binary": "coord-connectd",
