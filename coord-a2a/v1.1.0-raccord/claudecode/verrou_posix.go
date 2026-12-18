@@ -8,17 +8,20 @@ package claudecode
 
 import (
 	"os"
-	"syscall"
+
+	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
 )
 
-// verrouiller : verrou fichier EXCLUSIF NON BLOQUANT (flock POSIX) :
-// un registre déjà tenu est REFUSÉ (fail closed), jamais une attente
-// indéterminée (CC-CONCUR2).
+// verrouiller : DÉLÉGATION au noyau commun coordcommun.VerrouillerFichier
+// (adoption M-COORD-COMMUN-01, qualification J5 : noyau flock EX|NB prouvé
+// identique au contrat commun). Sémantique inchangée : un registre déjà
+// tenu est REFUSÉ (fail closed), jamais une attente indéterminée
+// (CC-CONCUR2).
 func verrouiller(f *os.File) error {
-	return syscall.Flock(int(f.Fd()), syscall.LOCK_EX|syscall.LOCK_NB)
+	return coordcommun.VerrouillerFichier(f)
 }
 
 // deverrouiller : relâche le verrou (défermé par l'appelant).
 func deverrouiller(f *os.File) error {
-	return syscall.Flock(int(f.Fd()), syscall.LOCK_UN)
+	return coordcommun.DeverrouillerFichier(f)
 }
