@@ -8,17 +8,17 @@ Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR 
 ## coord-a2a v1.1.1 (chemin public go get-able) + coord-commun v0.3 (docs) — 18/12/2026
 
 ### Mise à jour
-- `coord-a2a/v1.1.0-raccord/` : synchronisé sur le privé `0f80f70` — adoption du verrou coord-commun v0.3.2 (import réécrit vers le chemin public `coord-commun-v0.3`), positionnement « version courante du serveur agent A2A », `README.en.md`, `CHANGELOG.md` (v1.0 → v1.1.1), `LICENCE.md` (contact projet), navigation FR et EN.
+- `coord-a2a/` (a plat) : synchronisé sur le privé `0f80f70` — adoption du verrou coord-commun v0.3.2 (import réécrit vers le chemin public `coord-commun-v0.3`), positionnement « version courante du serveur agent A2A », `README.en.md`, `CHANGELOG.md` (v1.0 → v1.1.1), `LICENCE.md` (contact projet), navigation FR et EN.
 - `coord-commun-v0.3/` : `README.en.md`, `CHANGELOG.md`, contact projet (ORCID, coordbycoord@gmail.com) dans `LICENCE.md`, navigation FR et EN.
-- Adaptation publique : chemin de module `github.com/dbouzon/coord-public/coord-a2a` (sous-chemin du repo, go get-able via proxy, tag , module a plat dans  (convention publique, un seul niveau)`coord-a2a/v1.1.1`) ; `require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1` (replace relatif `../../coord-commun-v0.3`, sans réseau).
+- Adaptation publique : chemin de module `github.com/dbouzon/coord-public/coord-a2a` (sous-chemin du repo, go get-able via proxy, tag `coord-a2a/v1.1.1`, module a plat dans `coord-a2a/` (convention publique, un seul niveau)) ; `require github.com/dbouzon/coord-public/coord-commun-v0.3 v0.3.1` (replace relatif `../coord-commun-v0.3`, sans réseau).
 
 ### Qualification (VPS, Go 1.27.5, après adaptation)
 - coord-commun-v0.3 : vet + tests race OK. coord-a2a : vet, build, 8 paquets de tests OK, `coord-agent -demo-local` OK (cycle factice complet, 0 EUR).
 
 
 ### Ajouté
-- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect-v0.6 (forme tiret go get-able, précédent coord-lang-v0.7) ; tag , module a plat dans  (convention publique, un seul niveau)coord-connect-v0.6/v0.6.6.
-- coord-commun-v0.3/ : socle commun publié (v0.3.1) (dépendance locale de coord-connect via replace relatif, sans réseau). Chemin de module public : github.com/dbouzon/coord-public/coord-commun-v0.3 ; tag , module a plat dans  (convention publique, un seul niveau)coord-commun-v0.3/v0.3.1.
+- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect-v0.6 (forme tiret go get-able, précédent coord-lang-v0.7) ; tag `coord-connect-v0.6/v0.6.6`.
+- coord-commun-v0.3/ : socle commun publié (v0.3.1) (dépendance locale de coord-connect via replace relatif, sans réseau). Chemin de module public : github.com/dbouzon/coord-public/coord-commun-v0.3 ; tag `coord-commun-v0.3/v0.3.1`.
 
 ### Mis à jour
 - coord-lang/v0.7/ : documentation du module — README français, LICENSE (AGPL-3.0 + option commerciale, contact projet), CHANGELOG, liens croisés FR et EN.
