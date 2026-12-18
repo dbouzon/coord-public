@@ -22,7 +22,7 @@ import (
 	"syscall"
 
 	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/coordconnect"
+	"github.com/dbouzon/coord-public/coord-connect/coordconnect"
 )
 
 // configDeclarative : une application raccordée en mode déporté.

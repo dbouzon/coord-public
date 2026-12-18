@@ -16,7 +16,7 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/coordlang"
+	"github.com/dbouzon/coord-public/coord-connect/internal/coordlang"
 )
 
 // ServiceAppel : effet externe exécuté par le service hôte. Retourne le

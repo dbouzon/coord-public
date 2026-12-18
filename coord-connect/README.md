@@ -2,7 +2,7 @@
 
 *[Version anglaise](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENCE.md).*
 
-Module Go autonome `github.com/dbouzon/coord-public/coord-connect-v0.6` : il permet à une application de se raccorder au bus COORD (infos, demandes, consultation d'état) **sans dépendre du module Go du dépôt**. La pile protocolaire est figée et embarquée dans le module.
+Module Go autonome `github.com/dbouzon/coord-public/coord-connect` : il permet à une application de se raccorder au bus COORD (infos, demandes, consultation d'état) **sans dépendre du module Go du dépôt**. La pile protocolaire est figée et embarquée dans le module.
 
 ## Pile figée embarquée
 

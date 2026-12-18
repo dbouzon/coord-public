@@ -16,8 +16,8 @@ import (
 	"os"
 	"time"
 
-	lang "github.com/dbouzon/coord-public/coord-connect-v0.6/internal/coordlang"
-	rail "github.com/dbouzon/coord-public/coord-connect-v0.6/internal/coordrail"
+	lang "github.com/dbouzon/coord-public/coord-connect/internal/coordlang"
+	rail "github.com/dbouzon/coord-public/coord-connect/internal/coordrail"
 )
 
 // Config : raccord d'une application. JetonChemin : fichier jeton machine,

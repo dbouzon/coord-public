@@ -44,7 +44,7 @@ COORD reste en développement et en qualification technique. COORD Manager est e
 
 
 ### Ajouté
-- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect-v0.6 (forme tiret go get-able, précédent coord-lang-v0.7) ; tag `coord-connect-v0.6/v0.6.6`.
+- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect (forme tiret go get-able, précédent coord-lang-v0.7) ; tag `coord-connect-v0.6/v0.6.6`.
 - coord-commun-v0.3/ : socle commun publié (v0.3.1) (dépendance locale de coord-connect via replace relatif, sans réseau). Chemin de module public : github.com/dbouzon/coord-public/coord-commun-v0.3 ; tag `coord-commun-v0.3/v0.3.1`.
 
 ### Mis à jour

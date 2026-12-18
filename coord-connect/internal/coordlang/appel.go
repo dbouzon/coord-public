@@ -20,7 +20,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/jcs"
+	"github.com/dbouzon/coord-public/coord-connect/internal/jcs"
 )
 
 // Statuts d'appel (§2) et codes d'erreur figés.

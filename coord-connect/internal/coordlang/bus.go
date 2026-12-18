@@ -4,7 +4,7 @@
 package coordlang
 
 import (
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/annuaire"
+	"github.com/dbouzon/coord-public/coord-connect/internal/annuaire"
 	"log"
 	"strconv"
 	"sync"

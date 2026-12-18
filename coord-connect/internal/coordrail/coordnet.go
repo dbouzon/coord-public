@@ -33,7 +33,7 @@ import (
 
 	"github.com/fxamacker/cbor/v2"
 
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/coordlang"
+	"github.com/dbouzon/coord-public/coord-connect/internal/coordlang"
 )
 
 // ---------------------------------------------------------------------------

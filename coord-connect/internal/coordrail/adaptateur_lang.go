@@ -15,7 +15,7 @@ import (
 	"io"
 	"sync"
 
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/coordlang"
+	"github.com/dbouzon/coord-public/coord-connect/internal/coordlang"
 )
 
 // Statuts du reçu d'admission (contrat Lang figé) et code OK.

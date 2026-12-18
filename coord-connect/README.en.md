@@ -2,7 +2,7 @@
 
 *[Version française](README.md) · [Changelog](CHANGELOG.md) · [Licence](LICENCE.md).*
 
-Standalone Go module `github.com/dbouzon/coord-public/coord-connect-v0.6`: it lets an application connect to the COORD bus (info, requests, state polling) **without depending on the repository's Go module**. The protocol stack is frozen and embedded in the module.
+Standalone Go module `github.com/dbouzon/coord-public/coord-connect`: it lets an application connect to the COORD bus (info, requests, state polling) **without depending on the repository's Go module**. The protocol stack is frozen and embedded in the module.
 
 ## Embedded frozen stack
 

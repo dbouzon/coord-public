@@ -95,7 +95,7 @@ Go 1.27.5 (VPS) : `go vet` 0 signalement, gofmt vide, `go test -race -count=1` 2
 
 ## 0.6.0 — 2026-12-17
 
-Première livraison du module autonome `github.com/dbouzon/coord-public/coord-connect-v0.6`.
+Première livraison du module autonome `github.com/dbouzon/coord-public/coord-connect`.
 
 ### Ajouts
 

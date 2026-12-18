@@ -8,7 +8,7 @@
 package coordlang
 
 import (
-	"github.com/dbouzon/coord-public/coord-connect-v0.6/internal/jcs"
+	"github.com/dbouzon/coord-public/coord-connect/internal/jcs"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
