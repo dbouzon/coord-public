@@ -117,7 +117,7 @@ Logiciel libre sous licence [AGPL-3.0](LICENSE), avec **option de licence commer
 | Moteur et gouvernance (Coord Core) | v1.5 | 15/12/2026 | opérationnel : batteries Python, moteur Go testé, gouvernance pilote |
 | Coord Lang | v0.7 (travail) ; v1.0 CLRC/6 (gel) ; contrat d’appel v0.1 | 16/12/2026 | sources Go, schémas d’appel et reprise testés |
 | Coord Annuaire | — | 15/12/2026 | développé et testé : registre, présence, historique |
-| Coord A2A | v1.1.0-raccord | 15/12/2026 | rail opérationnel : idempotence, tâches durables, phases d'émission, registres pilotes D-1/D-2 |
+| Coord A2A | v1.1.1 | 18/12/2026 | rail opérationnel : idempotence, tâches durables, phases d'émission, registres pilotes D-1/D-2 |
 | Coord Connect | — | 15/12/2026 | connecteurs OpenAI/Mistral, voûte monétaire fail-closed, adaptateurs simulés |
 | Catalogue public des API LLM | v1.0.0 | 15/12/2026 | publié : 25 API, endpoints et tarifs publics relevés ; lu par le module Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | déployé et servi (interface du pilote) |
@@ -136,7 +136,7 @@ Le contrat d’appel et de reprise v0.1 est disponible dans [la documentation](d
 
 **Coord Annuaire** — Le registre des participants avec présence, fiche et historique (hello, announce, heartbeat, withdraw). Un participant s'annonce une fois puis parle le même langage que tous les autres.
 
-**Coord A2A** — Rail client et socle serveur JSON-RPC sur HTTP, avec découverte, envoi, suivi et annulation. Les agents Mistral et Claude Code et les adaptateurs d’inférence disposent de recettes locales simulées. La v1.1 Raccord ajoute les phases d’émission, la vérification de durabilité et le refus d’auto-réception. Voir la [matrice de qualification](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.1-raccord.md).
+**Coord A2A** — Rail client et socle serveur JSON-RPC sur HTTP, avec découverte, envoi, suivi et annulation. Les agents Mistral et Claude Code et les adaptateurs d’inférence disposent de recettes locales simulées. La v1.1 Raccord ajoute les phases d’émission, la vérification de durabilité et le refus d’auto-réception. Voir la [matrice de qualification](docs/CONFORMITE-A2A.md) et les [notes v1.1](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
 
 **Coord Connect** — Les connecteurs vers les API LLM (OpenAI, Mistral) derrière la voûte monétaire fail-closed : réservation avant appel, tarifs bornés, secrets expurgés. Les adaptateurs simulés servent la qualification sans aucune dépense.
 

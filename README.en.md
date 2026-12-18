@@ -63,7 +63,7 @@ COORD is open source under [AGPL-3.0](LICENSE), with a planned commercial licenc
 | Coord Core | v1.5 | 15/12/2026 | Operational reference, Python suites, tested Go engine and pilot governance |
 | Coord Lang | v0.7 work version, v1.0 CLRC/6 frozen, call contract v0.1 | 16/12/2026 | Go sources, call schemas and recovery tests |
 | Coord Directory | — | 15/12/2026 | Tested registry, presence and history |
-| Coord A2A | v1.1.0-raccord | 15/12/2026 | Idempotence, durable tasks, emission phases and pilot registries D-1/D-2 |
+| Coord A2A | v1.1.1 | 18/12/2026 | Idempotence, durable tasks, emission phases and pilot registries D-1/D-2 |
 | Coord Connect | — | 15/12/2026 | OpenAI/Mistral connectors, fail-closed spending controls and simulated adapters |
 | Public LLM API catalogue | v1.0.0 | 15/12/2026 | 25 APIs with endpoints and public prices, read by Coord OpenAPI |
 | Coord Front | — | 15/12/2026 | Deployed pilot interface |
@@ -80,7 +80,7 @@ See the [A2A qualification matrix](docs/CONFORMITE-A2A.md). Versions mark techni
 
 **Coord Directory** — Maintains participant records, presence and history through hello, announce, heartbeat and withdraw.
 
-**Coord A2A** — Provides a client rail and JSON-RPC HTTP server foundation for discovery, sending, tracking and cancellation. Mistral and Claude Code agents and inference adapters have local simulated tests. The v1.1 raccord adds emission phases, durability checks and rejection of self-reception. See the [qualification matrix](docs/CONFORMITE-A2A.md) and [v1.1 release notes](coord-a2a/v1.1.0-raccord/RELEASE-NOTES-v1.1-raccord.md).
+**Coord A2A** — Provides a client rail and JSON-RPC HTTP server foundation for discovery, sending, tracking and cancellation. Mistral and Claude Code agents and inference adapters have local simulated tests. The v1.1 raccord adds emission phases, durability checks and rejection of self-reception. See the [qualification matrix](docs/CONFORMITE-A2A.md) and [v1.1 release notes](coord-a2a/RELEASE-NOTES-v1.1-raccord.md).
 
 **Coord Connect** — Connects to LLM APIs through fail-closed spending controls, with reservation before calls, bounded prices and secret redaction. Simulated adapters support zero-cost qualification.
 

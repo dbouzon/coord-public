@@ -6,7 +6,7 @@ Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 �
 
 **Position (2026-12-18, pilot decision): this module is the current version of the COORD A2A agent server.** The `a2a/` directory at the repository root becomes an **archived old release** (the Gemini REEL mode is kept as its heritage, see the changelog).
 
-**Version: v1.1.0-raccord** — hardened rail hookup (SPEC-COORD-A2A-RACCORD-01 v0.6, pilot arbitrations of 2026-12-15). See VERSION and RELEASE-NOTES-v1.1-raccord.md.
+**Public version: v1.1.1** (edition of module coord-a2a v1.1.0-raccord) — hardened rail hookup (SPEC-COORD-A2A-RACCORD-01 v0.6, pilot arbitrations of 2026-12-15). See VERSION and RELEASE-NOTES-v1.1-raccord.md.
 
 ## Module directory
 
@@ -33,7 +33,7 @@ The detailed documentation is maintained in French in [README.md](README.md).
 ## Test bench (fakes, zero cost)
 
 ```
-cd coord-a2a/v1.1.0-raccord
+cd coord-a2a
 go vet ./...
 go build ./...
 go test -count=1 ./...

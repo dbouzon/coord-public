@@ -6,7 +6,7 @@ Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 �
 
 **Position (18/12/2026, décision pilote) : ce module est la version courante du serveur agent A2A de COORD.** Le répertoire `a2a/` à la racine du dépôt devient une **old release** archivée (mode REEL Gemini conservé en héritage, voir le changelog).
 
-**Version : v1.1.0-raccord** — raccord durci du rail (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages du pilote du 15/12/2026). Voir VERSION et RELEASE-NOTES-v1.1-raccord.md.
+**Version publique : v1.1.1** (édition du module coord-a2a v1.1.0-raccord) — raccord durci du rail (SPEC-COORD-A2A-RACCORD-01 v0.6, arbitrages du pilote du 15/12/2026). Voir VERSION et RELEASE-NOTES-v1.1-raccord.md.
 
 ## Répertoire module
 
