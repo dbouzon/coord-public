@@ -26,8 +26,8 @@ import (
 	"testing"
 	"time"
 
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/socle"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/socle"
 )
 
 // ---- helpers ----
@@ -52,7 +52,7 @@ func factice(t *testing.T) string {
 		}
 		p := filepath.Join(dir, "vibe-factice"+ext)
 		out, err := exec.Command("go", "build", "-o", p,
-			"github.com/dbouzon/coord-a2a/cmd/vibe-factice").CombinedOutput()
+			"github.com/dbouzon/coord-public/coord-a2a/cmd/vibe-factice").CombinedOutput()
 		if err != nil {
 			binErr = err
 			t.Logf("go build : %s", out)

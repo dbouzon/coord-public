@@ -10,7 +10,7 @@ Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 �
 
 ## Module directory
 
-This directory is the **single module directory** of the COORD A2A rail on the private repository `main`: every new coord-a2a version is published here — standalone Go module code (`github.com/dbouzon/coord-a2a`), `VERSION` file, and per-version `RELEASE-NOTES-<version>.md`. The public edition (`coord-public`) receives the same tree by propagation, after private merge, on pilot decision.
+This directory is the **single module directory** of the COORD A2A rail on the private repository `main`: every new coord-a2a version is published here — standalone Go module code (`github.com/dbouzon/coord-public/coord-a2a`), `VERSION` file, and per-version `RELEASE-NOTES-<version>.md`. The public edition (`coord-public`) receives the same tree by propagation, after private merge, on pilot decision.
 
 ## Overview
 

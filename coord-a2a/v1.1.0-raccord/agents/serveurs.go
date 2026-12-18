@@ -16,8 +16,8 @@ import (
 
 	"github.com/a2aproject/a2a-go/v2/a2a"
 
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/socle"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/socle"
 )
 
 // Executable : alias du contrat d'exécuteur du socle (a2a-go).

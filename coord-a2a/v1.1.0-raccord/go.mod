@@ -1,4 +1,4 @@
-module github.com/dbouzon/coord-a2a
+module github.com/dbouzon/coord-public/coord-a2a
 
 go 1.27
 

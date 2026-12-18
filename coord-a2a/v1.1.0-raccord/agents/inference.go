@@ -10,7 +10,7 @@
 //
 // AUCUN connecteur n'est réécrit : le point fournisseur est le VRAI
 // connecteur du moteur COORD, importé via le pont public d'aliases
-// `github.com/dbouzon/coord-a2a/connecteursapi` (arbitrage C' accepté) — les contrôles
+// `github.com/dbouzon/coord-public/coord-a2a/connecteursapi` (arbitrage C' accepté) — les contrôles
 // fail-closed (modèle exact, motif de fin nominal, usage, bornes,
 // expurgation des secrets, idempotence, loopback imposé hors triple
 // verrou) sont LA MÊME instance de code que l'orchestrateur, jamais une
@@ -47,7 +47,7 @@ import (
 	"github.com/a2aproject/a2a-go/v2/a2a"
 	"github.com/a2aproject/a2a-go/v2/a2asrv"
 
-	"github.com/dbouzon/coord-a2a/connecteursapi"
+	"github.com/dbouzon/coord-public/coord-a2a/connecteursapi"
 )
 
 // Capabilities honnêtes annoncées dans la carte d'agent (v1 : inférence

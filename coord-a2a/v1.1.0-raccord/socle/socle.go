@@ -35,7 +35,7 @@ import (
 
 	"github.com/a2aproject/a2a-go/v2/a2a"
 
-	coorda2a "github.com/dbouzon/coord-a2a"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
 )
 
 // Executable : contrat d'exécuteur d'agent (frontière du module socle :

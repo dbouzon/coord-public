@@ -16,7 +16,7 @@ import (
 	"testing"
 )
 
-const moduleA2A = "github.com/dbouzon/coord-a2a"
+const moduleA2A = "github.com/dbouzon/coord-public/coord-a2a"
 
 // paquetsNoyau : racine du module + socle + runner (couche autonome).
 var paquetsNoyau = []string{".", "socle", "runner"}
@@ -90,8 +90,8 @@ func TestR1_NoyauNImporteJamaisCoordengine(t *testing.T) {
 }
 
 // TestR2_AgentsNImportentJamaisCoordengineInternal : la couche agents
-// n'importe que l'API publique github.com/dbouzon/coord-a2a/connecteursapi, jamais un
-// package internal (github.com/dbouzon/coord-a2a/internal).
+// n'importe que l'API publique github.com/dbouzon/coord-public/coord-a2a/connecteursapi, jamais un
+// package internal (github.com/dbouzon/coord-public/coord-a2a/internal).
 func TestR2_AgentsNImportentJamaisCoordengineInternal(t *testing.T) {
 	for _, dir := range paquetsAgents {
 		for _, imp := range importsDeSousArbre(t, dir) {

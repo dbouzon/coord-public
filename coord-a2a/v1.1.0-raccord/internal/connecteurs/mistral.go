@@ -41,7 +41,7 @@ import (
 
 	"net/http"
 
-	"github.com/dbouzon/coord-a2a/internal/adaptateurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/adaptateurs"
 )
 
 // ProfilMistral : profil applicatif de validation renforcée (champ additif

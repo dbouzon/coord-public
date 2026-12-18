@@ -43,7 +43,7 @@ import (
 	"errors"
 	"net/http"
 
-	"github.com/dbouzon/coord-a2a/internal/adaptateurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/adaptateurs"
 )
 
 // anthropicVersion : version d'API ÉPINGLÉE. Toute montée de version est

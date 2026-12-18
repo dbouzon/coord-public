@@ -59,7 +59,7 @@ import (
 	"github.com/a2aproject/a2a-go/v2/a2a"
 	"github.com/a2aproject/a2a-go/v2/a2asrv"
 
-	"github.com/dbouzon/coord-a2a/runner"
+	"github.com/dbouzon/coord-public/coord-a2a/runner"
 )
 
 // marqueurVoieCode : tête de charge routant vers la voie Claude Code

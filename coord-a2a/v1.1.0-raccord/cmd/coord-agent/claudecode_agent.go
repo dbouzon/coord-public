@@ -20,11 +20,11 @@ import (
 	"time"
 
 	"github.com/a2aproject/a2a-go/v2/a2a"
-	coorda2a "github.com/dbouzon/coord-a2a"
-	"github.com/dbouzon/coord-a2a/agents"
-	"github.com/dbouzon/coord-a2a/claudecode"
+	coorda2a "github.com/dbouzon/coord-public/coord-a2a"
+	"github.com/dbouzon/coord-public/coord-a2a/agents"
+	"github.com/dbouzon/coord-public/coord-a2a/claudecode"
 
-	"github.com/dbouzon/coord-a2a/connecteursapi"
+	"github.com/dbouzon/coord-public/coord-a2a/connecteursapi"
 )
 
 // SkillClaudeCode : capacité déclarée UNIQUEMENT quand la voie
@@ -54,7 +54,7 @@ func binaireClaudeFactice() (string, string, error) {
 	}
 	chemin := filepath.Join(dir, "claude-factice"+ext)
 	c := exec.Command("go", "build", "-o", chemin,
-		"github.com/dbouzon/coord-a2a/cmd/claude-factice")
+		"github.com/dbouzon/coord-public/coord-a2a/cmd/claude-factice")
 	out, err := c.CombinedOutput()
 	if err != nil {
 		return "", "", fmt.Errorf("go build claude-factice : %v : %s", err, out)

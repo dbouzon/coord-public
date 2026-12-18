@@ -52,7 +52,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dbouzon/coord-a2a/internal/adaptateurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/adaptateurs"
 )
 
 // Modes of a local configuration.

@@ -29,7 +29,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/dbouzon/coord-a2a/internal/adaptateurs"
+	"github.com/dbouzon/coord-public/coord-a2a/internal/adaptateurs"
 )
 
 // secretRE : séquences de clé à expurger de toute sortie. Familles
