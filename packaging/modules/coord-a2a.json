@@ -3,7 +3,7 @@
   "id": "coord-a2a",
   "description": "Agent A2A de référence",
   "language": "go",
-  "source": "coord-a2a/v1.1.0-raccord",
+  "source": "coord-a2a",
   "target": "./cmd/coord-agent",
   "kind": "executable",
   "binary": "coord-agent-a2a",

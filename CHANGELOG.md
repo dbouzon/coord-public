@@ -4,6 +4,18 @@ Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR 
 
 ## État des versions publiques — 18/12/2026
 
+
+## Renommage public des répertoires modules (M-COORD-RENOMMAGE-01 privé + M-COORD-PUBLIC-RENOMMAGE-01, #61) — 18/12/2026
+
+### Décidé
+- `coord-lang/` : contenu v0.7 à la racine, anciennes éditions et index en `archive/` (identité Go stabilisée `github.com/dbouzon/coord-public/coord-lang`, tags historiques non réécrits, voir MIGRATION.md).
+- `coord-connect/` : v0.5 et index en `archive/`, `sdk/` conservé  ; le moteur v0.6 est déplacé à la racine de `coord-connect/` (identité Go stabilisée, `sdk/` inchangé).
+- Manifestes packaging : `source` mis à jour (`coord-lang`, `coord-a2a`) — répare la construction packaging qui pointait vers `coord-a2a/v1.1.0-raccord/` disparu (aplatissement PR #59).
+- `coord-commun-v0.3/` → `coord-commun/` (identité Go stabilisée, tags historiques non réécrits).
+
+### Qualification (VPS, Go 1.27.5)
+- coord-lang, coord-commun, coord-connect, coord-a2a : build + vet + tests OK (VPS, Go 1.27.5). Tests d import consommateur externe ajoutés à la CI.
+
 | Module | Version publiée | État |
 | --- | --- | --- |
 | Coord Core | v1.5 | Gouvernance activée, moteur de référence Python et Go |
@@ -32,7 +44,7 @@ COORD reste en développement et en qualification technique. COORD Manager est e
 
 
 ### Ajouté
-- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect-v0.6 (forme tiret go get-able, précédent coord-lang-v0.7) ; tag `coord-connect-v0.6/v0.6.6`.
+- coord-connect-v0.6/ : module complet publié (façade coordconnect, cmd/coord-connect et cmd/coord-connectd, pile figée embarquée internal/, go.sum, systemd, docs FR/EN). Chemin de module public : github.com/dbouzon/coord-public/coord-connect (forme tiret go get-able, précédent coord-lang-v0.7) ; tag `coord-connect-v0.6/v0.6.6`.
 - coord-commun-v0.3/ : socle commun publié (v0.3.1) (dépendance locale de coord-connect via replace relatif, sans réseau). Chemin de module public : github.com/dbouzon/coord-public/coord-commun-v0.3 ; tag `coord-commun-v0.3/v0.3.1`.
 
 ### Mis à jour

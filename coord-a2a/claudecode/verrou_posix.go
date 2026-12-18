@@ -9,7 +9,7 @@ package claudecode
 import (
 	"os"
 
-	coordcommun "github.com/dbouzon/coord-public/coord-commun-v0.3/coordcommun"
+	coordcommun "github.com/dbouzon/coord-public/coord-commun/coordcommun"
 )
 
 // verrouiller : DÉLÉGATION au noyau commun coordcommun.VerrouillerFichier

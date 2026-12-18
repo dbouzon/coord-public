@@ -1,37 +1,83 @@
-# Coord Lang
+# Coord Lang v0.7 — Annuaire live
 
-**Coord Lang** est le langage d'orchestration du bus des IA de COORD by COORD : des paquets adressés (role@process), une intention à vocabulaire fermé (CONTRIBUTION, VERDICT, DEMANDE, INFO, ECHEC_TECHNIQUE, GOUVERNANCE), une empreinte canonique sha256-jcs anti-replay, une monotonie du tour — et une gouvernance humaine obligatoire par architecture (SEC-01). Voir le README racine.
+**Coord Lang v0.7 « Annuaire live »** — [English](README.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
 
-Ce répertoire est le **répertoire module unique** de Coord Lang sur `main` : spécifications, implémentation de référence, notes de release, recettes et rapports.
+**Coord Lang v0.7 « Annuaire live »** est l'annuaire temps réel des participants du rail d'orchestration multi-agents COORD. Ce répertoire publie la SPEC figée, l'implémentation Go de référence, la suite complète de recettes d'acceptation et le rapport de stress de cette release.
 
-## Jalons publiés
+> Statut : SPEC **figée** (v0.3, décision pilote) ; release **enregistrée frozen** au registre des versions (§14 de la SPEC v0.6, 11/12/2026). L'activation en production des paquets v0.7 est une décision pilote distincte : les registres d'exécution n'admettent v0.7 qu'en mode atelier pour l'instant. Licence : GNU AGPL-3.0.
+> Provenance de l'implémentation de référence : merge commit `28aae6f6…34c4ff`, harnais de stress `bc716fc2…cda90`.
 
-### Langage du bus — v0.6 (production)
+---
 
-- [v0.6/coord-lang-v0.6.md](v0.6/coord-lang-v0.6.md) — spécification **v0.6**, **figée le 11/12/2026** (FROZEN §14, sha256 fd8d13c6…) après critiques croisées (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE). Implémentée en Go (go/internal/coordlang), testée (11 tests verts), **en production sur coord.anhydra.fr** (release 2ad058db). C'est la version normative du langage du bus.
-- [v0.6/coord-lang-v0.6-release-notes.en.md](v0.6/coord-lang-v0.6-release-notes.en.md) — notes de release v0.6 (EN).
-- [v0.6/comparaison-coord-lang-v0.6-vs-a2a.md](v0.6/comparaison-coord-lang-v0.6-vs-a2a.md) — position face au standard A2A.
+## Pourquoi v0.7
 
-### Forme compacte — CLRC/6 v1.0 (gelée)
+Avant v0.7, un développeur connectant une application à COORD ne pouvait pas demander : *qui est sur ce rail, et qui est réellement joignable maintenant ?* La v0.7 répond avec un annuaire live : applications et connecteurs IA publient un profil, maintiennent une présence authentifiée, et tout membre du rail peut consulter une carte cohérente et filtrée par permissions.
 
-- Gel du 12/12/2026 : grammaire et schémas JSON 2020-12 figés, vérifiés par non-régression d'empreintes (test M1), vecteurs 72/72. Record de gel : [docs/coord-lang/CLRC6-VERSION.md](docs/coord-lang/CLRC6-VERSION.md) + rapports P5–P9 (donnés dans le même dossier). Codecs de référence : `go/` (Go) et `clrc6.py` à la racine du dépôt.
+Tout est fail-closed : opérations, champs, filtres et types d'événements inconnus sont refusés ; les charges d'erreur ne divulguent jamais d'adresses, d'enregistrements cachés ni d'internes du système ; aucun secret, aucune charge de mission, aucun appel LLM, jamais.
 
-### Annuaire live — v0.7
+## Opérations (profil `coord.directory.v1`)
 
-- [v0.7/](v0.7/) — extension annuaire des participants (profil `coord.directory.v1`) : hello, heartbeat, announce/profile.update/withdraw, défis de présence, history, persistance SQLite. Spécification **figée** (v0.3), implémentation Go de référence (24 tests, race detector, stress), release **enregistrée frozen** dans le registre des versions (décision pilote, 11/12/2026). **Activation en production : décision pilote distincte, en attente** (le registre d'exécution admet v0.7 en atelier uniquement ; voir l'issue #87).
+| Opération | Rôle | Points clés |
+|---|---|---|
+| `hello` | Carte du rail | Filtres, options d'inclusion, pagination stable par snapshot (curseurs de 5 min liés au demandeur) |
+| `heartbeat` | Présence périodique | Horloge serveur autoritaire, intervalle minimal d'un quart, 10/min par adresse |
+| `announce` | Créer/modifier son profil | Adresses préprovisionnées uniquement, `participant_id` et révisions assignés par le serveur |
+| `profile.update` | Modifier un profil | Verrou optimiste via `expected_profile_revision` |
+| `withdraw` | Retrait volontaire | `disabled`, défis interrompus, historique conservé, réactivation opérateur uniquement |
+| `presence.response` | Répondre à un défi | Léger, local, jamais facturable |
+| `history` | Journal d'événements | Filtres période/participant/type, pagination |
 
-### Contrat d'appel et reprise — v0.1
+Codes fonctionnels : `OK`, `PARTIAL`, `INVALID_REQUEST`, `NOT_AUTHORIZED`, `RATE_LIMITED`, `CURSOR_EXPIRED`, `PROFILE_REJECTED`, `STALE_PROFILE_REVISION`, `CHALLENGE_EXPIRED`, `NOT_FOUND`.
 
-- Quatre schémas JSON 2020-12 (demande, état, résultat, erreur), registre durable, corrélation des reçus et reprise après perte de réponse (16/12/2026). Sources Go dans `go/internal/coordlang` et `go/internal/coordrail` ; recette publiée dans l'édition publique (`docs/coord-lang/contrat-appel-v0.1.md` du dépôt `coord-public`).
+## Sémantique (points normatifs)
 
-## Historique
+- **Machine de présence déterministe** : `registered → connected → stale → unreachable`, plus `disabled` / `revoked` réservés à l'opérateur. Restauration directe de `unreachable` vers `connected` sur tout signal authentifié valide — `stale` n'est jamais une quarantaine.
+- **`unreachable` est une observation, pas une autorisation** : le participant reste adressable et ses opérations de profil restent permises ; les défis s'arrêtent après 24 h.
+- **Défis légers** : fenêtre de réponse 5 s, une nouvelle tentative après 30 s, 2 tentatives max ; aucune inférence LLM, aucune action métier, aucun appel facturable.
+- **Le heartbeat supplante un défi en cours** ; les actions opérateur supplantent toujours les heartbeats.
+- **`RATE_LIMITED` n'a aucun effet d'état** : un heartbeat bridé ne rafraîchit jamais la présence.
+- **`hello` stable par snapshot** : la première page fige la liste ordonnée et les profils ; la présence est servie fraîche par page ; les participants révoqués sont omis sans divulgation d'existence ; les curseurs sont liés au demandeur et expirent après 5 minutes.
+- **Horloge coordinateur uniquement** : chaque transition et horodatage utilise l'horloge du coordinateur ; l'injection d'horloge est réservée aux tests et garantie par un test de non-régression.
 
-- [v0.5.5/coord-lang-v0.5.5.md](v0.5.5/coord-lang-v0.5.5.md) : spécification v0.5.5, figée le 10/12/2026 (critiques croisées OpenAI/Gemini ACCEPTEE). Référence normative avant la v0.6.
-- [v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md](v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md) : stress A/B v0.6 vs v4.4.x : 26 412 paquets en 3 min, 100 % acceptés, 0 rejet, 0 perte, ~147 dépôts/s.
-- [v0.5.5/rapports/rapport-stress-v0.5.5-2026-12-10.md](v0.5.5/rapports/rapport-stress-v0.5.5-2026-12-10.md) : stress de conformité v0.5.5 du 10/12/2026 : **PASS**.
-- specs/coord-lang-v0.5.3.md : spécification v0.5.4 (amendements 0.5.1 à 0.5.4 inclus).
-- specs/patch-coord-lang-v44.md : consigne d'étiquetage compacte v4.4, parse tolérant.
+## Démarrage rapide
+
+```bash
+git clone https://github.com/dbouzon/coord.git
+cd coord-lang
+go test ./...     # 24 tests : unitaires + recettes d'acceptation SPEC + stress (hors ligne)
+```
+
+Le module est autonome : une seule dépendance (`modernc.org/sqlite`), aucun accès réseau, aucun appel LLM, aucune configuration requise pour lancer la suite.
+
+Points d'entrée (paquet `annuaire`) :
+
+- `annuaire.Nouveau()` — registre en mémoire ;
+- `annuaire.Ouvrir(path)` — registre persistant (SQLite, tables `directory_*`, migrations idempotentes, durabilité write-through) ;
+- `(a *Annuaire).TraiterDemande(payload, requestID, requester)` — point d'entrée du gestionnaire : les charges hors annuaire sont retournées intactes, le bus v0.6 conserve son comportement ;
+- `(a *Annuaire).DefisEnAttente()` — évacue les défis sortants pour le runtime coordinateur.
+
+## Contenu
+
+| Chemin | Description |
+|---|---|
+| `docs/coord-lang-v0.7.md` | SPEC figée (v0.3, texte normatif français, validée par deux revues IA indépendantes) |
+| `annuaire/` | Implémentation de référence + tests (recettes d'acceptation SPEC §11, stress) |
+| `docs/stress-test-report.md` | Rapport de stress (concurrence, persistance, race detector, charge bus) |
+| `docs/implementation.md` | Notes d'implémentation : provenance, périmètre, vérification de la suite |
+| `docs/release-notes-v0.7.md` | Notes de release |
+
+## Preuves de test
+
+- `go test -race` sur tout le paquet : **24 tests, zéro data race** ;
+- stress : 16 travailleurs concurrents × 400 opérations mixtes sur 300 participants, persistance SQLite concurrente avec redémarrage propre, 8 paginateurs en parallèle — tout vert (détails dans le rapport de stress) ;
+- régression du bus v0.6 : 30 s de charge, 4 767 dépôts, 0 rejet, 0 erreur, ~160 dépôts/s — aucune régression.
+
+## Gouvernance
+
+COORD fonctionne sous gouvernance humaine : une IA ne crée, n'approuve ni ne clôture une mission seule ; fusions, immatriculation au registre des versions et activation en production sont des décisions du pilote. Cette release v0.7 est **figée** et enregistrée au registre des versions (§14 de la SPEC v0.6) par décision pilote, après recettes d'acceptation complètes (SPEC §11), campagnes de stress concurrentes et revues croisées par OpenAI et Gemini. L'activation en production des paquets v0.7 reste une décision pilote distincte (SPEC §13-14) : le registre d'exécution de chaque déploiement n'admet v0.7 qu'en mode atelier.
 
 ## Licence
 
-**AGPL-3.0-only + option commerciale** (détenteur des droits : Denis Bouzon, ORCID 0009-0007-8894-8902). Tout usage hors AGPL — exploitation commerciale, redistribution propriétaire, embarquement dans un produit fermé — requiert une licence commerciale écrite préalable (coordbycoord@gmail.com). Aucune licence de marque, logo ou brevet n'est concédée. Droit applicable : droit français, tribunaux de Montpellier.
+Double licence : **GNU AGPL-3.0** — utilisation, étude, modification, redistribution ; toute œuvre dérivée servie sur un réseau doit publier ses sources — plus une **option de licence commerciale** pour une intégration à source fermée sans l'obligation de publication. Détails dans [LICENSE.md](LICENSE.md) ; contact : Denis Bouzon (ORCID 0009-0007-8894-8902) · coordbycoord@gmail.com.
+
+Aucun secret, aucune donnée personnelle, aucune donnée client dans ce répertoire.
