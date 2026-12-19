@@ -23,7 +23,7 @@ from typing import Optional
 # Constantes (spec II.2)
 # ---------------------------------------------------------------------------
 VERSION = "v1.1"             # dictionnaire/grammaire filaire (conservé, II.10)
-MOTEUR_VERSION = "v1.2.1"    # version du moteur (v1.2.1 = moteur seule)
+MOTEUR_VERSION = "v1.2.2"    # version du moteur (v1.2.1 = moteur seule)
 DATE_LIVRAISON = "16/12/2026"
 
 INTENTIONS = ("REQ", "ANS", "INFO", "ADD", "PATCH", "VOTE", "END")
@@ -61,7 +61,7 @@ _NATURE_RE = re.compile(r"^[A-Z]{2,12}$")
 _REF_RE = re.compile(r"^#(\d+)(?:\.(\d+)(?:-(\d+))?)?$")
 _INTENT_LINE_RE = re.compile(
     r"^(REQ|ANS|INFO|ADD|PATCH|VOTE|END)(?:\s+(\+|\?|-))?"
-    r"(?:\s+(#\d+(?:\.\d+(?:-\d+)?)?))?(?:\s+VIA)?"
+    r"(?:\s+(#\d+(?:\.\d+(?:-\d+)?)?))?(?:\s+(VIA))?"
     r"(?:\s+([A-Z]{2,12}))?(?:\s+(.*))?$")
 _FUSION_RE = re.compile(r"^(REQ|ANS|INFO|ADD|PATCH|VOTE|END)\s+#\d+")
 _PREFIX_RE = re.compile(r"^\d+\| ")
@@ -294,7 +294,7 @@ def parse_turn(raw: str, intentions: tuple[str, ...],
         if current is None:
             m = _INTENT_LINE_RE.match(line)
             if m and m.group(1) in intentions:
-                verb, marque, reftok, nature, libre = m.groups()
+                verb, marque, reftok, via, nature, libre = m.groups()
                 if verb == "VOTE" and not marque:
                     # VOTE sans marque = irréparable (revue DeepSeek §4.2)
                     rejects.append(RejectReport(
@@ -332,7 +332,8 @@ def parse_turn(raw: str, intentions: tuple[str, ...],
                         skipping = True
                         continue
                 current = Frame(numero=0, intention=verb, marque=marque,
-                                ref=ref, nature=nature, libre=libre or "")
+                                ref=ref, via=bool(via),
+                                    nature=nature, libre=libre or "")
                 frames.append(current)
                 polite_seen = False
                 continue

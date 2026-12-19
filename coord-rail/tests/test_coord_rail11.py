@@ -657,5 +657,58 @@ class TestData(unittest.TestCase):
         self.assertTrue(abandon)       # 3 MANQUE sans succès -> abandon
 
 
+class TestRegressionRailFix01(unittest.TestCase):
+    """6 tests de regression M-COORD-RAIL-FIX-01 (moteur v1.2.2)."""
+
+    def test_p1_via_preserve(self):
+        s = mk_session()
+        fr = first_frame(s, "llm-1", "REQ #1 VIA PLAN\ncorps\n.\n")
+        self.assertTrue(fr.via)
+        self.assertIn("VIA", fr.intent_line())
+
+    def test_p2_tick_apres_end(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        first_frame(s, "llm-1", "END\n.\n")
+        self.assertEqual(s.tick(), [])          # pas d'AttributeError
+        s._fin_deadline = s.now() - 1.0
+        self.assertEqual([e["type"] for e in s.tick()], ["close_implicit"])
+
+    def test_p3_ans_ferme_req(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        first_frame(s, "llm-2", "ANS #1 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
+
+    def test_p4_req_resume_accepte(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        evs = s.receive_turn("llm-2", "REQ #1 RESUME\n.\n", fin_tour=True,
+                             message_id=2)
+        self.assertTrue([e for e in evs if e["type"] == "frame"])
+
+    def test_p5_ans_apres_patch_ferme_req_racine(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\nligne1\nligne2\n.\n")
+        p = first_frame(s, "llm-1", "PATCH #1\n2= remplace\n.\n")
+        s.apply_patch(p)
+        self.assertEqual(s.frames[s.latest_version(1)].body,
+                         ['ligne1', 'remplace'])  # PATCH applique
+        first_frame(s, "llm-2", "ANS #2 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
+
+    def test_p6_ans_apres_deux_patch_ferme_req_racine(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\nligne1\nligne2\nligne3\n.\n")
+        p1 = first_frame(s, "llm-1", "PATCH #1\n2= alpha\n.\n")
+        s.apply_patch(p1)
+        p2 = first_frame(s, "llm-1", "PATCH #2\n3= beta\n.\n")
+        s.apply_patch(p2)
+        self.assertEqual(s.frames[3].body,
+                         ['ligne1', 'alpha', 'beta'])   # 2 PATCH appliques
+        first_frame(s, "llm-2", "ANS #3 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

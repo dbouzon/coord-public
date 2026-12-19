@@ -1,5 +1,20 @@
 # Changelog COORD Rail
 
+## Moteur v1.2.2 - 19/12/2026
+
+Mission M-COORD-RAIL-FIX-01 (issue #65, PR #66), portee sur la structure
+issue de M-COORD-RAIL-NET-MIN-01 (PR #64). Revue critique OpenAI, verification
+executable Mistral sur banc VPS. Dictionnaire filaire v1.1, TCC v0.2, spec v3.9 inchanges.
+
+- VIA preserve : groupe capturant dans coord_rail_grammar.py, Frame.via renseigne,
+  VIA reemis a la reserialisation.
+- tick() apres END : mark_fin_time() appele des la proposition END ; plus
+  d'AttributeError sur _fin_deadline, cloture implicite fonctionnelle.
+- ANS #n ferme le REQ vise : open_reqs purge sur le numero racine du REQ,
+  remontee recursive de la chaine PATCH (y compris PATCH chaines).
+- REQ #n RESUME accepte : RESUME reconnu en nature comme en libre.
+- 6 tests de regression (74 tests au total, tous verts).
+
 ## Découpage en grammaire, moteur et tests — mission M-COORD-RAIL-NET-MIN-01 (#172)
 
 Base : `0b8693f` (tête de #171 après correctif A_CORRIGER), branche

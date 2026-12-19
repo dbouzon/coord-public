@@ -243,6 +243,17 @@ class Session:
         elif it == "END":
             self.state = self.FIN_PROPOSE
             self.end_author = actor
+            self.mark_fin_time()
+        elif it == "ANS" and fr.ref is not None:
+            root = fr.ref.numero
+            while True:   # v1.2.2 : remonter jusqu a la racine (PATCH chaines)
+                for base, members in self.chain.items():
+                    if root in members and base != root:
+                        root = base
+                        break
+                else:
+                    break
+            self.open_reqs.pop(root, None)
         elif it == "VOTE" and fr.marque == "+":
             target = fr.ref.numero if fr.ref else None
             if target is not None and target in self.frames:
@@ -280,7 +291,8 @@ class Session:
         # REQ : corps obligatoire sauf extrait (#n.l autorisé corps vide ? non :
         # corps obligatoire, sauf demande d'extrait #n.l / RESUME)
         if not fr.body and not (fr.ref and (fr.ref.ligne is not None or
-                                            fr.libre == "RESUME")):
+                                            fr.libre == "RESUME" or
+                                            fr.nature == "RESUME")):
             raise RailReject(self._reject(
                 ErrorCode.E_FORMAT, "REQ sans corps (ni extrait ni RESUME)"))
 
