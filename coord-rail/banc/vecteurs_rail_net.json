@@ -1,0 +1,85 @@
+{
+ "mission": "M-COORD-RAIL-NET-BANC-01",
+ "session_id_hex": "00112233445566778899aabbccddeeff",
+ "profil_tcc": 2,
+ "source_id": 1,
+ "dest_id": 2,
+ "format": 1,
+ "opcode_trame": 1,
+ "opcode_recu": 4,
+ "opcode_refus": 6,
+ "vecteurs": [
+  {
+   "dialogue": "nominal",
+   "nom": "req",
+   "acteur": "llm-1",
+   "sequence": 1,
+   "message_id": 11651590505119481857,
+   "entete_rail": "#1 26 ac034d46 v1.1",
+   "charge_hex": "52455120504c414e0a73656375726520746865204150490a2e0a"
+  },
+  {
+   "dialogue": "nominal",
+   "nom": "ans",
+   "acteur": "llm-2",
+   "sequence": 2,
+   "message_id": 11651590505119481858,
+   "entete_rail": "#2 25 facb7da2 v1.1",
+   "charge_hex": "414e532023312041434b0a656e61626c65206d544c530a2e0a"
+  },
+  {
+   "dialogue": "nominal",
+   "nom": "info",
+   "acteur": "llm-1",
+   "sequence": 3,
+   "message_id": 11651590505119481859,
+   "entete_rail": "#3 27 09c69126 v1.1",
+   "charge_hex": "494e464f20233120455441540a6d544c53206163746976650a2e0a"
+  },
+  {
+   "dialogue": "nominal",
+   "nom": "end",
+   "acteur": "llm-2",
+   "sequence": 4,
+   "message_id": 11651590505119481860,
+   "entete_rail": "#4 6 7273340e v1.1",
+   "charge_hex": "454e440a2e0a"
+  },
+  {
+   "dialogue": "mission",
+   "nom": "req_via",
+   "acteur": "llm-1",
+   "sequence": 5,
+   "message_id": 11651590505119481861,
+   "entete_rail": "#1 39 59ab585b v1.1",
+   "charge_hex": "5245512023312056494120504c414e0a6c69676e65310a6c69676e65320a6c69676e65330a2e0a"
+  },
+  {
+   "dialogue": "mission",
+   "nom": "patch1",
+   "acteur": "llm-1",
+   "sequence": 6,
+   "message_id": 11651590505119481862,
+   "entete_rail": "#2 20 5f09640c v1.1",
+   "charge_hex": "50415443482023310a323d20616c7068610a2e0a"
+  },
+  {
+   "dialogue": "mission",
+   "nom": "patch2",
+   "acteur": "llm-1",
+   "sequence": 7,
+   "message_id": 11651590505119481863,
+   "entete_rail": "#3 19 ee7b31be v1.1",
+   "charge_hex": "50415443482023320a333d20626574610a2e0a"
+  },
+  {
+   "dialogue": "mission",
+   "nom": "ans",
+   "acteur": "llm-2",
+   "sequence": 8,
+   "message_id": 11651590505119481864,
+   "entete_rail": "#4 21 b82eddfa v1.1",
+   "charge_hex": "414e532023332041434b0a7265706f6e73650a2e0a"
+  }
+ ]
+}
