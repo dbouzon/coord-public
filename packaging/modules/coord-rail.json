@@ -9,11 +9,12 @@
   "binary": "",
   "assets": [
     "coord_rail11.py",
-    "coord_rail11_stack.py"
+    "coord_rail_grammar.py",
+    "tests/test_coord_rail11.py"
   ],
   "tcp": [],
   "role": "library",
   "repository": "https://github.com/dbouzon/coord-public",
-  "version": "1.1.1",
+  "version": "1.4.0",
   "settings": []
 }

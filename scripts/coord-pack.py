@@ -203,11 +203,17 @@ def main():
             if m["language"] == "go":
                 target = "./..." if m["source"] in {"a2a", "coord-a2a"} else m["target"]
                 run(["go", "test", "-mod=readonly", "-buildvcs=false", target], relative(m["source"]))
+            elif m["id"] == "coord-rail":
+                run(["env", "PYTHONPATH=coord-rail", sys.executable, "-m", "unittest", "discover", "-s", "coord-rail/tests"], ROOT)
+                run(["env", "PYTHONPATH=coord-rail:preuves", sys.executable, "-m", "coord_rail11_stack.batterie"], ROOT)
             elif m["id"] == "llmbridge":
                 run([sys.executable, "-m", "unittest", "test_llmbridge", "test_registre", "test_pont_registre"], relative(m["source"]))
             elif m["id"].startswith("coord-python-v"):
                 version = m["id"].rsplit("v", 1)[1]
                 run([sys.executable, "tests_coord06_v" + version + ".py"], ROOT)
+            elif m["id"] == "coord-rail":
+                run(["env", "PYTHONPATH=coord-rail", sys.executable, "-m", "unittest", "discover", "-s", "coord-rail/tests"])
+                run(["env", "PYTHONPATH=coord-rail:preuves", sys.executable, "-m", "coord_rail11_stack.batterie"])
             else:
                 run([sys.executable, "-m", "unittest", "coord_rail11", "coord_rail11_stack"], relative(m["source"]))
     elif args.action == "install":
