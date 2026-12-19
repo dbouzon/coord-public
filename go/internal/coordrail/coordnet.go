@@ -693,6 +693,13 @@ func servirÉchange(e *Enregistrement, conn net.Conn) {
 	seqEnvoi := uint32(1)    // séquence en émission, démarre à 1 par sens
 	// un seul échange mémorisé par session (§9.1) : la demande et les trames
 	// émises en retour (reçu d'admission, puis trame applicative si présente).
+	// Garanties anti-rejeu effectives (mission #170) : SEQUENCE ordonne les
+	// trames par sens et par session ; les controles d identite (ValiderEnveloppeTCC)
+	// et d integrite (LireTrameTCC) precedent toute mise a jour de compteur ; une
+	// trame invalide ferme la connexion sans effet metier ni consommation de
+	// sequence. MESSAGE_ID n est pas deduplique en Go (registre hors perimetre) :
+	// seule la retransmission octet pour octet de la derniere demande est servie
+	// en cache (9.1), sans nouvel appel au bus ni au service.
 	var dernièreDemande, dernierReçu, dernierRetour []byte
 	for {
 		t, raw, err := LireTrameTCC(conn)
@@ -1054,12 +1061,17 @@ func (x *Connexion) lireRetourAppelVerrouillé(requestID string) (TrameTCC, erro
 		TramesInvalides.Add(1)
 		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
 	}
-	x.seqReçu++
+	// Correction A_CORRIGER (#171) : toute validation — enveloppe puis corrélation
+	// applicative JSON — précède la mise à jour du compteur. Un retour JSON invalide
+	// ne consomme pas la séquence et ferme la connexion (fail-closed, cohérent avec
+	// le serveur : trame invalide -> coupure, aucun état ne survit au rejet).
 	var m map[string]any
 	if err := décoderJSONStrict(r.Payload, &m); err != nil || m["request_id"] != requestID {
 		TramesInvalides.Add(1)
+		_ = x.conn.Close()
 		return TrameTCC{}, &ErrRemise{État: RemisIncertain}
 	}
+	x.seqReçu++
 	return r, nil
 }
 

@@ -47,6 +47,15 @@ func TestTortureDescripteurs(t *testing.T) {
 		x.Close()
 	}
 	time.Sleep(300 * time.Millisecond)
+	// Mission hermétique (M-COORD-RAIL-TORTURE-HERM-01) : restaurer la limite
+	// fd AVANT la vérification finale. La limite 64 s'appliquait au processus
+	// entier : les descripteurs résiduels des autres tests du paquet laissaient
+	// trop peu de place pour le socket de DemanderCarte, échec par EMFILE sans
+	// rapport avec la survie de la coordinatrice (déjà prouvée par <-fin).
+	// Le defer ci-dessus re-restaure la même valeur, sans effet.
+	if err := syscall.Setrlimit(syscall.RLIMIT_NOFILE, &old); err != nil {
+		t.Fatalf("restauration limite fd : %v", err)
+	}
 	if _, err := DemanderCarte("127.0.0.1", "m", jeton); err != nil {
 		t.Fatalf("carte indisponible après le flot : %v", err)
 	}

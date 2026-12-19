@@ -23,11 +23,10 @@ jobs:
           bash run_robustness.sh
           bash run_v14.sh
           bash run_v15.sh
-      - name: "Batteries COORD-RAIL (moteur v1.1.1 - 59/59, pile TCC - 23/23)"
+      - name: "Batteries COORD-RAIL (moteur decoupe - 68/68, pile TCC - 23/23)"
         run: |
-          cd coord-rail
-          python3 coord_rail11.py
-          python3 coord_rail11_stack.py
+          PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
+          PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
 
   moteur-go:
     runs-on: ubuntu-latest
