@@ -14,8 +14,8 @@ authors = [{name = "Denis Bouzon"}]
 dependencies = []
 
 # Packaging missions #170/#172 : le build s execute depuis la racine du depot.
-# Mission #172 : la grammaire (coord_rail_grammar) est un module distinct ;
-# les tests (coord-rail/tests/) restent hors du wheel, livres via le sdist.
+# Fichier unique retabli par decision du pilote (apres #172) :
+# la batterie est integree au moteur (python3 coord_rail11.py).
 # Le moteur reste seul dans coord-rail/ ; la reference TCC (ex
 # coord-rail/coord_rail11_stack.py) vit dans preuves/coord_rail11_stack/
 # avec son import public coord_rail11_stack conserve dans le wheel.
