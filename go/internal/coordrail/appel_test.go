@@ -9,6 +9,7 @@
 package coordrail
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -585,3 +586,35 @@ func mustJSON(t *testing.T, v any) []byte {
 }
 
 var _ = net.JoinHostPort // net importé pour connecteurs bruts si besoin
+
+// Non-régression A_CORRIGER (#171) : un retour d'appel à l'enveloppe valide
+// mais à la charge JSON invalide ne consomme pas la séquence et ferme la
+// connexion (fail-closed, aucun état ne survit au rejet).
+func TestRetourJSONInvalideFermeEtNeConsommePas(t *testing.T) {
+	cSrv, cCli := net.Pipe()
+	session := bytes.Repeat([]byte{0x01}, 16)
+	x := &Connexion{conn: cCli, session: session, seq: 2, seqReçu: 2, msgID: 2}
+	raw, err := EncoderTrameTCC(TrameTCC{
+		Sequence: 2, MessageID: 1, SessionID: session,
+		SourceID: SourceConnecteur, DestID: DestinationPair,
+		Opcode: OpContribution, Format: FormatJSON,
+		Payload: []byte(`pas-du-json`),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	go func() {
+		_, _ = cSrv.Write(raw)
+		_ = cSrv.Close()
+	}()
+	if _, err := x.lireRetourAppelVerrouillé("req-1"); err == nil {
+		t.Fatal("retour JSON invalide accepté à tort")
+	}
+	if x.seqReçu != 2 {
+		t.Fatalf("séquence consommée après rejet : %d", x.seqReçu)
+	}
+	// connexion fermée par le rejet : tout échange ultérieur échoue
+	if _, _, err := LireTrameTCC(x.conn); err == nil {
+		t.Fatal("connexion encore ouverte après rejet")
+	}
+}
