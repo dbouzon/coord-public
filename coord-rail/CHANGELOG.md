@@ -1,5 +1,21 @@
 # Changelog COORD Rail
 
+## Moteur v1.2.2 - 19/12/2026
+
+Ordre du pilote (issue #65, mission M-COORD-RAIL-FIX-01). Revue critique OpenAI,
+verification executable Mistral sur le banc VPS. Le dictionnaire filaire reste en v1.1,
+la TCC en v0.2, la specification en v3.9.
+
+- VIA preserve : le groupe de l'expression d'intention est desormais capturant,
+  Frame.via est renseigne a l'analyse et VIA est reemis a la reserialisation.
+- tick() apres END : mark_fin_time() est appele des la proposition END ; plus
+  d'AttributeError sur _fin_deadline, la cloture implicite fonctionne.
+- ANS #n ferme le REQ vise : open_reqs est purge a l'ANS (plus d'expiration
+  fantome ni de recap() mensonger).
+- REQ #n RESUME accepte : RESUME est reconnu en nature comme en libre
+  (demande de resume sans corps).
+- 4 tests de regression ajoutes (72 tests au total, tous verts).
+
 ## Documentation et packaging — non publié
 
 - Ajout du paquet Python autonome et des textes de licence locaux.

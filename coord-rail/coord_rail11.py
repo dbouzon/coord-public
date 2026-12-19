@@ -38,7 +38,7 @@ from typing import Optional
 # Constantes (spec II.2)
 # ---------------------------------------------------------------------------
 VERSION = "v1.1"             # dictionnaire/grammaire filaire (conservé, II.10)
-MOTEUR_VERSION = "v1.2.1"    # version du moteur (v1.2.1 = moteur seule)
+MOTEUR_VERSION = "v1.2.2"    # version du moteur (v1.2.1 = moteur seule)
 DATE_LIVRAISON = "16/12/2026"
 
 INTENTIONS = ("REQ", "ANS", "INFO", "ADD", "PATCH", "VOTE", "END")
@@ -76,7 +76,7 @@ _NATURE_RE = re.compile(r"^[A-Z]{2,12}$")
 _REF_RE = re.compile(r"^#(\d+)(?:\.(\d+)(?:-(\d+))?)?$")
 _INTENT_LINE_RE = re.compile(
     r"^(REQ|ANS|INFO|ADD|PATCH|VOTE|END)(?:\s+(\+|\?|-))?"
-    r"(?:\s+(#\d+(?:\.\d+(?:-\d+)?)?))?(?:\s+VIA)?"
+    r"(?:\s+(#\d+(?:\.\d+(?:-\d+)?)?))?(?:\s+(VIA))?"
     r"(?:\s+([A-Z]{2,12}))?(?:\s+(.*))?$")
 _FUSION_RE = re.compile(r"^(REQ|ANS|INFO|ADD|PATCH|VOTE|END)\s+#\d+")
 _PREFIX_RE = re.compile(r"^\d+\| ")
@@ -394,7 +394,7 @@ class Session:
             if current is None:
                 m = _INTENT_LINE_RE.match(line)
                 if m and m.group(1) in self.config.intentions:
-                    verb, marque, reftok, nature, libre = m.groups()
+                    verb, marque, reftok, via, nature, libre = m.groups()
                     if verb == "VOTE" and not marque:
                         # VOTE sans marque = irréparable (revue DeepSeek §4.2)
                         rejects.append(self._reject(
@@ -432,7 +432,8 @@ class Session:
                             skipping = True
                             continue
                     current = Frame(numero=0, intention=verb, marque=marque,
-                                    ref=ref, nature=nature, libre=libre or "")
+                                    ref=ref, via=bool(via),
+                                    nature=nature, libre=libre or "")
                     frames.append(current)
                     polite_seen = False
                     continue
@@ -562,6 +563,9 @@ class Session:
         elif it == "END":
             self.state = self.FIN_PROPOSE
             self.end_author = actor
+            self.mark_fin_time()
+        elif it == "ANS" and fr.ref is not None:
+            self.open_reqs.pop(self.latest_version(fr.ref.numero), None)
         elif it == "VOTE" and fr.marque == "+":
             target = fr.ref.numero if fr.ref else None
             if target is not None and target in self.frames:
@@ -614,7 +618,8 @@ class Session:
         # REQ : corps obligatoire sauf extrait (#n.l autorisé corps vide ? non :
         # corps obligatoire, sauf demande d'extrait #n.l / RESUME)
         if not fr.body and not (fr.ref and (fr.ref.ligne is not None or
-                                            fr.libre == "RESUME")):
+                                            fr.libre == "RESUME" or
+                                            fr.nature == "RESUME")):
             raise RailReject(self._reject(
                 ErrorCode.E_FORMAT, "REQ sans corps (ni extrait ni RESUME)"))
 
@@ -1504,6 +1509,39 @@ class TestData(unittest.TestCase):
             op, abandon = dc.manque(20)
         self.assertTrue(abandon)       # 3 MANQUE sans succès -> abandon
 
+
+
+class TestRegressionRailFix01(unittest.TestCase):
+    """4 tests de regression M-COORD-RAIL-FIX-01 (moteur v1.2.2)."""
+
+    def test_p1_via_preserve(self):
+        s = mk_session()
+        fr = first_frame(s, "llm-1", "REQ #1 VIA PLAN\ncorps\n.\n")
+        self.assertTrue(fr.via)
+        self.assertIn("VIA", fr.intent_line())
+
+    def test_p2_tick_apres_end(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        first_frame(s, "llm-1", "END\n.\n")
+        self.assertEqual(s.tick(), [])          # pas d'AttributeError
+        s._fin_deadline = s.now() - 1.0
+        self.assertEqual([e["type"] for e in s.tick()], ["close_implicit"])
+
+    def test_p3_ans_ferme_req(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        first_frame(s, "llm-2", "ANS #1 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
+
+    def test_p4_req_resume_accepte(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\ncorps\n.\n")
+        evs = s.receive_turn("llm-2", "REQ #1 RESUME\n.\n", fin_tour=True,
+                             message_id=2)
+        self.assertNotIn("E_FORMAT", codes(evs))
+        fr = [e["frame"] for e in evs if e["type"] == "frame"]
+        self.assertTrue(fr)                     # accepte, pas rejet
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
