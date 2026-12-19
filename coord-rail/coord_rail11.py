@@ -568,9 +568,12 @@ class Session:
             # v1.2.2 : purge sur le numero racine du REQ (PATCH cree une
             # nouvelle version, open_reqs reste clee sur la racine)
             root = fr.ref.numero
-            for base, members in self.chain.items():
-                if fr.ref.numero in members:
-                    root = base
+            while True:   # v1.2.2 : remonter jusqu a la racine (PATCH chaines)
+                for base, members in self.chain.items():
+                    if root in members and base != root:
+                        root = base
+                        break
+                else:
                     break
             self.open_reqs.pop(root, None)
         elif it == "VOTE" and fr.marque == "+":
@@ -1553,8 +1556,23 @@ class TestRegressionRailFix01(unittest.TestCase):
     def test_p5_ans_apres_patch_ferme_req_racine(self):
         s = mk_session()
         first_frame(s, "llm-1", "REQ #1 PLAN\nligne1\nligne2\n.\n")
-        first_frame(s, "llm-1", "PATCH #1 2=remplace\n.\n")
-        first_frame(s, "llm-2", "ANS #1 ACK\nreponse\n.\n")
+        p = first_frame(s, "llm-1", "PATCH #1\n2= remplace\n.\n")
+        s.apply_patch(p)
+        self.assertEqual(s.frames[s.latest_version(1)].body,
+                         ['ligne1', 'remplace'])  # PATCH applique
+        first_frame(s, "llm-2", "ANS #2 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
+
+    def test_p6_ans_apres_deux_patch_ferme_req_racine(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\nligne1\nligne2\nligne3\n.\n")
+        p1 = first_frame(s, "llm-1", "PATCH #1\n2= alpha\n.\n")
+        s.apply_patch(p1)
+        p2 = first_frame(s, "llm-1", "PATCH #2\n3= beta\n.\n")
+        s.apply_patch(p2)
+        self.assertEqual(s.frames[3].body,
+                         ['ligne1', 'alpha', 'beta'])   # 2 PATCH appliques
+        first_frame(s, "llm-2", "ANS #3 ACK\nreponse\n.\n")
         self.assertEqual(dict(s.open_reqs), {})
 if __name__ == "__main__":
     unittest.main(verbosity=2)
