@@ -10,7 +10,8 @@ la TCC en v0.2, la specification en v3.9.
   Frame.via est renseigne a l'analyse et VIA est reemis a la reserialisation.
 - tick() apres END : mark_fin_time() est appele des la proposition END ; plus
   d'AttributeError sur _fin_deadline, la cloture implicite fonctionne.
-- ANS #n ferme le REQ vise : open_reqs est purge a l'ANS (plus d'expiration
+- ANS #n ferme le REQ vise : open_reqs est purge a l'ANS sur le numero racine
+  (y compris apres PATCH, plus d'expiration
   fantome ni de recap() mensonger).
 - REQ #n RESUME accepte : RESUME est reconnu en nature comme en libre
   (demande de resume sans corps).

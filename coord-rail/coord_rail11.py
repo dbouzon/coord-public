@@ -565,7 +565,14 @@ class Session:
             self.end_author = actor
             self.mark_fin_time()
         elif it == "ANS" and fr.ref is not None:
-            self.open_reqs.pop(self.latest_version(fr.ref.numero), None)
+            # v1.2.2 : purge sur le numero racine du REQ (PATCH cree une
+            # nouvelle version, open_reqs reste clee sur la racine)
+            root = fr.ref.numero
+            for base, members in self.chain.items():
+                if fr.ref.numero in members:
+                    root = base
+                    break
+            self.open_reqs.pop(root, None)
         elif it == "VOTE" and fr.marque == "+":
             target = fr.ref.numero if fr.ref else None
             if target is not None and target in self.frames:
@@ -1543,5 +1550,11 @@ class TestRegressionRailFix01(unittest.TestCase):
         fr = [e["frame"] for e in evs if e["type"] == "frame"]
         self.assertTrue(fr)                     # accepte, pas rejet
 
+    def test_p5_ans_apres_patch_ferme_req_racine(self):
+        s = mk_session()
+        first_frame(s, "llm-1", "REQ #1 PLAN\nligne1\nligne2\n.\n")
+        first_frame(s, "llm-1", "PATCH #1 2=remplace\n.\n")
+        first_frame(s, "llm-2", "ANS #1 ACK\nreponse\n.\n")
+        self.assertEqual(dict(s.open_reqs), {})
 if __name__ == "__main__":
     unittest.main(verbosity=2)
