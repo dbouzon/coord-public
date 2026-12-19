@@ -1,0 +1,44 @@
+{
+ "mission": "M-COORD-RAIL-NET-BANC-01",
+ "session_id_hex": "00112233445566778899aabbccddeeff",
+ "profil_tcc": 2,
+ "source_id": 1,
+ "dest_id": 2,
+ "format": 1,
+ "opcode_trame": 1,
+ "opcode_recu": 4,
+ "vecteurs": [
+  {
+   "nom": "req",
+   "acteur": "llm-1",
+   "sequence": 1,
+   "message_id": 11651590505119481857,
+   "entete_rail": "#1 26 ac034d46 v1.1",
+   "charge_hex": "52455120504c414e0a73656375726520746865204150490a2e0a"
+  },
+  {
+   "nom": "ans",
+   "acteur": "llm-2",
+   "sequence": 2,
+   "message_id": 11651590505119481858,
+   "entete_rail": "#2 25 facb7da2 v1.1",
+   "charge_hex": "414e532023312041434b0a656e61626c65206d544c530a2e0a"
+  },
+  {
+   "nom": "info",
+   "acteur": "llm-1",
+   "sequence": 3,
+   "message_id": 11651590505119481859,
+   "entete_rail": "#3 27 09c69126 v1.1",
+   "charge_hex": "494e464f20233120455441540a6d544c53206163746976650a2e0a"
+  },
+  {
+   "nom": "end",
+   "acteur": "llm-2",
+   "sequence": 4,
+   "message_id": 11651590505119481860,
+   "entete_rail": "#4 6 7273340e v1.1",
+   "charge_hex": "454e440a2e0a"
+  }
+ ]
+}

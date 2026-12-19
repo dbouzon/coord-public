@@ -23,10 +23,38 @@ jobs:
           bash run_robustness.sh
           bash run_v14.sh
           bash run_v15.sh
-      - name: "Batteries COORD-RAIL (moteur decoupe - 68/68, pile TCC - 23/23)"
-        run: |
-          PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
-          PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
+      - name: "Moteur RAIL v1.2.2 fichier unique (74 tests)"
+        run: python3 coord-rail/coord_rail11.py
+      - name: "Pile TCC v0.2 (23 tests)"
+        run: PYTHONPATH=coord-rail:coord-rail/preuves python3 -m coord_rail11_stack.batterie
+
+  batteries-rail-tcc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Pile TCC v0.2 isolement (preuves)"
+        run: PYTHONPATH=coord-rail:coord-rail/preuves python3 -m coord_rail11_stack.batterie
+
+  banc-rail-net:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: "Etape Python : vecteurs rail generes depuis le moteur"
+        run: PYTHONPATH=coord-rail python3 coord-rail/banc/banc_rail_net.py
+      - name: "Vecteurs commit vs generes : frais"
+        run: git diff --exit-code -- coord-rail/banc/vecteurs_rail_net.json
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+      - name: "Etape Go : trames rail sur le rail reseau (TCP loopback, byte-exact, fail-closed)"
+        working-directory: go
+        run: go vet ./internal/coordrail/ && go test -run TestBancRailNet -v ./internal/coordrail/
 
   moteur-go:
     runs-on: ubuntu-latest
