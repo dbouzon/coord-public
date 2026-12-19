@@ -41,35 +41,23 @@ PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
 PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
 ```
 
-Le paquet expose `coord_rail11`, `coord_rail_grammar` et `coord_rail11_stack`. Les tests restent hors du wheel et sont livrés via le sdist (mission #172). Le moteur n’a aucune dépendance d’exécution externe. La construction du paquet utilise setuptools. La référence TCC (ex coord_rail11_stack.py) vit désormais dans preuves/coord_rail11_stack/ : même import public, batterie inchangée (mission #170).
+Le moteur expose `coord_rail11` (fichier unique autonome) ; la reference TCC vit dans `preuves/coord_rail11_stack`. Les tests restent hors du wheel et sont livrés via le sdist (mission #172). Le moteur n’a aucune dépendance d’exécution externe. La construction du paquet utilise setuptools. La référence TCC (ex coord_rail11_stack.py) vit désormais dans preuves/coord_rail11_stack/ : même import public, batterie inchangée (mission #170).
 
 ## Le code
 
-Découpage en trois fichiers (mission M-COORD-RAIL-NET-MIN-01, issue #172) :
+`coord_rail11.py` : moteur de reference v1.2.2 (dictionnaire v1.1), fichier unique,
+autonome et auto-teste (retablissement de la generation mono-fichier par decision
+du pilote, apres la mission #172 ; correctifs M-COORD-RAIL-FIX-01 integres).
+Lancer la batterie complete :
 
-`coord_rail_grammar.py` : grammaire v1.1, couche pure (~16,6 Ko) — constantes
-filaires et regex, codes d'erreur, en-tête de présentation II.10 (CRC inchangé),
-LANG_ID CBOR, types (Ref, Frame, RejectReport, RailReject, EngineConfig),
-parsing pur d'un tour (`parse_turn`), NACK cross-version (`nack_intention`),
-validation PATCH (`apply_op`). Aucun état de session.
+    python3 coord_rail11.py
 
-`coord_rail11.py` : moteur de session v1.2.1 (~21,5 Ko) — Session, transitions,
-permissions, anti-rejeu MESSAGE_ID, flux DATA, `mk_session` ; réexporte
-l'API publique de la grammaire (imports existants inchangés).
+74 tests (grammaire v1.1, compatibilite v2.x, stress S1-S21, correctifs v1.2,
+regressions v1.2.1 et M-COORD-RAIL-FIX-01), tous verts, y compris les vecteurs
+byte-exact de la specification.
 
-`tests/test_coord_rail11.py` : batterie complète (68 tests) déplacée depuis le
-moteur. Lancer la batterie :
-
-    PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
-
-68 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21, correctifs v1.2 et
-régressions v1.2.1), tous verts, y compris les vecteurs byte-exact de la spécification.
-Empreintes de la génération mono-fichier : voir l'historique git (mission #108).
-
-Les générations antérieures (tcc.py figé, coord_rail.py v1.0) restent dans
-l'atelier VPS `~/wt-atelier/tcc/` ; le moteur v1.0 reste couvert ici via
-`EngineConfig` (tests cross-version).
-
+La reference TCC vit dans preuves/coord_rail11_stack/ : meme import public,
+batterie inchangee (mission #170).
 ## La spec
 
 | Chemin | Rôle |

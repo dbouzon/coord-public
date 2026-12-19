@@ -1,2 +1,2 @@
 # Mission M-COORD-RAIL-NET-MIN-01 (#172) : tests hors wheel, livres via le sdist
-recursive-include coord-rail/tests *.py
+# batterie integree au fichier unique coord_rail11.py
