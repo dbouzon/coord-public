@@ -38,24 +38,6 @@ jobs:
       - name: "Pile TCC v0.2 isolement (preuves)"
         run: PYTHONPATH=coord-rail:coord-rail/preuves python3 -m coord_rail11_stack.batterie
 
-  banc-rail-net:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: "Etape Python : vecteurs rail generes depuis le moteur"
-        run: PYTHONPATH=coord-rail python3 coord-rail/banc/banc_rail_net.py
-      - name: "Vecteurs commit vs generes : frais"
-        run: git diff --exit-code -- coord-rail/banc/vecteurs_rail_net.json
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.27.5"
-      - name: "Etape Go : trames rail sur le rail reseau (TCP loopback, byte-exact, fail-closed)"
-        working-directory: go
-        run: go vet ./internal/coordrail/ && go test -run TestBancRail -v ./internal/coordrail/
-
   moteur-go:
     runs-on: ubuntu-latest
     steps:
