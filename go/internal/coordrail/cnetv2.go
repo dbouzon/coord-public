@@ -337,6 +337,17 @@ func LireTrameTCC(conn net.Conn) (TrameTCC, []byte, error) {
 	if raw[0] != TCCVersion || raw[2] != 0x00 {
 		return t, nil, errors.New("trame TCC : version ou flags invalides")
 	}
+	// Ordre effectif des rejets (documente, mission #170) : cadrage (io.ReadFull
+	// de l entete 45 octets), PAYLOAD_LENGTH controle avant allocation, puis CRC-32
+	// verifie, puis version/flags, puis profil LANG. Le parseur Python de
+	// reference (preuves/coord_rail11_stack) rejete E_FORMAT, E_TAILLE, E_CRC,
+	// E_SESSION/E_REPLAY : memes premiers rejets (troncation, taille), ordre
+	// des controles d integrite equivalent, codes d erreur nommes.
+	// Mission #170 : Net couvre le profil LANG (premier jalon). Tout profil
+	// different, notamment RAIL 0x02, est rejete fail-closed sans generalisation.
+	if raw[1] != ProfilLang {
+		return t, nil, errors.New(`trame TCC : profil refuse (hors LANG)`)
+	}
 	return t, raw, nil
 }
 

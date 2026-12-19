@@ -10,20 +10,22 @@ The engine is v1.2.1, the wire dictionary v1.1, TCC v0.2, and the frozen specifi
 
 ## Install and test
 
-From this directory, using Python 3.10 or later:
+From the repository root (mission #170: pyproject.toml and the build command live at the root), using Python 3.10 or later:
 
 ```sh
 python3 -m pip install .
-python3 coord_rail11.py
-python3 coord_rail11_stack.py
+PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
+PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
 ```
 
-The package exposes `coord_rail11` and `coord_rail11_stack`. The two scripts also run directly from the source directory without installation. Building the package requires setuptools.
+The package exposes `coord_rail11`, `coord_rail_grammar` and `coord_rail11_stack`. The tests stay out of the wheel and ship through the sdist (mission #172). The modules also run directly from the source directory without installation. Building the package requires setuptools. The TCC reference (formerly coord_rail11_stack.py) now lives in preuves/coord_rail11_stack/: same public import, unchanged test battery (mission #170).
 
 ## Contents and limits
 
-- `coord_rail11.py` implements parsing, serialization, session state, replay checks and sequential PATCH validation.
-- `coord_rail11_stack.py` implements the TCC envelope, HELLO negotiation and wire-level tests.
+- `coord_rail_grammar.py` implements the pure grammar layer (wire constants and regexes, error codes, presentation header II.10, LANG_ID CBOR, Ref/Frame/RejectReport/RailReject/EngineConfig types, pure turn parsing parse_turn, cross-version NACK, PATCH validation apply_op).
+- `coord_rail11.py` implements the session engine (state machine, permissions, MESSAGE_ID replay checks, DATA channel) and re-exports the public API.
+- `tests/test_coord_rail11.py` holds the full 68-test battery, moved out of the engine (mission #172).
+- `preuves/coord_rail11_stack/` (formerly coord-rail/coord_rail11_stack.py, mission #170) implements the TCC envelope, HELLO negotiation and wire-level tests.
 - `spec/` contains the frozen protocol specification.
 
 The reference engine performs no network calls and does not invoke an LLM. Operational transport and provider integrations belong to the relevant COORD modules. Test results are local qualification evidence.

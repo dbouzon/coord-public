@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coord-rail"
+version = "1.4.0"
+description = "COORD Rail reference engine and TCC wire codec"
+readme = "coord-rail/README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["coord-rail/LICENSE", "coord-rail/LICENSE-COMMERCIALE.md"]
+authors = [{name = "Denis Bouzon"}]
+dependencies = []
+
+# Packaging missions #170/#172 : le build s execute depuis la racine du depot.
+# Mission #172 : la grammaire (coord_rail_grammar) est un module distinct ;
+# les tests (coord-rail/tests/) restent hors du wheel, livres via le sdist.
+# Le moteur reste seul dans coord-rail/ ; la reference TCC (ex
+# coord-rail/coord_rail11_stack.py) vit dans preuves/coord_rail11_stack/
+# avec son import public coord_rail11_stack conserve dans le wheel.
+[tool.setuptools]
+py-modules = ["coord_rail_grammar", "coord_rail11"]
+packages = ["coord_rail11_stack"]
+package-dir = {"" = "coord-rail", "coord_rail11_stack" = "preuves/coord_rail11_stack"}
+
+[tool.setuptools.data-files]
+"share/coord-rail/spec" = ["coord-rail/spec/coord-rail-v3-9-integrale.md"]

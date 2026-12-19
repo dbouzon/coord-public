@@ -4,7 +4,7 @@
 
 **Coord Rail** est le module du protocole RAIL (Rail pour IA, trame d'échange
 multi-agents) : un moteur de référence en Python, autonome, sans dépendance
-externe et sans réseau, accompagné de ses batteries de tests embarquées.
+externe et sans réseau, accompagné de sa batterie de tests (coord-rail/tests/).
 
 ## La fonction
 
@@ -33,26 +33,38 @@ dictionnaires v1.1 et v1.0 (tests inter-versions II.13/S8).
 
 ## Installation autonome
 
-Depuis ce dossier, avec Python 3.10 ou ultérieur :
+Depuis la racine du dépôt (mission #170 : pyproject.toml et commande de construction vivent à la racine), avec Python 3.10 ou ultérieur :
 
 ```sh
 python3 -m pip install .
-python3 coord_rail11.py
-python3 coord_rail11_stack.py
+PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
+PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
 ```
 
-Le paquet expose `coord_rail11` et `coord_rail11_stack`. Le moteur n’a aucune dépendance d’exécution externe. La construction du paquet utilise setuptools.
+Le paquet expose `coord_rail11`, `coord_rail_grammar` et `coord_rail11_stack`. Les tests restent hors du wheel et sont livrés via le sdist (mission #172). Le moteur n’a aucune dépendance d’exécution externe. La construction du paquet utilise setuptools. La référence TCC (ex coord_rail11_stack.py) vit désormais dans preuves/coord_rail11_stack/ : même import public, batterie inchangée (mission #170).
 
 ## Le code
 
-`coord_rail11.py` : moteur de référence v1.2.1 (dictionnaire v1.1), fichier unique,
-autonome et auto-testé. Lancer la batterie complète :
+Découpage en trois fichiers (mission M-COORD-RAIL-NET-MIN-01, issue #172) :
 
-    python3 coord_rail11.py
+`coord_rail_grammar.py` : grammaire v1.1, couche pure (~16,6 Ko) — constantes
+filaires et regex, codes d'erreur, en-tête de présentation II.10 (CRC inchangé),
+LANG_ID CBOR, types (Ref, Frame, RejectReport, RailReject, EngineConfig),
+parsing pur d'un tour (`parse_turn`), NACK cross-version (`nack_intention`),
+validation PATCH (`apply_op`). Aucun état de session.
+
+`coord_rail11.py` : moteur de session v1.2.1 (~21,5 Ko) — Session, transitions,
+permissions, anti-rejeu MESSAGE_ID, flux DATA, `mk_session` ; réexporte
+l'API publique de la grammaire (imports existants inchangés).
+
+`tests/test_coord_rail11.py` : batterie complète (68 tests) déplacée depuis le
+moteur. Lancer la batterie :
+
+    PYTHONPATH=coord-rail python3 -m unittest discover -s coord-rail/tests
 
 68 tests (grammaire v1.1, compatibilité v2.x, stress S1-S21, correctifs v1.2 et
 régressions v1.2.1), tous verts, y compris les vecteurs byte-exact de la spécification.
-Empreintes de la version livrée : md5 `3551cf31e3cfe942cd9b6f818b6c9af8`, SHA-256 `cfdadfa18799316b6d406be6c083a90c3d56212f90963bbbdc777e44077ebb44`.
+Empreintes de la génération mono-fichier : voir l'historique git (mission #108).
 
 Les générations antérieures (tcc.py figé, coord_rail.py v1.0) restent dans
 l'atelier VPS `~/wt-atelier/tcc/` ; le moteur v1.0 reste couvert ici via
@@ -74,12 +86,12 @@ modules `a2a/`, `connecteur/` et `go/` du dépôt.
 
 ## Le filaire
 
-`coord_rail11_stack.py` : couche filaire Phase 1, contre-vérification indépendante de
+`preuves/coord_rail11_stack/` : couche filaire Phase 1 (ex coord-rail/coord_rail11_stack.py, mission #170), contre-vérification indépendante de
 l'enveloppe TCC v0.2 (tcc.py figé reste la source). En-tête 45 octets gros-boutiste,
 CRC-32 IEEE unique sur l'enveloppe, profils pairs LANG/RAIL, plafonds (TCC_WIRE_MAX
 65 535, RAIL 5 710 charge), HELLO CBOR extensible avec clé « lang » (II.6, fail-closed
 0xFF), anti-rejeu MESSAGE_ID par acteur, NACK transporté par l'opcode TRAME (II.13),
-flux DATA machine-only (II.11). Batterie : `python3 coord_rail11_stack.py` —
+flux DATA machine-only (II.11). Batterie : `PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie` —
 23 tests (vecteurs V1/V1b/V2/V3 byte-exact, 9 négatifs, 4 HELLO, 6 session filaire
 dont bout-en-bout avec le moteur v1.2.1 : charge V1b → TCC → moteur → en-tête
 `#1 26 ac034d46 v1.1`). Empreinte : md5 `b400bb04f6244848cdfaa80b64a51cc7`.
