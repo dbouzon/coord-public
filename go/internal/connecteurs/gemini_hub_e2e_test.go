@@ -45,7 +45,7 @@ func demarrerPontRegistre(t *testing.T) (adresse string, arreter func()) {
 		t.Skip("NON_EXECUTE : python3/python absent (la CI l'exécute réellement)")
 	}
 	dir := t.TempDir()
-	cheminPont := filepath.Join("..", "..", "..", "llmbridge", "bridge.py")
+	cheminPont := filepath.Join("..", "..", "..", "coord-bridge", "v1.0", "bridge.py")
 	if _, err := os.Stat(cheminPont); err != nil {
 		t.Fatalf("pont introuvable : %v", err)
 	}
