@@ -127,26 +127,26 @@ SPDX-License-Identifier: AGPL-3.0 -->
 <p class="cm-version">Moteur 1.2.2 · 19/12/2026</p>
 <p>Décrit des échanges structurés entre agents, avec des intentions, des références et des réponses corrélées. Le moteur vérifie la grammaire et les transitions de la conversation.</p>
 <p><strong>Efficacité</strong> Les trames compactes limitent la répétition de contexte. Le coût dépend du contenu et des contrôles activés.</p>
-<a href="coord-rail/README.md">Documentation Rail</a></article>
+<a href="coord-rail/README.md">Documentation Rail</a> · <a href="coord-rail/CHANGELOG.md">Changelog</a> · <a href="coord-rail/LICENSE.md">Licence</a></article>
 <article class="cm-card"><div class="cm-tag">Protocole inter-applications</div><h3>Coord Lang</h3>
 <p class="cm-version">v0.7 · documentation 18/12/2026 · candidat Python 0.8 du 20/12/2026</p>
 <p>Organise la remise de messages adressés entre logiciels. Dépôt, consultation de boîte et acquittement permettent de suivre les livraisons.</p>
 <p><strong>Traçabilité</strong> Identifiants, empreintes et ACK aident à contrôler l’intégrité et à détecter les doublons. L’état et sa durée dépendent de l’implémentation.</p>
-<a href="coord-lang/README.md">Documentation Lang</a></article>
+<a href="coord-lang/README.md">Documentation Lang</a> · <a href="coord-lang/CHANGELOG.md">Changelog</a> · <a href="coord-lang/LICENSE.md">Licence</a></article>
 <article class="cm-card"><div class="cm-tag">Adressage et transport</div><h3>Coord Net</h3>
 <p class="cm-version">CNET v2 · correctif Python 20/12/2026</p>
 <p>Établit les sessions et adresse les échanges vers le point de terminaison choisi. La négociation et la corrélation des retours encadrent le transport.</p>
 <p><strong>Routage</strong> La découverte des capacités relève de l’annuaire lorsqu’il est déployé. Net transporte les messages du profil retenu.</p>
-<a href="coord-net/python/README.md">Documentation Net Python</a></article>
+<a href="coord-net/python/README.md">Documentation Net Python</a> · <a href="coord-net/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
 <article class="cm-card"><div class="cm-tag">Cadrage des trames</div><h3>TCC</h3>
 <p class="cm-version">v0.2 · correctif Python 20/12/2026</p>
 <p>Encode et décode les trames binaires des profils LANG et RAIL. Les limites de taille et les contrôles CRC permettent de rejeter les trames invalides.</p>
 <p><strong>Coût</strong> Le cadrage fixe les limites de chaque trame. Les données plus grandes nécessitent un contrat de fragmentation adapté.</p>
-<a href="coord-net/python/coord_tcc.py">Codec TCC Python</a></article>
+<a href="coord-net/python/coord_tcc.py">Codec TCC Python</a> · <a href="coord-net/python/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
 <article class="cm-card"><div class="cm-tag">Intégration</div><h3>Coord Connect</h3>
 <p class="cm-version">v0.6.6 · 18/12/2026</p>
 <p>Relie les applications et API externes au protocole COORD. Les adaptateurs traduisent les formats propres aux services connectés.</p>
-<a href="coord-connect/README.md">Documentation Connect</a></article>
+<a href="coord-connect/README.md">Documentation Connect</a> · <a href="coord-connect/CHANGELOG.md">Changelog</a> · <a href="coord-connect/LICENCE.md">Licence</a></article>
 
 <article class="cm-card"><div class="cm-tag">Découverte</div><h3>Coord Annuaire</h3>
 <p class="cm-version">Version publique non renseignée</p>
@@ -178,6 +178,7 @@ SPDX-License-Identifier: AGPL-3.0 -->
 <div class="cm-flow" aria-label="Conversation entre agents"><span class="cm-step">Agent IA</span><span aria-hidden="true">→</span><span class="cm-step">Rail</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Agent IA</span></div>
 <div class="cm-flow" aria-label="Échange entre applications"><span class="cm-step">Application</span><span aria-hidden="true">→</span><span class="cm-step">Lang</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Application</span></div>
 <div class="cm-note"><strong>Mesurer l’efficacité.</strong> Le <a href="rapport-stress-coord-lang-c-rail.md">rapport de stress comparatif</a> présente les résultats sur un VPS à un vCPU, les témoins HTTP/JSON/TCP, les garanties et les limites des essais. Les débits dépendent du travail réalisé et des conditions de mesure.</div>
+<p class="cm-version">Général : <a href="README.md">README</a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="LICENSE">Licence AGPL-3.0</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></p>
 </section>
 
 <section id="roles">
