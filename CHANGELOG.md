@@ -1,5 +1,11 @@
 # Changelog
 
+## Candidats Python Net/TCC et Lang — 20/12/2026
+
+- Net/TCC Python : CNET v2 et TCC v0.2, 47 tests Python ; qualification croisée rapportée sur VPS, réception finale en attente. [Module](coord-net/python/README.md).
+- Lang Python mémoire 0.8 : 12 tests Python et quatre cellules smoke locales ; qualification Go/VPS en attente. [Candidat](coord-lang/python-v0.8-candidate/README.md).
+- Aucune activation opérationnelle de ces candidats.
+
 Suivi des versions du dépôt public `dbouzon/coord-public`. Les numéros de PR sont ceux de ce dépôt.
 
 ## État des versions publiques — 18/12/2026
