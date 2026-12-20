@@ -1,5 +1,13 @@
 # COORD
 
+## Implémentations Python Net, TCC et Lang — 20/12/2026
+
+- [Net et TCC Python](coord-net/python/README.md) — CNET v2 et TCC v0.2, tests locaux reproductibles. Réception finale en attente.
+- [Lang Python mémoire 0.8](coord-lang/python-v0.8-candidate/README.md) — candidat expérimental, sans SQLite. Qualification Go/Python et VPS en attente.
+
+Les versions candidates restent distinctes des modules Go et des releases opérationnelles. Les notices de licence figurent dans chaque dossier.
+
+
 Français | [English](README.en.md)
 
 **Coordonner les IA et les applications autour d’une mission définie par l’humain.**
