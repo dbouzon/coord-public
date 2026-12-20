@@ -399,5 +399,43 @@ class TestEchange(unittest.TestCase):
         self.assertTrue(erreurs and isinstance(erreurs[0], net.ErreurNet))
 
 
+
+class TestStrictNet(unittest.TestCase):
+    def test_constantes_json_interdites(self):
+        for valeur in (b"NaN", b"Infinity", b"-Infinity"):
+            with self.subTest(valeur=valeur):
+                with self.assertRaises(net.ErreurNet):
+                    net._json_strict(b'{"x":' + valeur + b'}')
+        self.assertEqual(net._json_strict(b'{"x":1}'), {"x": 1})
+
+    def test_carte_stricte(self):
+        class Flux:
+            def __init__(self, data):
+                self.data = data
+            def recv(self, n):
+                b, self.data = self.data[:n], self.data[n:]
+                return b
+        def lire(brut):
+            return net.lire_carte(Flux(struct.pack("!I", len(brut)) + brut))
+        for brut in (b'{"a":1,"a":2}', b'{"a":{"b":1,"b":2}}', b'{"x":NaN}'):
+            with self.subTest(brut=brut):
+                with self.assertRaises(net.ErreurNet):
+                    lire(brut)
+        self.assertEqual(lire(b'{"a":1}'), {"a": 1})
+
+    def test_bornes_cbor_symetriques(self):
+        for v in (list(range(16)), {str(i): i for i in range(16)}):
+            self.assertEqual(net.cbor_decoder(net.cbor_encoder(v)), v)
+        for v in (list(range(17)), {str(i): i for i in range(17)}):
+            with self.assertRaises(net.ErreurNet):
+                net.cbor_encoder(v)
+        imbrique = 0
+        for _ in range(9):
+            imbrique = [imbrique]
+        with self.assertRaises(net.ErreurNet):
+            net.cbor_encoder(imbrique)
+        with self.assertRaises(net.ErreurNet):
+            net.cbor_encoder(b"x" * 1024)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
