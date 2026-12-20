@@ -1,5 +1,9 @@
 # Changelog
 
+## Correctif Coord Net Python — 20/12/2026
+
+JSON strict, cartes sans clés dupliquées et bornes CBOR à l’encodage. 50/50 tests Python locaux. [Détails](coord-net/python/CHANGELOG.md).
+
 ## Candidats Python Net/TCC et Lang — 20/12/2026
 
 - Net/TCC Python : CNET v2 et TCC v0.2, 47 tests Python ; qualification croisée rapportée sur VPS ; réception finale ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES (réserve corrigée), source fusionnée au SHA 9fc730b. [Module](coord-net/python/README.md).

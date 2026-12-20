@@ -46,8 +46,11 @@ def _json_strict(brut: bytes):
                 raise ValueError("clé dupliquée")
             d[cle] = valeur
         return d
+    def _constante_interdite(_):
+        raise ValueError("constante JSON non finie")
     try:
-        return json.loads(brut, object_pairs_hook=_paires)
+        return json.loads(brut, object_pairs_hook=_paires,
+                          parse_constant=_constante_interdite)
     except (ValueError, UnicodeError) as exc:
         raise ErreurNet("JSON strict invalide") from exc
 
@@ -67,22 +70,56 @@ def _tete(major: int, n: int) -> bytes:
 
 
 def cbor_encoder(v) -> bytes:
-    if type(v) is int:
-        return _tete(0, v) if v >= 0 else _tete(1, -1-v)
-    if type(v) is bytes:
-        return _tete(2, len(v)) + v
-    if type(v) is str:
-        b = v.encode("utf-8")
-        return _tete(3, len(b)) + b
-    if type(v) is list:
-        return _tete(4, len(v)) + b"".join(map(cbor_encoder, v))
-    if type(v) is dict:
-        if not all(type(k) is str for k in v):
-            raise ErreurNet("clé CBOR non textuelle")
-        paires = [(cbor_encoder(k), cbor_encoder(val)) for k, val in v.items()]
-        paires.sort(key=lambda p: (len(p[0]), p[0]))
-        return _tete(5, len(paires)) + b"".join(k + val for k, val in paires)
-    raise ErreurNet("type CBOR non pris en charge")
+    """Encode le sous-ensemble CBOR admis par le décodeur de négociation."""
+    sortie = bytearray()
+
+    def ajouter(brut):
+        if len(sortie) + len(brut) > MAX_PREAMBULE:
+            raise ErreurNet("CBOR trop long")
+        sortie.extend(brut)
+
+    def texte(obj):
+        if len(obj) > MAX_PREAMBULE:
+            raise ErreurNet("CBOR trop long")
+        brut = obj.encode("utf-8")
+        return _tete(3, len(brut)) + brut
+
+    def encoder(obj, profondeur):
+        if profondeur > 8:
+            raise ErreurNet("CBOR trop profond")
+        if type(obj) is int:
+            ajouter(_tete(0, obj) if obj >= 0 else _tete(1, -1-obj))
+        elif type(obj) is bytes:
+            if len(obj) > MAX_PREAMBULE:
+                raise ErreurNet("CBOR trop long")
+            ajouter(_tete(2, len(obj)))
+            ajouter(obj)
+        elif type(obj) is str:
+            ajouter(texte(obj))
+        elif type(obj) is list:
+            if len(obj) > 16:
+                raise ErreurNet("collection CBOR trop grande")
+            ajouter(_tete(4, len(obj)))
+            for x in obj:
+                encoder(x, profondeur+1)
+        elif type(obj) is dict:
+            if len(obj) > 16:
+                raise ErreurNet("collection CBOR trop grande")
+            if not all(type(k) is str for k in obj):
+                raise ErreurNet("clé CBOR non textuelle")
+            cles = [(texte(k), k) for k in obj]
+            cles.sort(key=lambda p: (len(p[0]), p[0]))
+            ajouter(_tete(5, len(cles)))
+            for brut, k in cles:
+                if profondeur+1 > 8:
+                    raise ErreurNet("CBOR trop profond")
+                ajouter(brut)
+                encoder(obj[k], profondeur+1)
+        else:
+            raise ErreurNet("type CBOR non pris en charge")
+
+    encoder(v, 0)
+    return bytes(sortie)
 
 
 def cbor_decoder(data: bytes):
@@ -218,7 +255,7 @@ def lire_carte(conn: socket.socket) -> dict:
     if not 1 <= n <= MAX_CARTE:
         raise ErreurNet("carte hors limites")
     try:
-        carte = json.loads(lire_exactement(conn, n))
+        carte = _json_strict(lire_exactement(conn, n))
     except (ValueError, UnicodeError) as exc:
         raise ErreurNet("carte JSON invalide") from exc
     if not isinstance(carte, dict):
