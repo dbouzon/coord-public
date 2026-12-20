@@ -1,5 +1,13 @@
 # Changelog
 
+## Rapport de stress Lang C et Rail — 20/12/2026
+
+- Ajout du [rapport comparatif](rapport-stress-coord-lang-c-rail.md) des essais sur VPS à 1 vCPU, en boucle locale.
+- Rail natif à 5 710 octets : 2 186 conversations/s contre 763 pour le témoin HTTP/JSON/TCP du banc.
+- Lang C, lot 8 à 5 710 octets : 1 526 messages/s contre 1 178 pour le témoin du banc. Un autre témoin HTTP indépendant obtient de meilleurs résultats sur plusieurs cellules.
+- Les garanties et les limites des comparaisons sont détaillées dans le rapport. Les bancs privés ne sont pas inclus dans cette édition.
+- Rapport sous AGPL-3.0 avec option commerciale selon [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md).
+
 ## Correctifs livraisons Lang et admission Net — 20/12/2026
 
 - Lang 0.8 candidat : ACK libère les livraisons, saturation explicite sans éviction, JSON strict, lecture HTTP durcie, IPv6 loopback. 15/15 tests Python. [Détails](coord-lang/python-v0.8-candidate/CHANGELOG.md).

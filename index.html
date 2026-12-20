@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <!-- Copyright © 2026 Denis Bouzon
-ORCID: https://orcid.org/0009-0007-8894-8902 -->
+ORCID: https://orcid.org/0009-0007-8894-8902
+SPDX-License-Identifier: AGPL-3.0 -->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
@@ -76,6 +77,22 @@ ORCID: https://orcid.org/0009-0007-8894-8902 -->
     }
   ]
 }</script>
+
+<style>
+.coord-map{margin:2rem auto 3rem;color:inherit;line-height:1.55}
+.coord-map .cm-kicker{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#2d8d85}
+.coord-map .cm-intro{max-width:76ch}
+.coord-map .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.2rem 0}
+.coord-map .cm-card{border:1px solid #76939166;border-radius:16px;padding:1.2rem;background:#629b9010}
+.coord-map .cm-card h3{margin:.25rem 0 .65rem}
+.coord-map .cm-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#398b82}
+.coord-map .cm-card p{margin:.45rem 0}
+.coord-map .cm-flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem 0}
+.coord-map .cm-step{border:1px solid #76939188;border-radius:8px;padding:.4rem .7rem;font-weight:600}
+.coord-map .cm-version{font-size:.82rem;font-weight:600;opacity:.85}
+.coord-map .cm-note{border-left:3px solid #398b82;padding:.5rem 1rem;margin:1rem 0}
+.coord-map a{text-decoration:underline;text-underline-offset:3px}
+</style>
 </head>
 <body>
 <div class="site-nav-fixed">
@@ -100,6 +117,70 @@ ORCID: https://orcid.org/0009-0007-8894-8902 -->
 </div>
 </header>
 <main class="container">
+<section id="architecture-modules" class="coord-map" aria-labelledby="cm-title">
+<div class="cm-kicker">Architecture · Guide des modules</div>
+<p class="cm-version">Page modifiée le <time datetime="2026-12-20">20 décembre 2026</time>. Les dates des versions et correctifs proviennent des changelogs publics.</p>
+<h2 id="cm-title">Comment COORD organise les échanges</h2>
+<p class="cm-intro">COORD associe des protocoles de communication à des applications de coordination. Les modules répondent à des besoins différents. Une application choisit le profil adapté à son échange et le transporte sur une session réseau.</p>
+<div class="cm-grid">
+<article class="cm-card"><div class="cm-tag">Langage inter-IA</div><h3>Coord Rail</h3>
+<p class="cm-version">Moteur 1.2.2 · 19/12/2026</p>
+<p>Décrit des échanges structurés entre agents, avec des intentions, des références et des réponses corrélées. Le moteur vérifie la grammaire et les transitions de la conversation.</p>
+<p><strong>Efficacité</strong> Les trames compactes limitent la répétition de contexte. Le coût dépend du contenu et des contrôles activés.</p>
+<a href="coord-rail/README.md">Documentation Rail</a> · <a href="coord-rail/CHANGELOG.md">Changelog</a> · <a href="coord-rail/LICENSE.md">Licence</a></article>
+<article class="cm-card"><div class="cm-tag">Protocole inter-applications</div><h3>Coord Lang</h3>
+<p class="cm-version">v0.7 · documentation 18/12/2026 · candidat Python 0.8 du 20/12/2026</p>
+<p>Organise la remise de messages adressés entre logiciels. Dépôt, consultation de boîte et acquittement permettent de suivre les livraisons.</p>
+<p><strong>Traçabilité</strong> Identifiants, empreintes et ACK aident à contrôler l’intégrité et à détecter les doublons. L’état et sa durée dépendent de l’implémentation.</p>
+<a href="coord-lang/README.md">Documentation Lang</a> · <a href="coord-lang/CHANGELOG.md">Changelog</a> · <a href="coord-lang/LICENSE.md">Licence</a></article>
+<article class="cm-card"><div class="cm-tag">Adressage et transport</div><h3>Coord Net</h3>
+<p class="cm-version">CNET v2 · correctif Python 20/12/2026</p>
+<p>Établit les sessions et adresse les échanges vers le point de terminaison choisi. La négociation et la corrélation des retours encadrent le transport.</p>
+<p><strong>Routage</strong> La découverte des capacités relève de l’annuaire lorsqu’il est déployé. Net transporte les messages du profil retenu.</p>
+<a href="coord-net/python/README.md">Documentation Net Python</a> · <a href="coord-net/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
+<article class="cm-card"><div class="cm-tag">Cadrage des trames</div><h3>TCC</h3>
+<p class="cm-version">v0.2 · correctif Python 20/12/2026</p>
+<p>Encode et décode les trames binaires des profils LANG et RAIL. Les limites de taille et les contrôles CRC permettent de rejeter les trames invalides.</p>
+<p><strong>Coût</strong> Le cadrage fixe les limites de chaque trame. Les données plus grandes nécessitent un contrat de fragmentation adapté.</p>
+<a href="coord-net/python/coord_tcc.py">Codec TCC Python</a> · <a href="coord-net/python/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
+<article class="cm-card"><div class="cm-tag">Intégration</div><h3>Coord Connect</h3>
+<p class="cm-version">v0.6.6 · 18/12/2026</p>
+<p>Relie les applications et API externes au protocole COORD. Les adaptateurs traduisent les formats propres aux services connectés.</p>
+<a href="coord-connect/README.md">Documentation Connect</a> · <a href="coord-connect/CHANGELOG.md">Changelog</a> · <a href="coord-connect/LICENCE.md">Licence</a></article>
+
+<article class="cm-card"><div class="cm-tag">Découverte</div><h3>Coord Annuaire</h3>
+<p class="cm-version">Version publique non renseignée</p>
+<p>Recense les services déclarés et les informations nécessaires pour les joindre. Un client consulte l’annuaire pour découvrir une capacité ou son adresse avant d’ouvrir une session.</p>
+<p><strong>Efficacité</strong> Les échanges établis peuvent continuer sans consulter l’annuaire à chaque message, selon la durée de validité des informations et les règles d’accès.</p>
+<p><strong>Traçabilité</strong> Les inscriptions et changements peuvent être consignés par le service qui héberge l’annuaire.</p></article>
+<article class="cm-card"><div class="cm-tag">Administration</div><h3>Coord Manager</h3>
+<p class="cm-version">Version publique non renseignée</p>
+<p>Administre une installation COORD. Il rassemble la configuration des modules, leur état et les opérations d’administration disponibles.</p>
+<p><strong>Rôle</strong> Il aide l’opérateur à paramétrer et superviser les services. Les fonctions disponibles dépendent de la version déployée.</p></article>
+<article class="cm-card"><div class="cm-tag">Gouvernance</div><h3>Coord Mission</h3>
+<p class="cm-version">Version publique non renseignée</p>
+<p>Structure une mission autour d’un objectif, de participants et de rôles. Les contributions, critiques et décisions sont rattachées à la mission.</p>
+<p><strong>Décision humaine</strong> Le pilote autorise le travail et décide de sa réception. Les preuves doivent être conservées par les services responsables de la mission.</p></article>
+</div>
+
+<div class="cm-note">
+<h3>Comment se déroule une mission</h3>
+<ol>
+<li><strong>Cadrer</strong> Le pilote fixe l’objectif, les rôles et les critères de réussite.</li>
+<li><strong>Exécuter</strong> Un agent ou une application produit une proposition et ses preuves.</li>
+<li><strong>Vérifier</strong> Un évaluateur indépendant examine les résultats et signale les corrections nécessaires.</li>
+<li><strong>Reprendre</strong> L’exécutant corrige et soumet une nouvelle version traçable.</li>
+<li><strong>Décider</strong> Le pilote accepte, suspend ou refuse le résultat. La décision et les références restent consultables selon les traces conservées.</li>
+</ol>
+<p>Les messages peuvent circuler via Rail entre agents et via Lang entre applications, sur Net/TCC. Les décisions métier et leur conservation relèvent des applications de mission.</p>
+</div>
+<h3>Deux chemins de communication</h3>
+<div class="cm-flow" aria-label="Conversation entre agents"><span class="cm-step">Agent IA</span><span aria-hidden="true">→</span><span class="cm-step">Rail</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Agent IA</span></div>
+<div class="cm-flow" aria-label="Échange entre applications"><span class="cm-step">Application</span><span aria-hidden="true">→</span><span class="cm-step">Lang</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Application</span></div>
+<div class="cm-note"><strong>Mesurer l’efficacité.</strong> Le <a href="rapport-stress-coord-lang-c-rail.md">rapport de stress comparatif</a> présente les résultats sur un VPS à un vCPU, les témoins HTTP/JSON/TCP, les garanties et les limites des essais. Les débits dépendent du travail réalisé et des conditions de mesure.</div>
+<p class="cm-version">Général : <a href="README.md">README</a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="LICENSE">Licence AGPL-3.0</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></p>
+</section>
+
 <section id="roles">
 <div>
 <div class="section-label">01 · Rôles</div>
