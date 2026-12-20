@@ -43,8 +43,12 @@ All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-89
 ## Candidats Python publiés le 20/12/2026
 
 - Net/TCC : source du dépôt de développement au SHA de fusion `9fc730bba8625a2433d0ba4b98eec9eb9673f339` (mission M-COORD-CI-NET-TCC-PY-01, réception finale ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES, modules inchangés depuis le candidat). Notices AGPL-3.0-or-later conservées, option commerciale du projet.
-- Lang mémoire : source au SHA `6afa1e3ed48984c9aae7d89de9eb3ffe2df28891`, mission M-COORD-LANG-PYMEM-01. Ce candidat porte Apache-2.0, avec licence locale dans son dossier. Qualification VPS et réception en attente.
+- Lang mémoire : source au SHA `1214fd1bff92ec6bf4ddf786ee7622a3bebe1fda` (missions M-COORD-LANG-PYMEM-01 et M-COORD-CI-PY-CORRECTIFS-01), qualification VPS conforme. Ce candidat porte Apache-2.0, avec licence locale dans son dossier.
 
 ### Correctif Net Python du 20/12/2026
 
 Source du dépôt de développement fusionnée au SHA `4a6a18c5f2ea55b14d27393f810bb71185ea092d` (PR #201). Les sources Python sont reprises à l’identique. 50 tests Python locaux réussis ; qualification croisée VPS du correctif en attente.
+
+### Correctifs livraisons Lang et admission Net du 20/12/2026
+
+Source : dépôt de développement, main `1214fd1bff92ec6bf4ddf786ee7622a3bebe1fda` (mission M-COORD-CI-PY-CORRECTIFS-01, issue #204, qualification VPS conforme). Le module Lang est repris à l'identique du privé fusionné. Pour Net, le correctif `MSG_PEEK` (descripteurs ≥ `FD_SETSIZE`) est appliqué sur la base publique du correctif JSON/CBOR (`4a6a18c5`, PR #201), conservé intégralement. 15/15 tests Python Lang et 51/51 tests Python Net exécutés localement sur VPS.
