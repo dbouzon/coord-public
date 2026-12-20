@@ -1,5 +1,7 @@
 # COORD
 
+> Coord Net Python: [JSON/CBOR fix](coord-net/python/CHANGELOG.md), 50 local Python tests passed. Cross-language qualification of this fix on the VPS remains pending.
+
 ## Python Net, TCC and Lang — 20/12/2026
 
 - [Net and TCC Python](coord-net/python/README.en.md) — CNET v2 and TCC v0.2, reproducible local tests. Final acceptance pending.
