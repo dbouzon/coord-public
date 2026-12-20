@@ -1,5 +1,11 @@
 # Changelog
 
+## Spike public Rail / Net / TCC — 20/12/2026
+
+- [Banc Rail](spikes/rail/README.md) et mesures historiques publiés avec un lanceur local.
+- Comparaison HTTP/JSON/TCP, contrôles de corrélation et limites de mesure documentés.
+- Index enrichi des liens vers le banc et des éléments de robustesse des échanges multi-IA.
+
 ## Rapport de stress Lang C et Rail — 20/12/2026
 
 - Ajout du [rapport comparatif](rapport-stress-coord-lang-c-rail.md) des essais sur VPS à 1 vCPU, en boucle locale.
