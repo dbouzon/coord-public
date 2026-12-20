@@ -1,0 +1,21 @@
+# Coord Net et TCC en Python
+
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence AGPL](../../LICENSE)
+
+Implémentation autonome de TCC v0.2 et CNET v2. Le chemin réseau couvre le profil LANG ; le codec TCC prend en charge les profils LANG et RAIL. Le traitement applicatif est fourni par un callback. Aucune base de données requise.
+
+## Essayer
+
+Depuis ce dossier, avec Python 3
+
+```sh
+python3 -m unittest test_tcc test_net -v
+```
+
+47 tests attendus. Les tests incluent les limites, le CRC, la négociation CBOR/HMAC, les rejets et la corrélation des retours. La qualification croisée Go/Python a été rapportée sur VPS dans le développement privé. Les commandes publiques ci-dessus rejouent les tests Python uniquement.
+
+## État
+
+Candidat qualifié sur le banc Python local de cette publication. La revue indépendante de la PR source a demandé des corrections intégrées au SHA indiqué dans le changelog ; la réception finale reste à confirmer. Aucun service n’est activé par ce dossier.
+
+Licence AGPL-3.0-or-later avec option commerciale, voir [licence](../../LICENSE) et [option commerciale](../../LICENSE-COMMERCIALE.md). Denis Bouzon · [ORCID](https://orcid.org/0009-0007-8894-8902).
