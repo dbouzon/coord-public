@@ -1,0 +1,8 @@
+# Changelog — Python Net/TCC
+
+## Candidat — 20/12/2026
+
+- TCC v0.2 : cadrage, limites par profil, CRC-32 et lecture bornée.
+- CNET v2 : découverte, HELLO, accords, HMAC, sessions LANG et rejeu corrélé.
+- Contrôle des opcodes et du request_id au retour ; fermeture fail-closed en cas de réponse invalide.
+- 47 tests Python exécutés localement. Qualification croisée Go/Python rapportée sur VPS au SHA source `0590d93bfba8d98f19a633426734de975149429c`. Réception finale indépendante en attente.

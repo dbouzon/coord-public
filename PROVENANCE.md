@@ -39,3 +39,8 @@ Le code et les batteries présents à la racine du dépôt (moteurs `coord06*.py
 # Provenance and evidence of authorship (English summary)
 
 All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-8902); no external contributor took part. All code published in this repository is dual-licensed: GNU AGPL-3.0 (`LICENSE`) with a commercial option (`LICENSE-COMMERCIALE.md`); the earlier Business Source License 1.1 mention is obsolete. Published versions: COORD v1.5 (activated 2026-11-25) and the COORD-RAIL v1.1.1 engine (frozen v3.9 specification). Public evidence chain: this repository, Zenodo DOIs 10.5281/zenodo.24512445 and 10.5281/zenodo.25002522, and https://coord.anhydra.fr. The production infrastructure (VPS deployment, secrets, pinned builds) remains private; private evidence (development repository with full Git history) is retained by the author. Soleau envelope (INPI) and INPI trademark registration are planned.
+
+## Candidats Python publiés le 20/12/2026
+
+- Net/TCC : source du dépôt de développement au SHA `0590d93bfba8d98f19a633426734de975149429c`, mission M-COORD-CI-NET-TCC-PY-01. Notices AGPL-3.0-or-later conservées, option commerciale du projet.
+- Lang mémoire : source au SHA `6afa1e3ed48984c9aae7d89de9eb3ffe2df28891`, mission M-COORD-LANG-PYMEM-01. Ce candidat porte Apache-2.0, avec licence locale dans son dossier. Qualification VPS et réception en attente.

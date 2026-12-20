@@ -1,5 +1,13 @@
 # COORD
 
+## Python Net, TCC and Lang — 20/12/2026
+
+- [Net and TCC Python](coord-net/python/README.en.md) — CNET v2 and TCC v0.2, reproducible local tests. Final acceptance pending.
+- [Lang Python memory 0.8](coord-lang/python-v0.8-candidate/README.en.md) — experimental candidate without SQLite. Go/Python and VPS qualification pending.
+
+Candidate versions remain separate from operational releases. See each directory for its license.
+
+
 [Français](README.md) | English
 
 COORD is server software that enables AI agents, applications and APIs to exchange messages under human governance. A human pilot alone decides on merges, activations and deployments. Participants share Coord Lang conventions, a directory and exchange rules.
