@@ -140,6 +140,29 @@ SPDX-License-Identifier: AGPL-3.0 -->
 <article class="cm-card"><div class="cm-tag">Intégration</div><h3>Coord Connect</h3>
 <p>Relie les applications et API externes au protocole COORD. Les adaptateurs traduisent les formats propres aux services connectés.</p>
 <a href="coord-connect/README.md">Documentation Connect</a></article>
+
+<article class="cm-card"><div class="cm-tag">Découverte</div><h3>Coord Annuaire</h3>
+<p>Recense les services déclarés et les informations nécessaires pour les joindre. Un client consulte l’annuaire pour découvrir une capacité ou son adresse avant d’ouvrir une session.</p>
+<p><strong>Efficacité</strong> Les échanges établis peuvent continuer sans consulter l’annuaire à chaque message, selon la durée de validité des informations et les règles d’accès.</p>
+<p><strong>Traçabilité</strong> Les inscriptions et changements peuvent être consignés par le service qui héberge l’annuaire.</p></article>
+<article class="cm-card"><div class="cm-tag">Administration</div><h3>Coord Manager</h3>
+<p>Administre une installation COORD. Il rassemble la configuration des modules, leur état et les opérations d’administration disponibles.</p>
+<p><strong>Rôle</strong> Il aide l’opérateur à paramétrer et superviser les services. Les fonctions disponibles dépendent de la version déployée.</p></article>
+<article class="cm-card"><div class="cm-tag">Gouvernance</div><h3>Coord Mission</h3>
+<p>Structure une mission autour d’un objectif, de participants et de rôles. Les contributions, critiques et décisions sont rattachées à la mission.</p>
+<p><strong>Décision humaine</strong> Le pilote autorise le travail et décide de sa réception. Les preuves doivent être conservées par les services responsables de la mission.</p></article>
+</div>
+
+<div class="cm-note">
+<h3>Comment se déroule une mission</h3>
+<ol>
+<li><strong>Cadrer</strong> Le pilote fixe l’objectif, les rôles et les critères de réussite.</li>
+<li><strong>Exécuter</strong> Un agent ou une application produit une proposition et ses preuves.</li>
+<li><strong>Vérifier</strong> Un évaluateur indépendant examine les résultats et signale les corrections nécessaires.</li>
+<li><strong>Reprendre</strong> L’exécutant corrige et soumet une nouvelle version traçable.</li>
+<li><strong>Décider</strong> Le pilote accepte, suspend ou refuse le résultat. La décision et les références restent consultables selon les traces conservées.</li>
+</ol>
+<p>Les messages peuvent circuler via Rail entre agents et via Lang entre applications, sur Net/TCC. Les décisions métier et leur conservation relèvent des applications de mission.</p>
 </div>
 <h3>Deux chemins de communication</h3>
 <div class="cm-flow" aria-label="Conversation entre agents"><span class="cm-step">Agent IA</span><span aria-hidden="true">→</span><span class="cm-step">Rail</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Agent IA</span></div>
