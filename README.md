@@ -1,5 +1,7 @@
 # COORD
 
+> Coord Net Python : [correctif JSON/CBOR](coord-net/python/CHANGELOG.md), 50 tests Python locaux réussis. Qualification croisée du correctif sur VPS en attente.
+
 ## Implémentations Python Net, TCC et Lang — 20/12/2026
 
 - [Net et TCC Python](coord-net/python/README.md) — CNET v2 et TCC v0.2, tests locaux reproductibles. Réception finale en attente.
