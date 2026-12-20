@@ -1,5 +1,11 @@
 # Changelog — Python Net/TCC
 
+## Correctif admission descripteurs — 20/12/2026
+
+- `select` remplacé par `MSG_PEEK` à délai borné, avec restauration du timeout initial : l'admission CNET accepte des descripteurs de fichiers supérieurs à `FD_SETSIZE`.
+- Nouveau test `test_net_descripteurs.py` (descripteur ≥ 1100, réellement exécuté avec `ulimit -n` ≥ 4096).
+- 51/51 tests Python exécutés localement (VPS). Correctif appliqué sur la base publique (correctif JSON/CBOR conservé). Source du delta : dépôt de développement, main `1214fd1bff92ec6bf4ddf786ee7622a3bebe1fda` (mission M-COORD-CI-PY-CORRECTIFS-01, qualification VPS conforme).
+
 ## Candidat — 20/12/2026
 
 - TCC v0.2 : cadrage, limites par profil, CRC-32 et lecture bornée.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Correctifs livraisons Lang et admission Net — 20/12/2026
+
+- Lang 0.8 candidat : ACK libère les livraisons, saturation explicite sans éviction, JSON strict, lecture HTTP durcie, IPv6 loopback. 15/15 tests Python. [Détails](coord-lang/python-v0.8-candidate/CHANGELOG.md).
+- Net Python : `MSG_PEEK` remplace `select`, admission avec descripteurs ≥ 1100. 51/51 tests Python. [Détails](coord-net/python/CHANGELOG.md).
+- Source : dépôt de développement main `1214fd1` (mission M-COORD-CI-PY-CORRECTIFS-01, qualification VPS conforme).
+
 ## Correctif Coord Net Python — 20/12/2026
 
 JSON strict, cartes sans clés dupliquées et bornes CBOR à l’encodage. 50/50 tests Python locaux. [Détails](coord-net/python/CHANGELOG.md).

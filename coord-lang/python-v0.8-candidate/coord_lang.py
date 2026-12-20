@@ -12,6 +12,7 @@ import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
+import socket
 import threading
 import time
 from urllib.parse import parse_qs, urlsplit
@@ -72,6 +73,26 @@ def signer(p: dict) -> dict:
 
 def maintenant_utc() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+
+
+def json_strict(raw: bytes):
+    """Lit du JSON UTF-8 sans clés répétées ni constantes non finies."""
+    def paires(ps):
+        objet = {}
+        for cle, valeur in ps:
+            if cle in objet:
+                raise ValueError("clé dupliquée")
+            objet[cle] = valeur
+        return objet
+
+    def interdit(_):
+        raise ValueError("constante JSON non finie")
+
+    try:
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=paires,
+                          parse_constant=interdit)
+    except (ValueError, UnicodeError, RecursionError):
+        rejeter()
 
 
 def _hash_secret(secret: str) -> bytes:
@@ -177,6 +198,10 @@ class Bus:
         if not j or j.revoque or (j.expiration is not None and self.horloge() >= j.expiration):
             return None
         return j
+
+    def jeton_valide(self, secret):
+        with self.lock:
+            return self._jeton(secret) is not None
 
     def _auth_depot(self, secret, depart):
         j = self._jeton(secret)
@@ -321,7 +346,7 @@ class Bus:
             if cle is not None:
                 self._diffusions.add(cle)
             for a in destinations:
-                self._membre(a).file.append(livre)
+                self._membre(a).file.append(dict(livre))
             self._livraisons += len(destinations)
             nom = self.adresses.get(p["depart"])
             if nom is not None:
@@ -351,6 +376,7 @@ class Bus:
             if ident in m.attente:
                 del m.attente[ident]
                 m.ack.add(ident)
+                self._livraisons -= 1
                 self.process[self.adresses[adresse]].actifs.add(adresse)
                 return
             if ident in m.ack:
@@ -431,10 +457,18 @@ def handler_for(bus):
                     if self.headers.get("Transfer-Encoding"):
                         self.close_connection = True
                         rejeter()
-                    try:
-                        n = int(self.headers.get("Content-Length", "-1"))
-                    except ValueError:
+                    if not bus.jeton_valide(self.secret()):
+                        self.close_connection = True
+                        rejeter("EMETTEUR_NON_AUTORISE", 401)
+                    longueurs = self.headers.get_all("Content-Length", [])
+                    valeur = longueurs[0] if len(longueurs) == 1 else ""
+                    significatifs = valeur.lstrip("0") or "0"
+                    if not valeur.isascii() or not valeur.isdigit():
                         n = -1
+                    elif len(significatifs) > len(str(MAX_BYTES)):
+                        n = MAX_BYTES + 1
+                    else:
+                        n = int(significatifs)
                     if n < 0 or n > MAX_BYTES:
                         self.close_connection = True
                         rejeter("PAYLOAD_TROP_GROS" if n > MAX_BYTES else "FORMAT_INVALIDE",
@@ -444,10 +478,7 @@ def handler_for(bus):
                     if len(raw) != n:
                         self.close_connection = True
                         rejeter()
-                    try:
-                        p = json.loads(raw.decode("utf-8"))
-                    except (ValueError, UnicodeError):
-                        rejeter()
+                    p = json_strict(raw)
                     statut = bus.deposer(p, self.secret(), self.headers.get("X-Coord-Lang-Version", ""))
                     self.repondre(202, headers={"X-Coord-Statut": statut})
                     return
@@ -483,6 +514,8 @@ class ServeurHTTP(ThreadingHTTPServer):
     def __init__(self, address, bus, max_connexions=64, intervalle_reproposition=30):
         if address[0] not in ("127.0.0.1", "::1", "localhost"):
             raise ValueError("écoute loopback requise")
+        if address[0] == "::1":
+            self.address_family = socket.AF_INET6
         if max_connexions < 1:
             raise ValueError("borne de connexions invalide")
         if intervalle_reproposition <= 0:
