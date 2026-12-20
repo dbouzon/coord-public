@@ -183,6 +183,47 @@ SPDX-License-Identifier: AGPL-3.0 -->
 <p class="cm-version">Général : <a href="README.md">README</a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="LICENSE">Licence AGPL-3.0</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></p>
 </section>
 
+
+<section id="etat-modules" aria-labelledby="etat-modules-titre">
+<h2 id="etat-modules-titre">Les modules en un coup d’œil</h2>
+<p>La gouvernance des missions définit les rôles et les décisions. Rail et Lang sont deux façons de structurer les échanges ; Net/TCC fournit le transport et le cadrage. Les services de découverte et d’administration restent distincts.</p>
+<div style="overflow-x:auto">
+<table style="width:100%;border-collapse:collapse;text-align:left">
+<caption>État des éléments présentés dans cette édition publique</caption>
+<thead><tr><th>Module</th><th>Rôle</th><th>État documenté</th></tr></thead>
+<tbody>
+<tr><td>Rail</td><td>Conversation inter-IA, intentions et références</td><td>Moteur Python 1.2.2 publié ; banc et mesures historiques</td></tr>
+<tr><td>Lang</td><td>Échanges inter-applications, dépôt, boîte et ACK</td><td>Documentation v0.7 ; candidat Python 0.8 et contrat C expérimental</td></tr>
+<tr><td>Net / TCC</td><td>Session, adressage et trames binaires</td><td>CNET v2 / TCC v0.2 ; implémentations Python et tests publiés</td></tr>
+<tr><td>Annuaire</td><td>Découverte des capacités et présence</td><td>Profil documenté ; version publique autonome à préciser</td></tr>
+<tr><td>Manager</td><td>Configuration et supervision des services</td><td>Rôle documenté ; version publique autonome à préciser</td></tr>
+<tr><td>Mission</td><td>Objectifs, rôles, décisions du pilote</td><td>Rôle documenté ; version publique autonome à préciser</td></tr>
+</tbody></table>
+</div>
+<p>Une description publique ne garantit pas une activation en production. Les références et limites figurent dans les documentations des modules.</p>
+</section>
+<section id="demo-rail">
+<h2>Essai rapide : une conversation Rail</h2>
+<p>Après avoir cloné <a href="https://github.com/dbouzon/coord-public">coord-public</a>, exécutez depuis sa racine ce dialogue local simulé avec Python 3. Il vérifie la reconnaissance d’une demande et de sa réponse. Aucun compte ni clé API n’est nécessaire.</p>
+<pre style="overflow-x:auto"><code>PYTHONPATH=coord-rail python3 - &lt;&lt;'PY'
+from coord_rail11 import mk_session
+session = mk_session(("llm-1", "llm-2"))
+for acteur, texte in [
+    ("llm-1", "REQ PLAN\nAnalyse demandee\n.\n"),
+    ("llm-2", "ANS #1 PLAN\nAnalyse terminee\n.\n"),
+]:
+    evenements = session.receive_turn(acteur, texte)
+    trames = [e["frame"] for e in evenements if e["type"] == "frame"]
+    if len(trames) != 1:
+        raise SystemExit(str(evenements))
+    print(trames[0].intention, trames[0].numero)
+PY</code></pre>
+<p>Résultat attendu après exécution vérifiée sur les sources de cette édition</p>
+<pre><code>REQ 1
+ANS 2</code></pre>
+<p>Cette démonstration locale illustre la grammaire. Le <a href="#mission-type">récit de mission</a> décrit la critique et la réception humaine. Le <a href="rapport-stress-coord-lang-c-rail.md">rapport comparatif</a> présente séparément les mesures historiques Rail et Lang C face à HTTP/JSON/TCP, avec leurs conditions et limites.</p>
+<p><strong>État du banc public :</strong> un essai du lanceur Rail a révélé une incompatibilité de paramètre <code>profil</code> avec l’API Net publiée. Les chiffres historiques ne constituent pas une nouvelle mesure de ce lanceur. Voir le <a href="spikes/rail/README.md">banc et ses données</a>.</p>
+</section>
 <section id="roles">
 <div>
 <div class="section-label">01 · Rôles</div>
