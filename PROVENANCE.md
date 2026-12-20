@@ -42,5 +42,5 @@ All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-89
 
 ## Candidats Python publiés le 20/12/2026
 
-- Net/TCC : source du dépôt de développement au SHA `0590d93bfba8d98f19a633426734de975149429c`, mission M-COORD-CI-NET-TCC-PY-01. Notices AGPL-3.0-or-later conservées, option commerciale du projet.
+- Net/TCC : source du dépôt de développement au SHA de fusion `9fc730bba8625a2433d0ba4b98eec9eb9673f339` (mission M-COORD-CI-NET-TCC-PY-01, réception finale ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES, modules inchangés depuis le candidat). Notices AGPL-3.0-or-later conservées, option commerciale du projet.
 - Lang mémoire : source au SHA `6afa1e3ed48984c9aae7d89de9eb3ffe2df28891`, mission M-COORD-LANG-PYMEM-01. Ce candidat porte Apache-2.0, avec licence locale dans son dossier. Qualification VPS et réception en attente.

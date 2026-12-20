@@ -16,6 +16,6 @@ python3 -m unittest test_tcc test_net -v
 
 ## État
 
-Candidat qualifié sur le banc Python local de cette publication. La revue indépendante de la PR source a demandé des corrections intégrées au SHA indiqué dans le changelog ; la réception finale reste à confirmer. Aucun service n’est activé par ce dossier.
+Candidat qualifié sur le banc Python local de cette publication. Réception indépendante finale : ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES (troisième revue) ; la réserve de portabilité a été corrigée avant la fusion au main du dépôt de développement (SHA de fusion `9fc730bba8625a2433d0ba4b98eec9eb9673f339`). Les modules publiés ici sont identiques octet par octet à la source fusionnée (vérifié par blob SHA). Aucun service n'est activé par ce dossier.
 
 Licence AGPL-3.0-or-later avec option commerciale, voir [licence](../../LICENSE) et [option commerciale](../../LICENSE-COMMERCIALE.md). Denis Bouzon · [ORCID](https://orcid.org/0009-0007-8894-8902).

@@ -2,7 +2,7 @@
 
 ## Candidats Python Net/TCC et Lang — 20/12/2026
 
-- Net/TCC Python : CNET v2 et TCC v0.2, 47 tests Python ; qualification croisée rapportée sur VPS, réception finale en attente. [Module](coord-net/python/README.md).
+- Net/TCC Python : CNET v2 et TCC v0.2, 47 tests Python ; qualification croisée rapportée sur VPS ; réception finale ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES (réserve corrigée), source fusionnée au SHA 9fc730b. [Module](coord-net/python/README.md).
 - Lang Python mémoire 0.8 : 12 tests Python et quatre cellules smoke locales ; qualification Go/VPS en attente. [Candidat](coord-lang/python-v0.8-candidate/README.md).
 - Aucune activation opérationnelle de ces candidats.
 
