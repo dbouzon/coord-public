@@ -396,15 +396,23 @@ def servir_echange(conn: socket.socket, adresse: str, secrets_derived: dict[str,
 
     Le propriétaire ferme le socket à la sortie et gère les limites de connexions.
     """
-    import select
     p = lire_preambule(conn)
     attendu = secrets_derived.get(p["machine"])
     if (p["cible"] != adresse or CAP_ADMISSION not in p["caps"] or attendu is None
             or not hmac.compare_digest(attendu, p["jeton"])):
         raise ErreurNet("admission refusée")
     # Une trame déjà disponible avant l'accord entraîne la fermeture.
-    if select.select([conn], [], [], 0.002)[0]:
-        raise ErreurNet("données prématurées ou connexion fermée")
+    delai = conn.gettimeout()
+    try:
+        conn.settimeout(0.002)
+        try:
+            conn.recv(1, socket.MSG_PEEK)
+        except socket.timeout:
+            pass
+        else:
+            raise ErreurNet("données prématurées ou connexion fermée")
+    finally:
+        conn.settimeout(delai)
     session = secrets.token_bytes(16)
     while not any(session):
         session = secrets.token_bytes(16)
