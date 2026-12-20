@@ -47,7 +47,7 @@ All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-89
 
 ### Correctif Net Python du 20/12/2026
 
-Source du dépôt de développement fusionnée au SHA `4a6a18c5f2ea55b14d27393f810bb71185ea092d` (PR #201). Les sources Python sont reprises à l’identique. 50 tests Python locaux réussis ; qualification croisée VPS du correctif en attente.
+Source du dépôt de développement fusionnée au SHA `4a6a18c5f2ea55b14d27393f810bb71185ea092d` (PR #201). Les sources Python sont reprises à l’identique. Qualification croisée VPS du correctif conforme (51/51 tests Python, interop Go/Python, non-régression coordrail), puis fusion au main privé `9fa61d44e2c843918c969796191a682331ff0493` le 20/12/2026 : le privé et le public sont alignés octet par octet sur `coord_net.py` (`a8a6c24d`).
 
 ### Correctifs livraisons Lang et admission Net du 20/12/2026
 

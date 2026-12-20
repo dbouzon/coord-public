@@ -22,4 +22,4 @@
 
 - Rejet des constantes JSON non standard et des clés dupliquées dans les cartes.
 - Bornes CBOR symétriques à l’encodage et au décodage Python.
-- 50/50 tests Python réussis localement. Source privée fusionnée `4a6a18c5f2ea55b14d27393f810bb71185ea092d`. Qualification croisée du correctif sur VPS en attente.
+- 50/50 tests Python réussis localement. Source privée fusionnée `4a6a18c5f2ea55b14d27393f810bb71185ea092d`. Qualification croisée VPS conforme, puis fusion au main privé `9fa61d44e2c843918c969796191a682331ff0493` : privé et public alignés octet par octet sur `coord_net.py` (`a8a6c24d`).
