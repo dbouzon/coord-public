@@ -18,10 +18,10 @@ SPDX-License-Identifier: AGPL-3.0
 
 | Élément | Référence | Portée |
 |---|---|---|
-| Lang C | [PR #213], tête qualifiée `063ab113f0bf992430d691782611998d7f4f3da5` | [Rapport #212], [mesures brutes] |
-| Rail et comparaisons | [PR #208], tête `79c414962e70cf44eb692229dbbf20514131ce45` | [Rapport #207], [grille Rail] |
-| Lang C au plafond | Commit de qualification `3e6f841` | [Rapport #207], [grille dérivée] |
-| Duel Lang indépendant de COORD côté HTTP | [Données du duel] | [Calcul et périmètre] |
+| Lang C | PR #213, tête qualifiée `063ab113f0bf992430d691782611998d7f4f3da5` | Rapport #212, mesures brutes |
+| Rail et comparaisons | PR #208, tête `79c414962e70cf44eb692229dbbf20514131ce45` | Rapport #207, grille Rail |
+| Lang C au plafond | Commit de qualification `3e6f841` | Rapport #207, grille dérivée |
+| Duel Lang indépendant de COORD côté HTTP | Données du duel | Calcul et périmètre |
 
 La base privée indiquée dans ces travaux est `9fa61d4`. Les numéros de revue et SHA désignent les travaux de développement privés. Leur présence ne signifie pas que les bancs correspondants sont publiés ici. Le SHA de fusion GitHub privé de #213 est `9920f9ce0af6265bffaf66480f505c77597d0dc2`. L’état du VPS de production n’a pas été vérifié pour ce rapport. Les résultats doivent rester associés aux révisions des fichiers cités.
 
