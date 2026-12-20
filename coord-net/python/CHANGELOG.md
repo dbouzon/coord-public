@@ -6,3 +6,8 @@
 - CNET v2 : découverte, HELLO, accords, HMAC, sessions LANG et rejeu corrélé.
 - Contrôle des opcodes et du request_id au retour ; fermeture fail-closed en cas de réponse invalide.
 - 47 tests Python exécutés localement. Qualification croisée Go/Python rapportée sur VPS au SHA source `0590d93bfba8d98f19a633426734de975149429c`. Réception finale indépendante en attente.
+
+## Réception finale — 20/12/2026
+
+- Réception indépendante finale : ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES (troisième revue). La réserve de portabilité (chemin de repli du harnais Go) a été corrigée avant fusion.
+- Fusion au main du dépôt de développement au SHA `9fc730bba8625a2433d0ba4b98eec9eb9673f339` ; qualification complète rejouée sur la source fusionnée (47/47 tests Python, 4/4 tests Go, non-régression). Les modules publiés ici sont inchangés (identité octet par octet vérifiée par blob SHA).
