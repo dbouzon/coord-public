@@ -39,7 +39,6 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"sync"
 	"time"
 )
 
@@ -52,24 +51,7 @@ const (
 
 // urlGrilleMarche : variable (et non const) pour pouvoir être
 // remplacée par les tests unitaires (serveurs factices loopback).
-// muURLMarche : les recettes rebranchent l'URL pendant qu'un
-// rafraîchissement d'une autre passerelle tourne encore : verrou.
-var muURLMarche sync.Mutex
 var urlGrilleMarche = "https://models.dev/api.json"
-
-// urlMarche : lecture thread-safe.
-func urlMarche() string {
-	muURLMarche.Lock()
-	defer muURLMarche.Unlock()
-	return urlGrilleMarche
-}
-
-// fixerURLMarche : écriture thread-safe (harnais).
-func fixerURLMarche(u string) {
-	muURLMarche.Lock()
-	urlGrilleMarche = u
-	muURLMarche.Unlock()
-}
 
 // tarifCompteConf : une fiche de la section "tarifs" de gateway.json.
 // Entree/Sortie en dollars par million de jetons ; Modele = nom
@@ -321,14 +303,14 @@ func (g *gateway) journaliserEchecMarche() {
 	if !g.majMarche.IsZero() {
 		depuis = fmt.Sprintf("dernier succès il y a %s", time.Since(g.majMarche).Round(time.Second))
 	}
-	log.Printf("TARIFS_SOURCE_INDISPONIBLE: %s (%s)", urlMarche(), depuis)
+	log.Printf("TARIFS_SOURCE_INDISPONIBLE: %s (%s)", urlGrilleMarche, depuis)
 }
 
 // telechargerMarche : GET unique + décodage minimal
 // {fournisseur:{models:{id:{cost:{input,output}}}}}.
 func telechargerMarche() (map[string]map[string][2]float64, error) {
 	client := &http.Client{Timeout: tarifsTimeoutMarche}
-	rep, err := client.Get(urlMarche())
+	rep, err := client.Get(urlGrilleMarche)
 	if err != nil {
 		return nil, err
 	}

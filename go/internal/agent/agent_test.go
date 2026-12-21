@@ -5,6 +5,7 @@
 package agent
 
 import (
+	"runtime"
 	"context"
 	"encoding/json"
 	"errors"
@@ -130,6 +131,7 @@ const (
 
 func nouveauTest(t *testing.T) (*Agent, *transportFactice, *hubFactice) {
 	t.Helper()
+	skipSiWindows(t)
 	dir := t.TempDir()
 	t.Setenv("COORD_JETON_BUS_T2", "jeton-bus-t2-secret")
 	tr := &transportFactice{}
@@ -433,6 +435,7 @@ func TestCleDeterministe(t *testing.T) {
 }
 
 func TestNouveauRefusMaxTokens(t *testing.T) {
+	skipSiWindows(t)
 	dir := t.TempDir()
 	t.Setenv("COORD_JETON_BUS_T2", "jeton-bus-t2-secret")
 	_, err := Nouveau(Config{
@@ -504,6 +507,7 @@ func TestTypeDepuisCorps(t *testing.T) {
 // TestPersistanceAttente : le registre d'appels en attente survit à un
 // redémarrage de l'agent (fichier JSON, écriture atomique).
 func TestPersistanceAttente(t *testing.T) {
+	skipSiWindows(t)
 	dir := t.TempDir()
 	t.Setenv("COORD_JETON_BUS_T2", "jeton-bus-t2-secret")
 	tr := &transportFactice{}
@@ -578,6 +582,7 @@ func TestPersistanceAttente(t *testing.T) {
 // TestPersistanceEchecAppelRefuse : si le registre d'attente ne peut pas
 // être écrit, l'agent ne lance AUCUN appel hub (fail-closed).
 func TestPersistanceEchecAppelRefuse(t *testing.T) {
+	skipSiWindows(t)
 	dir := t.TempDir()
 	t.Setenv("COORD_JETON_BUS_T2", "jeton-bus-t2-secret")
 	tr := &transportFactice{}
@@ -617,5 +622,12 @@ func TestPersistanceEchecAppelRefuse(t *testing.T) {
 	}
 	if a.chercher(empreinteTest) != nil {
 		t.Fatal("aucune entrée ne doit rester en file")
+	}
+}
+
+func skipSiWindows(t *testing.T) {
+	t.Helper()
+	if runtime.GOOS == "windows" {
+		t.Skip("coordclient: verrou inter-processus POSIX uniquement")
 	}
 }

@@ -1,0 +1,31 @@
+# Coord-Connect — démon déporté d'instance (gabarit systemd)
+# Une instance par application raccordée : coord-connect@<app>.
+# Configuration déclarative : /etc/coord-connect/<app>.json (provision).
+# SPDX-License-Identifier: AGPL-3.0-only — Copyright © 2026 Denis Bouzon
+
+[Unit]
+Description=Démon Coord-Connect (%i)
+Documentation=https://github.com/dbouzon/coord
+Requires=coord-connect@%i.socket
+After=network-online.target
+
+[Service]
+Type=simple
+User=coord-connect
+Group=coord-connect
+ExecStart=/usr/local/bin/coord-connect run -config /etc/coord-connect/%i.json
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=15
+KillSignal=SIGTERM
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

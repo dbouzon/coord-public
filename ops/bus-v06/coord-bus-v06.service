@@ -1,0 +1,19 @@
+[Unit]
+Description=COORD bus v0.6 (COORD Lang, loopback 127.0.0.1:8790)
+After=network.target
+
+[Service]
+Type=simple
+User=coord
+Group=coord
+ExecStart=/srv/coord/private/releases/BUSV06_SHA40/bus-v06 -config /srv/coord/private/config/bus-v06.json
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/srv/coord/private/state/bus-v06
+
+[Install]
+WantedBy=multi-user.target

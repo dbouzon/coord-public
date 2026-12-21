@@ -22,9 +22,8 @@ The engine is the single-file `coord_rail11` module; the TCC reference lives in 
 
 ## Contents and limits
 
-- `coord_rail11.py` is the single-file, self-contained and self-tested reference engine v1.2.2 (grammar, session, wire constants, all in one file; single-file generation restored by pilot decision after mission #172; M-COORD-RAIL-FIX-01 fixes included). Run the full battery with `python3 coord_rail11.py` (74 tests, all green, byte-exact spec vectors included).
-- `preuves/coord_rail11_stack/` (formerly coord-rail/coord_rail11_stack.py, mission #170) implements the TCC envelope, HELLO negotiation and wire-level tests.
-- `spec/` contains the frozen protocol specification.
+- `coord_rail11.py` is the single-file, self-contained and self-tested reference engine v1.2.2 (single-file generation restored by pilot decision after mission #172; M-COORD-RAIL-FIX-01 fixes included). Run the full battery with `python3 coord_rail11.py` (74 tests, all green, byte-exact spec vectors included).
+- `banc/banc_rail_net.py` drives the coord-rail x coord-net integration bench (mission M-COORD-RAIL-NET-BANC-01).
 - `preuves/coord_rail11_stack/` (formerly coord-rail/coord_rail11_stack.py, mission #170) implements the TCC envelope, HELLO negotiation and wire-level tests.
 - `spec/` contains the frozen protocol specification.
 

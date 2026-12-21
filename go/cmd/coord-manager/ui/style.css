@@ -1,0 +1,27 @@
+/* Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: Apache-2.0 */
+*{box-sizing:border-box}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#17283c;background:#f3f6fa;--nav:#142438;--accent:#176c9e;--line:#dce4ec;--muted:#53677c}
+body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #42a8e7;outline-offset:2px}
+[hidden]{display:none!important}.shell{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr)}
+aside{background:var(--nav);color:#e6edf6;padding:25px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{padding:0 12px 25px;border-bottom:1px solid #34455a;display:flex;align-items:center;gap:12px}
+.mark{width:37px;height:37px;border:2px solid #80d5f7;border-radius:11px;display:grid;place-items:center;color:#80d5f7;font-weight:800}
+.brand strong,.brand small{display:block}.brand strong{font-size:19px}.brand small,.group,.sidefoot{color:#a7b9cd}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:.13em;margin:24px 12px 9px}
+.nav{width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:10px 12px;border-radius:8px;margin:2px 0}
+.nav:hover,.nav.active{background:#28435d}.nav.active{box-shadow:inset 3px 0 #72d4ff}
+.sidefoot{margin:24px 12px 0;border-top:1px solid #34455a;padding-top:16px;font-size:12px}
+main{min-width:0}.top{min-height:61px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:10px 32px;gap:12px}
+#crumb,footer{color:var(--muted);font-size:14px}.badge{background:#e6edf5;color:#425870;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:650}.badge.on{background:#dcf4ea;color:#126447}
+.content{max-width:1180px;margin:auto;padding:32px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+h1{font-size:clamp(28px,4vw,40px);margin:7px 0;letter-spacing:-.04em}h2{font-size:20px;margin:0 0 12px}p{line-height:1.55}.sub{color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 5px #1a304008}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat b{display:block;font-size:30px}.stat small{color:var(--muted)}
+button:not(.nav){border:1px solid #b9c9d7;border-radius:8px;padding:9px 14px;background:white;color:#25445c;font-weight:600}
+button.primary,#login button{background:var(--accent);color:white;border-color:var(--accent)}
+form{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:440px}input{width:100%;border:1px solid #b9c9d7;border-radius:8px;padding:10px}
+.kv{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,2fr);gap:10px;border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.kv span:first-child{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+#message{color:var(--muted)}footer{margin-top:24px;font-size:12px}#menu{display:none}
+@media(max-width:760px){.shell{grid-template-columns:1fr}aside{display:none;position:fixed;left:0;top:61px;height:calc(100vh - 61px);width:244px;z-index:3}aside.open{display:block}.top{padding:10px 14px}#menu{display:block}.content{padding:18px 14px}.card{padding:14px}}
+.navlink{display:block;width:100%;text-align:left;margin:6px 0}

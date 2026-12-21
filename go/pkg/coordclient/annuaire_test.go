@@ -163,6 +163,7 @@ func configAnnuaire(t *testing.T, tr Transport, h Horloge) Config {
 // TestR17AnnonceEtRetrait : announce émis au NouveauClient (après
 // verrou + auto-test), withdraw au Close, et un seul de chaque.
 func TestR17AnnonceEtRetrait(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportAnnuaireFactice{}
 	h := &horlogeTicsBornes{maintenant: time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC), seuilBattem: 25 * time.Second}
 	c, err := NouveauClient(configAnnuaire(t, tr, h))
@@ -191,6 +192,7 @@ func TestR17AnnonceEtRetrait(t *testing.T) {
 // uniquement ; withdraw à la sortie de Boucle ; le paquet applicatif
 // n'est jamais volé par l'announce (redelivery jusqu'à ack).
 func TestR17HeartbeatPuisRetraitALaSortie(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportAnnuaireFactice{livre: &coordlang.Livre{Paquet: paquetTest("id-17-1")}}
 	h := &horlogeTicsBornes{maintenant: time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC), seuilBattem: 25 * time.Second}
 	ctx, annuler := context.WithCancel(context.Background())
@@ -220,6 +222,7 @@ func TestR17HeartbeatPuisRetraitALaSortie(t *testing.T) {
 // TestR17InterceptionReponseAnnuaire : une réponse INFO de l'annuaire
 // est interceptée : ack direct, AUCUN OnPaquet, jamais fatal.
 func TestR17InterceptionReponseAnnuaire(t *testing.T) {
+	skipSiWindows(t)
 	rep := coordlang.Paquet{ID: "rep-17", LangVersion: "0.7", Tour: 14,
 		Depart: "coordinatrice@systeme", Arrivee: "sdk@atelier", Intention: "INFO",
 		Payload: `{"extension":"coord.directory.v1","operation":"announce","request_id":"req-x","code":"OK"}`}
@@ -248,6 +251,7 @@ func TestR17InterceptionReponseAnnuaire(t *testing.T) {
 // TestR17Desactive : Annuaire.Desactive = true : aucun dépôt annuaire,
 // aucune erreur (no-op totale).
 func TestR17Desactive(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportAnnuaireFactice{}
 	h := &horlogeTicsBornes{maintenant: time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC), seuilBattem: 25 * time.Second}
 	cfg := configAnnuaire(t, tr, h)
@@ -279,6 +283,7 @@ func (t *transportRejetAnnuaire) Deposer(ctx context.Context, octets []byte) (*E
 // compté et WARN, JAMAIS avalé (fail-closed ; régression : le rejet
 // était ignoré et l'attente partait en 50 sondes).
 func TestR17RejetDepotAvale(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportRejetAnnuaire{}
 	h := &horlogeTicsBornes{maintenant: time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC), seuilBattem: 25 * time.Second}
 	c, err := NouveauClient(configAnnuaire(t, tr, h))

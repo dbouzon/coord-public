@@ -27,6 +27,7 @@ import (
 func TestRecette7RevocationNeReactivePas(t *testing.T) {
 	base := time.Date(2026, 12, 11, 13, 0, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "autre@atelier")
 	if err := a.Inscrire("application", "autre@atelier", "Autre"); err != nil {
 		t.Fatal(err)
 	}
@@ -71,6 +72,7 @@ func TestRecette7RevocationNeReactivePas(t *testing.T) {
 func TestRecette8RailConnecteEtAmontIndisponible(t *testing.T) {
 	base := time.Date(2026, 12, 11, 13, 10, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier")
 	hb := `{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"h1","upstream_status":"unavailable"}`
 	p, _ := a.TraiterDemande(hb, "h1", "app@atelier")
 	var r Reponse
@@ -89,6 +91,7 @@ func TestRecette8RailConnecteEtAmontIndisponible(t *testing.T) {
 func TestRecette12AucunSecretDansReponsesEtJournal(t *testing.T) {
 	base := time.Date(2026, 12, 11, 13, 20, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "conn@atelier")
 	if err := a.Inscrire("ai_connector", "conn@atelier", "Connecteur"); err != nil {
 		t.Fatal(err)
 	}
@@ -186,6 +189,7 @@ func TestRecette17PasDeLabelsNonBornes(t *testing.T) {
 func TestRecette23ErreursSansFuite(t *testing.T) {
 	base := time.Date(2026, 12, 11, 13, 30, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "autre@atelier")
 	if err := a.Inscrire("application", "autre@atelier", "Autre"); err != nil {
 		t.Fatal(err)
 	}

@@ -1,0 +1,34 @@
+name: COORD Manager
+on:
+  pull_request:
+    paths:
+      - "go/cmd/coord-manager/**"
+      - "go/internal/manager/**"
+      - ".github/workflows/coord-manager.yml"
+  push:
+    branches: [main]
+    paths:
+      - "go/cmd/coord-manager/**"
+      - "go/internal/manager/**"
+      - ".github/workflows/coord-manager.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  manager:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27.5"
+          cache: false
+      - name: Vérifier JavaScript
+        run: node --check go/cmd/coord-manager/ui/app.js
+      - name: Vérifier le binaire et les tests
+        working-directory: go
+        run: |
+          go vet ./cmd/coord-manager
+          go test -race -count=1 ./cmd/coord-manager
+          go build -o "${RUNNER_TEMP}/coord-manager" ./cmd/coord-manager

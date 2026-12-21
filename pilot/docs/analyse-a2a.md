@@ -1,7 +1,7 @@
 # Analyse A2A — étude du SDK Go et proposition d'intégration (M-COORD-PILOT-02)
 
 Copyright © 2026 Denis Bouzon ; ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: AGPL-3.0-only
+SPDX-License-Identifier: Apache-2.0
 
 Mission : M-COORD-PILOT-02 (issue #27). Cette analyse répond à l'étape 1 de la mission
 (« Étudier SDK A2A Go (version, licence, maturité, sécurité, compatibilité, exemples) »).

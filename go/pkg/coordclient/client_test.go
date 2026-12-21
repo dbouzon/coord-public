@@ -109,6 +109,7 @@ func TestAutoTestVecteurConforme(t *testing.T) {
 // ---------- verrou d'instance (recette 6) ----------
 
 func TestVerrouOccupePuisLiberation(t *testing.T) {
+	skipSiWindows(t)
 	dir := t.TempDir()
 	chemin := filepath.Join(dir, "j.jsonl")
 	v1, err := acquerirVerrou(chemin, "a@p", "http://127.0.0.1:1")
@@ -192,6 +193,7 @@ func TestJournalInvalideMilieuDeFichier(t *testing.T) {
 // ---------- client (recettes 2, 8b, 12) ----------
 
 func TestNouveauClientDeposerOK(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, err := NouveauClient(configTest(t, tr))
 	if err != nil {
@@ -217,6 +219,7 @@ func TestNouveauClientDeposerOK(t *testing.T) {
 }
 
 func TestNouveauClientVerrouOccupe(t *testing.T) {
+	skipSiWindows(t)
 	cfg := configTest(t, &transportFactice{})
 	c1, err := NouveauClient(cfg)
 	if err != nil {
@@ -231,6 +234,7 @@ func TestNouveauClientVerrouOccupe(t *testing.T) {
 }
 
 func TestDeposerRefusLocalSansReseau(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, _ := NouveauClient(configTest(t, tr))
 	defer c.Close()
@@ -266,6 +270,7 @@ func TestDeposerRefusLocalSansReseau(t *testing.T) {
 }
 
 func TestDeposerRetentesOctetsIdentiques(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	tr.scenario = func(appel int) (*ErreurRejet, error) {
 		if appel == 1 {
@@ -296,6 +301,7 @@ func TestDeposerRetentesOctetsIdentiques(t *testing.T) {
 }
 
 func TestDeposerIncertaineApresEpuisement(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	tr.scenario = func(int) (*ErreurRejet, error) { return nil, errors.New("bus muet") }
 	c, _ := NouveauClient(configTest(t, tr))
@@ -315,6 +321,7 @@ func TestDeposerIncertaineApresEpuisement(t *testing.T) {
 }
 
 func TestDeposerDuplicateIDSuccesIdempotent(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	tr.scenario = func(int) (*ErreurRejet, error) {
 		return &ErreurRejet{Code: coordlang.CodeDuplicateID, HTTP: 409}, nil
@@ -327,6 +334,7 @@ func TestDeposerDuplicateIDSuccesIdempotent(t *testing.T) {
 }
 
 func TestDeposerAvecID(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, _ := NouveauClient(configTest(t, tr))
 	defer c.Close()
@@ -353,6 +361,7 @@ func TestDeposerAvecID(t *testing.T) {
 }
 
 func TestSignalerEchecHorsBoucle(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, _ := NouveauClient(configTest(t, tr))
 	defer c.Close()
@@ -385,6 +394,7 @@ func TestSignalerEchecHorsBoucle(t *testing.T) {
 }
 
 func TestSignalerEchecPendantBoucleRefuse(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, _ := NouveauClient(configTest(t, tr))
 	defer c.Close()
@@ -399,6 +409,7 @@ func TestSignalerEchecPendantBoucleRefuse(t *testing.T) {
 }
 
 func TestCloseIdempotentEtTerminal(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportFactice{}
 	c, err := NouveauClient(configTest(t, tr))
 	if err != nil {

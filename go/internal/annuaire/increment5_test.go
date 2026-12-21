@@ -19,6 +19,7 @@ import (
 // révocation prioritaire, curseurs liés à l'émetteur et expirés refusés.
 func TestInstantaneHello(t *testing.T) {
 	a, tic := annuaireHorloge()
+	accorderLecture(a, "autre@atelier", "m0@atelier", "m2@atelier", "m3@atelier", "nouveau@atelier")
 	for i := 0; i < 5; i++ {
 		if err := a.Inscrire("application", fmt.Sprintf("m%d@atelier", i), "atelier"); err != nil {
 			t.Fatal(err)
@@ -112,6 +113,7 @@ func TestInstantaneHello(t *testing.T) {
 // événement ; history filtre par période, participant et type, pagine.
 func TestHistory(t *testing.T) {
 	a, _ := annuaireHorloge()
+	accorderLecture(a, "m0@atelier", "m1@atelier")
 	a.Inscrire("application", "m0@atelier", "atelier")
 	a.Inscrire("application", "m1@atelier", "atelier")
 	hb, _ := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"hb"}`, "hb", "m0@atelier")
@@ -198,6 +200,7 @@ func TestHistory(t *testing.T) {
 func TestPersistanceRedemarrage(t *testing.T) {
 	chemin := filepath.Join(t.TempDir(), "annuaire.db")
 	a, err := Ouvrir(chemin)
+	accorderLecture(a, "m0@atelier", "m1@atelier", "x@atelier")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -227,6 +230,7 @@ func TestPersistanceRedemarrage(t *testing.T) {
 	}
 	// redémarrage : fiches, états, révisions et historique conservés
 	b, err := Ouvrir(chemin)
+	accorderLecture(b, "m0@atelier", "m1@atelier", "x@atelier")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -262,6 +266,7 @@ func TestPersistanceRedemarrage(t *testing.T) {
 	}
 	// mode mémoire (Nouveau) toujours opérationnel
 	c := Nouveau()
+	accorderLecture(c, "x@atelier")
 	if err := c.Inscrire("application", "x@atelier", "x"); err != nil {
 		t.Fatal(err)
 	}

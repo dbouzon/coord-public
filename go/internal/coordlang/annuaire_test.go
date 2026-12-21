@@ -60,6 +60,10 @@ func TestHelloReponseInfoCorrelee(t *testing.T) {
 	if err := dir.Inscrire("ai_connector", "ia_verif@atelier-01", "atelier-01"); err != nil {
 		t.Fatal(err)
 	}
+	polL := annuaire.NouvellePolitique()
+	polL.Definir("ia_critique@atelier-01", &annuaire.Droits{Lecture: true})
+	polL.Definir("ia_verif@atelier-01", &annuaire.Droits{Lecture: true})
+	dir.DefinirPolitique(polL)
 	b.AttacherAnnuaire(dir)
 
 	p := signer(t, paquetHello())

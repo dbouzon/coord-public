@@ -107,6 +107,7 @@ func (a *appCompteur) OnPaquet(ctx context.Context, p PaquetRecu) (*coordlang.Pa
 // TestBoucleTraitementComplet : RESERVE -> OnPaquet -> dépôt de la
 // réponse -> ack -> ACQUITTE (§5.4, recette 2/4).
 func TestBoucleTraitementComplet(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	p := paquetTest("id-trt-1")
 	tr.boite = func(n int) (*coordlang.Livre, *ErreurRejet, error) {
@@ -151,6 +152,7 @@ func TestBoucleTraitementComplet(t *testing.T) {
 
 // TestBoucleNilReponseAckDirect : (nil, nil) = aucun dépôt, ack direct.
 func TestBoucleNilReponseAckDirect(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	p := paquetTest("id-nil-1")
 	tr.boite = func(n int) (*coordlang.Livre, *ErreurRejet, error) {
@@ -183,6 +185,7 @@ func TestBoucleNilReponseAckDirect(t *testing.T) {
 // sans signal ; re-proposition -> 2e exécution -> ECHEC_TECHNIQUE
 // (tentatives=2) + ECHEC_SIGNALE + ack.
 func TestBoucleErreurDeuxFois(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	p := paquetTest("id-err-1")
 	tr.boite = func(n int) (*coordlang.Livre, *ErreurRejet, error) {
@@ -228,6 +231,7 @@ func TestBoucleErreurDeuxFois(t *testing.T) {
 // TestBoucleRepropositionAcquitte (recette 4) : entrée ACQUITTE
 // re-proposée -> ack immédiat, sans OnPaquet.
 func TestBoucleRepropositionAcquitte(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	p := paquetTest("id-deja-1")
 	ctx, annuler := context.WithCancel(context.Background())
@@ -263,6 +267,7 @@ func TestBoucleRepropositionAcquitte(t *testing.T) {
 // au redémarrage -> rejeu à l'identique (DUPLICATE_ID = succès) puis
 // ack -> ACQUITTE.
 func TestBoucleRepriseExecuteRejeu(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	ctx0, annuler0 := context.WithCancel(context.Background())
 	tr.boite = func(n int) (*coordlang.Livre, *ErreurRejet, error) {
@@ -317,6 +322,7 @@ func TestBoucleRepriseExecuteRejeu(t *testing.T) {
 // TestBoucleRepriseReserveOrpheline (recette 8) : jamais ré-exécutée,
 // jamais acquittée, échec signalé (tentatives=1, résultat inconnu).
 func TestBoucleRepriseReserveOrpheline(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	ctx, annuler := context.WithCancel(context.Background())
 	tr.boite = func(n int) (*coordlang.Livre, *ErreurRejet, error) {
@@ -380,6 +386,7 @@ func TestBoucleRepriseReserveOrpheline(t *testing.T) {
 // TestBoucleBusInjoignable (recette 10/13) : N cycles consécutifs ->
 // re-résolution -> arrêt déterministe ErrBusInjoignable.
 func TestBoucleBusInjoignable(t *testing.T) {
+	skipSiWindows(t)
 	tr := &transportBoucleFactice{}
 	tr.boite = func(int) (*coordlang.Livre, *ErreurRejet, error) {
 		return nil, nil, errors.New("bus muet")

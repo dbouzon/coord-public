@@ -13,6 +13,7 @@ package annuaire
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"strconv"
 	"strings"
 	"time"
@@ -58,7 +59,29 @@ CREATE TABLE IF NOT EXISTS directory_event (
 	revision_apres INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_directory_event_horodatage ON directory_event (horodatage);
+CREATE TABLE IF NOT EXISTS directory_bail (
+	allocation_id TEXT PRIMARY KEY,
+	principal     TEXT NOT NULL,
+	cible         TEXT NOT NULL,
+	profil        TEXT NOT NULL,
+	usage         TEXT NOT NULL,
+	host          TEXT NOT NULL,
+	port          INTEGER NOT NULL,
+	generation    INTEGER NOT NULL,
+	expires_at    TEXT NOT NULL,
+	epoch         INTEGER NOT NULL,
+	libere        INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_directory_bail_principal ON directory_bail (principal);
+CREATE TABLE IF NOT EXISTS directory_meta (
+	cle   TEXT PRIMARY KEY,
+	valeur TEXT NOT NULL
+);
 `
+
+// VersionSchéma : version courante du schéma directory_* (migrations
+// idempotentes, SPEC-COORD-ANNUAIRE-01 §15 : version de schéma explicite).
+const VersionSchéma = 2
 
 // profilJSON : champs de profil sérialisés (§3.2, §3.3), sans secret.
 type profilJSON struct {
@@ -79,17 +102,50 @@ func Ouvrir(chemin string) (*Annuaire, error) {
 		db.Close()
 		return nil, err
 	}
+	if _, err := db.Exec(`INSERT INTO directory_meta (cle, valeur) VALUES ('schema_version', ?)
+		ON CONFLICT(cle) DO UPDATE SET valeur=excluded.valeur WHERE CAST(directory_meta.valeur AS INTEGER) < CAST(excluded.valeur AS INTEGER)`,
+		fmt.Sprintf("%d", VersionSchéma)); err != nil {
+		db.Close()
+		return nil, err
+	}
 	a := Nouveau()
 	a.store = db
+	// Nouvelle génération serveur : les baux de l'ancienne génération sont
+	// invalidés au redémarrage, les listeners sont reconstruits à partir de
+	// la configuration autorisée (§10). Un port persisté ne prouve pas qu'un
+	// listener existe.
+	var epoch int64
+	if err := db.QueryRow(`SELECT valeur FROM directory_meta WHERE cle='epoch'`).Scan(&epoch); err != nil {
+		epoch = 0
+	}
+	a.epoch = uint64(epoch) + 1
+	if _, err := db.Exec(`INSERT INTO directory_meta (cle, valeur) VALUES ('epoch', ?)
+		ON CONFLICT(cle) DO UPDATE SET valeur=excluded.valeur`, fmt.Sprintf("%d", a.epoch)); err != nil {
+		db.Close()
+		return nil, err
+	}
+	if _, err := db.Exec(`DELETE FROM directory_bail WHERE epoch < ?`, a.epoch); err != nil {
+		db.Close()
+		return nil, err
+	}
 	if err := a.charger(); err != nil {
+		db.Close()
+		return nil, err
+	}
+	if err := a.chargerBaux(); err != nil {
 		db.Close()
 		return nil, err
 	}
 	return a, nil
 }
 
-// Fermer : libère la base.
+// Fermer : libère la base et clôt le registre, fail-closed (constat n°3
+// du banc #218) : toute demande annuaire, bail ou vérification ultérieure
+// est refusée NOT_AUTHORIZED. Idempotent.
 func (a *Annuaire) Fermer() error {
+	a.mu.Lock()
+	a.ferme = true
+	a.mu.Unlock()
 	if a.store == nil {
 		return nil
 	}
@@ -134,6 +190,74 @@ func (a *Annuaire) persister(p *participant) {
 			(participant_id, capability_id, profile_revision, payload_json) VALUES (?,?,?,?)`,
 			p.id, c.ID, p.profileRevision, string(cj))
 	}
+}
+
+// persisterBail : écriture durable write-through d'un bail
+// (SPEC-COORD-ANNUAIRE-01 §8.4 : bail et décision enregistrés de manière
+// atomique ; à défaut de persistance, le bail est annulé). Appelé sous
+// verrou ; sans effet en mode mémoire.
+func (a *Annuaire) persisterBail(b *Bail) {
+	if a.store == nil {
+		return
+	}
+	libere := 0
+	if b.Libere {
+		libere = 1
+	}
+	a.store.Exec(`INSERT INTO directory_bail
+		(allocation_id, principal, cible, profil, usage, host, port, generation, expires_at, epoch, libere)
+		VALUES (?,?,?,?,?,?,?,?,?,?,?)
+		ON CONFLICT(allocation_id) DO UPDATE SET
+		principal=excluded.principal, cible=excluded.cible, profil=excluded.profil,
+		usage=excluded.usage, host=excluded.host, port=excluded.port,
+		generation=excluded.generation, expires_at=excluded.expires_at,
+		epoch=excluded.epoch, libere=excluded.libere`,
+		b.AllocationID, b.Principal, b.Cible, b.Profil, b.Usage,
+		b.Endpoint.Host, b.Endpoint.Port, b.Generation,
+		b.ExpiresAt.UTC().Format(time.RFC3339), b.Epoch, libere)
+}
+
+// supprimerBailPersistant : retrait durable d'un bail expiré ou libéré.
+// Appelé sous verrou.
+func (a *Annuaire) supprimerBailPersistant(allocationID string) {
+	if a.store == nil {
+		return
+	}
+	a.store.Exec(`DELETE FROM directory_bail WHERE allocation_id = ?`, allocationID)
+}
+
+// chargerBaux : rechargement des baux de la génération courante. Les baux
+// de l'ancienne génération ont été supprimés à l'ouverture (§10).
+func (a *Annuaire) chargerBaux() error {
+	rows, err := a.store.Query(`SELECT allocation_id, principal, cible, profil, usage,
+		host, port, generation, expires_at, epoch, libere FROM directory_bail`)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var b Bail
+		var host string
+		var port, generation, epoch, libere int
+		var expires string
+		if err := rows.Scan(&b.AllocationID, &b.Principal, &b.Cible, &b.Profil, &b.Usage,
+			&host, &port, &generation, &expires, &epoch, &libere); err != nil {
+			return err
+		}
+		b.Endpoint = Endpoint{Host: host, Port: port}
+		b.Generation = uint64(generation)
+		b.Epoch = uint64(epoch)
+		b.Libere = libere == 1
+		if t, err := time.Parse(time.RFC3339, expires); err == nil {
+			b.ExpiresAt = t
+		}
+		a.baux[b.AllocationID] = &b
+		if a.bauxParPrincipal[b.Principal] == nil {
+			a.bauxParPrincipal[b.Principal] = map[string]bool{}
+		}
+		a.bauxParPrincipal[b.Principal][b.AllocationID] = true
+	}
+	return rows.Err()
 }
 
 // persisterEvenement : append-only du journal (§6). Appelé sous verrou.

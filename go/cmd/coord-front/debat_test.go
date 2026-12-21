@@ -17,6 +17,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"os/exec"
+	"runtime"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -309,6 +311,12 @@ func deposerPDFTest(t *testing.T, c *client, chemin string, donnees []byte) (int
 // Garde-fous : PDF invalide refusé, sans binôme 409 BINOME_ABSENT,
 // URL non http(s) refusée fail-closed à la création.
 func TestDocumentDebat(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("extraction PDF non fiable sur Windows (pdftotext) : test non rejouable ici")
+	}
+	if _, err := exec.LookPath("pdftotext"); err != nil {
+		t.Skip("pdftotext absent (poppler-utils) : test d'extraction PDF non rejouable ici")
+	}
 	src := serveurSourceFactice(t)
 	ia := serveurIAFactice(t)
 	cfg := configTest(compteConf{Nom: "alice", Demo: true})

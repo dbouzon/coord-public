@@ -39,16 +39,3 @@ Le code et les batteries présents à la racine du dépôt (moteurs `coord06*.py
 # Provenance and evidence of authorship (English summary)
 
 All code in this repository was written by Denis Bouzon (ORCID 0009-0007-8894-8902); no external contributor took part. All code published in this repository is dual-licensed: GNU AGPL-3.0 (`LICENSE`) with a commercial option (`LICENSE-COMMERCIALE.md`); the earlier Business Source License 1.1 mention is obsolete. Published versions: COORD v1.5 (activated 2026-11-25) and the COORD-RAIL v1.1.1 engine (frozen v3.9 specification). Public evidence chain: this repository, Zenodo DOIs 10.5281/zenodo.24512445 and 10.5281/zenodo.25002522, and https://coord.anhydra.fr. The production infrastructure (VPS deployment, secrets, pinned builds) remains private; private evidence (development repository with full Git history) is retained by the author. Soleau envelope (INPI) and INPI trademark registration are planned.
-
-## Candidats Python publiés le 20/12/2026
-
-- Net/TCC : source du dépôt de développement au SHA de fusion `9fc730bba8625a2433d0ba4b98eec9eb9673f339` (mission M-COORD-CI-NET-TCC-PY-01, réception finale ACCEPTEE_AVEC_RESERVES_NON_BLOQUANTES, modules inchangés depuis le candidat). Notices AGPL-3.0-or-later conservées, option commerciale du projet.
-- Lang mémoire : source au SHA `1214fd1bff92ec6bf4ddf786ee7622a3bebe1fda` (missions M-COORD-LANG-PYMEM-01 et M-COORD-CI-PY-CORRECTIFS-01), qualification VPS conforme. Ce candidat porte Apache-2.0, avec licence locale dans son dossier.
-
-### Correctif Net Python du 20/12/2026
-
-Source du dépôt de développement fusionnée au SHA `4a6a18c5f2ea55b14d27393f810bb71185ea092d` (PR #201). Les sources Python sont reprises à l’identique. Qualification croisée VPS du correctif conforme (51/51 tests Python, interop Go/Python, non-régression coordrail), puis fusion au main privé `9fa61d44e2c843918c969796191a682331ff0493` le 20/12/2026 : le privé et le public sont alignés octet par octet sur `coord_net.py` (`a8a6c24d`).
-
-### Correctifs livraisons Lang et admission Net du 20/12/2026
-
-Source : dépôt de développement, main `1214fd1bff92ec6bf4ddf786ee7622a3bebe1fda` (mission M-COORD-CI-PY-CORRECTIFS-01, issue #204, qualification VPS conforme). Le module Lang est repris à l'identique du privé fusionné. Pour Net, le correctif `MSG_PEEK` (descripteurs ≥ `FD_SETSIZE`) est appliqué sur la base publique du correctif JSON/CBOR (`4a6a18c5`, PR #201), conservé intégralement. 15/15 tests Python Lang et 51/51 tests Python Net exécutés localement sur VPS.

@@ -44,6 +44,7 @@ func statutViaHello(t *testing.T, a *Annuaire, rid string) ParticipantVue {
 func TestDefisStaleVersUnreachablePuisRetourDirect(t *testing.T) {
 	base := time.Date(2026, 12, 11, 11, 0, 0, 0, time.UTC)
 	a, now := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier")
 	if _, ok := a.TraiterDemande(heartbeatPayload("p1"), "p1", "app@atelier"); !ok {
 		t.Fatal("heartbeat initial non intercepté")
 	}
@@ -166,6 +167,7 @@ func TestReponseDefiRevalideStale(t *testing.T) {
 func TestHeartbeatPrimeSurDefiEnVol(t *testing.T) {
 	base := time.Date(2026, 12, 11, 11, 0, 0, 0, time.UTC)
 	a, now := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier")
 	a.TraiterDemande(heartbeatPayload("p1"), "p1", "app@atelier")
 	*now = base.Add(91 * time.Second)
 	s := a.DefisEnAttente()
@@ -202,6 +204,7 @@ func TestHeartbeatPrimeSurDefiEnVol(t *testing.T) {
 func TestQuotasRateLimitedSansEffetEtat(t *testing.T) {
 	base := time.Date(2026, 12, 11, 11, 0, 0, 0, time.UTC)
 	a, now := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "svc@atelier")
 	if p, _ := a.TraiterDemande(heartbeatPayload("p1"), "p1", "app@atelier"); p == "" {
 		t.Fatal("heartbeat initial")
 	}

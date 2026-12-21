@@ -272,9 +272,19 @@ func (c *Config) NouveauHTTPEndPoint(id string) (*HTTPEndPoint, error) {
 			f.FormatEffectif() + " : utiliser le constructeur du format correspondant (fail closed)")
 	}
 	// M-COORD-HUB-GEM-01 : revalidation au constructeur (défense en
-	// profondeur : le chargement valide déjà, jamais de confiance héritée).
-	if err := validerProfilGemini(f); err != nil {
-		return nil, err
+	// profondeur) pour le format et le plafond de sortie explicite ; le
+	// raisonnement est validé au chargement (ChargerConfig) et à l'appel
+	// (raisonnementEffectifVerifie), jamais ici (refus à l'appel, pas à la
+	// construction : jamais de réseau sur un niveau inconnu).
+	if f.Profil == ProfilGemini {
+		if f.FormatEffectif() != FormatOpenAI {
+			return nil, errors.New("connecteurs : profil " + ProfilGemini + " exigé au format \"" +
+				FormatOpenAI + "\" pour " + f.ID + " (fail closed)")
+		}
+		if f.JetonsSortieMaxParTentative <= 0 || f.JetonsSortieMaxParTentative > 2000 {
+			return nil, errors.New("connecteurs : jetons_sortie_max_par_tentative requis " +
+				"et <= 2000 pour " + f.ID + " (hub coord.llm.v1, fail closed)")
+		}
 	}
 	u, err := parseEndpoint(f.Endpoint)
 	if err != nil {

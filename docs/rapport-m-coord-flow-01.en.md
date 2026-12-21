@@ -21,7 +21,7 @@ TERMINEE → `OPERATION_DEJA_TERMINEE` (zero calls, zero budget); ECHOUEE/RESOLU
 - Go tests: 16 packages green on the pushed tarball, TestFlow01 8/8, gofmt/vet clean, `GOOS=windows go vet` OK (PGID isolated via build tags).
 - FAIL reproductions on main documented (the API does not exist there: tests do not compile), then PASS on the branch.
 - Local acceptance run (sandbox): **PASS=37 FAIL=0**, opposed controls OK.
-- VPS acceptance run (coord, coord.anhydra.fr) with kit pinned at `fd420507`: **PASS=37 FAIL=0**, V/N+P/E/X/R/I scenarios conformant, SIGKILL strictly PID-targeted (witness PID/PGID/cmdline verified before signalling), fakes intact, nginx active, no residual process. Trace archive sha256 `2850220642…` kept on the VPS.
+- VPS acceptance run (coord, 200.234.70.137) with kit pinned at `fd420507`: **PASS=37 FAIL=0**, V/N+P/E/X/R/I scenarios conformant, SIGKILL strictly PID-targeted (witness PID/PGID/cmdline verified before signalling), fakes intact, nginx active, no residual process. Trace archive sha256 `2850220642…` kept on the VPS.
 - Opposed controls (`controles-flow01.py`): full journal↔registry correlation (16/16+3/3+3/3), zero duplicates (N-19), readable registries, one OPENED per operation, refusals traced.
 
 ## 4. Decisions and limits
