@@ -1,3 +1,25 @@
-/build/coord-pack/
+# Secrets et environnements (jamais dans le repo)
+.env
+.env.*
+.openai_key
+.mistral_key
+*_key
+*.pem
+*.p12
+secrets/
+
+# Artefacts de build Go (binaires jamais commités)
+go/coord-front
+go/cmd/coord-front/coord-front
+*.test
+*.out
+
+# Divers
+.DS_Store
+Thumbs.db
 __pycache__/
-*.pyc
+
+# Artefacts de build Python (mission #172)
+*.egg-info/
+build/
+dist/

@@ -25,6 +25,10 @@ import (
 // système (pas d'injection) : conditions réalistes, quotas actifs.
 func TestStressAnnuaireConcurrent(t *testing.T) {
 	a := Nouveau()
+	accorderLecture(a, "p000@atelier")
+	for i := 0; i < 300; i++ {
+		a.Politique().Definir(fmt.Sprintf("p%03d@atelier", i), &Droits{Lecture: true})
+	}
 	const nbPart = 300
 	for i := 0; i < nbPart; i++ {
 		if err := a.Inscrire("application", fmt.Sprintf("p%03d@atelier", i), "atelier"); err != nil {
@@ -125,6 +129,10 @@ func TestStressAnnuaireConcurrent(t *testing.T) {
 func TestStressPersistanceConcurrente(t *testing.T) {
 	chemin := filepath.Join(t.TempDir(), "stress.db")
 	a, err := Ouvrir(chemin)
+	accorderLecture(a, "q000@atelier")
+	for i := 0; i < 200; i++ {
+		a.Politique().Definir(fmt.Sprintf("q%03d@atelier", i), &Droits{Lecture: true})
+	}
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -155,6 +163,10 @@ func TestStressPersistanceConcurrente(t *testing.T) {
 		t.Fatal(err)
 	}
 	b, err := Ouvrir(chemin)
+	accorderLecture(b, "q000@atelier")
+	for i := 0; i < 200; i++ {
+		b.Politique().Definir(fmt.Sprintf("q%03d@atelier", i), &Droits{Lecture: true})
+	}
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -182,6 +194,7 @@ func TestStressCurseursParalleles(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	accorderLecture(a, "c000@atelier", "c001@atelier", "c002@atelier", "c003@atelier", "c004@atelier", "c005@atelier", "c006@atelier", "c007@atelier")
 	var wg sync.WaitGroup
 	errs := make(chan string, 64)
 	for g := 0; g < 8; g++ {

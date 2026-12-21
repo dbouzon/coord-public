@@ -1,0 +1,12 @@
+{"rep": 1, "workers": 1, "size": 64, "exchanges": 10, "median_ms": 0.688, "p95_ms": 0.937, "useful_MiB_s": 0.174, "wall_s": 0.007, "cpu_s": 0.007, "process_peak_rss_KiB": 19960}
+{"rep": 1, "workers": 1, "size": 4096, "exchanges": 10, "median_ms": 0.674, "p95_ms": 1.04, "useful_MiB_s": 10.206, "wall_s": 0.008, "cpu_s": 0.01, "process_peak_rss_KiB": 20216}
+{"rep": 1, "workers": 1, "size": 32768, "exchanges": 10, "median_ms": 1.169, "p95_ms": 1.477, "useful_MiB_s": 51.449, "wall_s": 0.012, "cpu_s": 0.012, "process_peak_rss_KiB": 20344}
+{"rep": 1, "workers": 4, "size": 64, "exchanges": 40, "median_ms": 3.917, "p95_ms": 6.871, "useful_MiB_s": 0.11, "wall_s": 0.044, "cpu_s": 0.052, "process_peak_rss_KiB": 20344}
+{"rep": 1, "workers": 4, "size": 4096, "exchanges": 40, "median_ms": 4.652, "p95_ms": 8.961, "useful_MiB_s": 6.018, "wall_s": 0.052, "cpu_s": 0.059, "process_peak_rss_KiB": 20856}
+{"rep": 1, "workers": 4, "size": 32768, "exchanges": 40, "median_ms": 6.945, "p95_ms": 9.915, "useful_MiB_s": 35.059, "wall_s": 0.071, "cpu_s": 0.08, "process_peak_rss_KiB": 21496}
+{"rep": 1, "workers": 16, "size": 64, "exchanges": 160, "median_ms": 15.635, "p95_ms": 26.512, "useful_MiB_s": 0.111, "wall_s": 0.175, "cpu_s": 0.201, "process_peak_rss_KiB": 22520}
+{"rep": 1, "workers": 16, "size": 4096, "exchanges": 160, "median_ms": 20.784, "p95_ms": 56.374, "useful_MiB_s": 4.551, "wall_s": 0.275, "cpu_s": 0.311, "process_peak_rss_KiB": 24312}
+{"rep": 1, "workers": 16, "size": 32768, "exchanges": 160, "median_ms": 29.792, "p95_ms": 40.143, "useful_MiB_s": 31.263, "wall_s": 0.32, "cpu_s": 0.361, "process_peak_rss_KiB": 26488}
+{"rep": 1, "workers": 50, "size": 64, "exchanges": 500, "median_ms": 52.482, "p95_ms": 97.324, "useful_MiB_s": 0.1, "wall_s": 0.61, "cpu_s": 0.722, "process_peak_rss_KiB": 29208}
+{"rep": 1, "workers": 50, "size": 4096, "exchanges": 500, "median_ms": 67.037, "p95_ms": 79.234, "useful_MiB_s": 5.624, "wall_s": 0.695, "cpu_s": 0.777, "process_peak_rss_KiB": 33300}
+{"rep": 1, "workers": 50, "size": 32768, "exchanges": 500, "median_ms": 93.314, "p95_ms": 103.764, "useful_MiB_s": 33.11, "wall_s": 0.944, "cpu_s": 1.049, "process_peak_rss_KiB": 39664}

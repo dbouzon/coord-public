@@ -321,6 +321,7 @@ func (b *bancLocal) phaseDe(t *testing.T, mission string) Phase {
 // ---- scenario flow01 : cycle nominal sur sessions locales ----
 
 func TestGelFlow01(t *testing.T) {
+	skipSiNonLinux(t)
 	b := nouveauBancLocal(t)
 	pilote := b.ouvrirSession(t, "pilote-1")
 	exec := b.ouvrirSession(t, "exec-1")
@@ -432,6 +433,7 @@ func TestGelFlow01(t *testing.T) {
 // ---- scenario mvps01 : plafond et voûte ----
 
 func TestGelMvps01(t *testing.T) {
+	skipSiNonLinux(t)
 	b := nouveauBancLocal(t)
 	pilote := b.ouvrirSession(t, "pilote-1")
 	exec := b.ouvrirSession(t, "exec-1")
@@ -600,6 +602,7 @@ func (c *clientDistant) envoyerHB() {
 // TestGelOa81 : cycle verdict_nok puis verdict_ok sur sessions
 // distantes TLS 1.3 mutuelles, rejeu (i, q) a contenu identique.
 func TestGelOa81(t *testing.T) {
+	skipSiNonLinux(t)
 	b := nouveauBancLocal(t)
 	ca := nouvelleAutorite(t)
 	certServeur := ca.certificatTest(t, "hub-gel", true)
@@ -742,6 +745,7 @@ func TestGelOa81(t *testing.T) {
 // ---- sessions locale et distante concurrentes dans la meme mission ----
 
 func TestGelSessionsConcurrentes(t *testing.T) {
+	skipSiNonLinux(t)
 	b := nouveauBancLocal(t)
 	const m = "M-GEL-CONCUR"
 	// sessions locales : pilote et executant

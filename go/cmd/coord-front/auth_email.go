@@ -121,25 +121,7 @@ type courrielLien struct {
 }
 
 // envoyerLienEmail : indirection pour le harnais (serveur SMTP factice).
-// muEnvoyerEmail : les recettes rebranchent la fonction pendant que des
-// workers d'envoi d'autres passerelles tournent encore : verrou obligatoire.
-var muEnvoyerEmail sync.Mutex
 var envoyerLienEmail = envoyerSMTP
-
-// brancherEnvoiEmail : substitution thread-safe (harnais).
-func brancherEnvoiEmail(f func(emailConf, courrielLien) error) {
-	muEnvoyerEmail.Lock()
-	envoyerLienEmail = f
-	muEnvoyerEmail.Unlock()
-}
-
-// envoyerCourriel : lecture thread-safe de la fonction branchée.
-func envoyerCourriel(c emailConf, cc courrielLien) error {
-	muEnvoyerEmail.Lock()
-	f := envoyerLienEmail
-	muEnvoyerEmail.Unlock()
-	return f(c, cc)
-}
 
 // configTLSStartTLS : configuration TLS de l'envoi (vérification du
 // certificat du serveur, comme en production). Indirection réservée
@@ -175,7 +157,7 @@ func (g *gateway) demarrerEmail() {
 // redemande (aucune file persistante, empreinte minimale).
 func (g *gateway) workerEmail() {
 	for c := range g.fileEmail {
-		if err := envoyerCourriel(g.cfg.Email, c); err != nil {
+		if err := envoyerLienEmail(g.cfg.Email, c); err != nil {
 			log.Printf("coord-front : envoi lien email %s : %v", masquerEmail(c.adresse), err)
 		}
 	}

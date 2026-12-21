@@ -44,6 +44,7 @@ func TestOperationInconnueFailClosed(t *testing.T) {
 
 func TestHelloFiltresEtPagination(t *testing.T) {
 	a := Nouveau()
+	accorderLecture(a, "app@atelier")
 	for i := 0; i < 5; i++ {
 		if err := a.Inscrire("application", "m"+string(rune('a'+i))+"@atelier", "atelier"); err != nil {
 			t.Fatal(err)
@@ -99,6 +100,7 @@ func TestHelloFiltresEtPagination(t *testing.T) {
 
 func TestInscrireUnique(t *testing.T) {
 	a := Nouveau()
+	accorderLecture(a, "app@atelier", "x@atelier")
 	if err := a.Inscrire("application", "app@atelier", "atelier"); err != nil {
 		t.Fatal(err)
 	}

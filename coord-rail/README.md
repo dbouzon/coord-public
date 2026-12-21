@@ -56,8 +56,9 @@ Lancer la batterie complete :
 regressions v1.2.1 et M-COORD-RAIL-FIX-01), tous verts, y compris les vecteurs
 byte-exact de la specification.
 
-La reference TCC vit dans preuves/coord_rail11_stack/ : meme import public,
-batterie inchangee (mission #170).
+Banc d integration coord-rail x coord-net : voir
+`banc/banc_rail_net.py` (mission M-COORD-RAIL-NET-BANC-01).
+
 ## La spec
 
 | Chemin | Rôle |

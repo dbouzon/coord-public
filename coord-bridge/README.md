@@ -1,5 +1,7 @@
 # coord-bridge — répertoire module de la passerelle LLM
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 **coord-bridge** (héritier de `llmbridge`) est la passerelle LLM locale de COORD : pont HTTP/JSON multi-fournisseurs via LiteLLM Core (contrat `coord.llm.v1`), raccordé au moteur Go par simple baseURL, avec mesures, registre et recette VPS. Mission d'origine : M-COORD-LLMBRIDGE-01 (issue #62).
 
 Ce répertoire est le **répertoire module unique** sur `main` du dépôt privé : **chaque version du module vit dans son sous-répertoire** `v<version>/`.

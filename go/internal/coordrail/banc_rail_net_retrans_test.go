@@ -13,10 +13,8 @@ package coordrail
 
 import (
 	"encoding/hex"
-	"encoding/json"
 	"hash/crc32"
 	"net"
-	"os"
 	"testing"
 	"time"
 )
@@ -28,29 +26,16 @@ type bancMission struct {
 
 func bancChargerMission(t *testing.T, dialogue, nom string) bancMission {
 	t.Helper()
-	chemin := os.Getenv("BANC_VECTEURS_RAIL_NET")
-	if chemin == "" {
-		chemin = "../../../coord-rail/banc/vecteurs_rail_net.json"
-	}
-	data, err := os.ReadFile(chemin)
-	if err != nil {
-		t.Fatalf("banc : vecteurs introuvables : %v", err)
-	}
-	var doc map[string]any
-	if err := json.Unmarshal(data, &doc); err != nil {
-		t.Fatalf("banc : JSON invalide : %v", err)
-	}
-	for _, v := range doc["vecteurs"].([]any) {
-		m := v.(map[string]any)
-		if m["dialogue"] != dialogue || m["nom"] != nom {
+	doc, _ := bancChargerDoc(t)
+	for _, v := range doc.Vecteurs {
+		if v.Dialogue != dialogue || v.Nom != nom {
 			continue
 		}
-		charge, err := hex.DecodeString(m["charge_hex"].(string))
+		charge, err := hex.DecodeString(v.ChargeHex)
 		if err != nil {
 			t.Fatalf("banc : charge_hex invalide : %v", err)
 		}
-		mid, _ := m["message_id"].(float64)
-		return bancMission{charge: charge, messageID: uint64(mid)}
+		return bancMission{charge: charge, messageID: v.MessageID}
 	}
 	t.Fatalf("banc : vecteur %s/%s absent", dialogue, nom)
 	return bancMission{}

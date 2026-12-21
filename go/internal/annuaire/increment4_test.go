@@ -10,6 +10,7 @@ package annuaire
 
 import (
 	"encoding/json"
+	"fmt"
 	"testing"
 	"time"
 )
@@ -87,6 +88,7 @@ func TestAnnonceProfilAutorise(t *testing.T) {
 // invalide = PROFILE_REJECTED, pas d'écriture partielle.
 func TestAnnonceRefusFailClosed(t *testing.T) {
 	a, _ := annuaireHorloge()
+	accorderLecture(a, "app@atelier", "autre@atelier", "inconnu@atelier")
 	a.Inscrire("application", "app@atelier", "atelier")
 	a.Inscrire("application", "autre@atelier", "atelier")
 	// participant non préprovisionné
@@ -149,6 +151,7 @@ func TestProfileUpdateConcurrence(t *testing.T) {
 // Recette 24 : les opérations de fiche restent autorisées en unreachable.
 func TestOpsFicheDepuisUnreachable(t *testing.T) {
 	a, tic := annuaireHorloge()
+	accorderLecture(a, "app@atelier")
 	a.Inscrire("application", "app@atelier", "atelier")
 	hb := `{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"h"}`
 	p, _ := a.TraiterDemande(hb, "h", "app@atelier")
@@ -181,6 +184,7 @@ func TestOpsFicheDepuisUnreachable(t *testing.T) {
 // historique conservé ; withdraw avec champs parasites : INVALID_REQUEST.
 func TestRetraitVolontaire(t *testing.T) {
 	a, _ := annuaireHorloge()
+	accorderLecture(a, "app@atelier")
 	a.Inscrire("application", "app@atelier", "atelier")
 	w, _ := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"withdraw","request_id":"w"}`, "w", "app@atelier")
 	if r := statutOK(t, w); r.Code != CodeOK {
@@ -222,11 +226,14 @@ func TestRetraitVolontaire(t *testing.T) {
 // RATE_LIMITED sans effet ; les autres adresses ne sont pas pénalisées.
 func TestQuotaEcriture(t *testing.T) {
 	a, _ := annuaireHorloge()
+	accorderLecture(a, "app@atelier", "autre@atelier")
 	a.Inscrire("application", "app@atelier", "atelier")
 	a.Inscrire("application", "autre@atelier", "atelier")
 	var dernier string
 	for i := 0; i < 11; i++ {
-		dernier, _ = a.TraiterDemande(payloadAnnonce("announce", "X", "0", ""), "p", "app@atelier")
+		// request_id distinct à chaque annonce : l'idempotence de announce
+		// (constat n°2) ne consomme pas le quota sur un rejeu identique.
+		dernier, _ = a.TraiterDemande(payloadAnnonce("announce", "X", "0", ""), fmt.Sprintf("p%d", i), "app@atelier")
 	}
 	if e := statutErreur(t, dernier); e.Code != CodeRateLimited {
 		t.Fatalf("11e annonce : %s", dernier)
@@ -247,6 +254,7 @@ func TestQuotaEcriture(t *testing.T) {
 // annuaire invalide = INVALID_REQUEST, pas de repli v0.6 (recette 15).
 func TestChampsFicheFailClosed(t *testing.T) {
 	a, _ := annuaireHorloge()
+	accorderLecture(a, "app@atelier")
 	a.Inscrire("application", "app@atelier", "atelier")
 	h, _ := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"hello","request_id":"h","participant":{"participant_type":"application"}}`, "h", "app@atelier")
 	if e := statutErreur(t, h); e.Code != CodeInvalidRequest {

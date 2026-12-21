@@ -2,6 +2,8 @@
 
 # COORD MCP — serveur MCP commun (M-COORD-MCP-01, issue #35)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 Serveur MCP (Model Context Protocol) **commun et portable** de COORD : une interface
 de **lecture seule stricte** au-dessus du service COORD Pilot local, réutilisable
 par tout client MCP indépendant (Gemini CLI, Antigravity, Claude, OpenAI, Mistral… ;

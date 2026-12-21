@@ -1,0 +1,158 @@
+{
+ "mission": "M-COORD-BANC-PILE-01",
+ "session_id_hex": "00112233445566778899aabbccddeeff",
+ "source_id": 1,
+ "dest_id": 2,
+ "format_json": 2,
+ "opcode_contribution": 1,
+ "opcode_info": 4,
+ "opcode_trame_rail": 1,
+ "opcode_recu_rail": 4,
+ "paquets": [
+  {
+   "nom": "a_nominal",
+   "id": "0a1b2c3d-4e5f-4a6b-8c9d-000000000001",
+   "tour": 0,
+   "depart": "llm-1@banc",
+   "arrivee": "coordinatrice@banc",
+   "intention": "CONTRIBUTION",
+   "lang_version": "0.6",
+   "horodatage": "2026-12-19T12:00:00Z",
+   "payload": "{\"objet\":\"banc-pile\",\"contenu\":\"vecteur P1 nominal\"}",
+   "empreinte_calculee_par": "go",
+   "attendu": {
+    "status": "ACCEPTED",
+    "code": "OK"
+   }
+  },
+  {
+   "nom": "a_retransmission",
+   "id": "0a1b2c3d-4e5f-4a6b-8c9d-000000000006",
+   "tour": 0,
+   "depart": "llm-1@banc",
+   "arrivee": "coordinatrice@banc",
+   "intention": "CONTRIBUTION",
+   "lang_version": "0.6",
+   "horodatage": "2026-12-19T12:00:00Z",
+   "payload": "{\"objet\":\"banc-pile\",\"contenu\":\"vecteur P6 retransmission\"}",
+   "empreinte_calculee_par": "go",
+   "attendu": {
+    "status": "ACCEPTED",
+    "code": "OK"
+   }
+  }
+ ],
+ "trames_mission": [
+  {
+   "nom": "req_via",
+   "acteur": "llm-1",
+   "sequence": 1,
+   "message_id": 13957433514333175809,
+   "entete_rail": "#1 39 59ab585b v1.1",
+   "charge_hex": "5245512023312056494120504c414e0a6c69676e65310a6c69676e65320a6c69676e65330a2e0a"
+  },
+  {
+   "nom": "patch1",
+   "acteur": "llm-1",
+   "sequence": 2,
+   "message_id": 13957433514333175810,
+   "entete_rail": "#2 20 5f09640c v1.1",
+   "charge_hex": "50415443482023310a323d20616c7068610a2e0a"
+  },
+  {
+   "nom": "patch2",
+   "acteur": "llm-1",
+   "sequence": 3,
+   "message_id": 13957433514333175811,
+   "entete_rail": "#3 19 ee7b31be v1.1",
+   "charge_hex": "50415443482023320a333d20626574610a2e0a"
+  },
+  {
+   "nom": "ans",
+   "acteur": "llm-2",
+   "sequence": 4,
+   "message_id": 13957433514333175812,
+   "entete_rail": "#4 21 b82eddfa v1.1",
+   "charge_hex": "414e532023332041434b0a7265706f6e73650a2e0a"
+  }
+ ],
+ "isolation": [
+  {
+   "nom": "rail_vers_lang",
+   "cas": "trame profil RAIL 0x02 presentee au lecteur LANG",
+   "attendu": "refus"
+  },
+  {
+   "nom": "lang_vers_rail",
+   "cas": "trame profil LANG 0x01 presentee au lecteur RAIL",
+   "attendu": "refus"
+  },
+  {
+   "nom": "opcode_hors_espace",
+   "cas": "opcode 0x07 hors espace RAIL",
+   "attendu": "refus"
+  }
+ ],
+ "lang_invalides": [
+  {
+   "nom": "cle_dupliquee",
+   "payload_hex": "7b226964223a2278222c226964223a2279222c226c616e675f76657273696f6e223a22302e37222c22746f7572223a302c22646570617274223a22614062222c2261727269766565223a22634064222c22696e74656e74696f6e223a22434f4e545249425554494f4e222c22686f726f646174616765223a22323032362d31322d31395431323a30303a30305a222c22656d707265696e7465223a227a222c227061796c6f6164223a2270227d"
+  },
+  {
+   "nom": "octets_apres_objet",
+   "payload_hex": "7b226964223a2278227d206f6374657473207375726e756d65726169726573"
+  },
+  {
+   "nom": "id_absent",
+   "payload_hex": "7b226c616e675f76657273696f6e223a22302e37222c22746f7572223a302c22646570617274223a22614062222c2261727269766565223a22634064222c22696e74656e74696f6e223a22434f4e545249425554494f4e222c22686f726f646174616765223a22323032362d31322d31395431323a30303a30305a222c22656d707265696e7465223a227a222c227061796c6f6164223a2270227d"
+  }
+ ],
+ "bornes": [
+  {
+   "nom": "rail_charge_5710",
+   "borne": "RAILChargeMax",
+   "taille": 5710,
+   "attendu": "accepte"
+  },
+  {
+   "nom": "rail_charge_5711",
+   "borne": "RAILChargeMax",
+   "taille": 5711,
+   "attendu": "refuse"
+  },
+  {
+   "nom": "tcc_lang_charge_65486",
+   "borne": "TCCChargeMax",
+   "taille": 65486,
+   "attendu": "accepte"
+  },
+  {
+   "nom": "tcc_lang_charge_65487",
+   "borne": "TCCChargeMax",
+   "taille": 65487,
+   "attendu": "refuse"
+  },
+  {
+   "nom": "accord_corps_1024",
+   "borne": "MaxPreambule",
+   "taille": 1024,
+   "attendu": "lu_puis_refus_semantique"
+  },
+  {
+   "nom": "accord_corps_1025",
+   "borne": "MaxPreambule",
+   "taille": 1025,
+   "attendu": "refuse_lecture"
+  }
+ ],
+ "accords_invalides": [
+  {
+   "nom": "session_taille_15",
+   "cas": "session_id de 15 octets"
+  },
+  {
+   "nom": "session_tous_nuls",
+   "cas": "session_id de 16 octets tous nuls"
+  }
+ ]
+}

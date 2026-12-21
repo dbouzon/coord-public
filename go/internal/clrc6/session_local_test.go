@@ -59,6 +59,7 @@ func attendreFermeture(t *testing.T, conn net.Conn) {
 }
 
 func TestSessionLocaleUIDAutorise(t *testing.T) {
+	skipSiNonLinux(t)
 	_, j, chemin := nouveauProfilTest(t, true, false)
 	conn := dialer(t, chemin)
 	defer conn.Close()
@@ -84,6 +85,7 @@ func TestSessionLocaleUIDAutorise(t *testing.T) {
 }
 
 func TestSessionLocaleGIDAutorise(t *testing.T) {
+	skipSiNonLinux(t)
 	_, _, chemin := nouveauProfilTest(t, false, true)
 	conn := dialer(t, chemin)
 	defer conn.Close()
@@ -117,6 +119,7 @@ func TestSessionLocaleRefusEAuth(t *testing.T) {
 }
 
 func TestSessionLocaleTrameInvalide(t *testing.T) {
+	skipSiNonLinux(t)
 	_, j, chemin := nouveauProfilTest(t, true, false)
 	conn := dialer(t, chemin)
 	defer conn.Close()
@@ -137,6 +140,7 @@ func TestSessionLocaleTrameInvalide(t *testing.T) {
 }
 
 func TestSessionLocaleErreurTraiteur(t *testing.T) {
+	skipSiNonLinux(t)
 	j := NewJournal()
 	chemin := t.TempDir() + "/rail.sock"
 	p, err := NewProfilLocal(chemin, []int{os.Getuid()}, nil, j, func(tr Trame) (Trame, error) {
@@ -167,6 +171,7 @@ func TestSessionLocaleErreurTraiteur(t *testing.T) {
 }
 
 func TestSessionLocaleFermer(t *testing.T) {
+	skipSiNonLinux(t)
 	p, _, chemin := nouveauProfilTest(t, true, false)
 	p.Fermer()
 	if _, err := net.Dial("unix", chemin); err == nil {
@@ -193,6 +198,7 @@ func TestProfilLocalConfigInvalide(t *testing.T) {
 }
 
 func TestSessionLocaleHBSeul(t *testing.T) {
+	skipSiNonLinux(t)
 	_, _, chemin := nouveauProfilTest(t, true, false)
 	conn := dialer(t, chemin)
 	defer conn.Close()

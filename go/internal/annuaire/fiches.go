@@ -11,6 +11,7 @@
 package annuaire
 
 import (
+	"encoding/json"
 	"strings"
 	"time"
 )
@@ -110,10 +111,28 @@ func (a *Annuaire) majProfilDirect(requester string, req Requete) (Reponse, *Err
 // fixe participant_id, registration_source, les timestamps et
 // profile_revision ; les champs système ne sont jamais modifiables par
 // l'annonceur (§4.4). unreachable ne suspend pas l'opération (§3.5).
+// L'idempotence de request_id s'applique à announce (constat n°2 du banc
+// #218) : répétition identique = même réponse, sans nouvelle révision ni
+// événement ; request_id réutilisé avec un contenu différent = CONFLICT.
 func (a *Annuaire) majProfil(requester string, req Requete, avecRevision bool) (Reponse, *ErreurAnnuaire) {
 	now := a.maintenant()
 	a.mu.Lock()
 	defer a.mu.Unlock()
+	// Idempotence announce (constat n°2) : avant tout contrôle, une demande
+	// rejouée à l'identique rend la décision mémorisée.
+	if !avecRevision && req.RequestID != "" {
+		cle := cleRequete(requester, req.RequestID)
+		if rf, ok := a.requetesFiche[cle]; ok && now.Before(rf.expire) {
+			contenu, errC := json.Marshal(req.Participant)
+			if errC != nil {
+				return Reponse{}, &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "erreur interne de sérialisation"}
+			}
+			if rf.contenu != string(contenu) {
+				return Reponse{}, &ErreurAnnuaire{Code: CodeConflict, Motif: "request_id réutilisé avec un contenu différent"}
+			}
+			return rf.reponse, nil
+		}
+	}
 	p, ok := a.part[requester]
 	if !ok {
 		return Reponse{}, &ErreurAnnuaire{Code: CodeNotAuthorized, Motif: "adresse non préprovisionnée"}
@@ -161,7 +180,26 @@ func (a *Annuaire) majProfil(requester string, req Requete, avecRevision bool) (
 	}
 	rep.PresencePolicy.IntervalSeconds = IntervalleDefaut
 	rep.PresencePolicy.TTLSeconds = TTLDefaut
+	if !avecRevision && req.RequestID != "" {
+		contenu, _ := json.Marshal(req.Participant)
+		expire := now.Add(TTLMaxBail * time.Second)
+		a.requetesFiche[cleRequete(requester, req.RequestID)] = &requeteFiche{
+			contenu: string(contenu), reponse: rep, expire: expire,
+		}
+		if a.prochainExpir.IsZero() || expire.Before(a.prochainExpir) {
+			a.prochainExpir = expire
+		}
+	}
 	return rep, nil
+}
+
+// requeteFiche : réponse announce mémorisée pour l'idempotence de
+// request_id (même contrat que les baux : répétition identique = même
+// décision ; contenu différent = CONFLICT).
+type requeteFiche struct {
+	contenu string
+	reponse Reponse
+	expire  time.Time
 }
 
 // retrait : retrait volontaire (v0.7 §4.5). La fiche passe à disabled, les

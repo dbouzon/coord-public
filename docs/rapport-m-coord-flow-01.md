@@ -21,7 +21,7 @@ TERMINEE → `OPERATION_DEJA_TERMINEE` (zéro appel, zéro budget) ; ECHOUEE/RES
 - Tests Go : 16 paquets verts sur le tarball poussé, TestFlow01 8/8, gofmt/vet propres, `GOOS=windows go vet` OK (PGID isolé par build tags).
 - Reproductions FAIL sur main documentées (l'API n'y existe pas : les tests ne compilent pas), puis PASS sur la branche.
 - Recette locale (sandbox) : **PASS=37 FAIL=0**, contrôles opposés OK.
-- Recette VPS (coord, coord.anhydra.fr) avec le kit épinglé `fd420507` : **PASS=37 FAIL=0**, scénarios V/N+P/E/X/R/I conformes, SIGKILL exclusivement ciblés par PID (témoin PID/PGID/cmdline vérifiés avant signal), factices intacts, nginx actif, aucun processus résiduel. Archive des traces sha256 `2850220642…` conservée sur le VPS.
+- Recette VPS (coord, 200.234.70.137) avec le kit épinglé `fd420507` : **PASS=37 FAIL=0**, scénarios V/N+P/E/X/R/I conformes, SIGKILL exclusivement ciblés par PID (témoin PID/PGID/cmdline vérifiés avant signal), factices intacts, nginx actif, aucun processus résiduel. Archive des traces sha256 `2850220642…` conservée sur le VPS.
 - Contrôles opposés (`controles-flow01.py`) : corrélation journal↔registre complète (16/16+3/3+3/3), zéro doublon (N-19), registres lisibles, une OUVERTE par opération, refus tracés.
 
 ## 4. Décisions et limites
