@@ -6,7 +6,11 @@
 
 package pont
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+)
 
 // J1 : POSIX uniquement. Sur Windows, le déploiement du token est refusé
 // explicitement (fail-closed) ; la protection DACL est prévue par la spec
@@ -17,4 +21,13 @@ func DeployerTokenGitHub(depot, cible string) error {
 
 func TokenGitHubValide(fichier string) (string, error) {
 	return "", fmt.Errorf("token GitHub non supporté sur Windows en J1 (fail-closed)")
+}
+
+// RacineDefaut : racine des sessions sous Windows (%USERPROFILE%\.pont).
+func RacineDefaut() string {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return filepath.Join(os.TempDir(), "pont")
+	}
+	return filepath.Join(home, ".pont")
 }

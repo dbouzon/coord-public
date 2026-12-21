@@ -1,5 +1,7 @@
 # COORD Pivot — répertoire de prépublication (mission M-COORD-PIVOT-01)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 **Coord Pivot** est l'adaptateur interne du moteur COORD vers une API LLM, selon un profil
 fermé `openai-chat-v1`. Ce répertoire est un **cliché de prépublication** : il rassemble, en un
 seul endroit, la fonction, la spécification, le code, les tests et les documents de

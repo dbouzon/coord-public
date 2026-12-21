@@ -26,7 +26,34 @@ type bancVecteur struct {
 	charge    []byte
 }
 
-func bancCharger(t *testing.T) ([]bancVecteur, []byte, byte, byte, uint32, uint32, byte) {
+// Decodage type (relecture IA partenaire, point 1 du verdict sur la PR #177) :
+// les message_id sont des uint64 superieurs a 2^53. Un decodage generique via
+// float64 les altererait (precision limitee a 2^53) : les identifiants
+// distincts s'effondreraient vers la meme valeur. Les champs ci-dessous
+// decodent en entiers exacts, et bancChargerDoc verifie la distinctness.
+
+type bancVecteurJSON struct {
+	Dialogue   string `json:"dialogue"`
+	Nom        string `json:"nom"`
+	Acteur     string `json:"acteur"`
+	Sequence   uint32 `json:"sequence"`
+	MessageID  uint64 `json:"message_id"`
+	EnteteRail string `json:"entete_rail"`
+	ChargeHex  string `json:"charge_hex"`
+}
+
+type bancDocJSON struct {
+	SessionIDHex string            `json:"session_id_hex"`
+	SourceID     uint32            `json:"source_id"`
+	DestID       uint32            `json:"dest_id"`
+	Format       uint8             `json:"format"`
+	OpcodeTrame  uint8             `json:"opcode_trame"`
+	OpcodeRecu   uint8             `json:"opcode_recu"`
+	OpcodeRefus  uint8             `json:"opcode_refus"`
+	Vecteurs     []bancVecteurJSON `json:"vecteurs"`
+}
+
+func bancChargerDoc(t *testing.T) (bancDocJSON, []byte) {
 	t.Helper()
 	chemin := os.Getenv("BANC_VECTEURS_RAIL_NET")
 	if chemin == "" {
@@ -36,38 +63,49 @@ func bancCharger(t *testing.T) ([]bancVecteur, []byte, byte, byte, uint32, uint3
 	if err != nil {
 		t.Fatalf("banc : vecteurs introuvables (%s) : %v", chemin, err)
 	}
-	var doc map[string]any
+	var doc bancDocJSON
 	if err := json.Unmarshal(data, &doc); err != nil {
 		t.Fatalf("banc : JSON invalide : %v", err)
 	}
-	sid, _ := hex.DecodeString(doc["session_id_hex"].(string))
-	srcID, _ := doc["source_id"].(float64)
-	dstID, _ := doc["dest_id"].(float64)
-	format, _ := doc["format"].(float64)
-	opTrame, _ := doc["opcode_trame"].(float64)
-	opRecu, _ := doc["opcode_recu"].(float64)
-	if len(sid) != TailleSession {
-		t.Fatalf("banc : session_id de %d octets", len(sid))
+	sid, err := hex.DecodeString(doc.SessionIDHex)
+	if err != nil || len(sid) != TailleSession {
+		t.Fatalf("banc : session_id invalide (%d octets) : %v", len(sid), err)
 	}
-	var out []bancVecteur
-	for _, v := range doc["vecteurs"].([]any) {
-		m := v.(map[string]any)
-		seq, _ := m["sequence"].(float64)
-		mid, _ := m["message_id"].(float64)
-		charge, err := hex.DecodeString(m["charge_hex"].(string))
-		if err != nil {
-			t.Fatalf("banc : charge_hex invalide : %v", err)
-		}
-		out = append(out, bancVecteur{
-			nom: m["nom"].(string), acteur: m["acteur"].(string),
-			sequence: uint32(seq), messageID: uint64(mid),
-			entete: m["entete_rail"].(string), charge: charge,
-		})
-	}
-	if len(out) == 0 {
+	if len(doc.Vecteurs) == 0 {
 		t.Fatal("banc : aucun vecteur")
 	}
-	return out, sid, byte(opTrame), byte(opRecu), uint32(srcID), uint32(dstID), byte(format)
+	// Garde de fidelite 64 bits : identifiants distincts et superieurs a 2^53.
+	// Un decodage via float64 les effondrerait et ferait echouer ici.
+	perimetre53 := uint64(1) << 53
+	vus := make(map[uint64]bool, len(doc.Vecteurs))
+	for _, v := range doc.Vecteurs {
+		if v.MessageID <= perimetre53 {
+			t.Fatalf("banc : vecteur %s : message_id %d insuffisant pour la garde 64 bits", v.Nom, v.MessageID)
+		}
+		if vus[v.MessageID] {
+			t.Fatalf("banc : message_id %d duplique : decodage 64 bits altere", v.MessageID)
+		}
+		vus[v.MessageID] = true
+	}
+	return doc, sid
+}
+
+func bancCharger(t *testing.T) ([]bancVecteur, []byte, byte, byte, uint32, uint32, byte) {
+	t.Helper()
+	doc, sid := bancChargerDoc(t)
+	var out []bancVecteur
+	for _, v := range doc.Vecteurs {
+		charge, err := hex.DecodeString(v.ChargeHex)
+		if err != nil {
+			t.Fatalf("banc : charge_hex invalide (%s) : %v", v.Nom, err)
+		}
+		out = append(out, bancVecteur{
+			nom: v.Nom, acteur: v.Acteur,
+			sequence: v.Sequence, messageID: v.MessageID,
+			entete: v.EnteteRail, charge: charge,
+		})
+	}
+	return out, sid, doc.OpcodeTrame, doc.OpcodeRecu, doc.SourceID, doc.DestID, doc.Format
 }
 
 // TestBancRailNet : dialogue complet rail sur le rail reseau, TCP reel.
@@ -129,6 +167,9 @@ func TestBancRailNet(t *testing.T) {
 		}
 		if tr.Opcode != opRecu {
 			t.Errorf("banc : recu %s opcode %d != %d", v.nom, tr.Opcode, opRecu)
+		}
+		if tr.MessageID != v.messageID {
+			t.Errorf("banc : %s message_id %d != %d : identifiant 64 bits altere sur le transport", v.nom, tr.MessageID, v.messageID)
 		}
 		if string(tr.Payload) != string(v.charge) {
 			t.Errorf("banc : %s diverge byte-exact\n eu   %x\n want %x", v.nom, tr.Payload, v.charge)

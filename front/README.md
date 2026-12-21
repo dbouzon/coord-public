@@ -1,5 +1,7 @@
 # Front COORD — parcours client
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 Interface web client de COORD (mission M-COORD-FRONT-01, issue #84) :
 5 écrans (accueil tableau, création, dialogue de cadrage, ordre + devis,
 suivi), 5 langues (fr, en, de, es, zh-Hans), responsive mobile-first,

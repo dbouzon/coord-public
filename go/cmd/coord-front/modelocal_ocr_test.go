@@ -10,6 +10,7 @@
 package main
 
 import (
+	"os/exec"
 	"os"
 	"path/filepath"
 	"strings"
@@ -67,6 +68,9 @@ func TestScanOCRIndisponible(t *testing.T) {
 
 // TestScanOCRSucces : le repli OCR extrait le texte, fichier lu.
 func TestScanOCRSucces(t *testing.T) {
+	if _, err := exec.LookPath("tesseract"); err != nil {
+		t.Skip("tesseract absent : OCR non rejouable ici")
+	}
 	var mu sync.Mutex
 	appels := 0
 	url := facticeEtude(t, &appels, &mu)
@@ -99,6 +103,9 @@ func TestScanOCRSucces(t *testing.T) {
 
 // TestPromptOCR : le prompt d etude integre le texte OCR (PDF muet).
 func TestPromptOCR(t *testing.T) {
+	if _, err := exec.LookPath("tesseract"); err != nil {
+		t.Skip("tesseract absent : OCR non rejouable ici")
+	}
 	tesseractAvant, pdftoppmAvant := mlOcrTesseract, mlOcrPdftoppm
 	mlOcrPdftoppm = scriptOCR(t, "faux-pdftoppm", "cat >/dev/null; printf PNGTEM")
 	mlOcrTesseract = scriptOCR(t, "faux-tesseract", "cat >/dev/null; echo TEXTE-OCR-TEMOIN")

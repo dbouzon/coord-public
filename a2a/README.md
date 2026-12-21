@@ -1,6 +1,11 @@
 # coord-a2a — rail A2A et agents A2A de COORD (module consolidé)
 
+[English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
+
 Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
+
+> **OLD RELEASE (18/12/2026).** Ce répertoire est une ancienne édition archivée du serveur agent A2A de COORD. La version courante est le module autonome [`coord-a2a/v1.1.0-raccord/`](../coord-a2a/v1.1.0-raccord/) (chemin Go `github.com/dbouzon/coord-a2a`). Ce répertoire reste compilé et testé en CI pour la non-régression ; il conserve en héritage le mode REEL Gemini (mission M-COORD-A2A-GEMINI-01, issue #77) qui dépend du connecteur moteur. Aucun développement nouveau ici.
+
 
 Module Go **unique** rassemblant tout ce qui parle A2A « en langage COORD » :
 le **rail client** (M-COORD-RAIL-01, #50) et le **socle serveur + agents**

@@ -1,0 +1,19 @@
+{
+  "db": "/srv/coord/private/state/bus-v06/registre.db",
+  "addr": "127.0.0.1:8790",
+  "metrics_addr": "127.0.0.1:9790",
+  "requeue_sec": 30,
+  "silence_seuil": 3,
+  "production": true,
+  "versions": { "0.6": "frozen" },
+  "processes": [
+    { "nom": "coord", "adresses": ["pilote@coord"] },
+    { "nom": "systeme", "adresses": ["coordinatrice@systeme"] },
+    { "nom": "atelier-demo", "adresses": ["coordinatrice@atelier-demo", "ia_a@atelier-demo", "ia_b@atelier-demo"] }
+  ],
+  "jetons": [
+    { "secret": "A_REMPLACER_PAR_LE_PILOTE_pilote", "departs": ["pilote@coord"] },
+    { "secret": "A_REMPLACER_PAR_LE_PILOTE_tour", "departs": ["coordinatrice@systeme"] },
+    { "secret": "A_REMPLACER_PAR_LE_PILOTE_atelier", "departs": ["coordinatrice@atelier-demo", "ia_a@atelier-demo", "ia_b@atelier-demo"] }
+  ]
+}

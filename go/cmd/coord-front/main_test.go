@@ -34,6 +34,9 @@ func gatewayTest(t *testing.T, cfg config) (*gateway, *httptest.Server) {
 	g := newGateway(cfg, ".", t.TempDir())
 	srv := httptest.NewServer(g.routes())
 	t.Cleanup(srv.Close)
+	if g.baseClients != nil {
+		t.Cleanup(func() { g.baseClients.Fermer() })
+	}
 	return g, srv
 }
 

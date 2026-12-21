@@ -1,0 +1,217 @@
+name: COORD qualification (Go multi-OS + schemas)
+
+# CI du repo autonome dbouzon/coord (arbitrage pilote M-COORD-CLIENT-01,
+# 29/11/2026, option a). Adapte du workflow historique de
+# dbouzon/osnias-clearing : chemins sans prefixe coord/, racine = repo.
+
+on:
+  push:
+    branches: [main]
+    paths: ['go/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
+  pull_request:
+    paths: ['go/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
+  workflow_dispatch:
+
+jobs:
+  go:
+    name: Go ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Dependances systeme (pdftotext pour le debat document)
+        if: runner.os != 'Windows'
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          elif [ "$RUNNER_OS" = "macOS" ]; then
+            brew install poppler
+          fi
+      - name: go vet
+        run: go vet ./...
+      - name: go build
+        run: go build ./...
+      - name: go test (Linux/macOS uniquement — verrous flock et permissions POSIX)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          if ! go test ./... > test-out.log 2>&1; then
+            cat test-out.log
+            grep -E '^--- FAIL' test-out.log | awk '{printf "::error::%s\n", $0}' || true
+            exit 1
+          fi
+      - name: Vecteurs de conformite (25 publies)
+        if: runner.os != 'Windows'
+        run: go run ./cmd/vector-runner -dir ../docs/conformite-v15
+      - name: Demonstration autonome (19 CONFORME / 0 ECART attendus)
+        if: runner.os != 'Windows'
+        run: go run ./cmd/coord-demo
+      - name: Demonstration locale du conducteur (cycle complet, serveurs factices, 0 EUR)
+        if: runner.os != 'Windows'
+        run: go run ./cmd/coord-mission -demo-local -data "${RUNNER_TEMP}/coord-mission-demo"
+      - name: Demonstration MCP locale (lecture seule stricte, serveurs factices, 0 EUR)
+        if: runner.os != 'Windows'
+        run: go run ./cmd/coord-mcp -demo-local
+
+  race:
+    name: Race detector (transactions et invariants de concurrence)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: go test -race (pilot, missions, connecteurs, mcpserver, a2a)
+        run: go test -race -count=2 ./internal/pilot/ ./internal/missions/ ./internal/connecteurs/ ./internal/mcpserver/ ./internal/a2a/
+
+  a2a:
+    name: Module a2a racine (OLD RELEASE - archive, non-regression)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: a2a
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: go vet
+        run: go vet ./...
+      - name: go build
+        run: go build ./...
+      - name: go test (recettes M1..M6, S11..S20, Claude Code, règles R1..R4)
+        shell: bash
+        run: |
+          if ! go test ./... > test-out.log 2>&1; then
+            cat test-out.log
+            grep -E '^--- FAIL' test-out.log | awk '{printf "::error::%s\n", $0}' || true
+            exit 1
+          fi
+      - name: Demonstration locale du serveur agent (cycle complet, 0 EUR)
+        run: go run ./cmd/coord-agent -demo-local
+
+  invariance-pont:
+    name: Invariance pont (M-COORD-A2A-CONSOL-01, C2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sha256 de go/internal/a2a/adaptateur.go épinglé
+        shell: bash
+        run: |
+          empreinte=$(sha256sum go/internal/a2a/adaptateur.go | awk '{print $1}')
+          attendu="e758d93689fde49352fba6c78a489036f5428258d90962bbc98c3c858928181e"
+          echo "empreinte constatée : $empreinte"
+          if [ "$empreinte" != "$attendu" ]; then
+            echo "::error::invariance pont rompue : sha256 attendu $attendu, constaté $empreinte"
+            exit 1
+          fi
+
+  schemas:
+    name: Schemas JSON 2020-12 (validateur externe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Valider les schemas et les instances temoins
+        run: |
+          pip install jsonschema referencing
+          python .github/scripts/coord-validate-schemas.py
+
+  python:
+    name: Batteries Python (non-regression)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Batteries v1.0 a v1.5 + robustesse
+        run: |
+          python tests_coord06.py
+          python tests_coord06_v11.py
+          python tests_coord06_v12.py
+          python tests_coord06_v13.py
+          python tests_coord06_robustness.py
+          python tests_coord06_v14.py
+          python tests_coord06_v15.py
+      - name: Vecteurs de conformite (25 publies, moteur Python)
+        run: python docs/conformite-v15/runner_conformite.py docs/conformite-v15
+
+  coord-lang-v07:
+    name: Module coord-lang v0.7 (vet + race)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Vet puis tests avec race detector
+        working-directory: coord-lang/v0.7
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+
+  coord-connect-v06:
+    name: Module coord-connect v0.6 (vet + race, SDK autonome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Vet puis tests avec race detector (replace local coord-commun v0.3)
+        working-directory: coord-connect/v0.6
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+
+  coord-commun-v03:
+    name: Module coord-commun v0.3 (vet + race, socle autonome stdlib)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Vet puis tests avec race detector (module autonome, stdlib uniquement)
+        working-directory: coord-commun/v0.3
+        run: |
+          go vet ./...
+          go test -race -count=1 ./...
+
+  coord-a2a-v110:
+    name: Module coord-a2a v1.1.0-raccord (vet + tests + demo, VERSION COURANTE)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27'
+      - name: Vet puis build (module autonome, coordengine non requis)
+        working-directory: coord-a2a/v1.1.0-raccord
+        run: |
+          go vet ./...
+          go build ./...
+      - name: Tests (recettes, regles, agents)
+        working-directory: coord-a2a/v1.1.0-raccord
+        run: go test -count=1 ./...
+      - name: Demonstration locale du serveur agent (cycle complet, 0 EUR)
+        working-directory: coord-a2a/v1.1.0-raccord
+        run: go run ./cmd/coord-agent -demo-local

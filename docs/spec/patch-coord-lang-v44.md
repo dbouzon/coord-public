@@ -58,6 +58,6 @@ v1.1 : minimum d'entrée 32,7 % -> 59,0 % ; minimum total 22,4 % ->
 
 - go/cmd/coord-front/debat_atelier.go : consigne compacte, compteur
   de lignes hors format, journal COORD_LANG_DERIVE.
-- ops/bpe/mesure_bpe.py : miroir exact (prompt_dialecte,
+- banc-bpe/mesure_bpe.py : miroir exact (prompt_dialecte,
   sortie_dialecte).
 - Parseur, repli prose, journal COORD_LANG_METRICS : inchangés.

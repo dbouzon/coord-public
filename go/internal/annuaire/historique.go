@@ -30,6 +30,10 @@ var typesEvenementsConnus = map[string]bool{
 	"challenge.stopped":      true,
 	"participant.disabled":   true,
 	"participant.revoked":    true,
+	"bail.granted":           true,
+	"bail.released":          true,
+	"bail.expired":           true,
+	"bail.revoked":           true,
 }
 
 // curseurOffset : curseur opaque simple d'offset pour history (§7).

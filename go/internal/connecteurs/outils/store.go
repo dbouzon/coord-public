@@ -2,7 +2,7 @@
 // (spec §8). Enregistrement PENDING persisté AVANT l'appel réseau ;
 // jamais de re-POST automatique sur résultat inconnu.
 //
-// Copyright © 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX: AGPL-3.0-only
+// Copyright © 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX: Apache-2.0
 package outils
 
 import (

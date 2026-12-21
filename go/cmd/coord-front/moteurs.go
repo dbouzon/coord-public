@@ -655,7 +655,8 @@ func (g *gateway) appelMoteur(p *projetDemo, moteur string, conf fournisseurMote
 	g.compterAppelMoteur(moteur, modele, niveau, etape, "ok")
 	g.compterJetonsMoteurs(moteur, modele, res.JetonsEntree, res.JetonsSortie)
 	g.observerDureeMoteur(moteur, etape, time.Since(debut))
-	incrementerAppels(p, regime.plafond())
+	incrementerAppels(p)
+	p.PlafondAppels = regime.plafond()
 	return res, nil
 }
 

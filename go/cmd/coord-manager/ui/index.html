@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: Apache-2.0 -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>COORD Manager — Console</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar">
+      <div class="brand"><span class="mark">C</span><div><strong>COORD</strong><small>Manager</small></div></div>
+      <nav id="navigation" aria-label="Navigation principale"></nav>
+      <p class="sidefoot">Console locale</p>
+    </aside>
+    <main>
+      <header class="top"><button id="menu" aria-label="Afficher le menu" aria-expanded="false">☰</button><span id="crumb">Manager / Session</span><span class="badge" id="session-state">Session fermée</span></header>
+      <div class="content">
+        <section class="card" id="login-panel">
+          <div class="eyebrow">Accès local</div><h1>COORD Manager</h1>
+          <p>Ouvrir une session avec le jeton affiché au démarrage du service.</p>
+          <form id="login"><label for="token">Jeton de session</label>
+            <input id="token" type="password" autocomplete="off" required>
+            <button type="submit">Ouvrir la session</button></form>
+        </section>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div id="dashboard" hidden></div>
+        <footer>COORD Manager · Administration locale</footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

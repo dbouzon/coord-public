@@ -11,9 +11,9 @@ calibration et de l'exclusion, discussion du proxy.
   (objectifs, decoupages et fils ecrits par le pilote et les IA).
   Donnees internes, NON publiees ; mesure interne, meme protocole.
 - Corpus PUBLIC : 12 ateliers SYNTHETIQUES generes par
-  ops/bpe/corpus_public.py, 100 % deterministes (seed 20261210),
+  banc-bpe/corpus_public.py, 100 % deterministes (seed 20261210),
   aucune donnee de production ni personnelle. Livre en entier dans
-  ops/bpe/corpus-public/ : tout tiers peut verifier, atelier par
+  banc-bpe/corpus-public/ : tout tiers peut verifier, atelier par
   atelier, le contenu exact mesure.
 
 ## Instruments et schema du banc
@@ -30,10 +30,10 @@ L'en-tete binaire est exclu (il ne consomme aucun jeton).
 
 Prerequis : Python 3.12, tiktoken 0.14.0, tokenizers 0.23.3,
 tokenizer.json Mistral (empreinte dans le manifeste).
-1. Regenerer le corpus : python ops/bpe/corpus_public.py /tmp/corpus-public
+1. Regenerer le corpus : python banc-bpe/corpus_public.py /tmp/corpus-public
    (le corpus livre et le corpus regenere sont identiques octet par
    octet : verifiable par les sha256 du manifeste).
-2. Lancer le banc : cd ops/bpe && python banc_bpe.py corpus-public <tokenizer.json>
+2. Lancer le banc : cd banc-bpe && python banc_bpe.py corpus-public <tokenizer.json>
 3. Verifier : banc-resultats.json doit reproduire les chiffres du
    present document ; banc-manifeste.json confirme empreintes et versions.
 Aucun reseau, aucun appel LLM, rejeu integral hors ligne.

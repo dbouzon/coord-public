@@ -31,6 +31,7 @@ func nouvelAnnuaireHorloge(t *testing.T, base time.Time) (*Annuaire, *time.Time)
 func TestHeartbeatConnecteEtDateServeur(t *testing.T) {
 	base := time.Date(2026, 12, 11, 10, 0, 0, 0, time.UTC)
 	a, now := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier")
 	// reported_at bidon dans le passe : l'heure serveur fait foi (§4.2).
 	p, ok := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"p1","participant_id":"app@atelier","profile_revision":1,"reported_at":"2020-01-01T00:00:00Z","upstream_status":"healthy"}`, "p1", "app@atelier")
 	if !ok {
@@ -70,6 +71,7 @@ func TestHeartbeatConnecteEtDateServeur(t *testing.T) {
 func TestHeartbeatAdresseNonInscriteRefusee(t *testing.T) {
 	base := time.Date(2026, 12, 11, 10, 0, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "intrus@atelier", "svc@atelier")
 	p, ok := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"p1","participant_id":"intrus@atelier"}`, "p1", "intrus@atelier")
 	if !ok {
 		t.Fatal("heartbeat non intercepté")
@@ -104,6 +106,7 @@ func TestHeartbeatAdresseNonInscriteRefusee(t *testing.T) {
 func TestTTLParesseuxStalePuisRevalidation(t *testing.T) {
 	base := time.Date(2026, 12, 11, 10, 0, 0, 0, time.UTC)
 	a, now := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier", "svc@atelier")
 	// heartbeat initial des deux participants
 	if _, ok := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"heartbeat","request_id":"p1","participant_id":"app@atelier"}`, "p1", "app@atelier"); !ok {
 		t.Fatal("heartbeat app non intercepté")
@@ -147,6 +150,7 @@ func TestTTLParesseuxStalePuisRevalidation(t *testing.T) {
 func TestHelloRefuseChampsHeartbeat(t *testing.T) {
 	base := time.Date(2026, 12, 11, 10, 0, 0, 0, time.UTC)
 	a, _ := nouvelAnnuaireHorloge(t, base)
+	accorderLecture(a, "app@atelier")
 	p, ok := a.TraiterDemande(`{"extension":"coord.directory.v1","operation":"hello","request_id":"p1","upstream_status":"healthy"}`, "p1", "app@atelier")
 	if !ok {
 		t.Fatal("hello non intercepté")

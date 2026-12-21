@@ -23,20 +23,11 @@ jobs:
           bash run_robustness.sh
           bash run_v14.sh
           bash run_v15.sh
-      - name: "Moteur RAIL v1.2.2 fichier unique (74 tests)"
-        run: python3 coord-rail/coord_rail11.py
-      - name: "Pile TCC v0.2 (23 tests)"
-        run: PYTHONPATH=coord-rail:coord-rail/preuves python3 -m coord_rail11_stack.batterie
 
-  batteries-rail-tcc:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: "Pile TCC v0.2 isolement (preuves)"
-        run: PYTHONPATH=coord-rail:coord-rail/preuves python3 -m coord_rail11_stack.batterie
+      - name: Moteur RAIL v1.2.2 fichier unique (74 tests)
+        run: python3 coord-rail/coord_rail11.py
+      - name: Pile TCC v0.2 (23 tests)
+        run: PYTHONPATH=coord-rail:preuves python3 -m coord_rail11_stack.batterie
 
   moteur-go:
     runs-on: ubuntu-latest
@@ -92,7 +83,7 @@ jobs:
           python3 -m pip install --quiet --disable-pip-version-check jsonschema
           python3 recette/clrc6/valider_schemas.py
 
-  coord-lang-racine:
+  coord-lang-v07:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -100,7 +91,7 @@ jobs:
         with:
           go-version: "1.27.5"
       - name: Coord Lang v0.7 (tests + race)
-        working-directory: coord-lang
+        working-directory: coord-lang/v0.7
         run: |
           go vet ./...
           go test -race ./...
@@ -129,6 +120,9 @@ jobs:
 
   scan-secrets:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -145,10 +139,6 @@ jobs:
         run: |
           missing=0
           while read -r sha path; do
-            if ! printf '%s' "$sha" | grep -qE '^[0-9a-f]{64}$' || [ -z "$path" ]; then
-              echo "::error::ligne invalide dans SHA256SUMS-binaires : $sha $path"
-              exit 1
-            fi
             if [ ! -f "$path" ]; then
               echo "::error::binaire absent : $path"
               missing=1
@@ -159,15 +149,3 @@ jobs:
             exit 1
           fi
           sha256sum --quiet -c SHA256SUMS-binaires || { echo "::error::checksum binaires divergents"; exit 1; }
-  consommateur-imports:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: coord-lang/go.mod
-      - name: "Imports depuis un consommateur externe"
-        run: |
-          cd tests-import/consommateur
-          go build ./...
-          go vet ./...

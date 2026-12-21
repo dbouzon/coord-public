@@ -106,6 +106,13 @@ type Reponse struct {
 	Participants []ParticipantVue `json:"participants"`
 	Evenements   []Evenement      `json:"events,omitempty"`
 	Page         PageVue          `json:"page"`
+	// SPEC-COORD-ANNUAIRE-01 §6 : reponses connection.request.
+	AllocationID string    `json:"allocation_id,omitempty"`
+	Target       string    `json:"target,omitempty"`
+	Profile      string    `json:"profile,omitempty"`
+	Usage        string    `json:"usage,omitempty"`
+	Endpoint     *Endpoint `json:"endpoint,omitempty"`
+	ExpiresAt    string    `json:"expires_at,omitempty"`
 }
 
 // ReponseErreur : payload INFO d'erreur fonctionnelle (§7).
@@ -121,6 +128,7 @@ type ReponseErreur struct {
 type participant struct {
 	id                string
 	typeP             string
+	profil            string // SPEC-COORD-ANNUAIRE-01 : "lang" (defaut) ou "rail" ; affectation administrative
 	displayName       string
 	coordAddress      string
 	profileRevision   uint64
@@ -160,6 +168,21 @@ type Annuaire struct {
 	compteurCurseurs    int
 	parID               map[string]*participant // index id -> fiche
 	store               *sql.DB                 // persistance directory_* (§6) ; nil = mémoire
+	// Contrat commun (SPEC-COORD-ANNUAIRE-01 §4, §8, §10) : politique
+	// administrée, baux et interface d'allocation injectée. Aucun import
+	// de Net ni de Manager ici.
+	politique        *Politique
+	allocateur       AllocateurNet
+	baux             map[string]*Bail           // allocation_id -> bail
+	bauxParPrincipal map[string]map[string]bool // principal -> allocation_id -> true
+	listeners        map[string]*listenerActif  // cible|profil|usage -> listener réutilisable
+	requetesBail     map[string]*requeteBail    // principal|request_id -> décision (idempotence)
+	epoch            uint64                     // génération serveur : les baux de l'ancienne génération sont invalidés au redémarrage
+	// Clôture fail-closed (constat n°3 du banc #218) et idempotence announce
+	// (constat n°2) ; prochaine échéance pour l'évaluation paresseuse (n°4).
+	ferme         bool
+	requetesFiche map[string]*requeteFiche
+	prochainExpir time.Time
 }
 
 // Nouveau : annuaire vide, horloge systeme par defaut.
@@ -171,7 +194,45 @@ func Nouveau() *Annuaire {
 		instantanes:      map[string]*instantane{},
 		curseurs:         map[string]*curseurInfo{},
 		parID:            map[string]*participant{},
+		politique:        NouvellePolitique(),
+		baux:             map[string]*Bail{},
+		bauxParPrincipal: map[string]map[string]bool{},
+		listeners:        map[string]*listenerActif{},
+		requetesBail:     map[string]*requeteBail{},
+		requetesFiche:    map[string]*requeteFiche{},
+		epoch:            1,
 	}
+}
+
+// DefinirPolitique : installe la politique administrée par Manager
+// (SPEC-COORD-ANNUAIRE-01 §10). Appeler avant tout trafic, hors concurrence.
+func (a *Annuaire) DefinirPolitique(p *Politique) *Annuaire {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	if p == nil {
+		p = NouvellePolitique()
+	}
+	a.politique = p
+	return a
+}
+
+// Politique : politique courante (refus par défaut si non définie).
+func (a *Annuaire) Politique() *Politique {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	if a.politique == nil {
+		return NouvellePolitique()
+	}
+	return a.politique
+}
+
+// AvecAllocateur : injecte l'interface d'allocation de Net
+// (SPEC-COORD-ANNUAIRE-01 §8, étape C). Appeler avant tout trafic.
+func (a *Annuaire) AvecAllocateur(al AllocateurNet) *Annuaire {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	a.allocateur = al
+	return a
 }
 
 // AvecHorloge : injecte l'horloge du coordinateur (§5, recette §11 :
@@ -191,6 +252,14 @@ func (a *Annuaire) maintenant() time.Time {
 		return a.horloge()
 	}
 	return time.Now()
+}
+
+// estFerme : registre clôturé par Fermer ; fail-closed côté fil et côté
+// baux (constat n°3 du banc #218).
+func (a *Annuaire) estFerme() bool {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	return a.ferme
 }
 
 // Inscrire : cree une fiche depuis l'inventaire local (registration_source
@@ -240,6 +309,10 @@ func (a *Annuaire) TraiterDemande(payload, requestID, requester string) (string,
 	if requestID != "" {
 		req.RequestID = requestID
 	}
+	// Fail-closed sur clôture (constat n°3) : refus avant toute opération.
+	if a.estFerme() {
+		return payloadErreur(req.RequestID, CodeNotAuthorized, "annuaire fermé"), true
+	}
 	if ea := req.ValiderOperation(); ea != nil {
 		return payloadErreur(req.RequestID, ea.Code, ea.Motif), true
 	}
@@ -248,6 +321,10 @@ func (a *Annuaire) TraiterDemande(payload, requestID, requester string) (string,
 	switch req.Operation {
 	case OperationHeartbeat:
 		rep, ea = a.heartbeat(requester, req)
+	case OperationConnectionRequest:
+		rep, ea = a.demandeConnexion(requester, req)
+	case OperationConnectionRelease:
+		rep, ea = a.libereConnexion(requester, req)
 	case OperationPresenceResponse:
 		rep, ea = a.reponseDefi(requester, req)
 	case OperationAnnounce:
@@ -282,6 +359,15 @@ func (a *Annuaire) hello(requester string, req Requete) (Reponse, *ErreurAnnuair
 	now := a.maintenant()
 	a.mu.Lock()
 	defer a.mu.Unlock()
+	pol := a.politique
+	if pol == nil {
+		pol = NouvellePolitique()
+	}
+	// Droit Lecture requis (constat n°1) : autorisation avant quota,
+	// filtre, comptage et pagination (§4.6).
+	if !pol.PeutLire(requester) {
+		return Reponse{}, &ErreurAnnuaire{Code: CodeNotAuthorized, Motif: "droit de lecture requis"}
+	}
 	a.evaluePresence(now)
 	if eaQuota := a.quotaHello(requester, now); eaQuota != nil {
 		return Reponse{}, eaQuota
@@ -408,6 +494,9 @@ func passeFiltres(p *participant, f *Filtres) bool {
 	if len(f.ParticipantType) > 0 && !contient(f.ParticipantType, p.typeP) {
 		return false
 	}
+	if len(f.Profiles) > 0 && !contient(f.Profiles, profilDe(p)) {
+		return false
+	}
 	if len(f.RailStatus) > 0 && !contient(f.RailStatus, p.railStatus) {
 		return false
 	}
@@ -463,6 +552,71 @@ func vue(p *participant, inc *Inclusions) ParticipantVue {
 		v.AccessForRequester = &AccesVue{CanAddress: true, AllowedActions: []string{"send"}}
 	}
 	return v
+}
+
+// profilDe : profil declare du participant ; vide = lang (v0.7 historique).
+func profilDe(p *participant) string {
+	if p.profil == "" {
+		return "lang"
+	}
+	return p.profil
+}
+
+// EstInscrit : existence d une adresse dans le registre (assemblage idempotent).
+func (a *Annuaire) EstInscrit(coordAddress string) bool {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	_, ok := a.part[coordAddress]
+	return ok
+}
+
+// DefinirProfil : affectation administrative du profil (SPEC-COORD-ANNUAIRE-01
+// §6/§10). Le fil Lang v0.7 announce reste fige : le profil ne transite jamais
+// sur ce fil, il est defini par le Manager (D1 : assemblage).
+func (a *Annuaire) DefinirProfil(id, profil string) error {
+	if profil != "lang" && profil != "rail" {
+		return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "profil inconnu"}
+	}
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	p, ok := a.part[id] // cle : coord_address (identifiant public)
+	if !ok {
+		p, ok = a.parID[id] // repli : identifiant interne inv-NNNNNN
+	}
+	if !ok {
+		return &ErreurAnnuaire{Code: CodeNotFound, Motif: "participant inconnu"}
+	}
+	p.profil = profil
+	return nil
+}
+
+// demandeConnexion : adaptateur Lang de DemanderBail (SPEC-COORD-ANNUAIRE-01
+// §6, Lot B). Reponse : allocation_id, target, profile, usage, endpoint,
+// expires_at. Le TTL est fixe par le serveur (defaut 90 s, plafond 300 s).
+func (a *Annuaire) demandeConnexion(requester string, req Requete) (Reponse, *ErreurAnnuaire) {
+	b, ea := a.DemanderBail(req.RequestID, requester, req.Target, req.Profile, req.Usage, req.RequestedTTLSeconds)
+	if ea != nil {
+		return Reponse{}, ea
+	}
+	return Reponse{
+		Code:         CodeOK,
+		RequestID:    req.RequestID,
+		AllocationID: b.AllocationID,
+		Target:       req.Target,
+		Profile:      req.Profile,
+		Usage:        req.Usage,
+		Endpoint:     &b.Endpoint,
+		ExpiresAt:    b.ExpiresAt.UTC().Format(time.RFC3339),
+	}, nil
+}
+
+// libereConnexion : adaptateur Lang de LibererBail (§6). Idempotent pour le
+// proprietaire durant la retention.
+func (a *Annuaire) libereConnexion(requester string, req Requete) (Reponse, *ErreurAnnuaire) {
+	if ea := a.LibererBail(requester, req.AllocationID); ea != nil {
+		return Reponse{}, ea
+	}
+	return Reponse{Code: CodeOK, RequestID: req.RequestID}, nil
 }
 
 func contient(liste []string, v string) bool {

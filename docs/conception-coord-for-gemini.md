@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only -->
 
 # Conception de COORD for Gemini — Dossier M-COORD-GEMINI-01
 
@@ -118,21 +118,21 @@ Dépôt public **dédié** à l'extension (ex. `dbouzon/coord-gemini`) : satisfa
 
 ### 9.2 Diffusion
 
-Topic `gemini-cli-extension`, licence Apache-2.0 (cohérente avec COORD, décision pilote), nom court minuscules/tirets (recommandation : `coord-gemini` ou `coord` en dépôt dédié), release GitHub avec manifeste à la racine de l'archive, branche par défaut stable. **Indexation ≠ certification Google** rappelé dans le README.
+Topic `gemini-cli-extension`, licence à réaligner : COORD est AGPL-3.0 + option commerciale depuis le 13/12/2026 (décision pilote) ; l'extension suivra cette licence sauf décision contraire du pilote, nom court minuscules/tirets (recommandation : `coord-gemini` ou `coord` en dépôt dédié), release GitHub avec manifeste à la racine de l'archive, branche par défaut stable. **Indexation ≠ certification Google** rappelé dans le README.
 
 ## 10. Licences (tableau vérifié en 01, re-vérification tierce en 02)
 
-| Composant | Licence | Compatibilité Apache-2.0 (COORD) |
+| Composant | Licence | Compatibilité licence (COORD = AGPL-3.0 + option commerciale) |
 |---|---|---|
 | `@modelcontextprotocol/sdk` | MIT | Oui (MIT compatible) |
 | `zod` (validation entrée) | MIT | Oui |
 | Node.js stdlib | MIT | Oui |
 | Gemini CLI (client, non modifié) | Apache-2.0 | Oui |
-| COORD (Apache-2.0, inchangé) | Apache-2.0 | — |
+| COORD (AGPL-3.0-only + option commerciale, inchangé) | AGPL-3.0 (projet) | — |
 
 Tableau indicatif fondé sur l'option Node.js examinée en 01 ; le choix définitif du SDK et du langage relève de #35, avec re-vérification des licences en 02.
 
-Fichiers propres : `Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0` en en-tête. Aucun changement de licence du repo sans décision du pilote.
+Fichiers propres : `Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only` en en-tête. Aucun changement de licence du repo sans décision du pilote.
 
 ## 11. Démo simulée (01, sans clé ni compte Osnias)
 

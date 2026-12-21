@@ -31,6 +31,11 @@ const (
 	CodePartial              = "PARTIAL"
 	CodeProfileRejected      = "PROFILE_REJECTED"
 	CodeStaleProfileRevision = "STALE_PROFILE_REVISION"
+	// Codes du contrat commun (SPEC-COORD-ANNUAIRE-01 §6) : ajoutés sans
+	// modifier le décodeur Lang v0.7.
+	CodeResourceExhausted = "RESOURCE_EXHAUSTED"
+	CodeAllocationExpired = "ALLOCATION_EXPIRED"
+	CodeConflict          = "CONFLICT"
 )
 
 // Operations connues du profil (increments 1 a 3).
@@ -42,6 +47,9 @@ const (
 	OperationProfileUpdate    = "profile.update"
 	OperationWithdraw         = "withdraw"
 	OperationHistory          = "history"
+	// Operations de connexion (SPEC-COORD-ANNUAIRE-01 §6, raccord Lang Lot B).
+	OperationConnectionRequest = "connection.request"
+	OperationConnectionRelease = "connection.release"
 )
 
 // Statuts amont (v0.7 §3.4) : jamais deduits du statut rail.
@@ -72,6 +80,9 @@ type Filtres struct {
 	ParticipantType []string `json:"participant_type"`
 	RailStatus      []string `json:"rail_status"`
 	Capability      []string `json:"capability"`
+	// Profiles : filtre par profil (SPEC-COORD-ANNUAIRE-01 §6). Valeurs
+	// admises : "lang", "rail". Vide = tous profils.
+	Profiles []string `json:"profiles,omitempty"`
 }
 
 // Inclusions : options facultatives de hello (v0.7 §4.6).
@@ -107,6 +118,13 @@ type Requete struct {
 	Until          string   `json:"until,omitempty"`
 	ParticipantIDs []string `json:"participant_ids,omitempty"`
 	EventTypes     []string `json:"event_types,omitempty"`
+	// Champs connection.request / connection.release (SPEC-COORD-ANNUAIRE-01
+	// §6). Refuses sur toute autre operation (fail-closed).
+	Target              string `json:"target,omitempty"`
+	Profile             string `json:"profile,omitempty"`
+	Usage               string `json:"usage,omitempty"`
+	RequestedTTLSeconds int    `json:"requested_ttl_seconds,omitempty"`
+	AllocationID        string `json:"allocation_id,omitempty"`
 }
 
 // PayloadParticipant : profil annoncé par le participant (v0.7 §4.1).
@@ -152,8 +170,8 @@ func DecodeRequete(payload string) (Requete, error) {
 func (r *Requete) ValiderOperation() *ErreurAnnuaire {
 	switch r.Operation {
 	case OperationHello:
-		if r.ParticipantID != "" || r.ProfileRevision != 0 || r.ReportedAt != "" || r.UpstreamStatus != "" || r.ChallengeID != "" || r.Participant != nil || r.ExpectedProfileRevision != 0 || r.Since != "" || r.Until != "" || len(r.ParticipantIDs) > 0 || len(r.EventTypes) > 0 {
-			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "champs heartbeat ou defi refuses sur hello"}
+		if r.ParticipantID != "" || r.ProfileRevision != 0 || r.ReportedAt != "" || r.UpstreamStatus != "" || r.ChallengeID != "" || r.Participant != nil || r.ExpectedProfileRevision != 0 || r.Since != "" || r.Until != "" || len(r.ParticipantIDs) > 0 || len(r.EventTypes) > 0 || r.Target != "" || r.Profile != "" || r.Usage != "" || r.RequestedTTLSeconds != 0 || r.AllocationID != "" {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "champs heartbeat, defi ou connection refuses sur hello"}
 		}
 		if r.Filtres != nil {
 			for _, t := range r.Filtres.ParticipantType {
@@ -166,9 +184,40 @@ func (r *Requete) ValiderOperation() *ErreurAnnuaire {
 					return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "rail_status inconnu : " + s}
 				}
 			}
+			// SPEC-COORD-ANNUAIRE-01 §6 : profiles admis = lang | rail.
+			for _, pr := range r.Filtres.Profiles {
+				if pr != "lang" && pr != "rail" {
+					return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "profile inconnu : " + pr}
+				}
+			}
 		}
 		if r.PageSize < 0 || r.PageSize > 500 {
 			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "page_size hors bornes (1..500)"}
+		}
+		return nil
+	case OperationConnectionRequest:
+		if r.Target == "" || r.Profile == "" || r.Usage == "" {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "connection.request exige target, profile et usage"}
+		}
+		if r.Profile != ProfilLang && r.Profile != ProfilRail {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "profile inconnu : " + r.Profile}
+		}
+		if r.Usage != UsageShared && r.Usage != UsageDedie {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "usage inconnu : " + r.Usage}
+		}
+		if r.RequestedTTLSeconds < 0 || r.RequestedTTLSeconds > 300 {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "requested_ttl_seconds hors bornes (1..300)"}
+		}
+		if r.ParticipantID != "" || r.ProfileRevision != 0 || r.ReportedAt != "" || r.UpstreamStatus != "" || r.ChallengeID != "" || r.Participant != nil || r.ExpectedProfileRevision != 0 || r.Since != "" || r.Until != "" || len(r.ParticipantIDs) > 0 || len(r.EventTypes) > 0 || r.Filtres != nil || r.Include != nil || r.PageSize != 0 || r.Cursor != "" || r.AllocationID != "" {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "champs étrangers refusés sur connection.request"}
+		}
+		return nil
+	case OperationConnectionRelease:
+		if r.AllocationID == "" {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "connection.release exige allocation_id"}
+		}
+		if r.Target != "" || r.Profile != "" || r.Usage != "" || r.RequestedTTLSeconds != 0 || r.ParticipantID != "" || r.ProfileRevision != 0 || r.ReportedAt != "" || r.UpstreamStatus != "" || r.ChallengeID != "" || r.Participant != nil || r.ExpectedProfileRevision != 0 || r.Since != "" || r.Until != "" || len(r.ParticipantIDs) > 0 || len(r.EventTypes) > 0 || r.Filtres != nil || r.Include != nil || r.PageSize != 0 || r.Cursor != "" {
+			return &ErreurAnnuaire{Code: CodeInvalidRequest, Motif: "champs étrangers refusés sur connection.release"}
 		}
 		return nil
 	case OperationHeartbeat:
