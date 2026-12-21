@@ -1,5 +1,11 @@
 # CHANGELOG — COORD
 
+## Présentation publique — 21/12/2026
+
+- Harmonisation des guides français et anglais et de la provenance.
+- Index HTML simplifié avec architecture, démonstration et preuves.
+- Mesures historiques Rail / Lang C reliées au rapport, avec périmètre et limites de reproduction.
+
 Historique des versions et intégrations COORD.
 Format inspiré de « Keep a Changelog » ; versions datées à l'ordre Jour/Mois/Année.
 

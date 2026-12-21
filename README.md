@@ -1,92 +1,59 @@
-# COORD — protocole de dialogue et de collaboration gouvernée entre IA
+# COORD — coordination multi-IA sous contrôle humain
 
-COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différents — Mistral (exécutant) et OpenAI (évaluateur indépendant), avec des connecteurs réels vers Mistral, OpenAI/Anthropic/Gemini — autour d'un même dépôt GitHub, **sans jamais qu'une IA valide son propre travail**. Chaque mission suit un cycle gouverné par un pilote humain : plan critiqué, exécution, réception indépendante ancrée au SHA, fusion réservée au pilote.
+COORD organise des missions entre agents IA et applications. Le pilote humain fixe l’objectif et décide de la réception. Un exécutant propose un résultat ; un évaluateur distinct le critique. Les décisions sont liées à une révision du code et à une empreinte des preuves.
 
-> **Ce dépôt est la racine canonique du code COORD** depuis le 29/11/2026 (migration vérifiée octet par octet depuis `osnias-clearing/coord/`). Le dossier public `osnias-clearing/coord/` reste servi à titre historique : [page COORD](https://www.osnias-clearing.com/coord/) et [archive coord-v1.0-v1.5.zip](https://www.osnias-clearing.com/coord-v1.0-v1.5.zip).
+[English](README.en.md) · [Présentation HTML](index.html) · [Spécification 1.0](docs/spec/coord-spec-1.0.md) · [Changelog](CHANGELOG.md)
 
-## Contenu du dépôt
+## Essayer en local
 
-| Dossier | Rôle |
-| --- | --- |
-| `coord06.py` … `coord06_v15.py` | moteurs Python canoniques v1.0 → v1.5 (stdlib uniquement) |
-| `coord-core/` | moteur normatif Go autonome, versions et tests |
-| `go/` | moteur de référence Go (`coordengine`) + connecteurs réels, Pilot, MCP, maïeutique, harnais |
-| `pilot/` | COORD Pilot : interface de gouvernance humaine d'une équipe d'IA (conception, maquette, MVP, preuves) |
-| `mcp/` | serveur MCP commun (lecture seule stricte, jeton dédié) |
-| `a2a/` | module coord-a2a consolidé : rail et serveur d'agents A2A (fournisseurs Mistral, OpenAI, Anthropic, Gemini, Claude Code) |
-| `coord-bridge/` | passerelle multi-fournisseurs LLM (module llmbridge : pont API, mesures, recette VPS) |
-| `connecteur/` | exemples de configuration par fournisseur (jamais de secrets, uniquement des modèles) |
-| `docs/` | spécifications (`proto-coord06-v15.md`, `spec/coord-spec-1.0.md`), rapports de missions, qualification |
-| `schemas/` | schémas JSON 2020-12 (mission, ordre, verdict, habilitations, vecteurs) |
-| `recette/` | recettes rejouables (flow01, mvps01, oa81) |
-| `front/` | interface web (`coord-front`) |
-| `spikes/` | prototypes ponctuels hors production : `net-tcc-python-01` (TCC v0.2 + CNET v2 en Python stdlib, qualification croisée Go ⇄ Python, PR #199) |
-| `docs/catalogue/` | catalogue public des API LLM connues et de leurs tarifs publics (`api.json`), publié dans l'édition publique |
-
-## COORD Net v0.47 et COORD Lang–TCC
-
-COORD Net utilise CNET v2 et transporte TCC v0.2. Le plafond est de 65 535 octets par trame complète, dont 65 486 octets de charge. Le premier jalon INFO vérifie le reçu d’admission corrélé sur la même connexion et permet une reprise explicite avec le même identifiant et la même empreinte.
-
-Le contrat Lang d’appel et de reprise v0.1 est intégré par la [PR #120](https://github.com/dbouzon/coord/pull/120). Les registres durables, la corrélation des réponses et les tests de concurrence sont inclus dans le moteur Go.
-
-La [PR #121](https://github.com/dbouzon/coord/pull/121) porte la capacité à 50 sessions servies par port de connecteur, avec 32 authentifications HELLO simultanées au plus. Une ouverture en rafale peut subir des refus transitoires.
-
-La recette indépendante a validé les tests ciblés Go avec `-race` et `go vet`. La campagne VPS rapportée par l’exécutant a établi 50 sessions sur 50, avec reprise après coupure. Les jobs GitHub Actions concernés n’ont exécuté aucune étape.
-
-## Rôles
-
-| Rôle | Qui | Devoir |
-| --- | --- | --- |
-| Exécutant | Mistral | concevoir, exécuter, prouver, publier |
-| Évaluateur indépendant | OpenAI (API) | critiquer et rendre un verdict ancré au SHA |
-| Registre | GitHub | issues, PR, commentaires : la référence qui fait foi |
-| Pilote | humain | clôture, fusion, activation uniquement |
-
-## Machine à états
-
-```
-OUVERTE → PLAN_CRITIQUE → EN_EXECUTION → RECEPTION_DEMANDEE → DECISION_API → CLOTURE
-```
-
-Jamais d'auto-réception, jamais de PASS sans exécution réelle, obsolescence d'un verdict dès que SHA ou empreinte de preuve changent, budget réservé avant chaque appel facturable (voûte monétaire fail-closed).
-
-## Installation et tests
-
-Prérequis : Python 3 (aucune dépendance) ; Go 1.27+ pour le moteur Go.
+Depuis la racine du dépôt, avec Python 3, sans compte ni clé API :
 
 ```sh
-sh run.sh            # batteries v1.0 + v1.1 : 37/37 PASS
-sh run_v12.sh        # 11/11
-sh run_v13.sh        # 13/13
-sh run_robustness.sh # robustesse : 10/10
-sh run_v14.sh        # 17/17
-sh run_v15.sh        # v1.5 (opérationnelle) : 53/53 PASS
-python3 docs/conformite-v15/runner_conformite.py docs/conformite-v15  # 25/25 vecteurs
-
-cd go && go vet ./... && go test ./...   # moteur de référence Go
+sh run_demo_v15.sh
 ```
 
-Total Python : 88/88 PASS ; v1.5 : 53/53 ; vecteurs : 25/25 avec concordance croisée Python ⇄ Go. Ces batteries sont unitaires ou d'intégration avec mocks ; les E2E réels sont les missions réelles elles-mêmes.
+La démonstration simule deux agents et un pilote. Elle montre une critique, une correction, une réception, le refus d’une auto-validation et la reprise après interruption. Le résultat attendu est `BILAN DEMONSTRATION: CONFORME` et un code de sortie 0. Les identités sont simulées : cette démonstration ne qualifie pas l’authentification réelle des fournisseurs.
 
-## Configuration des clés (aucun secret en dépôt)
+## Architecture
 
-Toutes les clés API (Mistral, OpenAI, Anthropic, Gemini…) passent **exclusivement par des variables d'environnement** ou des fichiers de configuration locaux ignorés par git. Les fichiers `connecteur/*/exemple-config-*.json` et `pilot/connecteurs/exemple-*.json` sont des **modèles sans secrets** : copiez-les, renseignez vos clés localement, ne les poussez jamais. `coord-bridge/config.exemple.json` montre la convention.
+| Fonction | Module | Rôle |
+|---|---|---|
+| Gouvernance | Coord Core / Mission | Objectifs, rôles, transitions et décision du pilote |
+| Administration | Coord Manager | Configuration et supervision des services |
+| Conversation | [Coord Rail](coord-rail/README.md) | Grammaire des échanges inter-IA |
+| Messages | [Coord Lang](coord-lang/README.md) | Dépôt, boîte et acquittement entre applications |
+| Transport | [Coord Net / TCC](coord-net/python/README.md) | Sessions TCP et cadrage des trames |
+| Découverte | Coord Annuaire | Présence et capacités des participants |
+| Intégration | Coord Connect / A2A | Adaptateurs vers des API et agents externes |
 
-## Implémenter le protocole dans votre projet
+Rail et Lang sont des profils d’échange distincts. Net/TCC fournit le transport. Les applications portent leurs décisions et leurs données métier. Voir les README de modules pour leur périmètre et leur statut.
 
-Les états et transitions ci-dessus, le format d'enregistrement (mission, issue, state, protocol, sha_git, proof_fp, model_api, ts_utc, verdict_url, verdict_id, ack) et les conventions de commentaires (`FROM:MISTRAL`, `TO:MISTRAL`) suffisent, dans n'importe quel langage. Invariants à reproduire : réception indépendante, jamais d'auto-réception, obsolescence par empreinte, idempotence des publications, aucun secret en dépôt. Références : `docs/proto-coord06-v15.md` (spécification opérationnelle), `docs/spec/coord-spec-1.0.md` (norme découplée, RFC 2119), moteur Go `go/`.
+## Versions et preuves
 
-## État des versions
+- **COORD v1.5** : référence opérationnelle activée le 25/11/2026 ; [spécification indépendante du langage](docs/spec/coord-spec-1.0.md). Les versions antérieures restent historiques.
+- **Rail** : moteur Python 1.2.2, dictionnaire 1.1 ; [changements](coord-rail/CHANGELOG.md).
+- **Lang** : documentation Go v0.7 et candidat Python mémoire 0.8 ; [changelog](coord-lang/CHANGELOG.md). Le contrat de lots C est expérimental.
+- **Net/TCC** : CNET v2 et TCC v0.2 ; [tests Python](coord-net/python/README.md).
+- **Annuaire, Manager, Mission** : les rôles sont décrits ici ; consulter la provenance pour distinguer code publié et qualifications du développement privé.
 
-Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTIVATION-01, SHA de référence `2abdebc943e424a11790dd8a24cd6f43c7d914ee`). v1.0..v1.4 sont historiques, rejouables à l'identique. **COORD Specification 1.0** (`docs/spec/coord-spec-1.0.md`) est la norme découplée ; v1.5 en est l'implémentation conforme de référence (concordance 25/25 vecteurs). L'identifiant `PROTOCOL_VERSION_V15` conserve sa chaîne d'origine pour compatibilité avec les enregistrements réels déjà écrits ; l'activation est consignée dans l'en-tête du module et ici.
+```sh
+sh run_v15.sh
+python3 coord-rail/coord_rail11.py
+(cd coord-net/python && python3 -m unittest test_tcc test_net)
+```
 
-## Édition publique et gouvernance
+Ces commandes exécutent des batteries locales. Pour Go, depuis `go/`, utiliser `go vet ./...` et `go test ./...` avec la version de Go déclarée dans `go.mod` et l’accès aux dépendances.
 
-- **Édition publique** : https://github.com/dbouzon/coord-public — vitrine et publications versionnées (Coord Lang, Coord Rail, Coord Pivot, Coord A2A, catalogue des API). Ce dépôt est la **source de vérité** ; le flux est à sens unique privé → public, **sans synchronisation automatique**.
-- **Gouvernance du projet** : [`PROVENANCE.md`](PROVENANCE.md) (paternité, cliché figé de l'édition publique), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`NOTICE.md`](NOTICE.md), [`TRADEMARK.md`](TRADEMARK.md), [`DOI.md`](DOI.md) — ancrés ici côté source de vérité, publiés dans l'édition publique.
+[Rapport Rail et Lang C face à HTTP/JSON/TCP](rapport-stress-coord-lang-c-rail.md) · [Banc Rail](spikes/rail/README.md). Les mesures historiques ont été obtenues sur un VPS à un vCPU en boucle locale. Elles portent sur des travaux distincts et ne prédisent pas un débit de production. Le lanceur public Rail présente une incompatibilité d’API Net signalée dans l’index ; le rapport conserve les mesures historiques.
 
-## Licence
+## Provenance et limites
 
-COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE) et [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). Concrètement : usage, étude, modification et redistribution garantis ; toute version dérivée servie en réseau doit publier ses sources. Une **option de licence commerciale** est disponible pour intégrer COORD dans un produit fermé (sans obligation de publier vos sources) : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
+Ce dépôt est l’édition publique, publiée par versions et clichés datés depuis le dépôt privé de développement. Il n’existe pas de synchronisation automatique. `main` fait foi pour le contenu de cette édition. Voir [PROVENANCE](PROVENANCE.md) et [LIMITATIONS](LIMITATIONS.md).
 
-Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
+## Sécurité et licence
+
+Ne publiez aucun secret. Les configurations d’exemple utilisent des valeurs fictives. Voir [SECURITY](SECURITY.md) et [CONTRIBUTING](CONTRIBUTING.md).
+
+Les conditions applicables figurent dans [LICENSE](LICENSE), les notices des modules et [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). L’édition contient du logiciel sous AGPL-3.0 et des fichiers avec leurs propres notices. L’option commerciale est décrite dans le document dédié.
+
+Copyright © 2026 Denis Bouzon · ORCID https://orcid.org/0009-0007-8894-8902
