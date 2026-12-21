@@ -1,319 +1,85 @@
 <!DOCTYPE html>
 <!-- Copyright © 2026 Denis Bouzon
 ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: AGPL-3.0 -->
+SPDX-License-Identifier: AGPL-3.0
+-->
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1" name="viewport">
-<title>COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing</title>
-<meta content="Gouvernance multi-agents IA indépendante des fournisseurs, réception indépendante, logiciel reproductible et architecture expérimentale A2A-over-MCP." name="description">
-<meta content="Denis Bouzon" name="author">
-<meta content="Denis Bouzon" name="creator">
-<meta content="Osnias Clearing" name="publisher">
-<meta content="index, follow" name="robots">
-<meta content="#050814" name="theme-color">
-<link href="/favicon.ico" rel="icon" sizes="any">
-<link href="/favicon_32x32.png" rel="icon" sizes="32x32" type="image/png">
-<meta content="coordination d'agents IA, protocole multi-IA, Mistral, OpenAI, réception indépendante, machine à états, empreintes de preuves, GitHub" name="keywords">
-<meta content="COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing" name="DC.title">
-<meta content="Denis Bouzon" name="DC.creator">
-<meta content="fr" name="DC.language">
-<link href="https://www.osnias-clearing.com/coord/" rel="canonical"><link href="https://www.osnias-clearing.com/coord/" hreflang="fr" rel="alternate"><link href="https://www.osnias-clearing.com/en/coord/" hreflang="en" rel="alternate"><link href="https://www.osnias-clearing.com/coord/" hreflang="x-default" rel="alternate">
-<link href="https://orcid.org/0009-0007-8894-8902" rel="author">
-<link href="/sitemap.xml" rel="sitemap" title="Sitemap" type="application/xml">
-<meta content="COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing" property="og:title">
-<meta content="Gouvernance multi-agents IA indépendante des fournisseurs, réception indépendante, logiciel reproductible et architecture expérimentale A2A-over-MCP." property="og:description">
-<meta content="article" property="og:type">
-<meta content="https://www.osnias-clearing.com/coord/" property="og:url">
-<meta content="Osnias Clearing" property="og:site_name">
-<meta content="Denis Bouzon" name="citation_author">
-<meta content="COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing" name="citation_title">
-<meta content="2026-11-24" name="citation_publication_date">
-<meta content="summary" name="twitter:card">
-<meta content="COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing" name="twitter:title">
-<meta content="Gouvernance multi-agents IA indépendante des fournisseurs, réception indépendante, logiciel reproductible et architecture expérimentale A2A-over-MCP." name="twitter:description">
-<link href="/assets/css/osnias.css" rel="stylesheet">
-<script defer src="/assets/js/osnias-seo.js"></script>
-<script defer src="/assets/js/osnias-nav.js"></script>
-<script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://www.osnias-clearing.com/#denis-bouzon",
-      "name": "Denis Bouzon",
-      "url": "https://www.osnias-clearing.com/",
-      "sameAs": [
-        "https://orcid.org/0009-0007-8894-8902"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://www.osnias-clearing.com/coord/#webpage",
-      "url": "https://www.osnias-clearing.com/coord/",
-      "name": "COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing",
-      "description": "Gouvernance multi-agents IA indépendante des fournisseurs, réception indépendante, logiciel reproductible et architecture expérimentale A2A-over-MCP.",
-      "isPartOf": {
-        "@id": "https://www.osnias-clearing.com/#website"
-      },
-      "author": {
-        "@id": "https://www.osnias-clearing.com/#denis-bouzon"
-      },
-      "inLanguage": "fr"
-    },
-    {
-      "@type": "TechArticle",
-      "@id": "https://www.osnias-clearing.com/coord/#techarticle",
-      "headline": "COORD — Protocole ouvert de coordination d’agents IA | Osnias Clearing",
-      "author": {
-        "@id": "https://www.osnias-clearing.com/#denis-bouzon"
-      },
-      "datePublished": "2026-11-24",
-      "dateModified": "2026-11-25",
-      "url": "https://www.osnias-clearing.com/coord/",
-      "inLanguage": "fr",
-      "about": "Coordination d'agents IA avec réception indépendante ancrée aux empreintes Git"
-    }
-  ]
-}</script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COORD — coordination multi-IA et preuves de qualification</title>
+<meta name="description" content="Découvrez COORD, ses protocoles Rail, Lang et Net/TCC, une démonstration locale et les résultats de qualification.">
+<meta name="author" content="Denis Bouzon">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.osnias-clearing.com/coord/">
+<meta property="og:url" content="https://www.osnias-clearing.com/coord/">
+<meta property="og:title" content="COORD — coordination multi-IA">
+<meta property="og:description" content="Gouvernance humaine, protocoles et preuves de qualification reproductibles.">
+<meta property="og:type" content="website">
 <style>
-.coord-map{margin:2rem auto 3rem;color:inherit;line-height:1.55}
-.coord-map .cm-kicker{font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#2d8d85}
-.coord-map .cm-intro{max-width:76ch}
-.coord-map .cm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem;margin:1.2rem 0}
-.coord-map .cm-card{border:1px solid #76939166;border-radius:16px;padding:1.2rem;background:#629b9010}
-.coord-map .cm-card h3{margin:.25rem 0 .65rem}
-.coord-map .cm-tag{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#398b82}
-.coord-map .cm-card p{margin:.45rem 0}
-.coord-map .cm-flow{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:1rem 0}
-.coord-map .cm-step{border:1px solid #76939188;border-radius:8px;padding:.4rem .7rem;font-weight:600}
-.coord-map .cm-version{font-size:.82rem;font-weight:600;opacity:.85}
-.coord-map .cm-note{border-left:3px solid #398b82;padding:.5rem 1rem;margin:1rem 0}
-.coord-map a{text-decoration:underline;text-underline-offset:3px}
+:root{color-scheme:light dark;--bg:#101827;--panel:#19263a;--fg:#edf3fa;--muted:#b9c9dc;--accent:#83d6ff;--line:#36475e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main,header,footer{max-width:1100px;margin:auto;padding:1.5rem}header{padding-top:3rem;padding-bottom:1rem}
+h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.5rem 0}h2{font-size:1.65rem}
+a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+nav,.grid{display:flex;flex-wrap:wrap;gap:1rem}nav{margin:1.5rem 0}.grid>*{flex:1 1 230px}
+section{margin:1rem 0 2rem}article,.note{background:var(--panel);border:1px solid var(--line);border-radius:.7rem;padding:1.1rem}
+.muted,caption{color:var(--muted)}pre{overflow:auto;background:#0b1220;padding:1rem;border-radius:.5rem}code{font-family:ui-monospace,monospace}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:.75rem;vertical-align:top;border-bottom:1px solid var(--line)}caption{text-align:left;padding:.6rem 0}
+footer{border-top:1px solid var(--line);color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="site-nav-fixed">
-<div class="site-nav-inner">
-<a class="site-nav-brand" href="/">OSNIAS <span>CLEARING</span></a>
-<nav aria-label="Navigation principale du site" class="site-nav-buttons" id="mainNav"></nav>
-</div>
-</div>
 <header>
-<div class="container">
-<section class="hero">
-<div aria-label="Sélection de langue" class="language-switch"><span class="active-language">🇫🇷 Français</span><a href="/en/coord/" hreflang="en" lang="en" title="English version">🇬🇧 English</a></div>
-<div class="hero-heading">
-<div class="eyebrow">Coopération inter-agents indépendante des fournisseurs</div>
-<h1>COORD : un protocole ouvert de coordination d’agents IA</h1>
-<p class="home-version" style="text-align:center;opacity:.85">v1.5 opérationnelle (activée le 25 novembre 2026) · Specification 1.0 norme activée · <time datetime="2026-11-25">25 novembre 2026</time></p>
-<div class="osnias-animation-cta" style="text-align:center;margin:.2rem auto 1rem"><a href="/coord-v1.0-v1.5.zip" download style="display:inline-block;padding:.85rem 1.5rem;border-radius:999px;border:1px solid #67d0ad;background:#173e53;color:#f1fbff;text-decoration:none;font-weight:700;box-shadow:0 3px 15px rgba(0,0,0,.14)" aria-label="Télécharger l'archive COORD v1.0 à v1.5 (zip)">⬇ Télécharger COORD (.zip) — sources v1.0 à v1.5</a></div>
-<div class="hero-role">Mistral exécute · OpenAI évalue · GitHub fait foi</div>
-<p class="hero-lead">COORD sépare exécution, réception indépendante, preuves durables et autorisation humaine. Mistral et OpenAI illustrent des agents interchangeables, sans constituer des dépendances du protocole.</p>
-</div>
-</section>
-</div>
+<p class="muted">COORD · Édition publique · 21 décembre 2026</p>
+<h1>Coordonner les IA et les applications</h1>
+<p>Une mission définit l’objectif et les rôles. Un pilote humain décide de la réception. Les échanges et les preuves restent liés à une révision du travail.</p>
+<nav aria-label="Navigation principale">
+<a href="#essayer">Essayer</a><a href="#architecture">Architecture</a><a href="#preuves">Preuves</a><a href="#limites">Limites</a>
+<a href="README.en.md" lang="en">English</a><a href="https://github.com/dbouzon/coord-public">Dépôt GitHub</a>
+</nav>
 </header>
-<main class="container">
-<section id="architecture-modules" class="coord-map" aria-labelledby="cm-title">
-<div class="cm-kicker">Architecture · Guide des modules</div>
-<p class="cm-version">Page modifiée le <time datetime="2026-12-20">20 décembre 2026</time>. Les dates des versions et correctifs proviennent des changelogs publics.</p>
-<h2 id="cm-title">Comment COORD organise les échanges</h2>
-<p class="cm-intro">COORD associe des protocoles de communication à des applications de coordination. Les modules répondent à des besoins différents. Une application choisit le profil adapté à son échange et le transporte sur une session réseau.</p>
-<div class="cm-grid">
-<article class="cm-card"><div class="cm-tag">Langage inter-IA</div><h3>Coord Rail</h3>
-<p class="cm-version">Moteur 1.2.2 · 19/12/2026</p>
-<p>Décrit des échanges structurés entre agents, avec des intentions, des références et des réponses corrélées. Le moteur vérifie la grammaire et les transitions de la conversation.</p>
-<p><strong>Efficacité</strong> Les trames compactes limitent la répétition de contexte. Le coût dépend du contenu et des contrôles activés.</p>
-<p><strong>Robustesse multi-IA</strong> Les rôles, références et transitions structurent les conversations. Le moteur rejette les trames invalides et le transport contrôle leur intégrité.</p>
-<p><strong>Mesures</strong> Le banc compare les conversations Rail sur Net/TCC à HTTP/JSON/TCP, avec des agents simulés et les erreurs consignées.</p>
-<a href="spikes/rail/README.md">Spike Rail · Rejouer le banc</a> · <a href="coord-rail/README.md">Documentation Rail</a> · <a href="coord-rail/CHANGELOG.md">Changelog</a> · <a href="coord-rail/LICENSE.md">Licence</a></article>
-<article class="cm-card"><div class="cm-tag">Protocole inter-applications</div><h3>Coord Lang</h3>
-<p class="cm-version">v0.7 · documentation 18/12/2026 · candidat Python 0.8 du 20/12/2026</p>
-<p>Organise la remise de messages adressés entre logiciels. Dépôt, consultation de boîte et acquittement permettent de suivre les livraisons.</p>
-<p><strong>Traçabilité</strong> Identifiants, empreintes et ACK aident à contrôler l’intégrité et à détecter les doublons. L’état et sa durée dépendent de l’implémentation.</p>
-<a href="coord-lang/README.md">Documentation Lang</a> · <a href="coord-lang/CHANGELOG.md">Changelog</a> · <a href="coord-lang/LICENSE.md">Licence</a></article>
-<article class="cm-card"><div class="cm-tag">Adressage et transport</div><h3>Coord Net</h3>
-<p class="cm-version">CNET v2 · correctif Python 20/12/2026</p>
-<p>Établit les sessions et adresse les échanges vers le point de terminaison choisi. La négociation et la corrélation des retours encadrent le transport.</p>
-<p><strong>Routage</strong> La découverte des capacités relève de l’annuaire lorsqu’il est déployé. Net transporte les messages du profil retenu.</p>
-<a href="coord-net/python/README.md">Documentation Net Python</a> · <a href="coord-net/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
-<article class="cm-card"><div class="cm-tag">Cadrage des trames</div><h3>TCC</h3>
-<p class="cm-version">v0.2 · correctif Python 20/12/2026</p>
-<p>Encode et décode les trames binaires des profils LANG et RAIL. Les limites de taille et les contrôles CRC permettent de rejeter les trames invalides.</p>
-<p><strong>Coût</strong> Le cadrage fixe les limites de chaque trame. Les données plus grandes nécessitent un contrat de fragmentation adapté.</p>
-<a href="coord-net/python/coord_tcc.py">Codec TCC Python</a> · <a href="coord-net/python/CHANGELOG.md">Changelog</a> · <a href="coord-net/LICENSE.md">Licence</a></article>
-<article class="cm-card"><div class="cm-tag">Intégration</div><h3>Coord Connect</h3>
-<p class="cm-version">v0.6.6 · 18/12/2026</p>
-<p>Relie les applications et API externes au protocole COORD. Les adaptateurs traduisent les formats propres aux services connectés.</p>
-<a href="coord-connect/README.md">Documentation Connect</a> · <a href="coord-connect/CHANGELOG.md">Changelog</a> · <a href="coord-connect/LICENCE.md">Licence</a></article>
-
-<article class="cm-card"><div class="cm-tag">Découverte</div><h3>Coord Annuaire</h3>
-<p class="cm-version">Version publique non renseignée</p>
-<p>Recense les services déclarés et les informations nécessaires pour les joindre. Un client consulte l’annuaire pour découvrir une capacité ou son adresse avant d’ouvrir une session.</p>
-<p><strong>Efficacité</strong> Les échanges établis peuvent continuer sans consulter l’annuaire à chaque message, selon la durée de validité des informations et les règles d’accès.</p>
-<p><strong>Traçabilité</strong> Les inscriptions et changements peuvent être consignés par le service qui héberge l’annuaire.</p></article>
-<article class="cm-card"><div class="cm-tag">Administration</div><h3>Coord Manager</h3>
-<p class="cm-version">Version publique non renseignée</p>
-<p>Administre une installation COORD. Il rassemble la configuration des modules, leur état et les opérations d’administration disponibles.</p>
-<p><strong>Rôle</strong> Il aide l’opérateur à paramétrer et superviser les services. Les fonctions disponibles dépendent de la version déployée.</p></article>
-<article class="cm-card"><div class="cm-tag">Gouvernance</div><h3>Coord Mission</h3>
-<p class="cm-version">Version publique non renseignée</p>
-<p>Structure une mission autour d’un objectif, de participants et de rôles. Les contributions, critiques et décisions sont rattachées à la mission.</p>
-<p><strong>Décision humaine</strong> Le pilote autorise le travail et décide de sa réception. Les preuves doivent être conservées par les services responsables de la mission.</p></article>
-</div>
-
-<div class="cm-note">
-<h3>Comment se déroule une mission</h3>
-<ol>
-<li><strong>Cadrer</strong> Le pilote fixe l’objectif, les rôles et les critères de réussite.</li>
-<li><strong>Exécuter</strong> Un agent ou une application produit une proposition et ses preuves.</li>
-<li><strong>Vérifier</strong> Un évaluateur indépendant examine les résultats et signale les corrections nécessaires.</li>
-<li><strong>Reprendre</strong> L’exécutant corrige et soumet une nouvelle version traçable.</li>
-<li><strong>Décider</strong> Le pilote accepte, suspend ou refuse le résultat. La décision et les références restent consultables selon les traces conservées.</li>
-</ol>
-<p>Les messages peuvent circuler via Rail entre agents et via Lang entre applications, sur Net/TCC. Les décisions métier et leur conservation relèvent des applications de mission.</p>
-</div>
-<h3>Deux chemins de communication</h3>
-<div class="cm-flow" aria-label="Conversation entre agents"><span class="cm-step">Agent IA</span><span aria-hidden="true">→</span><span class="cm-step">Rail</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Agent IA</span></div>
-<div class="cm-flow" aria-label="Échange entre applications"><span class="cm-step">Application</span><span aria-hidden="true">→</span><span class="cm-step">Lang</span><span aria-hidden="true">→</span><span class="cm-step">Net / TCC / TCP</span><span aria-hidden="true">→</span><span class="cm-step">Application</span></div>
-<div class="cm-note"><strong>Mesurer l’efficacité.</strong> Le <a href="rapport-stress-coord-lang-c-rail.md">rapport de stress comparatif</a> présente les résultats sur un VPS à un vCPU, les témoins HTTP/JSON/TCP, les garanties et les limites des essais. Les débits dépendent du travail réalisé et des conditions de mesure.</div>
-<p class="cm-version">Général : <a href="README.md">README</a> · <a href="CHANGELOG.md">CHANGELOG</a> · <a href="LICENSE">Licence AGPL-3.0</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></p>
+<main>
+<section id="essayer">
+<h2>Essayer sans clé API</h2>
+<p>Depuis la racine d’un clone du dépôt, avec Python 3.</p>
+<pre><code>sh run_demo_v15.sh</code></pre>
+<p>La démonstration simule deux agents et un pilote. Elle montre la critique, la correction, la réception et la reprise. Résultat attendu, <code>BILAN DEMONSTRATION: CONFORME</code> et code de sortie 0.</p>
+<div class="note">Les identités sont simulées. Ce scénario ne qualifie pas l’authentification réelle des fournisseurs.</div>
 </section>
-
-
-<section id="etat-modules" aria-labelledby="etat-modules-titre">
-<h2 id="etat-modules-titre">Les modules en un coup d’œil</h2>
-<p>La gouvernance des missions définit les rôles et les décisions. Rail et Lang sont deux façons de structurer les échanges ; Net/TCC fournit le transport et le cadrage. Les services de découverte et d’administration restent distincts.</p>
-<div style="overflow-x:auto">
-<table style="width:100%;border-collapse:collapse;text-align:left">
-<caption>État des éléments présentés dans cette édition publique</caption>
-<thead><tr><th>Module</th><th>Rôle</th><th>État documenté</th></tr></thead>
+<section id="architecture">
+<h2>Architecture</h2>
+<div class="grid">
+<article><h3>Gouvernance</h3><p>Core et Mission structurent les rôles, les décisions et les transitions. Manager configure et supervise les services.</p></article>
+<article><h3>Échanges</h3><p><a href="coord-rail/README.md">Rail</a> décrit les conversations inter-IA. <a href="coord-lang/README.md">Lang</a> organise les messages inter-applications, leur dépôt et leur acquittement.</p></article>
+<article><h3>Infrastructure</h3><p><a href="coord-net/python/README.md">Net/TCC</a> assure les sessions TCP et le cadrage. Annuaire fournit la découverte et la présence. Connect et A2A adaptent les interfaces externes.</p></article>
+</div>
+<p class="note">Rail et Lang sont deux chemins distincts sur Net/TCC. Les décisions métier et leur conservation relèvent des applications de mission.</p>
+</section>
+<section id="preuves">
+<h2>État et preuves</h2>
+<div class="scroll"><table>
+<caption>Éléments publics et portée des essais</caption>
+<thead><tr><th>Élément</th><th>État</th><th>Vérifier</th></tr></thead>
 <tbody>
-<tr><td>Rail</td><td>Conversation inter-IA, intentions et références</td><td>Moteur Python 1.2.2 publié ; banc et mesures historiques</td></tr>
-<tr><td>Lang</td><td>Échanges inter-applications, dépôt, boîte et ACK</td><td>Documentation v0.7 ; candidat Python 0.8 et contrat C expérimental</td></tr>
-<tr><td>Net / TCC</td><td>Session, adressage et trames binaires</td><td>CNET v2 / TCC v0.2 ; implémentations Python et tests publiés</td></tr>
-<tr><td>Annuaire</td><td>Découverte des capacités et présence</td><td>Profil documenté ; version publique autonome à préciser</td></tr>
-<tr><td>Manager</td><td>Configuration et supervision des services</td><td>Rôle documenté ; version publique autonome à préciser</td></tr>
-<tr><td>Mission</td><td>Objectifs, rôles, décisions du pilote</td><td>Rôle documenté ; version publique autonome à préciser</td></tr>
-</tbody></table>
-</div>
-<p>Une description publique ne garantit pas une activation en production. Les références et limites figurent dans les documentations des modules.</p>
+<tr><td>Core</td><td>Référence opérationnelle v1.5</td><td><a href="docs/spec/coord-spec-1.0.md">Spécification 1.0</a> · <code>sh run_v15.sh</code></td></tr>
+<tr><td>Rail</td><td>Moteur Python 1.2.2, dictionnaire 1.1</td><td><a href="coord-rail/CHANGELOG.md">Changelog</a> · <code>python3 coord-rail/coord_rail11.py</code></td></tr>
+<tr><td>Lang</td><td>Go v0.7, Python mémoire 0.8 candidat ; C expérimental</td><td><a href="coord-lang/README.md">Guide Lang</a></td></tr>
+<tr><td>Net/TCC</td><td>CNET v2, TCC v0.2</td><td><a href="coord-net/python/README.md">Tests Python</a></td></tr>
+<tr><td>Annuaire, Manager, Mission</td><td>Services applicatifs, disponibilité selon version</td><td><a href="PROVENANCE.md">Provenance</a> · <a href="LIMITATIONS.md">Limites</a></td></tr>
+</tbody></table></div>
+<h3>Comparer avec HTTP/JSON/TCP</h3>
+<p>Le <a href="rapport-stress-coord-lang-c-rail.md">rapport comparatif</a> présente les mesures historiques sur un VPS à un vCPU, en boucle locale. À 5 710 octets, Rail natif a atteint 2 186 conversations/s contre 763 pour le témoin HTTP. Lang C en lot de 8 a atteint 1 526 messages/s contre 1 178 pour son témoin HTTP.</p>
+<p>Les deux essais mesurent des travaux différents. Les garanties des transports diffèrent. Ces valeurs ne prédisent pas le débit en production.</p>
+<p><a href="spikes/rail/README.md">Banc Rail et données historiques</a> · Le lanceur public Rail présente une incompatibilité d’API Net sur l’essai réalisé lors de cette mise à jour. Les chiffres historiques restent associés à leur banc d’origine.</p>
 </section>
-<section id="demo-rail">
-<h2>Essai rapide : une conversation Rail</h2>
-<p>Après avoir cloné <a href="https://github.com/dbouzon/coord-public">coord-public</a>, exécutez depuis sa racine ce dialogue local simulé avec Python 3. Il vérifie la reconnaissance d’une demande et de sa réponse. Aucun compte ni clé API n’est nécessaire.</p>
-<pre style="overflow-x:auto"><code>PYTHONPATH=coord-rail python3 - &lt;&lt;'PY'
-from coord_rail11 import mk_session
-session = mk_session(("llm-1", "llm-2"))
-for acteur, texte in [
-    ("llm-1", "REQ PLAN\nAnalyse demandee\n.\n"),
-    ("llm-2", "ANS #1 PLAN\nAnalyse terminee\n.\n"),
-]:
-    evenements = session.receive_turn(acteur, texte)
-    trames = [e["frame"] for e in evenements if e["type"] == "frame"]
-    if len(trames) != 1:
-        raise SystemExit(str(evenements))
-    print(trames[0].intention, trames[0].numero)
-PY</code></pre>
-<p>Résultat attendu après exécution vérifiée sur les sources de cette édition</p>
-<pre><code>REQ 1
-ANS 2</code></pre>
-<p>Cette démonstration locale illustre la grammaire. Le <a href="#mission-type">récit de mission</a> décrit la critique et la réception humaine. Le <a href="rapport-stress-coord-lang-c-rail.md">rapport comparatif</a> présente séparément les mesures historiques Rail et Lang C face à HTTP/JSON/TCP, avec leurs conditions et limites.</p>
-<p><strong>État du banc public :</strong> un essai du lanceur Rail a révélé une incompatibilité de paramètre <code>profil</code> avec l’API Net publiée. Les chiffres historiques ne constituent pas une nouvelle mesure de ce lanceur. Voir le <a href="spikes/rail/README.md">banc et ses données</a>.</p>
+<section id="limites">
+<h2>Provenance et limites</h2>
+<p>Cette édition publique est publiée par versions et clichés depuis le développement privé. Il n’existe pas de synchronisation automatique. <code>main</code> décrit le contenu de cette édition.</p>
+<p><a href="README.md">Guide français</a> · <a href="README.en.md" lang="en">English guide</a> · <a href="PROVENANCE.md">Provenance</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LIMITATIONS.md">Limites</a></p>
 </section>
-<section id="roles">
-<div>
-<div class="section-label">01 · Rôles</div>
-<h2>Quatre rôles strictement séparés</h2>
-<p class="section-intro">La séparation des rôles est l'invariant central du protocole : exécution, évaluation, registre et pilotage ne sont jamais confiés au même acteur.</p>
-</div>
-<div class="grid-3">
-<article class="card">
-<div class="card-kicker">EXECUTANT</div>
-<h3>Mistral</h3>
-<p>Conçoit, exécute et publie : code, tests, preuves d'exécution, comptes rendus. Ne peut jamais rendre de verdict sur son propre travail.</p>
-</article>
-<article class="card">
-<div class="card-kicker">EVALUATEUR</div>
-<h3>OpenAI (API)</h3>
-<p>Critique les plans et reçoit les livrables. Rend un verdict ancré au SHA Git exact : ACCEPTEE, A_CORRIGER ou REFUSEE. Jamais d'auto-réception.</p>
-</article>
-<article class="card">
-<div class="card-kicker">REGISTRE / PILOTE</div>
-<h3>GitHub · humain</h3>
-<p>Issues, PR et commentaires sont la référence publique qui fait foi. La clôture, la fusion et l'activation des versions restent réservées au pilote humain.</p>
-</article>
-</div>
-</section>
-<section id="machine-etats">
-<div>
-<div class="section-label">02 · Machine à états</div>
-<h2>Une mission, des transitions contrôlées</h2>
-<p class="section-intro">Chaque mission avance dans une machine à états v1.0 explicite, valable pour tout langage :</p>
-</div>
-<div class="notice"><strong>OUVERTE → PLAN_CRITIQUE → EN_EXECUTION → RECEPTION_DEMANDEE → DECISION_API → (A_CORRIGER → EN_EXECUTION) → ACK_MISTRAL → CLOTURE</strong></div>
-<p>Un verdict est ancré au couple (SHA Git, empreinte des preuves) : si l'un des deux change, le verdict est périmé et la réception doit être rejouée. Les publications sont idempotentes : un doublon n'est jamais re-traité.</p>
-</section>
-<section id="mission-type">
-<div>
-<div class="section-label">03 · Une mission réelle, bout en bout</div>
-<h2>Exemple vécu : la mission M-COORD-09</h2>
-<p class="section-intro">La mission qui a produit la version v1.4 est aussi le test E2E le plus exigeant du protocole, plus rigoureux que tout test simulé.</p>
-</div>
-<div class="notice"><strong>Déroulé réel :</strong> inventaire des versions et diagnostic → spécification v1.4 → critique préalable OpenAI (A_CORRIGER réel, puis plan accepté après correction) → exécution : module, batterie de 17 tests, lanceur → réception indépendante sur le SHA exact → comptes rendus consolidés. Interruptions de session et blocages d'environnement documentés et repris via l'état de reprise, sans verdict fictif.</div>
-</section>
-<section id="utiliser">
-<div>
-<div class="section-label">04 · Utiliser le logiciel de référence</div>
-<h2>Python 3, stdlib uniquement, 88/88 PASS</h2>
-<p class="section-intro">Le module de référence et ses batteries se déploient en clonant le dépôt : aucune dépendance, aucune clé à configurer.</p>
-</div>
-<div class="notice"><strong>Commandes vérifiées</strong> (dans le dossier <code>coord/</code> du dépôt) :
-<pre style="overflow-x:auto"><code>sh run.sh            # batteries v1.0 + v1.1 : 37/37 PASS
-sh run_v12.sh        # batterie v1.2 candidate : 11/11 PASS
-sh run_v13.sh        # batterie v1.3 : 13/13 PASS
-sh run_robustness.sh # suite de robustesse T3 : 10/10 PASS
-sh run_v14.sh        # batterie v1.4 : 17/17 PASS
-sh run_v15.sh        # batterie v1.5 (opérationnelle) : 53/53 PASS</code></pre>
-Total : 88/88 PASS, exit 0 ; v1.5 opérationnelle : 53/53 PASS et 25/25 vecteurs de conformité. Ces tests sont UNITAIRES ou d'INTEGRATION AVEC MOCKS ; les E2E réels sont les missions réelles elles-mêmes.</div>
-<div class="resources">
-<a class="resource" href="https://github.com/dbouzon/osnias-clearing/tree/main/coord" rel="noopener noreferrer" target="_blank"><div><strong>Sources sur GitHub</strong><span>Modules canoniques · Batteries · Lanceurs</span></div><div class="resource-type">OPEN →</div></a>
-<a class="resource" href="/coord/docs/proto-coord06-v14.md"><div><strong>Spécification v1.4</strong><span>Amendement D1..D7 · Référence publique</span></div><div class="resource-type">READ →</div></a>
-<a class="resource" href="/coord/docs/spec/coord-spec-1.0.md"><div><strong>COORD Specification 1.0</strong><span>Norme EN · RFC 2119 · Indépendante du langage</span></div><div class="resource-type">READ →</div></a>
-</div>
-</section>
-<section id="implémenter">
-<div>
-<div class="section-label">05 · Implémenter le protocole dans votre projet</div>
-<h2>Peu de règles, n'importe quel langage</h2>
-<p class="section-intro">Le protocole définit des règles explicites : états et transitions minimales, format d'enregistrement, conventions de commentaires et quelques invariants non négociables.</p>
-</div>
-<p>L'enregistrement de mission est une ligne JSON normalisée : mission, issue, state, protocol, sha_git, proof_fp (empreinte sha256 des preuves), model_api, ts_utc, verdict_url, verdict_id, ack. Les échanges asynchrones utilisent des commentaires marqués <code>FROM:MISTRAL</code>, <code>FROM:CHATGPT-API DECISION</code> et <code>TO:MISTRAL</code>.</p>
-<div class="notice"><strong>Invariants à reproduire :</strong> réception indépendante obligatoire · jamais d'auto-réception · jamais de PASS sans exécution réelle · obsolescence d'un verdict par empreinte · idempotence des publications · aucun secret dans les dépôts.</div>
-<p>La spécification complète (<a href="/coord/docs/proto-coord06-v14.md">proto-coord06-v14</a>) et une seconde implémentation en Go (<a href="https://github.com/dbouzon/osnias-clearing/tree/main/tools/ai-coordinator" rel="noopener noreferrer" target="_blank">tools/ai-coordinator</a>) sont publiques.</p>
-</section>
-<section id="etat-limites">
-<div>
-<div class="section-label">06 · État et limites</div>
-<h2>Ce qui est prouvé, ce qui ne l'est pas</h2>
-<p class="section-intro">La transparence sur les limites fait partie du protocole : chaque affirmation distingue ce qui a été exécuté de ce qui ne l'a pas été.</p>
-</div>
-<div class="notice"><strong>État :</strong> v1.5 est la version opérationnelle, activée le 25 novembre 2026 par décision du pilote (mission M-COORD-ACTIVATION-01, <a href="https://github.com/dbouzon/osnias-clearing/issues/44">#44</a>) ; v1.4 et antérieures sont historiques. COORD Specification 1.0 est la norme découplée dont v1.5 est l'implémentation conforme de référence ; dossier de qualification : <a href="/coord/docs/qualification-m-coord-activation-01.md">qualification-m-coord-activation-01.md</a>. Licence AGPL-3.0. Les résultats simulés ne constituent pas une qualification réelle des fournisseurs.</div>
-</section>
-<section id="architecture"><div class="section-label">Architecture · Recherche</div><h2>Pile de communication inter-agents</h2><p class="section-intro">Une pile conceptuelle inspirée du modèle ISO/OSI, sans équivalence normative avec ses couches. COORD gouverne, A2A structure les échanges, MCP les encapsule dans l’expérience proposée.</p><figure style="margin:1rem auto;max-width:760px"><ol reversed start="6" style="list-style:none;padding:0;display:grid;gap:.5rem"><li style="background:#4338ca;color:white;padding:1rem;border-radius:.6rem"><strong>6 · Application</strong><div>Interface Pilot ; Web et mobile sont des perspectives.</div></li><li style="background:#1d4ed8;color:white;padding:1rem;border-radius:.6rem"><strong>5 · COORD</strong><div>Mandats, autorisations, budget, réception indépendante et preuves durables.</div></li><li style="background:#0e7490;color:white;padding:1rem;border-radius:.6rem"><strong>4 · A2A</strong><div>Messages, tâches, états et livrables inter-agents.</div></li><li style="background:#047857;color:white;padding:1rem;border-radius:.6rem"><strong>3 · MCP</strong><div>Enveloppe applicative expérimentale des messages A2A.</div></li><li style="background:#475569;color:white;padding:1rem;border-radius:.6rem"><strong>2 · Communication</strong><div>HTTPS ou STDIO local.</div></li><li style="background:#334155;color:white;padding:1rem;border-radius:.6rem"><strong>1 · Réseau</strong><div>TCP/IP pour HTTPS uniquement ; STDIO utilise les flux de processus locaux.</div></li></ol><figcaption>Architecture A2A-over-MCP proposée — expérimentation #38, non encore qualifiée.</figcaption></figure><p>Exemple : COORD autorise une tâche, le message A2A porte son identité et son contenu, une passerelle MCP expérimentale le transmet à un agent et retourne le résultat. COORD conserve l’autorité de réception. MCP n’est pas TCP et ne garantit pas nativement l’interopérabilité A2A.</p><div class="notice">Question de recherche : comparer A2A direct et A2A encapsulé avec des agents simulés, mesurer fidélité, latence, trafic, reprise et sécurité. Aucun gain de performance ni compatibilité Gemini n’est encore revendiqué. <a href="https://github.com/dbouzon/osnias-clearing/issues/38">#38</a> · <a href="https://a2a-protocol.org/">A2A</a> · <a href="https://modelcontextprotocol.io/">MCP</a></div><h3>Logiciel de référence et preuves</h3><p>Référence Python et moteur Go ; Pilot et orchestration ; connecteurs fournisseurs ; serveur MCP en lecture seule réceptionné dans la PR #37. La passerelle expérimentale reste distincte du serveur de lecture. <a href="https://github.com/dbouzon/osnias-clearing/tree/main/coord/go">Go</a> · <a href="https://github.com/dbouzon/osnias-clearing/issues/33">SEC-01</a> · <a href="https://github.com/dbouzon/osnias-clearing/pull/37">MCP #37</a>.</p><p><a href="/coord/docs/spec/coord-spec-1.0.md">COORD Specification 1.0</a> · <a href="/coord/implementations/">Appel à implémentations</a></p></section>
 </main>
-<footer>
-<div class="container">
-<div class="footer-grid">
-<div>© 2026 Osnias Clearing · Le logiciel COORD est publié dans le dépôt public <a href="https://github.com/dbouzon/osnias-clearing" rel="noopener noreferrer" target="_blank">dbouzon/osnias-clearing</a></div>
-<div><a href="/">Accueil</a> · <a href="/coord/">COORD</a></div>
-</div>
-<div class="footer-legal">Denis Bouzon · ORCID <a href="https://orcid.org/0009-0007-8894-8902" rel="noopener noreferrer" target="_blank">0009-0007-8894-8902</a> · Copyright © 2026 Denis Bouzon · Licence : AGPL-3.0.</div>
-</div>
-</footer>
-<script async="" data-goatcounter="https://denis-osnias.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<footer>© 2026 Denis Bouzon · <a href="https://orcid.org/0009-0007-8894-8902">ORCID</a> · <a href="LICENSE">Licence</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></footer>
+<script async data-goatcounter="https://denis-osnias.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
