@@ -14,6 +14,12 @@ sh run_demo_v15.sh
 
 The demonstration simulates two agents and a pilot. It shows review, correction, acceptance, rejection of self-validation and recovery after interruption. Expect `BILAN DEMONSTRATION: CONFORME` and exit code 0. Identities are simulated, so this does not qualify real provider authentication.
 
+## Server-side coordination
+
+The COORD server governs missions: objectives, roles, states, decisions and evidence remain under human supervision. Depending on the enabled modules, it coordinates exchanges between AI agents and applications. Coord Rail structures dialogue between AI agents, Coord Lang organizes application messages, and Coord Net/TCC transports frames and manages sessions.
+
+Coordination runs without MCP. Firefox provides a lightweight view of server state through the HTTP/JSON gateway without a heavy local COORD engine. The 0.1.1 client is read-only.
+
 ## COORD Client for Firefox
 
 [COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.md) is a read-only client for missions, budgets and the event feed exposed by the v1 gateway. Permissions and counters remain on the server. Connections are restricted to `127.0.0.1`; use an SSH tunnel to an authorized VPS gateway.

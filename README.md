@@ -14,9 +14,15 @@ sh run_demo_v15.sh
 
 La démonstration simule deux agents et un pilote. Elle montre une critique, une correction, une réception, le refus d’une auto-validation et la reprise après interruption. Le résultat attendu est `BILAN DEMONSTRATION: CONFORME` et un code de sortie 0. Les identités sont simulées : cette démonstration ne qualifie pas l’authentification réelle des fournisseurs.
 
+## Coordination sur le serveur
+
+Le serveur COORD gouverne les missions : objectifs, rôles, états, décisions et preuves restent sous le contrôle du pilote humain. Selon les modules activés, il coordonne les échanges des IA et des applications. Coord Rail structure les dialogues entre IA, Coord Lang organise les messages entre logiciels, et Coord Net/TCC transporte les trames et gère les sessions.
+
+Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. Firefox donne au pilote une vue légère de cet état via la passerelle HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.1.1 est en lecture seule.
+
 ## COORD Client pour Firefox
 
-[COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.fr.md) consulte les missions, le budget et le flux de la passerelle `/api/client/v1` en lecture seule. Les droits et compteurs restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
+[COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.fr.md) affiche les missions, le budget et le flux de la passerelle `/api/client/v1` en lecture seule. Les droits et compteurs restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
 
 Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
 
