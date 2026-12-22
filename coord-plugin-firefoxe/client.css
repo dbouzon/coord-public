@@ -1,0 +1,8 @@
+/* Copyright © 2026 Denis Bouzon
+ * SPDX-License-Identifier: Apache-2.0 */
+:root{color-scheme:light dark;font:16px system-ui,sans-serif}
+body{margin:0}main{max-width:850px;margin:auto;padding:1.5rem}
+section,form{border:1px solid #8886;border-radius:10px;padding:1rem;margin:1rem 0}
+input[type=url]{width:min(95%,32rem);display:block;margin:.5rem 0;padding:.6rem}
+button,select{padding:.5rem;margin:.2rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#state,#flowstate{font-weight:600}li{overflow-wrap:anywhere}

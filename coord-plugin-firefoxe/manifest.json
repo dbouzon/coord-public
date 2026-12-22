@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "COORD Client",
+  "version": "0.1.0",
+  "description": "Consultation en lecture seule des missions et compteurs COORD.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coord-client@coord.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "COORD Client"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}
