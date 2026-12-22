@@ -27,7 +27,7 @@ Le navigateur utilise le contrat HTTP/JSON de la passerelle existante. Il ne par
 
 ## Licence
 
-Apache-2.0 pour les fichiers de ce répertoire, voir [LICENSE](LICENSE). Copyright © 2026 Denis Bouzon, [ORCID](https://orcid.org/0009-0007-8894-8902).
+GNU AGPL v3 pour les fichiers de ce répertoire, voir [LICENSE](LICENSE). Une option commerciale est décrite dans [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). Copyright © 2026 Denis Bouzon, [ORCID](https://orcid.org/0009-0007-8894-8902).
 
 ## Construire l’archive
 
