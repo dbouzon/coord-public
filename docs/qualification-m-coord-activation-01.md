@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only -->
 
 # Dossier de qualification — M-COORD-ACTIVATION-01 — activation de COORD v1.5
 
@@ -57,4 +57,4 @@ Le plan T3 prévoyait la mise à jour des statuts dans `coord/README.md`, or M1 
 
 Adaptateurs fournisseurs SIMULÉS hors missions réelles ; qualification fournisseur réelle périmètre #29 ; -race et multi-OS couverts par CI, non exécutables en environnement local restreint ; aucun appel facturable engagé sur cette mission (0 €).
 
-Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — Apache-2.0.
+Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — AGPL-3.0-only.

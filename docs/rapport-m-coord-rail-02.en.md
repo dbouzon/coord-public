@@ -34,4 +34,4 @@ Keep the Go status quo (520 LoC of profiles) as the operational reference until 
 
 Issue #60: ACK 7193860597; T1 7194141872; plan v4 PLAN_APPROVED 7194149511; T2/T3 7194584835; T4 CONTINUE 7194603014; order v1.1: ACK+plan 7194787709 (PLAN_APPROVED, recorded 7194831290); E2 selection 7194812143, E3 ACCEPTED recorded 7194832815; E4 7194834314; pilot decision 7195050454. Documentary sources S1..S31 cited in comments T2/T3 and E2.
 
-Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0
+Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only

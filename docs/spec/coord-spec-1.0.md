@@ -5,7 +5,7 @@ between language-model agents under human authority.
 
 Copyright © 2026 Denis Bouzon
 ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: AGPL-3.0-only
 
 Status: ACTIVATED as COORD's operational reference standard since
 25 November 2026 (pilot decision, mission M-COORD-ACTIVATION-01, issue #44,

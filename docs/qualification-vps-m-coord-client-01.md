@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only -->
 
 # Qualification du déploiement VPS — gestion client (M-COORD-QUALIF-VPS-01, étape 3 de la spec v0.2, issue #9)
 

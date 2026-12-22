@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only -->
 
 # Protocole COORD v1.5 (OFFICIELLE, ACTIVÉE) — spécification consolidée autonome
 
@@ -168,6 +168,6 @@ Différences assumées documentées : plafond de corrections, verrou d'exclusivi
 - Module : `coord06_v15.py` ; batterie : `tests_coord06_v15.py` (53 tests) ; lanceur : `run_v15.sh` ;
 - Vecteurs : `docs/conformite-v15/` (5 fichiers, 25 vecteurs) ; lanceur : `runner_conformite.py` ; manifeste : `manifeste-historique-main.json` ;
 - Démonstration : `demo/demo_v15.py`, lanceur `run_demo_v15.sh` (18 conformités, exit 0 contractuel) ;
-- Licence : Apache-2.0 ; mentions « Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 » en tête de chaque source propre à COORD.
+- Licence : AGPL-3.0-only ; mentions « Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 » en tête de chaque source propre à COORD.
 
 Fin de la spécification.

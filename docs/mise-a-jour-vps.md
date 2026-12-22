@@ -1,6 +1,6 @@
 # Mise à jour du VPS COORD — méthode automatique
 
-Copyright 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0
+Copyright 2026 Denis Bouzon — ORCID 0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
 
 Le site https://coord.anhydra.fr se met à jour **automatiquement** après chaque
 fusion dans `main` **du VPS** : le pilote n'a aucune commande à exécuter.

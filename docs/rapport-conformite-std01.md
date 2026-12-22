@@ -2,7 +2,7 @@
 
 Copyright © 2026 Denis Bouzon
 ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: AGPL-3.0-only
 
 Date : 24/11/2026 (UTC). Base : `main` `99afbc76a297d14c2ba570dc25eba4e7c119cb01`
 (post-fusion PR #21, mission M-COORD-HARDENING-01, réception RECEPTION_CONFORME).

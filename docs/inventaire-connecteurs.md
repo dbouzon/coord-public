@@ -5,7 +5,7 @@
 - **Objet** : recenser tous les connecteurs COORD raccordables ou présentables à un front end pour la connexion des fournisseurs et services, avec leur format, leur clé d'environnement, leur voie de raccordement et leur statut de qualification réelle.
 - **Règle transverse** : aucune clé API ne figure jamais dans le dépôt ; chaque connecteur désigne sa clé par `cle_env` (variable d'environnement). Tout appel réel est verrouillé par le triple verrou (mode REEL dans la config + `COORD_MODE_REEL=1` + autorisation écrite du pilote) et par la voûte monétaire (réservation en centimes AVANT l'appel, arrondi haut, fail-closed).
 
-Copyright © 2026 Denis Bouzon — ORCID [0009-0007-8894-8902](https://orcid.org/0009-0007-8894-8902) — SPDX: Apache-2.0
+Copyright © 2026 Denis Bouzon — ORCID [0009-0007-8894-8902](https://orcid.org/0009-0007-8894-8902) — SPDX: AGPL-3.0-only
 
 ## 1. Connecteurs LLM du moteur Go (`coord/go/internal/connecteurs`)
 

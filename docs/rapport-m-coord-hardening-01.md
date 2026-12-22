@@ -65,4 +65,4 @@ Réception complémentaire OpenAI sur le SHA `b0b98650` : deux écarts dans `sna
 
 ---
 
-ORCID https://orcid.org/0009-0007-8894-8902 — SPDX: Apache-2.0
+ORCID https://orcid.org/0009-0007-8894-8902 — SPDX: AGPL-3.0-only
