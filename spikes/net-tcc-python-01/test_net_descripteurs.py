@@ -1,5 +1,6 @@
+
 # Copyright © 2026 Denis Bouzon
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """Admission CNET avec un descripteur supérieur à FD_SETSIZE."""
 import socket
 import threading

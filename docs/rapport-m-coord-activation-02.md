@@ -1,4 +1,4 @@
-<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0 -->
+<!-- Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only -->
 
 # Rapport — M-COORD-ACTIVATION-02 — cohérence documentaire post-activation
 
@@ -43,4 +43,4 @@ Avant : 8 occurrences dans les 3 fichiers, dont 4 obsolètes (v1.5/Specification
 
 Rendu navigateur complet : contrôles HTTP/contenu post-fusion uniquement. Go : non re-executé dans ce rapport (sans objet : aucun fichier Go modifié ; CI multi-OS inchangée). Post-fusion (décision du pilote) : contrôles Pages `/coord/`, `/en/coord/` (HTTP 200 + nouveaux contenus), archive zip reconstruite contenant les fichiers actualisés. 0 €, aucune clé, aucun appel facturable.
 
-Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — Apache-2.0.
+Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — AGPL-3.0-only.

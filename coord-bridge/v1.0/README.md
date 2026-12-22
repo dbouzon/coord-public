@@ -1,7 +1,8 @@
+
 # COORD LLM Bridge — pont local HTTP/JSON (contrat `coord.llm.v1`)
 
 Mission **M-COORD-LLMBRIDGE-01** (issue #62) — COORD v1.5 / Specification 1.0.
-Copyright © 2026 Denis Bouzon — ORCID : <https://orcid.org/0009-0007-8894-8902> — SPDX AGPL-3.0.
+Copyright © 2026 Denis Bouzon — ORCID : <https://orcid.org/0009-0007-8894-8902> — SPDX AGPL-3.0-only.
 
 ## Répertoire module
 

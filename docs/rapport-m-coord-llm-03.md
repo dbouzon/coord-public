@@ -1,6 +1,6 @@
 # Rapport de mission — M-COORD-LLM-03 : serveur agent A2A et connecteur Mistral API/Vibe
 
-Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · Licence Apache-2.0
+Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · Licence AGPL-3.0-only
 
 Mission : issue [#54](https://github.com/dbouzon/osnias-clearing/issues/54) (COORD v1.5)
 

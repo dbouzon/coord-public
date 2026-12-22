@@ -1,6 +1,6 @@
 # Rapport de mission — M-COORD-LLM-05 : intégration de Claude Code au serveur agent A2A commun
 
-Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · Licence Apache-2.0
+Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · Licence AGPL-3.0-only
 
 Mission : issue [#58](https://github.com/dbouzon/osnias-clearing/issues/58) (COORD v1.5)
 Exécutant : Mistral · Direction technique, critique et réception : OpenAI · Pilote : Denis Bouzon

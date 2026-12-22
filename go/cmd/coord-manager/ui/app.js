@@ -1,4 +1,4 @@
-// Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: Apache-2.0
+// Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: AGPL-3.0-only
 "use strict";
 let sessionToken = "", state = null, selected = "home", network = null, sessionGeneration = 0, apiCatalogue = null;
 const el = id => document.getElementById(id);

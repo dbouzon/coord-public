@@ -2,7 +2,7 @@
 
 Issue #85 — ordered on 27/11/2026. COORD protocol v1.5 / Specification 1.0.
 Executor: Mistral. Critic/receiver: OpenAI. Pilot: Denis Bouzon.
-Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX Apache-2.0.
+Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX AGPL-3.0-only.
 The French version is authoritative (translation of rapport-m-coord-jcs-01.md).
 
 ## Context and reproduction (T2, PRISTINE tree at starting SHA 3844d6a9)

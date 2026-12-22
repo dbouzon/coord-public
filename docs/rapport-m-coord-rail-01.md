@@ -69,4 +69,4 @@ Branche `mission/coord-rail-01`, PR vers `main` avec empreintes SHA et historiqu
 
 ---
 
-Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX: Apache-2.0
+Copyright © 2026 Denis Bouzon — ORCID https://orcid.org/0009-0007-8894-8902 — SPDX: AGPL-3.0-only

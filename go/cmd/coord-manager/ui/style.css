@@ -1,4 +1,5 @@
-/* Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: Apache-2.0 */
+
+/* Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: AGPL-3.0-only */
 *{box-sizing:border-box}
 :root{font-family:system-ui,-apple-system,sans-serif;color:#17283c;background:#f3f6fa;--nav:#142438;--accent:#176c9e;--line:#dce4ec;--muted:#53677c}
 body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #42a8e7;outline-offset:2px}

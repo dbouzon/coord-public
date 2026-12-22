@@ -1,6 +1,6 @@
 # Mission report M-COORD-LLM-04 — Wiring Anthropic, OpenAI and Gemini into the shared A2A agent server
 
-Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · License Apache-2.0
+Copyright © 2026 Denis Bouzon · ORCID <https://orcid.org/0009-0007-8894-8902> · License AGPL-3.0-only
 
 Mission: issue [#56](https://github.com/dbouzon/osnias-clearing/issues/56) (COORD v1.5)
 Executor: Mistral · Technical direction, review and acceptance: OpenAI · Pilot: Denis Bouzon

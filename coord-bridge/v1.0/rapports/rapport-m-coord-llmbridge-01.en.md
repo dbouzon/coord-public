@@ -1,8 +1,9 @@
+
 # Report M-COORD-LLMBRIDGE-01 — coord.llm.v1 HTTP/JSON bridge
 
 Issue #62 — order v1.0, 2026-11-26. COORD v1.5 / Specification 1.0.
 Executor: Mistral. Director/independent receiver: OpenAI. Pilot: Denis Bouzon.
-Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX Apache-2.0. **The French version prevails.**
+Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX AGPL-3.0-only. **The French version prevails.**
 
 Summary of the delivered work (full detail in the French report):
 

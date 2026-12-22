@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0007-8894-8902
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """Lanceur de conformite v1.5 (mission M-COORD-HARDENING-01, issue #19).
 
 Rejoue les vecteurs de conformite ouverts (JSON, langage-neutres) d'un

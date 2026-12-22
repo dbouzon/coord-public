@@ -2,7 +2,7 @@
 
 Copyright © 2026 Denis Bouzon
 ORCID: https://orcid.org/0009-0007-8894-8902
-SPDX-License-Identifier: Apache-2.0
+SPDX-License-Identifier: AGPL-3.0-only
 
 Date : 24/11/2026 (UTC). Issue : #23 repo public `dbouzon/osnias-clearing`.
 Ancrage : `main` `a803b3c533ceba605bbd8795ed061e1c59bc85f9` (commit de workflow

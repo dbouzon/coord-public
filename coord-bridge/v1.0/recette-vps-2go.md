@@ -1,3 +1,4 @@
+
 # Recette de qualification VPS Linux 2 Go (72 h) — pont coord.llm.v1
 
 Mission M-COORD-LLMBRIDGE-01 (issue #62), T5. **NON_EXÉCUTÉE** : aucun achat
@@ -5,7 +6,7 @@ ni déploiement VPS n'est autorisé dans cette mission ; ce document prépare la
 recette reproductible pour exécution ultérieure sur un environnement autorisé.
 La capacité sur 2 Go devra être **démontrée par mesure**, jamais présumée.
 
-Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX AGPL-3.0.
+Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX AGPL-3.0-only.
 
 ## Prérequis
 

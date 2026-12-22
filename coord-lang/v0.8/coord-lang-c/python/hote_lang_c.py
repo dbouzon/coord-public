@@ -1,6 +1,6 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0009-8894-8902
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """Hôte de test (HARNAIS EXPLICITE) pour le contrat C de Coord Lang C.
 
 Ce que le contrat C laisse à la charge de l'hôte, ce harnais le

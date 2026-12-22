@@ -36,4 +36,4 @@ Issue #76: ACK 7208328839; plan v1 A_CORRIGER; plan v2 (sha256 `e8ae4805c10f2be9
 
 Documentation: `docs/identites-operations-et-rejeu.md` (FR) and `docs/operation-identities-and-replay.en.md` (EN).
 
-Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0
+Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
