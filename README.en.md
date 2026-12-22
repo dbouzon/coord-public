@@ -18,7 +18,7 @@ The demonstration simulates two agents and a pilot. It shows review, correction,
 
 The COORD server governs missions. It maintains objectives, roles, states, decisions and evidence, and enforces acceptance rules under human supervision. Coordination protocols and participant exchanges run server-side according to the enabled modules. Rail structures dialogue, Lang structures application messages and Net/TCC provides transport.
 
-The Firefox client provides a remote view of server state through the HTTP/JSON API. Version 0.1.1 is read-only and cannot decide mission transitions. MCP is an optional interface for external tools.
+Coordination runs on the server. Firefox provides a lightweight remote view through the HTTP/JSON API without a heavy local COORD engine. Version 0.1.1 is read-only and cannot decide mission transitions.
 
 ## COORD Client for Firefox
 

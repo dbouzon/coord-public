@@ -18,7 +18,7 @@ La démonstration simule deux agents et un pilote. Elle montre une critique, une
 
 Le serveur COORD porte la coordination des missions. Il conserve les objectifs, les rôles, les états, les décisions et les preuves, et applique les règles de réception sous l’autorité du pilote humain. Les protocoles de coordination et les échanges entre participants sont exécutés côté serveur selon les modules activés. Rail structure les dialogues, Lang les messages entre logiciels et Net/TCC leur transport.
 
-Le client Firefox donne au pilote une vue déportée de ces données par l’API HTTP/JSON du serveur. La version 0.1.1 est en lecture seule et ne décide pas des transitions de mission. MCP reste une interface facultative pour les outils externes.
+Le travail de coordination est déporté sur le serveur. Le pilote consulte son état depuis Firefox par l’API HTTP/JSON, sans installer de moteur COORD lourd sur son poste. La version 0.1.1 est en lecture seule et ne décide pas des transitions de mission.
 
 ## COORD Client pour Firefox
 
