@@ -6,8 +6,8 @@ TCP transport between the coordinator and connectors. It carries Coord Lang and 
 
 ## References
 
-- [coord-net-v0.47.md](v0.47/coord-net-v0.47.md)
-- [coord-net-v0.45.5.md](v0.45.5/coord-net-v0.45.5.md)
-- [coord-net-stress-p1-p9.md](v0.45.5/rapports/coord-net-stress-p1-p9.md)
+- [coord-net-v0.47.md](spec/coord-net-v0.47.md)
+- [coord-net-v0.45.5.md](spec/coord-net-v0.45.5.md)
+- [coord-net-stress-p1-p9.md](../../docs/rapports/coord-net/coord-net-stress-p1-p9.md)
 
 See the [French README](README.md) for detailed operating instructions, qualification results and limitations. Version-specific documentation and notices remain authoritative.
