@@ -47,9 +47,14 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <p>La démonstration simule deux agents et un pilote. Elle montre la critique, la correction, la réception et la reprise. Résultat attendu, <code>BILAN DEMONSTRATION: CONFORME</code> et code de sortie 0.</p>
 <div class="note">Les identités sont simulées. Ce scénario ne qualifie pas l’authentification réelle des fournisseurs.</div>
 </section>
+<section id="coordination-serveur">
+<h2>La coordination se déroule sur le serveur</h2>
+<p>Le serveur COORD gouverne les missions : objectifs, rôles, états, échanges, preuves et réception sous le contrôle du pilote humain. Les protocoles de coordination fonctionnent côté serveur selon les modules activés. Rail structure les dialogues, Lang les messages et Net/TCC le transport.</p>
+<p>Firefox donne au pilote une vue déportée de cet état via l’API HTTP/JSON. Le client 0.1.1 est en lecture seule. MCP est une interface facultative pour les outils externes.</p>
+</section>
 <section id="client-firefox">
 <h2>COORD Client pour Firefox</h2>
-<p>La version 0.1.1 affiche les missions, le budget et le flux en lecture seule. Le serveur conserve les droits et les compteurs. Le budget se rafraîchit pendant le suivi visible et à la reprise.</p>
+<p>La version 0.1.1 affiche à distance les missions, le budget et le flux du serveur en lecture seule. Le serveur conserve les droits et les compteurs. Le budget se rafraîchit pendant le suivi visible et à la reprise.</p>
 <p>Firefox 140 ou ultérieur · Connexion à <code>127.0.0.1</code> uniquement. Pour un serveur VPS, utiliser un tunnel SSH vers une passerelle autorisée.</p>
 <p><a href="https://github.com/dbouzon/coord-public/blob/main/coord-plugin-firefoxe/README.fr.md">Guide d’installation</a> · <a href="https://github.com/dbouzon/coord-public/tree/main/coord-plugin-firefoxe">Sources du client</a> · <a href="https://github.com/dbouzon/coord-public/blob/main/coord-plugin-firefoxe/CHANGELOG.md">Changelog</a></p>
 <p>Le chargement temporaire est documenté. La signature Mozilla et la publication sur AMO restent à qualifier.</p>
