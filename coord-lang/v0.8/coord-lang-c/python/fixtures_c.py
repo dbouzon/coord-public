@@ -1,6 +1,6 @@
 # Copyright © 2026 Denis Bouzon
 # ORCID: https://orcid.org/0009-0009-8894-8902
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: AGPL-3.0-only
 """Fixtures du contrat C — M-COORD-CI-LANG-C-PY-01 (#212).
 
 Familles : G grammaire (empreintes croisées avec la référence

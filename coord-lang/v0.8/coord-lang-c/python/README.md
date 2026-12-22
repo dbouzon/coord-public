@@ -56,6 +56,6 @@ La qualification croisée sur VPS et l'intégration de l'hôte restent à réali
 avant activation. Un transport interrompu peut laisser une remise incertaine.
 L'appelant doit résoudre cette situation avant toute nouvelle émission.
 
-Les nouveaux fichiers sont sous Apache-2.0. Les deux fichiers Net/TCC repris
+Les fichiers propres à COORD sont sous AGPL-3.0-only. Les deux fichiers Net/TCC repris
 conservent leurs notices AGPL-3.0-or-later du dépôt source. La distribution
 combinée doit respecter les obligations applicables à ces composants.
