@@ -1,5 +1,5 @@
 /* Copyright © 2026 Denis Bouzon
- * SPDX-License-Identifier: Apache-2.0 */
+ * SPDX-License-Identifier: AGPL-3.0-only */
 :root{color-scheme:light dark;font:16px system-ui,sans-serif}
 body{margin:0}main{max-width:850px;margin:auto;padding:1.5rem}
 section,form{border:1px solid #8886;border-radius:10px;padding:1rem;margin:1rem 0}

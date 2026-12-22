@@ -27,7 +27,7 @@ The browser uses the existing HTTP/JSON gateway contract. It does not open raw T
 
 ## License
 
-Apache-2.0 for files in this directory, see [LICENSE](LICENSE). Copyright © 2026 Denis Bouzon, [ORCID](https://orcid.org/0009-0007-8894-8902).
+GNU AGPL v3 for files in this directory, see [LICENSE](LICENSE). A commercial option is described in [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). Copyright © 2026 Denis Bouzon, [ORCID](https://orcid.org/0009-0007-8894-8902).
 
 ## Build
 
