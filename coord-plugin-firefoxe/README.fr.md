@@ -6,7 +6,7 @@ Extension WebExtensions de consultation en lecture seule de la passerelle COORD 
 
 1. Démarrer une instance COORD avec la passerelle client activée. Le fichier `acces-client.opt-in` à la racine du référentiel doit contenir explicitement les identifiants autorisés, par exemple `{"missions":["m-demo-001"]}`. Utiliser des données fictives pour la démonstration.
 2. Dans Firefox 140 ou ultérieur, ouvrir `about:debugging#/runtime/this-firefox`, choisir « Charger un module complémentaire temporaire » et sélectionner `manifest.json`.
-3. Cliquer sur COORD Client dans la barre d’outils, saisir l’origine du serveur et connecter. Autoriser l’origine demandée. HTTPS est requis sauf pour `127.0.0.1` en HTTP.
+3. Cliquer sur COORD Client dans la barre d’outils, saisir l’origine du serveur et connecter. Autoriser l’origine demandée. Seules les origines `127.0.0.1` en HTTP ou HTTPS sont autorisées.
 4. Choisir une mission ou la vue globale. Activer le suivi du flux pour rafraîchir la vue visible.
 
 Le chargement temporaire disparaît au redémarrage de Firefox. La signature Mozilla et la publication AMO restent à qualifier. Aucune publication n’est effectuée ici.

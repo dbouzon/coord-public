@@ -6,7 +6,7 @@ Read-only WebExtension for the COORD `/api/client/v1` gateway. The server owns p
 
 1. Start a COORD instance with the client gateway enabled. The `acces-client.opt-in` file at the repository root must explicitly list allowed mission IDs, for example `{"missions":["m-demo-001"]}`. Use fictional data for demonstrations.
 2. In Firefox 140 or later, open `about:debugging#/runtime/this-firefox`, choose “Load Temporary Add-on” and select `manifest.json`.
-3. Click COORD Client on the toolbar, enter the server origin and connect. Grant the requested origin permission. HTTPS is required except for HTTP on `127.0.0.1`.
+3. Click COORD Client on the toolbar, enter the server origin and connect. Grant the requested origin permission. Only HTTP or HTTPS origins on `127.0.0.1` are allowed.
 4. Select a mission or the global view. Enable live flow to refresh the visible view.
 
 Temporary installation ends when Firefox restarts. Mozilla signing and AMO publication remain to be qualified.

@@ -4,10 +4,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const c = require("../core.js");
-test("origins require HTTPS or explicit IPv4 loopback", () => {
-  assert.equal(c.origin("https://coord.example"), "https://coord.example");
+test("origins are restricted to IPv4 loopback", () => {
+  assert.equal(c.origin("https://127.0.0.1:8790"), "https://127.0.0.1:8790");
   assert.equal(c.origin("http://127.0.0.1:8790"), "http://127.0.0.1:8790");
-  for (const x of ["http://example.org", "https://user:pass@example.org", "https://example.org/path", "https://example.org/?x=1"])
+  for (const x of ["http://example.org", "https://coord.example", "https://user:pass@example.org", "https://example.org/path", "https://example.org/?x=1"])
     assert.throws(() => c.origin(x));
 });
 test("mission identifiers cannot escape the route", () => {
@@ -28,4 +28,11 @@ test("tokens remain separate and unavailable is not zero", () => {
 test("retry respects Retry-After", () => {
   assert.equal(c.retryDelay("30", 1), 30000);
   assert.equal(c.retryDelay(null, 2), 4000);
+});
+
+test("snapshot refreshes periodically and after an error", () => {
+  assert.equal(c.refreshDue(0, 1000), true);
+  assert.equal(c.refreshDue(1000, 5999), false);
+  assert.equal(c.refreshDue(1000, 6000), true);
+  assert.equal(c.refreshDue(6000, 1000), true);
 });

@@ -16,8 +16,7 @@ Le contrôle négatif a aussi été rapporté concluant avec droits accordés vo
 
 ## Sources et limites
 
-- [Issue #231](https://github.com/dbouzon/coord/issues/231)
-- [PR #233](https://github.com/dbouzon/coord/pull/233)
-- [Banc du spike](../spikes/firefox-langc-01/)
+- Références historiques internes : issue #231 et PR #233 du dépôt de développement.
+- Le banc du spike appartient au dépôt de développement.
 
 Le spike utilisait une page de test, pas une extension signée. Ce client Firefox utilise la passerelle HTTP/JSON existante, en lecture seule. Le transport direct WebSocket/TCC reste une évolution à qualifier séparément. Aucune publication Mozilla ni recette sur téléphone n’a été réalisée dans le spike.
