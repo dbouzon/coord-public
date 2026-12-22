@@ -6,8 +6,8 @@
   function origin(value) {
     const u = new URL(value);
     if (u.username || u.password || u.search || u.hash || u.pathname !== "/" ||
-        !(u.protocol === "https:" || (u.protocol === "http:" && u.hostname === "127.0.0.1")))
-      throw new Error("Adresse HTTPS requise (HTTP autorisé uniquement sur 127.0.0.1).");
+        !(u.hostname === "127.0.0.1" && (u.protocol === "http:" || u.protocol === "https:")))
+      throw new Error("Seule une origine locale 127.0.0.1 en HTTP ou HTTPS est autorisée.");
     return u.origin;
   }
   function missionId(id) {
@@ -36,7 +36,10 @@
     }
     return ms;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay};
+  function refreshDue(last, now = Date.now()) {
+    return !last || now - last >= 5000 || now < last;
+  }
+  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);

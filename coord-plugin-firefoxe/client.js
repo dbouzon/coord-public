@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 "use strict";
 const $ = id => document.getElementById(id);
-let server = null, base = null, cursor = null, busy = false, timer = null, failures = 0, selected = "";
+let server = null, base = null, cursor = null, busy = false, timer = null, failures = 0, selected = "", lastSnapshot = 0;
 const text = (id, value) => { $(id).textContent = value; };
 const state = value => text("state", value);
 const pretty = value => JSON.stringify(value, null, 2);
@@ -49,6 +49,7 @@ async function run(fn) {
   try { await fn(); failures = 0; }
   catch (e) {
     failures++;
+    lastSnapshot = 0;
     clearView();
     state("INDISPONIBLE · " + e.message);
     text("flowstate", "Flux interrompu");
@@ -98,10 +99,12 @@ async function snapshot() {
   text("budget", pretty({scope:b.scope, timestamp:b.timestamp, totaux:b.totaux,
     centimes_plafond_global:b.centimes_plafond_global,
     depense_estimee_centimes:b.depense_estimee_centimes, note_depense:b.note_depense}));
+  lastSnapshot = Date.now();
   state("Connecté · dernière réponse " + new Date().toLocaleTimeString());
 }
 async function flow() {
   if (!server || document.hidden || !$("live").checked) return;
+  if (CoordCore.refreshDue(lastSnapshot)) await snapshot();
   const page = await get(scope() + "/budget/flux" + (cursor ? "?curseur=" + encodeURIComponent(cursor) : ""));
   if (!Array.isArray(page.events)) throw new Error("Flux invalide");
   cursor = page.next_cursor || null;
@@ -127,7 +130,7 @@ $("connection").addEventListener("submit", async event => {
     const granted = await browser.permissions.request({origins:[u.protocol + "//" + u.hostname + "/*"]});
     if (!granted) { state("Permission refusée"); return; }
   } catch (e) { state("Permission indisponible"); return; }
-  stopTimer(); server = address; base = null; cursor = null; selected = "";
+  stopTimer(); server = address; base = null; cursor = null; selected = ""; lastSnapshot = 0;
   $("events").replaceChildren(); clearView();
   await run(async () => {
     try {
@@ -142,7 +145,7 @@ $("connection").addEventListener("submit", async event => {
 $("refresh").addEventListener("click", () => { if (server && base) run(async () => { await refreshMissions(); await snapshot(); }); });
 $("missions").addEventListener("change", () => {
   if (busy || !server || !base) { $("missions").value = selected; return; }
-  selected = $("missions").value; cursor = null; $("events").replaceChildren();
+  selected = $("missions").value; cursor = null; lastSnapshot = 0; $("events").replaceChildren();
   run(snapshot);
 });
 $("live").addEventListener("change", () => { stopTimer(); if ($("live").checked) schedule(0); else text("flowstate", "Arrêté"); });
