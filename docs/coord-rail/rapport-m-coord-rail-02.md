@@ -1,3 +1,4 @@
+
 # Rapport M-COORD-RAIL-02 — Sélection d'une bibliothèque commune d'accès aux IA
 
 Ordre v1.0 du 26/11/2026 (étude de mutualisation du rail), récentré par l'ordre v1.1 (sélection d'une bibliothèque), décision du pilote du 26/11/2026 (commentaire 7195050454) : HTTP/JSON transport interne cible. Protocole : COORD v1.5 / Specification 1.0. Exécutant Mistral, directeur/réceptionnaire OpenAI, pilote Denis Bouzon. Base : main 5e1d172eb761b6749737c8067a1b1fb04edb5baf. 0 € dépensé ; aucun appel payant ; aucune clé ; coord/go INCHANGÉ.
@@ -55,4 +56,4 @@ Propriétés documentées (exigées par la décision du pilote) :
 
 Issue #60 : ACK 7193860597 ; T1 7194141872 ; plan v4 PLAN_ACCEPTE 7194149511 ; T2/T3 7194584835 ; T4 CONTINUE 7194603014 ; ordre v1.1 : ACK+plan v1.1 7194787709 (PLAN_ACCEPTE, consigné 7194831290) ; É2 sélection 7194812143, É3 ACCEPTÉ consigné 7194832815 ; É4 7194834314 ; décision pilote 7195050454. Sources documentaires S1..S31 citées dans les commentaires T2/T3 et É2.
 
-Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: Apache-2.0
+Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX-License-Identifier: AGPL-3.0-only
