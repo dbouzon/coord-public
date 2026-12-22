@@ -1,7 +1,8 @@
+
 # COORD LLM Bridge — local HTTP/JSON bridge (`coord.llm.v1` contract)
 
 Mission **M-COORD-LLMBRIDGE-01** (issue #62) — COORD v1.5 / Specification 1.0.
-Copyright © 2026 Denis Bouzon — ORCID: <https://orcid.org/0009-0007-8894-8902> — SPDX AGPL-3.0. **The French version prevails.**
+Copyright © 2026 Denis Bouzon — ORCID: <https://orcid.org/0009-0007-8894-8902> — SPDX AGPL-3.0-only. **The French version prevails.**
 
 Local HTTP/JSON bridge that pools multi-provider inference through **LiteLLM
 Core** (Python SDK, MIT, `litellm-core` distribution, no proxy) and plugs
