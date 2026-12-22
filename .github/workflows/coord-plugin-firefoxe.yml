@@ -1,0 +1,28 @@
+name: COORD Firefox client
+on:
+  pull_request:
+    paths:
+      - 'coord-plugin-firefoxe/**'
+      - '.github/workflows/coord-plugin-firefoxe.yml'
+  push:
+    paths:
+      - 'coord-plugin-firefoxe/**'
+      - '.github/workflows/coord-plugin-firefoxe.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test and package
+        working-directory: coord-plugin-firefoxe
+        run: |
+          node --test tests/*.test.js
+          node --check client.js
+          node --check background.js
+          python3 build.py
+          unzip -t dist/*.zip
