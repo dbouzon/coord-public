@@ -50,7 +50,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <section id="coordination-serveur">
 <h2>La coordination se déroule sur le serveur</h2>
 <p>Le serveur COORD gouverne les missions : objectifs, rôles, états, échanges, preuves et réception sous le contrôle du pilote humain. Les protocoles de coordination fonctionnent côté serveur selon les modules activés. Rail structure les dialogues, Lang les messages et Net/TCC le transport.</p>
-<p>La coordination s’exécute sur le serveur. Firefox donne au pilote une vue légère et déportée de cet état via l’API HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.1.1 est en lecture seule.</p>
+<p>La coordination s’exécute sur le serveur. Firefox donne au pilote une vue légère et déportée de cet état via l’API HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.1.1 est en lecture seule. La coordination native fonctionne sans MCP : Firefox consulte directement l’API COORD, ce qui simplifie le parcours côté client.</p>
 </section>
 <section id="client-firefox">
 <h2>COORD Client pour Firefox</h2>
