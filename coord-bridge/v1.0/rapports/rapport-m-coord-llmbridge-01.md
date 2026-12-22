@@ -1,8 +1,9 @@
+
 # Rapport M-COORD-LLMBRIDGE-01 — pont HTTP/JSON coord.llm.v1
 
 Issue #62 — ordre v1.0 du 26/11/2026. Protocole COORD v1.5 / Specification 1.0.
 Exécutant : Mistral. Directeur/réceptionnaire : OpenAI. Pilote : Denis Bouzon.
-Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX Apache-2.0.
+Copyright © 2026 Denis Bouzon — ORCID : https://orcid.org/0009-0007-8894-8902 — SPDX AGPL-3.0-only.
 La version française fait autorité (traduction : rapport-m-coord-llmbridge-01.en.md).
 
 ## T1 — ACK, baseline, plan
