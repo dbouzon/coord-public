@@ -1,5 +1,11 @@
 # CHANGELOG — COORD
 
+## COORD Client Firefox 0.1.1 — 22/12/2026
+
+- Publication des sources du client Firefox en lecture seule pour la passerelle client v1.
+- Reprise du budget après erreur et rafraîchissement périodique pendant le suivi visible.
+- Connexions limitées à 127.0.0.1. Installation temporaire documentée, signature Mozilla et publication AMO restant à qualifier.
+
 ## Présentation publique — 21/12/2026
 
 - Harmonisation des guides français et anglais et de la provenance.

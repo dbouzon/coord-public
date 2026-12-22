@@ -2,14 +2,14 @@
 
 > Page en miroir de `dbouzon/coord-public` ; les numéros de PR référencent ce dépôt public.
 
-Dernière mise à jour : 13/12/2026 (missions M-COORD-PUB-01/01e).
+Dernière mise à jour : 22/12/2026.
 
 Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouver**. Elle est maintenue à jour : un projet sérieux dit aussi ce qu'il ne fait pas.
 
 ## Déploiement et installation
 
 - **Aucun paquet d'installation publié.** Ni PyPI, ni image Docker, ni binaire téléchargeable : le code se vérifie depuis ce dépôt (batteries, démonstration sans clé API), mais le déploiement serveur suit la procédure interne du VPS de production. Le parcours « machine vierge → serveur opérationnel en 10 minutes » n'existe pas encore.
-- **Coord Client (~15 %)** et le **compteur de trafic (~5 %)** sont spécifiés, pas réalisés.
+- **COORD Client Firefox 0.1.1** est disponible en source pour la consultation des missions, budgets et flux de la passerelle v1. Connexions limitées à 127.0.0.1 ; un tunnel SSH peut donner accès à un VPS autorisé. La signature Mozilla et la publication AMO restent à qualifier. Les compteurs directionnels sont fournis lorsque la ventilation est disponible. La tarification et la facturation restent côté serveur. Voir le [guide](coord-plugin-firefoxe/README.fr.md).
 - **Routage inter-serveurs (Coord Net, ~30 %)** : transport local ou déporté (MCP) en place ; rien entre deux serveurs COORD distants.
 
 ## Interopérabilité A2A
