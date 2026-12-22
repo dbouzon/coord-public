@@ -14,6 +14,12 @@ sh run_demo_v15.sh
 
 La démonstration simule deux agents et un pilote. Elle montre une critique, une correction, une réception, le refus d’une auto-validation et la reprise après interruption. Le résultat attendu est `BILAN DEMONSTRATION: CONFORME` et un code de sortie 0. Les identités sont simulées : cette démonstration ne qualifie pas l’authentification réelle des fournisseurs.
 
+## COORD Client pour Firefox
+
+[COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.fr.md) consulte les missions, le budget et le flux de la passerelle `/api/client/v1` en lecture seule. Les droits et compteurs restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
+
+Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
+
 ## Architecture
 
 | Fonction | Module | Rôle |
