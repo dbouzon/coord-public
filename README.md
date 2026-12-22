@@ -16,9 +16,9 @@ La démonstration simule deux agents et un pilote. Elle montre une critique, une
 
 ## Coordination sur le serveur
 
-Le serveur COORD porte la coordination des missions. Il conserve les objectifs, les rôles, les états, les décisions et les preuves, et applique les règles de réception sous l’autorité du pilote humain. Les protocoles de coordination et les échanges entre participants sont exécutés côté serveur selon les modules activés. Rail structure les dialogues, Lang les messages entre logiciels et Net/TCC leur transport.
+Le serveur COORD gouverne les missions : objectifs, rôles, états, décisions et preuves restent sous le contrôle du pilote humain. Selon les modules activés, il coordonne les échanges des IA et des applications. Coord Rail structure les dialogues entre IA, Coord Lang organise les messages entre logiciels, et Coord Net/TCC transporte les trames et gère les sessions.
 
-Le travail de coordination est déporté sur le serveur. Le pilote consulte son état depuis Firefox par l’API HTTP/JSON, sans installer de moteur COORD lourd sur son poste. La version 0.1.1 est en lecture seule et ne décide pas des transitions de mission. La coordination native ne nécessite aucun passage par MCP : le client interroge directement l’API COORD. Firefox reçoit la vue des missions depuis le serveur au moyen de la passerelle HTTP/JSON. Cette passerelle sert à consulter l’état ; le système COORD assure la coordination.
+Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. Firefox donne au pilote une vue légère de cet état via la passerelle HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.1.1 est en lecture seule.
 
 ## COORD Client pour Firefox
 
