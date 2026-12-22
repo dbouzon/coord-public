@@ -1,0 +1,8 @@
+Contrôle automatique de couverture — M-COORD-ARCHI-DEPOT-01 — lot 1 v2
+SHA de base inventorié : 5286b078656ff54efaa9e2ee774193bbee57cd0c (main)
+Commande : python3 docs/archi-depot/controle-couverture.py . 5286b078656ff54efaa9e2ee774193bbee57cd0c
+
+SHA de base : 5286b078656ff54efaa9e2ee774193bbee57cd0c
+R4 : 85 fichiers dans l'arbre, 85 lignes de matrice, doublons=0
+R3 : 30 scripts/workflows dans l'arbre, 30 lignes, doublons=0
+COUVERTURE OK (ensemble des chemins Git moins ensemble des chemins de matrice = vide, sans doublons)
