@@ -8,9 +8,9 @@ Ce répertoire est le **répertoire module unique** de Coord Lang sur `main` : s
 
 ### Langage du bus — v0.6 (production)
 
-- [v0.6/coord-lang-v0.6.md](v0.6/coord-lang-v0.6.md) — spécification **v0.6**, **figée le 11/12/2026** (FROZEN §14, sha256 fd8d13c6…) après critiques croisées (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE). Implémentée en Go (go/internal/coordlang), testée (11 tests verts), **en production sur coord.anhydra.fr** (release 2ad058db). C'est la version normative du langage du bus.
-- [v0.6/coord-lang-v0.6-release-notes.en.md](v0.6/coord-lang-v0.6-release-notes.en.md) — notes de release v0.6 (EN).
-- [v0.6/comparaison-coord-lang-v0.6-vs-a2a.md](v0.6/comparaison-coord-lang-v0.6-vs-a2a.md) — position face au standard A2A.
+- [v0.6/coord-lang-v0.6.md](../../protocols/coord-lang/spec/coord-lang-v0.6.md) — spécification **v0.6**, **figée le 11/12/2026** (FROZEN §14, sha256 fd8d13c6…) après critiques croisées (OpenAI : ACCEPTEE ; Gemini : ACCEPTEE). Implémentée en Go (go/internal/coordlang), testée (11 tests verts), **en production sur coord.anhydra.fr** (release 2ad058db). C'est la version normative du langage du bus.
+- [v0.6/coord-lang-v0.6-release-notes.en.md](../../protocols/coord-lang/spec/coord-lang-v0.6-release-notes.en.md) — notes de release v0.6 (EN).
+- [v0.6/comparaison-coord-lang-v0.6-vs-a2a.md](../../protocols/coord-lang/spec/comparaison-coord-lang-v0.6-vs-a2a.md) — position face au standard A2A.
 
 ### Forme compacte — CLRC/6 v1.0 (gelée)
 
@@ -27,7 +27,7 @@ Ce répertoire est le **répertoire module unique** de Coord Lang sur `main` : s
 ## Historique
 
 - [v0.5.5/coord-lang-v0.5.5.md](v0.5.5/coord-lang-v0.5.5.md) : spécification v0.5.5, figée le 10/12/2026 (critiques croisées OpenAI/Gemini ACCEPTEE). Référence normative avant la v0.6.
-- [v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md](v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md) : stress A/B v0.6 vs v4.4.x : 26 412 paquets en 3 min, 100 % acceptés, 0 rejet, 0 perte, ~147 dépôts/s.
+- [v0.6/rapports/rapport-stress-ab-v0.6-2026-12-11.md](../../protocols/coord-lang/spec/rapports/rapport-stress-ab-v0.6-2026-12-11.md) : stress A/B v0.6 vs v4.4.x : 26 412 paquets en 3 min, 100 % acceptés, 0 rejet, 0 perte, ~147 dépôts/s.
 - [v0.5.5/rapports/rapport-stress-v0.5.5-2026-12-10.md](v0.5.5/rapports/rapport-stress-v0.5.5-2026-12-10.md) : stress de conformité v0.5.5 du 10/12/2026 : **PASS**.
 - specs/coord-lang-v0.5.3.md : spécification v0.5.4 (amendements 0.5.1 à 0.5.4 inclus).
 - specs/patch-coord-lang-v44.md : consigne d'étiquetage compacte v4.4, parse tolérant.

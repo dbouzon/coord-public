@@ -50,7 +50,7 @@ func TestEmpreintesCroisees(t *testing.T) {
 	}
 	cmd := exec.Command("python3", "-c",
 		"import sys,json; sys.path.insert(0,sys.argv[1]); import coord_lang; print(coord_lang.empreinte(json.load(sys.stdin)))",
-		filepath.Join(racine(t), "coord-lang", "v0.8", "coord-lang-python"))
+		filepath.Join(racine(t), "protocols", "coord-lang", "python"))
 	cmd.Stdin = bytes.NewReader(raw)
 	out, err := cmd.Output()
 	if err != nil {
@@ -79,7 +79,7 @@ func TestHTTPGoVersPython(t *testing.T) {
 		t.Fatal(err)
 	}
 	sessionsPath := filepath.Join(dir, "sessions.json")
-	cmd := exec.Command("python3", filepath.Join(racine(t), "coord-lang", "v0.8", "coord-lang-python", "coord_lang.py"),
+	cmd := exec.Command("python3", filepath.Join(racine(t), "protocols", "coord-lang", "python", "coord_lang.py"),
 		"--config", chemin, "--sessions-file", sessionsPath, "--port", "0")
 	cmd.Stderr = os.Stderr
 	stdout, err := cmd.StdoutPipe()
@@ -212,7 +212,7 @@ except urllib.error.HTTPError as e:
  assert e.code==400
 `
 	cmd := exec.Command("python3", "-c", script,
-		filepath.Join(racine(t), "coord-lang", "v0.8", "coord-lang-python"), serveur.URL)
+		filepath.Join(racine(t), "protocols", "coord-lang", "python"), serveur.URL)
 	if out, err := cmd.CombinedOutput(); err != nil {
 		t.Fatalf("Python vers Go: %v: %s", err, out)
 	}

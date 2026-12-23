@@ -14,7 +14,7 @@ refus avant envoi et à la réponse, remise incertaine sans rejeu) ;
 V vie et concurrence (réponses mal corrélées, transport, droits,
 fuite de sessions, concurrence).
 
-Reproduction : cd coord-lang/v0.8/coord-lang-c/python && python3 fixtures_c.py.
+Reproduction : cd protocols/coord-lang/python/coord-lang-c && python3 fixtures_c.py.
 Sortie non nulle si un vecteur échoue. 0 ignoré toléré.
 """
 import os
@@ -24,7 +24,7 @@ import time
 import uuid
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(ICI, "..", "..", "coord-lang-python"))
+sys.path.insert(0, os.path.dirname(ICI))
 
 import coord_lang_c                     # noqa: E402
 import coord_net                        # noqa: E402

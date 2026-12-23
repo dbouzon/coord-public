@@ -7,7 +7,7 @@ racine="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$racine"
 printf 'SHA %s\n' "$(git rev-parse HEAD)"
 python3 --version
-python3 -m unittest discover -s coord-lang/v0.8/coord-lang-python -p 'test_*.py' -v
+python3 -m unittest discover -s protocols/coord-lang/python -p 'test_*.py' -v
 cd go
 go version
 go test -count=1 -timeout 10m ./internal/spike/langpythonmem

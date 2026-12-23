@@ -21,7 +21,7 @@ Créer un fichier privé de configuration (permissions 0600) avec par exemple
 ```
 
 ```sh
-python3 coord-lang/v0.8/coord-lang-python/coord_lang.py --config /chemin/prive/config.json --sessions-file /chemin/prive/sessions-nouvelles.json --port 8791
+python3 protocols/coord-lang/python/coord_lang.py --config /chemin/prive/config.json --sessions-file /chemin/prive/sessions-nouvelles.json --port 8791
 ```
 
 Le fichier de sessions doit être absent. Il est créé en 0600, avec des jetons aléatoires propres à chaque démarrage. Il doit être distribué par l’hôte via un canal privé puis supprimé quand il n’est plus utile. Aucun secret n’est écrit dans les journaux. Écoute loopback uniquement. Les méthodes Python d’administration sont réservées à l’hôte de confiance.
@@ -31,7 +31,7 @@ Le fichier de sessions doit être absent. Il est créé en 0600, avec des jetons
 Depuis la racine du dépôt
 
 ```sh
-python3 -m unittest discover -s coord-lang/v0.8/coord-lang-python -p 'test_*.py' -v
+python3 -m unittest discover -s protocols/coord-lang/python -p 'test_*.py' -v
 cd go
 go test -count=1 -timeout 10m ./internal/spike/langpythonmem
 go test -race -count=1 -timeout 10m ./internal/spike/langpythonmem
@@ -46,7 +46,7 @@ Les ACK libèrent uniquement les places de `max_livraisons`. Aucun identifiant
 accepté n’est évincé avant l’arrêt du bus.
 
 ```sh
-python3 coord-lang/v0.8/coord-lang-python/bench.py --workers 1,4,16,50 --tailles 64,512,4096,32768 --nombre 20 --repetitions 3 > /tmp/coord-lang-mesures.jsonl
+python3 protocols/coord-lang/python/bench.py --workers 1,4,16,50 --tailles 64,512,4096,32768 --nombre 20 --repetitions 3 > /tmp/coord-lang-mesures.jsonl
 ```
 
 Le banc lance un serveur neuf par cellule, échauffe chaque travailleur puis mesure dépôt, boîte et ACK. Il consigne latence médiane/p95, débit, CPU client/serveur et pic RSS Linux échantillonné. Les tailles désignent le payload utile ; le débit utile compte deux traversées. Les mesures CPU sont limitées par la résolution de /proc. Comparer à conditions matérielles identiques.

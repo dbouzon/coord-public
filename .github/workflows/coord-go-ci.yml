@@ -7,9 +7,9 @@ name: COORD qualification (Go multi-OS + schemas)
 on:
   push:
     branches: [main]
-    paths: ['go/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
+    paths: ['go/**', 'protocols/coord-lang/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
   pull_request:
-    paths: ['go/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
+    paths: ['go/**', 'protocols/coord-lang/**', 'coord-lang/**', 'coord-connect/**', 'coord-commun/**', 'a2a/**', 'schemas/**', 'docs/conformite-v15/**', '.github/workflows/coord-go-ci.yml', '.github/scripts/coord-validate-schemas.py']
   workflow_dispatch:
 
 jobs:

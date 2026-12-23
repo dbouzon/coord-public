@@ -9,8 +9,8 @@ Les sources Go de référence restent dans `go/`. La version C et son
 Annuaire simulé restent à qualifier avant activation. Cette organisation des
 fichiers ne change aucun contrat filaire.
 
-Depuis la racine du dépôt, lancer `bash coord-lang/v0.8/coord-lang-python/qualification.sh`.
-Pour C, depuis `coord-lang/v0.8/coord-lang-c/python/`, lancer
+Depuis la racine du dépôt, lancer `bash protocols/coord-lang/python/qualification.sh`.
+Pour C, depuis `protocols/coord-lang/python/coord-lang-c/`, lancer
 `python3 -m unittest -v`, `python3 fixtures_c.py` et
 `python3 spike_c.py --gardes`. Le banc complet se lance avec
 `python3 spike_c.py`. Il nécessite le port de découverte Net libre.

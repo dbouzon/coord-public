@@ -33,7 +33,7 @@ réussis (chauffe + répétitions) multipliés par le lot, VmHWM
 indépendante entre piles). Établissement (découverte + HELLO +
 accord, ou connexion HTTP) mesuré dans des cellules séparées.
 
-Reproduction : cd coord-lang/v0.8/coord-lang-c/python && python3 spike_c.py
+Reproduction : cd protocols/coord-lang/python/coord-lang-c && python3 spike_c.py
 (ou --gardes). Journaux bruts : mesures/spike_c.jsonl.
 """
 import http.client
