@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { missionDetailCommand } from './commands/missionDetail';
+import { consultStateCommand } from './commands/consultState';
 import { openMissionCommand } from './commands/openMission';
 import { refreshCommand } from './commands/refresh';
 import { resumeMissionCommand } from './commands/resumeMission';
@@ -71,6 +72,7 @@ export function activate(context: vscode.ExtensionContext): void {
   lifecycle.register(vscode.commands.registerCommand('coord.resumeMission', (id?: string) => resumeMissionCommand(controller, id)));
   lifecycle.register(vscode.commands.registerCommand('coord.missionDetail', (id?: string) => missionDetailCommand(controller, detailPanel, id)));
   lifecycle.register(vscode.commands.registerCommand('coord.refresh', () => refreshCommand(controller)));
+  lifecycle.register(vscode.commands.registerCommand('coord.consultState', (id?: string) => consultStateCommand(controller, id)));
   lifecycle.register(vscode.commands.registerCommand('coord.setSecret', () => setSecretCommand(session)));
 
   context.subscriptions.push({

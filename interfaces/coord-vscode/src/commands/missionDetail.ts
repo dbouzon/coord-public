@@ -8,7 +8,12 @@ export async function missionDetailCommand(controller: MissionController, panel:
   if (!id) {
     return;
   }
-  const details = controller.getDetailMission(id) ?? null;
+  let details = null;
+  try {
+    details = await controller.assurerDetail(id);
+  } catch {
+    details = controller.getDetailMission(id) ?? null;
+  }
   const statut = controller.getServerStatus();
   panel.montrer(details, statut.reachable ? (statut.version ?? 'connecté') : 'hors ligne');
 }

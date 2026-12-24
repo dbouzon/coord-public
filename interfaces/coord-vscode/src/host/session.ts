@@ -44,7 +44,8 @@ export class ServerSession {
     }
     if (this.heldKey !== null) {
       const heldSecret = await this.secrets.get(this.heldKey);
-      if (heldSecret !== undefined) {
+      const destinationSecret = await this.secrets.get(nextKey);
+      if (heldSecret !== undefined && destinationSecret === undefined) {
         const oldValues = this.describeHeldIdentity();
         const newValues = `${next.address}:${next.port} (A0 :${next.gatewayPort}) / ${next.tlsName || '-'} / ${formatFingerprint(next.trustFingerprint) || '-'}`;
         const choice = await vscode.window.showWarningMessage(
@@ -59,19 +60,25 @@ export class ServerSession {
             await vscode.window.showWarningMessage(
               "COORD : l'identité a encore changé, la confirmation est obsolète : aucun secret n'a été transféré."
             );
+          } else if ((await this.secrets.get(confirmedKey)) !== undefined) {
+            await vscode.window.showWarningMessage(
+              "COORD : la destination possède déjà un secret, il est conservé : aucun transfert effectué."
+            );
           } else {
-            await this.secrets.set(nextKey, heldSecret);
+            await this.secrets.set(confirmedKey, heldSecret);
             await this.secrets.delete(this.heldKey);
-            this.heldKey = nextKey;
-            await this.context.globalState.update(HELD_SECRET_KEY, nextKey);
+            this.heldKey = confirmedKey;
+            await this.context.globalState.update(HELD_SECRET_KEY, confirmedKey);
             await this.context.globalState.update(HELD_IDENTITY_KEY, next);
           }
         }
-      } else {
+      } else if (heldSecret === undefined) {
         this.heldKey = nextKey;
         await this.context.globalState.update(HELD_SECRET_KEY, nextKey);
         await this.context.globalState.update(HELD_IDENTITY_KEY, next);
       }
+      // sinon : la destination possède déjà un secret → conservé, aucun transfert,
+      // le secret de l'ancienne identité est préservé (heldKey inchangé).
     } else {
       this.heldKey = nextKey;
       await this.context.globalState.update(HELD_SECRET_KEY, nextKey);

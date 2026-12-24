@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.6.2 — 2026-12-24 (release `coord-vscode-v0.6.2`)
+
+- Fusion de la PR #254 (issue #253, SHA `7812cfae1a4447735976428b5b6183926063ea38`, commit de fusion `f31e4c7415eca03e95d9f9c014ce68af72d2283f`).
+- Artefact : `coord-vscode-0.6.2.vsix` (44 fichiers), SHA-256 `8770b862faeca79b2c8a4886d372d092ffee89459d50904f37731af4325ba88e` — qualification VPS distincte de celle de 0.6.1.
+- Recette : `npm ci` OK, `npx tsc -p ./` OK, `node out/tests/extension.test.js` → ALL TESTS PASS (54 tests).
+
+
+- Correctifs de session et de suivi (issue #253, contre-revue) :
+  - **Secrets par identité** (`host/session.ts`) : un transfert de secret
+    n'est proposé que si l'identité de destination n'a pas encore de secret ;
+    la destination est revérifiée immédiatement avant l'écriture (changement
+    de configuration pendant la confirmation modale inclus) ; le secret de la
+    destination et ceux des autres identités sont toujours conservés.
+  - **Appel indéterminé** (`mission/controller.ts`, `mission/state.ts`) : le
+    dernier appel métier (`request_id` + paramètres conservés) et la dernière
+    consultation `call.state.v1` sont suivis séparément — un refresh n'écrase
+    plus l'appel métier. Aucun rejeu automatique ; le rejeu explicite reste
+    désactivé tant que le contrat serveur ne garantit pas l'idempotence métier
+    (Lang v0.6 r2) — la consultation de l'état est privilégiée et la limite
+    affichée.
+  - **Détail A0 en erreur** : isolé par mission (liste conservée, détail marqué
+    indisponible) ; une panne de liste est distinguée d'une liste réellement
+    vide. Détails au-delà des 20 préchargés chargés à la demande via A0
+    (`coord.missionDetail`, palette + menu contextuel).
+  - **Réglages serveur** : portée `application` déclarée dans `package.json` ;
+    les valeurs workspace sont ignorées à la lecture même si des réglages
+    anciens y existent.
+  - **A0** : réponses plafonnées à 1 MiB, erreurs/aborts de flux remontés ;
+    documentation FR/EN de la passerelle (port 8090, lecture seule, aucun
+    credential applicatif côté extension, TLS + pinning hors loopback).
+  - **Affichage** : l'indication de troncature est conservée même en présence
+    de preuves.
+  - **Métadonnées** : `repository` pointé vers le dépôt public
+    (`dbouzon/coord-public`), en cohérence avec PROVENANCE.
+  - Nouvelle commande `coord.consultState` : consultation explicite de
+    l'état d'un appel via son véritable `request_id` (dernier appel métier
+    par défaut, ou id passé en argument) — sans rejeu automatique.
+  - Cache des détails : invalidé à chaque actualisation pour les missions
+    hors des 20 préchargées (`assurerDetail(id, forcer)` pour un rechargement
+    explicite) : aucun état périmé après plusieurs refresh.
+  - Sécurité A0 : pinning d'empreinte TLS désormais exigé dès que TLS est
+    utilisé (hors loopback), comme documenté — une empreinte vide est refusée.
+  - Cache invalidé aussi en cas de panne de la liste A0 (aucun détail périmé).
+  - 14 tests de régression déterministes (`tests/fix01.test.ts`).
+
 ## Documentation après 0.6.1
 
 - README FR/EN : rapport de qualification VPS de `main`, 40 tests réussis,

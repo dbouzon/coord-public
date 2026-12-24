@@ -74,8 +74,32 @@ modale est affichée avant tout transfert lors d'un changement d'identité.
 - La passerelle A0 est strictement en lecture seule ; les écritures Mission
   passent exclusivement par le transport natif CNET/TCC/Lang.
 - Une coupure avant ou après le reçu d'admission est signalée
-  `UNKNOWN`/`indetermine` avec le `requestId` conservé ; aucun renvoi
-  automatique, seul un rejeu idempotent (même demandeur + `request_id`).
+  `UNKNOWN`/`indetermine` avec le `requestId` et les paramètres d'origine
+  conservés et affichés. Aucun renvoi automatique ; le rejeu explicite reste
+  désactivé tant que le contrat serveur ne garantit pas l'idempotence métier
+  (Lang v0.6 clause r2 ne garantit que l'identité id/empreinte/payload) :
+  la consultation de l'état (`coord.lang.call.state.v1`) est privilégiée.
+- Le dernier appel métier et la dernière consultation d'état sont suivis
+  séparément ; un refresh n'écrase jamais l'appel métier.
+- On changement d'identité, un transfert de secret n'est proposé que si
+  l'identité de destination n'a pas encore de secret ; la destination est
+  revérifiée immédiatement avant l'écriture et son secret est toujours
+  conservé, comme ceux des autres identités.
+- Les détails au-delà des 20 premières missions sont chargés à la demande via
+  A0 (`coord.missionDetail`, palette et menu contextuel) ; un détail en échec
+  est isolé par mission et signalé indisponible sans perdre la liste ; une
+  panne de liste est distinguée d'une liste réellement vide.
+- L'indication de troncature est conservée même en présence de preuves.
+- Les réglages serveur sont de portée `application` ; les surcharges
+  workspace sont ignorées à la lecture même si d'anciens réglages y existent.
+- Passerelle A0 : HTTP(S) strictement en lecture seule sur
+  `coord.server.gatewayPort` (défaut 8090, même hôte). L'extension n'envoie
+  aucun credential applicatif ; hors loopback, TLS avec nom de serveur est
+  exigé **et le pinning d'empreinte est obligatoire** (une empreinte vide est
+  refusée par le client A0). Les réponses sont plafonnées à 1 MiB et
+  les erreurs/aborts de flux sont remontés.
+- `coord.consultState` consulte explicitement l'état d'un appel via son
+  véritable `request_id` (dernier appel métier par défaut) — sans rejeu.
 - La webview de détail est en lecture seule : scripts désactivés, CSP
   `default-src 'none'`, HTML échappé.
 - vsce ne produit pas de fichiers VSIX bit à bit identiques d'une build à
