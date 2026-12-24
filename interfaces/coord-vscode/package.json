@@ -1,0 +1,122 @@
+{
+  "name": "coord-vscode",
+  "displayName": "COORD",
+  "description": "Ouvrir une mission sur le serveur COORD et suivre les échanges des IA depuis VS Code.",
+  "version": "0.6.1",
+  "publisher": "coord",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "coord",
+          "title": "COORD",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "coord": [
+        {
+          "id": "coord.missions",
+          "name": "Missions"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "coord.openMission",
+        "title": "COORD : Ouvrir une mission"
+      },
+      {
+        "command": "coord.resumeMission",
+        "title": "COORD : Reprendre une mission"
+      },
+      {
+        "command": "coord.refresh",
+        "title": "COORD : Actualiser"
+      },
+      {
+        "command": "coord.missionDetail",
+        "title": "COORD : Détail de la mission (lecture seule)"
+      },
+      {
+        "command": "coord.setSecret",
+        "title": "COORD : Définir le secret serveur"
+      }
+    ],
+    "configuration": {
+      "title": "COORD",
+      "properties": {
+        "coord.server.address": {
+          "type": "string",
+          "default": "127.0.0.1",
+          "description": "Adresse du serveur COORD (hôte ou IP). Réglage utilisateur uniquement."
+        },
+        "coord.server.port": {
+          "type": "number",
+          "default": 7700,
+          "description": "Port TCP du serveur COORD."
+        },
+        "coord.server.gatewayPort": {
+          "type": "number",
+          "default": 8090,
+          "description": "Port de la passerelle A0 (lecture seule) sur le même hôte. Réglage utilisateur uniquement."
+        },
+        "coord.server.tlsName": {
+          "type": "string",
+          "default": "",
+          "description": "Nom d'hôte attendu dans le certificat TLS hors loopback."
+        },
+        "coord.server.trustFingerprint": {
+          "type": "string",
+          "default": "",
+          "description": "Empreinte SHA-256 de confiance du certificat serveur."
+        }
+      }
+    },
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "coord.missionDetail",
+          "when": "view == coord.missions && viewItem == mission",
+          "group": "inline"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc -p ./ --noEmit",
+    "test": "vscode-test",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.30",
+    "@types/vscode": "1.85.0",
+    "@vscode/test-cli": "0.0.6",
+    "@vscode/test-electron": "2.3.9",
+    "@vscode/vsce": "2.24.0",
+    "typescript": "5.4.5"
+  },
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dbouzon/coord.git",
+    "directory": "interfaces/coord-vscode"
+  },
+  "keywords": [
+    "coord",
+    "mission",
+    "vscode"
+  ]
+}
