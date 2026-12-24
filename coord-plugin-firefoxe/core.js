@@ -59,6 +59,10 @@
       throw new Error("Message de contenu invalide.");
     return msg;
   }
+  function isExtensionSender(url, extensionOrigin) {
+    return typeof url === "string" && typeof extensionOrigin === "string" &&
+      url.startsWith(extensionOrigin);
+  }
   function apiPath(path) {
     if (typeof path !== "string" || path.length === 0 || path.length > 2048 || !path.startsWith("/"))
       throw new Error("Chemin d'API invalide.");
@@ -73,7 +77,7 @@
       throw new Error("Chemin d'API invalide.");
     return path;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, contentMessage, apiPath};
+  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, contentMessage, isExtensionSender, apiPath};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);

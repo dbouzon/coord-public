@@ -47,6 +47,13 @@ test("github context only accepts issue and pull pages", () => {
     "https://github.com/a/b/issues/1?x=1", "https://evil.example/a/b/issues/1", "https://github.com/../issues/1"])
     assert.throws(() => c.githubContext(x));
 });
+test("internal page is trusted even when opened in a tab (sender.tab set)", () => {
+  const ext = "moz-extension://abc123/";
+  assert.equal(c.isExtensionSender(ext + "client.html", ext), true);
+  assert.equal(c.isExtensionSender("https://github.com/dbouzon/coord/issues/250", ext), false);
+  assert.equal(c.isExtensionSender(undefined, ext), false);
+  assert.equal(c.isExtensionSender(ext + "client.html", ""), false);
+});
 test("content messages are strictly shaped", () => {
   assert.deepEqual(c.contentMessage({type:"github-context", url:"https://github.com/a/b/issues/1"}), {type:"github-context", url:"https://github.com/a/b/issues/1"});
   for (const m of [null, {}, {type:"other", url:"x"}, {type:"github-context"}, {type:"github-context", url:"x", extra:1}])

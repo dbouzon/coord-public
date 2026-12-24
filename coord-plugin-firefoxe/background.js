@@ -73,28 +73,32 @@ async function handleContentMessage(msg, sender) {
   return {ok: true};
 }
 
+const EXT_ORIGIN = browser.runtime.getURL("");
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!sender || sender.id !== browser.runtime.id) return;
+  if (CoordCore.isExtensionSender(sender.url, EXT_ORIGIN)) {
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "set-server" && typeof msg.address === "string") {
+      server = CoordCore.origin(msg.address);
+      return Promise.resolve({ok: true});
+    }
+    if (msg.type === "api" && typeof msg.path === "string") {
+      return apiGet(msg.path)
+        .then(data => ({ok: true, data}))
+        .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry}));
+    }
+    if (msg.type === "grant-github") {
+      return grantGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
+    }
+    if (msg.type === "revoke-github") {
+      return revokeGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
+    }
+    return;
+  }
   if (sender.tab) {
     return handleContentMessage(msg, sender)
       .then(r => r)
       .catch(e => ({ok: false, error: e.message}));
-  }
-  if (!msg || typeof msg !== "object") return;
-  if (msg.type === "set-server" && typeof msg.address === "string") {
-    server = CoordCore.origin(msg.address);
-    return Promise.resolve({ok: true});
-  }
-  if (msg.type === "api" && typeof msg.path === "string") {
-    return apiGet(msg.path)
-      .then(data => ({ok: true, data}))
-      .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry}));
-  }
-  if (msg.type === "grant-github") {
-    return grantGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
-  }
-  if (msg.type === "revoke-github") {
-    return revokeGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
   }
 });
 
