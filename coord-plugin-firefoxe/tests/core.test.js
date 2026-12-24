@@ -47,6 +47,13 @@ test("github context only accepts issue and pull pages", () => {
     "https://github.com/a/b/issues/1?x=1", "https://evil.example/a/b/issues/1", "https://github.com/../issues/1"])
     assert.throws(() => c.githubContext(x));
 });
+test("github same-repo check tolerates SPA navigation but rejects cross-repo", () => {
+  assert.equal(c.githubSameRepo("https://github.com/dbouzon/coord/issues/250", "https://github.com/dbouzon/coord/pull/248"), true);
+  assert.equal(c.githubSameRepo("https://github.com/dbouzon/coord/issues/250", "https://github.com/dbouzon/coord/issues/251"), true);
+  assert.equal(c.githubSameRepo("https://github.com/dbouzon/coord/issues/250", "https://github.com/other/repo/issues/1"), false);
+  assert.throws(() => c.githubSameRepo("https://github.com/dbouzon/coord", "https://github.com/dbouzon/coord/issues/250"));
+  assert.throws(() => c.githubSameRepo("https://github.com/dbouzon/coord/issues/250", "https://evil.example/dbouzon/coord/issues/1"));
+});
 test("internal page is trusted even when opened in a tab (sender.tab set)", () => {
   const ext = "moz-extension://abc123/";
   assert.equal(c.isExtensionSender(ext + "client.html", ext), true);

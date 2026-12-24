@@ -63,9 +63,7 @@ async function revokeGithub() {
 
 async function handleContentMessage(msg, sender) {
   const m = CoordCore.contentMessage(msg);
-  const fromUrl = CoordCore.githubContext(sender.url);
-  const sentUrl = CoordCore.githubContext(m.url);
-  if (sender.url !== m.url || JSON.stringify(fromUrl) !== JSON.stringify(sentUrl))
+  if (!CoordCore.githubSameRepo(sender.url, m.url))
     throw new Error("Contexte GitHub incohérent.");
   await browser.storage.session.set({pending_github: sentUrl});
   await browser.tabs.create({url: browser.runtime.getURL("client.html")});

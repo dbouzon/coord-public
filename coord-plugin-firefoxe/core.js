@@ -53,6 +53,11 @@
     if (!Number.isSafeInteger(num) || num < 1) throw new Error("Numéro GitHub invalide.");
     return {owner: m[1], repo: m[2], kind: m[3] === "issues" ? "issue" : "pull", num};
   }
+  function githubSameRepo(senderUrl, msgUrl) {
+    const a = githubContext(senderUrl);
+    const b = githubContext(msgUrl);
+    return a.owner === b.owner && a.repo === b.repo;
+  }
   function contentMessage(msg) {
     if (!msg || typeof msg !== "object" || msg.type !== "github-context" ||
         typeof msg.url !== "string" || Object.keys(msg).some(k => k !== "type" && k !== "url"))
@@ -77,7 +82,7 @@
       throw new Error("Chemin d'API invalide.");
     return path;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, contentMessage, isExtensionSender, apiPath};
+  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, githubSameRepo, contentMessage, isExtensionSender, apiPath};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);
