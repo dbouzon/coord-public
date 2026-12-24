@@ -52,7 +52,7 @@ async function ensureGithubScript() {
 async function revokeGithub() {
   const existing = await browser.scripting.getRegisteredContentScripts({ids: [GH_SCRIPT_ID]});
   if (existing.length > 0) await browser.scripting.unregisterContentScripts({ids: [GH_SCRIPT_ID]});
-  const tabs = await browser.tabs.query({url: "https://github.com/*"});
+  const tabs = await browser.tabs.query({});
   await Promise.all(tabs.map(t => browser.tabs.sendMessage(t.id, {type: "github-revoked"}).catch(() => {})));
   return {ok: true};
 }
