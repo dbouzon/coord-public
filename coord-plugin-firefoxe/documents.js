@@ -78,6 +78,12 @@
     if (!ctx || !["issue","pull"].includes(ctx.kind)) throw new Error("Contexte GitHub invalide.");
     return "gh_assoc:" + originCoord + ":github.com/" + ctx.owner + "/" + ctx.repo + ":" + ctx.kind + ":" + ctx.num;
   }
+  function baseName(p) {
+    if (typeof p !== "string" || p.includes("\0")) throw new Error("Nom de fichier invalide.");
+    const b = p.split(/[\\/]/).pop();
+    if (!b || b === "." || b === "..") throw new Error("Nom de fichier invalide.");
+    return b;
+  }
   function exportName(mission, revision, stampUtc, type) {
     const id = CORE.missionId(mission);
     if (!/^[A-Za-z0-9_-]{1,32}$/.test(String(revision))) throw new Error("Révision invalide.");
@@ -181,7 +187,7 @@
   }
   const api = {DOMAINES, ROLES, newManifest, newPieceId, addPiece, addExtrait, validateManifest, validateSchema, validateAgainstSchema,
     extraitSha256, matchPieceBySizeHash, checkSeparation, exportState, checkPlafonds, canSendRevision, isAnalysee,
-    storageKeys, assocKey, exportName};
+    storageKeys, assocKey, exportName, baseName};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordDocs = api;
 })(globalThis);

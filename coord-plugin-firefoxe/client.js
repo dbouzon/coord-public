@@ -193,6 +193,12 @@ async function verifySources() {
 async function downloadChecked(blob, name, timeoutMs = 120000) {
   const cur = v => (v && typeof v === "object" && "current" in v) ? v.current : v;
   const idRef = {current: null};
+  let id;
+  try {
+    id = await browser.downloads.download({url: URL.createObjectURL(blob), filename: name, saveAs: true, conflictAction: "uniquify"});
+  } catch (e) {
+    return {etat: "ANNULE", finalName: name};
+  }
   const p = new Promise(resolve => {
     let done = false;
     const finish = s => {
@@ -213,12 +219,11 @@ async function downloadChecked(blob, name, timeoutMs = 120000) {
     const t = setTimeout(() => finish("INDISPONIBLE"), timeoutMs);
     browser.downloads.onChanged.addListener(onChanged);
   });
-  const id = await browser.downloads.download({url: URL.createObjectURL(blob), filename: name, saveAs: true, conflictAction: "uniquify"});
   idRef.current = id;
   const etat = await p;
   const found = await browser.downloads.search({id});
-  const finalName = found && found[0] && found[0].filename ? found[0].filename : name;
-  return {etat, finalName};
+  const finalPath = found && found[0] && found[0].filename ? found[0].filename : name;
+  return {etat, finalName: CoordDocs.baseName(finalPath)};
 }
 async function exportLivrable() {
   if (!manifest || !selected) { text("docstate", "Aucun manifeste à exporter."); return; }
@@ -247,7 +252,7 @@ async function exportLivrable() {
   let msg = "Sources vérifiées. Export " + r1.finalName + " : " + r1.etat + " · SHA-256 du livrable : " + empreinte.slice(0, 16) + "…";
   if (r1.etat === "SUCCES") {
     const shaBlob = new Blob([empreinte + "  " + r1.finalName + "\n"], {type: "text/plain;charset=utf-8"});
-    const r2 = await downloadChecked(shaBlob, r1.finalName + ".sha256");
+    const r2 = await downloadChecked(shaBlob, CoordDocs.baseName(r1.finalName) + ".sha256");
     msg += " · compagnon .sha256 : " + r2.etat + (r2.etat === "SUCCES" ? "" : " (export interrompu, signalé)");
   } else {
     msg += " — aucune relance automatique.";
@@ -310,8 +315,13 @@ async function showGithub() {
   }
 }
 $("ghgrant").addEventListener("click", async () => {
-  const r = await browser.runtime.sendMessage({type: "grant-github"});
-  text("ghperm", r && r.ok ? "Permission GitHub accordée." : "Permission GitHub refusée.");
+  try {
+    const granted = await browser.permissions.request({origins: ["https://github.com/*"]});
+    text("ghperm", granted ? "Permission GitHub accordée." : "Permission GitHub refusée.");
+    if (granted) await browser.runtime.sendMessage({type: "github-granted"});
+  } catch (e) {
+    text("ghperm", "Permission indisponible : " + e.message);
+  }
 });
 $("ghassoc").addEventListener("click", async () => {
   if (!pendingGithub || !server || !selected) { text("ghassoc", "Sélectionner une mission d'abord."); return; }

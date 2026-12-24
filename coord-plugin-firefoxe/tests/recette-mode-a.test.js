@@ -38,7 +38,15 @@ test("4. états d'export (DownloadDelta Firefox state.current/error.current + fo
   assert.equal(d.exportState({state: "interrupted", error: "FILE_ACCESS_DENIED"}), "ERREUR");
   assert.equal(d.exportState({state: {current: "in_progress"}}), "INDISPONIBLE");
   assert.equal(d.exportState({state: "interrupted", error: "USER_CANCELED"}), "ANNULE");
+  assert.equal(d.exportState({state: {current: "interrupted"}}), "ANNULE");
+  assert.equal(d.exportState({state: {current: "interrupted"}, error: {current: null}}), "ANNULE");
   assert.throws(() => d.exportState(null));
+});
+test("baseName refuse les chemins absolus et garde le nom relatif", () => {
+  assert.equal(d.baseName("/home/user/Téléchargements/mission_r0_20261223-221403_analyse.md"), "mission_r0_20261223-221403_analyse.md");
+  assert.equal(d.baseName("C:\\Users\\x\\a.md"), "a.md");
+  assert.equal(d.baseName("a.md"), "a.md");
+  for (const x of ["/", "..", ".", "", "/a/.."]) assert.throws(() => d.baseName(x));
 });
 test("6. renommage : id stable si taille+empreinte non ambiguë ; homonymes = id distincts", () => {
   const {m, p1, p2} = manifestAvecDeuxPieces();

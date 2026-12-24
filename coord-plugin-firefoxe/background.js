@@ -49,13 +49,6 @@ async function ensureGithubScript() {
   return true;
 }
 
-async function grantGithub() {
-  const granted = await browser.permissions.request({origins: [GH_ORIGIN]});
-  if (!granted) return {ok: false, error: "Permission refusée"};
-  await ensureGithubScript();
-  return {ok: true};
-}
-
 async function revokeGithub() {
   const existing = await browser.scripting.getRegisteredContentScripts({ids: [GH_SCRIPT_ID]});
   if (existing.length > 0) await browser.scripting.unregisterContentScripts({ids: [GH_SCRIPT_ID]});
@@ -87,8 +80,8 @@ browser.runtime.onMessage.addListener((msg, sender) => {
         .then(data => ({ok: true, data}))
         .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry}));
     }
-    if (msg.type === "grant-github") {
-      return grantGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
+    if (msg.type === "github-granted") {
+      return ensureGithubScript().then(ok => ({ok: !!ok})).catch(e => ({ok: false, error: e.message}));
     }
     if (msg.type === "revoke-github") {
       return revokeGithub().then(r => r).catch(e => ({ok: false, error: e.message}));
