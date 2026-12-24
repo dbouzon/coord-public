@@ -152,8 +152,9 @@ async function loadMissionDoc() {
   if (s[keys.manifest]) {
     manifest = s[keys.manifest]; manifestMission = selected;
     text("docpreview", pretty(manifest));
-    text("docstate", "Manifeste restauré pour " + selected + ".");
-  } else { text("docpreview", ""); text("docstate", ""); }
+    $("reselect").hidden = false;
+    text("docstate", "Manifeste restauré pour " + selected + ". Sources à resélectionner avant export.");
+  } else { text("docpreview", ""); text("docstate", ""); $("reselect").hidden = true; }
   refreshPieceSelect();
 }
 async function buildManifest() {
@@ -172,6 +173,7 @@ async function buildManifest() {
   await ensureSchema();
   validateNow();
   manifestMission = selected;
+  $("reselect").hidden = true;
   await persistManifest();
   refreshPieceSelect();
   text("docpreview", pretty(manifest));
@@ -223,7 +225,15 @@ async function exportLivrable() {
   if (manifestMission !== selected) { text("docstate", "Manifeste d'une autre mission : export refusé."); return; }
   if (!$("consent").checked) { text("docstate", "Confirmation requise : relisez l'aperçu puis cochez la case."); return; }
   text("docstate", "Vérification des sources…");
-  await verifySources();
+  try { await verifySources(); }
+  catch (e) {
+    if (String(e.message).startsWith("INDISPONIBLE")) {
+      $("reselect").hidden = false;
+      text("docstate", e.message + " — resélectionnez les sources (bouton « Resélectionner les sources ») puis réessayez. Export bloqué.");
+      return;
+    }
+    throw e;
+  }
   await ensureSchema();
   validateNow();
   CoordDocs.checkPlafonds(new TextEncoder().encode(pretty(manifest)).length, 0);
@@ -259,12 +269,31 @@ async function addExtrait() {
   text("docpreview", pretty(manifest));
   text("docstate", "Extrait ajouté (" + manifest.extraits.length + " au total). Mention : correspondance avec la source non vérifiée.");
 }
+async function reselectSources() {
+  if (!manifest || manifestMission !== selected) { text("docstate", "Aucun manifeste pour cette mission."); return; }
+  const files = Array.from($("files").files);
+  if (files.length === 0) { text("docstate", "Sélectionnez d'abord les fichiers source."); return; }
+  text("docstate", "Recalcul des empreintes…");
+  let matched = 0;
+  const ambigus = [];
+  for (const f of files) {
+    const sha = await hashFile(f);
+    try {
+      const id = CoordDocs.matchPieceBySizeHash(manifest.pieces, f.size, sha);
+      if (id) { sourceFiles.set(id, f); matched++; }
+    } catch (e) { ambigus.push(f.name); }
+  }
+  const missing = manifest.pieces.filter(p => !sourceFiles.has(p.id)).length;
+  $("reselect").hidden = missing === 0 && ambigus.length === 0;
+  text("docstate", "Resélection : " + matched + " réassociée(s) par taille+empreinte, " + missing + " manquante(s)" +
+    (ambigus.length ? ", ambiguës (association explicite requise) : " + ambigus.join(", ") : "") + ".");
+}
 async function effacerMission() {
   if (!selected) { text("docstate", "Sélectionner une mission d'abord."); return; }
   const keys = CoordDocs.storageKeys(selected);
   await browser.storage.local.remove([keys.manifest, keys.pieces, keys.extraits]);
   manifest = null; manifestMission = null; sourceFiles.clear();
-  $("extraittexte").value = ""; $("consent").checked = false;
+  $("extraittexte").value = ""; $("consent").checked = false; $("reselect").hidden = true;
   refreshPieceSelect();
   text("docpreview", ""); text("docstate", "Mission " + selected + " effacée localement.");
 }
@@ -326,6 +355,7 @@ $("live").addEventListener("change", () => { stopTimer(); if ($("live").checked)
 $("buildman").addEventListener("click", () => { run(buildManifest); });
 $("exportdoc").addEventListener("click", () => { run(exportLivrable); });
 $("addextrait").addEventListener("click", () => { run(addExtrait); });
+$("reselect").addEventListener("click", () => { run(reselectSources); });
 $("effacermission").addEventListener("click", () => { run(effacerMission); });
 browser.storage.local.get("address").then(v => { if (v.address) $("address").value = v.address; });
 ensureSchema().catch(() => { state("Schéma JSON non chargé : opérations documentaires bloquées (fail-closed)."); });
