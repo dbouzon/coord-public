@@ -28,11 +28,20 @@
     const header = document.querySelector("[data-testid='issue-header'], .gh-header, main") || document.body;
     header.insertBefore(b, header.firstChild);
   }
+  function stop() {
+    if (observer) { observer.disconnect(); observer = null; }
+    removeButton();
+  }
   function start() {
     ensureButton();
     if (observer) observer.disconnect();
     observer = new MutationObserver(() => ensureButton());
     observer.observe(document.body, {childList: true, subtree: true});
+    if (browser.permissions && browser.permissions.onRemoved) {
+      browser.permissions.onRemoved.addListener(perms => {
+        if (perms.origins && perms.origins.includes("https://github.com/*")) stop();
+      });
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
