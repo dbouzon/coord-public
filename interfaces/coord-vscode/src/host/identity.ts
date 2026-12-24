@@ -15,9 +15,9 @@ export interface InspectResult<T> {
 }
 
 export function pickUserSetting<T>(key: string, inspected: InspectResult<T> | undefined, fallback: T): T {
-  if (inspected && (inspected.workspaceValue !== undefined || inspected.workspaceFolderValue !== undefined)) {
-    throw new Error(`${key} is set at workspace level; only a user-level setting is accepted`);
-  }
+  // Portée application : les valeurs workspace/folder sont ignorées, même si
+  // d'anciens réglages y existent ; seule la valeur utilisateur compte.
+  void key;
   return inspected?.globalValue ?? fallback;
 }
 

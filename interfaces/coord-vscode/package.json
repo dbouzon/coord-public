@@ -2,7 +2,7 @@
   "name": "coord-vscode",
   "displayName": "COORD",
   "description": "Ouvrir une mission sur le serveur COORD et suivre les échanges des IA depuis VS Code.",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "publisher": "coord",
   "license": "AGPL-3.0-only",
   "engines": {
@@ -51,6 +51,10 @@
       {
         "command": "coord.setSecret",
         "title": "COORD : Définir le secret serveur"
+      },
+      {
+        "command": "coord.consultState",
+        "title": "COORD : Consulter l’état d’un appel (request_id)"
       }
     ],
     "configuration": {
@@ -59,26 +63,31 @@
         "coord.server.address": {
           "type": "string",
           "default": "127.0.0.1",
+          "scope": "application",
           "description": "Adresse du serveur COORD (hôte ou IP). Réglage utilisateur uniquement."
         },
         "coord.server.port": {
           "type": "number",
           "default": 7700,
+          "scope": "application",
           "description": "Port TCP du serveur COORD."
         },
         "coord.server.gatewayPort": {
           "type": "number",
           "default": 8090,
+          "scope": "application",
           "description": "Port de la passerelle A0 (lecture seule) sur le même hôte. Réglage utilisateur uniquement."
         },
         "coord.server.tlsName": {
           "type": "string",
           "default": "",
+          "scope": "application",
           "description": "Nom d'hôte attendu dans le certificat TLS hors loopback."
         },
         "coord.server.trustFingerprint": {
           "type": "string",
           "default": "",
+          "scope": "application",
           "description": "Empreinte SHA-256 de confiance du certificat serveur."
         }
       }
@@ -111,7 +120,7 @@
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/dbouzon/coord.git",
+    "url": "https://github.com/dbouzon/coord-public.git",
     "directory": "interfaces/coord-vscode"
   },
   "keywords": [

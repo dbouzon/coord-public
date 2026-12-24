@@ -44,6 +44,7 @@ export interface DetailMissionA0 extends MissionA0 {
 
 const DELAI_MS = 10000;
 const PAGINES_MAX = 100;
+const TAILLE_MAX_REPONSE = 1024 * 1024;
 const ID_MISSION_RE = /^[#A-Za-z0-9._-]{1,128}$/;
 
 function normaliserEmpreinte(valeur: string): string {
@@ -57,6 +58,9 @@ export class A0Client {
     }
     if (options.useTls && !options.serverName) {
       throw new Error('TLS server name is required');
+    }
+    if (options.useTls && !options.trustFingerprint) {
+      throw new Error('TLS trust fingerprint (pinning) is required');
     }
   }
 
@@ -93,7 +97,16 @@ export class A0Client {
           return;
         }
         const morceaux: Buffer[] = [];
-        rep.on('data', (c: Buffer) => morceaux.push(c));
+        let taille = 0;
+        rep.on('data', (c: Buffer) => {
+          taille += c.length;
+          if (taille > TAILLE_MAX_REPONSE) {
+            requete.destroy(new Error('réponse A0 trop volumineuse (> 1 MiB)'));
+            return;
+          }
+          morceaux.push(c);
+        });
+        rep.on('error', (err: Error) => reject(err));
         rep.on('end', () => resolve({ status, body: Buffer.concat(morceaux).toString('utf8') }));
       });
       requete.on('error', reject);

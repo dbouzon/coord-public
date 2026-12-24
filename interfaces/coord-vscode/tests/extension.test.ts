@@ -1,13 +1,14 @@
 import * as assert from 'node:assert';
 import { testDecodePartialFrame, testDecodeRejectsOversizedFrame, testEncodeDecodeRoundTrip, testValidateOpenMissionRequest } from './codec.test';
 import { testDelaiLectureServeurMuet, testDelaiNegociationTls, testFluxLentContinuDeadlineAbsolu, testIsLoopback, testPlaintextRefusedOutsideLoopback, testTlsRequiresServerName } from './transport.test';
-import { testFormatFingerprint, testIdentityChanged, testIsConfirmationCurrent, testPickUserSettingAcceptsGlobalOnly, testPickUserSettingRefusesWorkspace, testSecretKeyBoundToConnectionConfig, testServerIdentityKeyIncludesPorts, testServerIdentityKeyStableAndDistinct } from './host.test';
+import { testFormatFingerprint, testIdentityChanged, testIsConfirmationCurrent, testPickUserSettingAcceptsGlobalOnly, testPickUserSettingIgnoresWorkspace, testSecretKeyBoundToConnectionConfig, testServerIdentityKeyIncludesPorts, testServerIdentityKeyStableAndDistinct } from './host.test';
 import { testBuildPacketNormaliseCrlf, testCborCanoniqueClesTriees, testCborDecodeStrictAccord, testCrc8VecteurSpec, testEmpreinteJcsVecteurSpec, testTrameTccRejetteCrcCorrompu, testTrameTccRoundTrip } from './protocol.test';
 import { testConsultationEtatVerifieOpcodeInfo, testConsultationNativeCoalescee, testConsultationNativeFragmentee, testCoupureAvantRecuResultatInconnu, testConsultationRepriseEchouee, testLectureBruteCoalesceeEtFragmentee, testMauvaisJetonCoupeLaConnexion, testOpcodeRetourVerifieAvantInterpretation, testOuvertureMissionNative, testOuvertureMissionRejetee, testRejeuIdempotentEtConflit, testResultatInconnuResolParConsultation, testTrameReponseCrcCasseRejetee, testTrameSourceInvalideRejetee } from './interop.test';
 import { testA0CurseurRepeteRefuse, testA0DecouverteEtMissionsPaginees, testA0DetailMission, testA0PaginationTronqueeSignalee, testA0RefuseIdInvalideEtErreur404, testA0RefuseRedirection } from './a0.test';
 import { testEscapeHtml, testRenduWebviewSansScriptEtCspStricte } from './views.test';
 import { testMissionIdDepuisArgumentMenuContextuel, testMissionIdDepuisArgumentPalette } from './argument.test';
 import { testSetSecretAnnuleSansSecret, testSetSecretStockeLeSecretSaisi } from './commands.test';
+import { testA0ReponseTropVolumineuseRefusee, testDetailAuDelaDes20ChargementALaDemande, testDetailEnPanneIsoleEtListeConservee, testPanneListeDistincteDeListeVide, testRefreshNeRemplacePasDernierAppelMetier, testSessionAnnulationConserveLesDeux, testSessionChangementPendantConfirmationObsolete, testSessionDestinationDejaSecretConserveLesDeux, testSessionTransfertVersDestinationVide, testTroncatureIndiqueeMemeAvecPreuves, testA0PinningRequisSiTls, testCacheInvalidAussiSiListeEnPanne, testDetailPerimeInvalidAuRefresh, testConsulterEtatRequeteIdReel } from './fix01.test';
 
 async function main(): Promise<void> {
   testEncodeDecodeRoundTrip();
@@ -21,7 +22,7 @@ async function main(): Promise<void> {
   await testDelaiNegociationTls();
   await testFluxLentContinuDeadlineAbsolu();
   testPickUserSettingAcceptsGlobalOnly();
-  testPickUserSettingRefusesWorkspace();
+  testPickUserSettingIgnoresWorkspace();
   testServerIdentityKeyStableAndDistinct();
   testServerIdentityKeyIncludesPorts();
   testIdentityChanged();
@@ -55,6 +56,20 @@ async function main(): Promise<void> {
   testMissionIdDepuisArgumentMenuContextuel();
   await testSetSecretStockeLeSecretSaisi();
   await testSetSecretAnnuleSansSecret();
+  await testSessionDestinationDejaSecretConserveLesDeux();
+  await testSessionTransfertVersDestinationVide();
+  await testSessionAnnulationConserveLesDeux();
+  await testSessionChangementPendantConfirmationObsolete();
+  await testRefreshNeRemplacePasDernierAppelMetier();
+  await testDetailEnPanneIsoleEtListeConservee();
+  await testPanneListeDistincteDeListeVide();
+  await testDetailAuDelaDes20ChargementALaDemande();
+  await testTroncatureIndiqueeMemeAvecPreuves();
+  await testA0ReponseTropVolumineuseRefusee();
+  await testA0PinningRequisSiTls();
+  await testDetailPerimeInvalidAuRefresh();
+  await testConsulterEtatRequeteIdReel();
+  await testCacheInvalidAussiSiListeEnPanne();
   await testA0DecouverteEtMissionsPaginees();
   await testA0DetailMission();
   await testA0RefuseIdInvalideEtErreur404();

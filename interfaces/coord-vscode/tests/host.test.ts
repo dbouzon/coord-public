@@ -6,9 +6,11 @@ export function testPickUserSettingAcceptsGlobalOnly(): void {
   assert.strictEqual(pickUserSetting('k', undefined, 'd'), 'd');
 }
 
-export function testPickUserSettingRefusesWorkspace(): void {
-  assert.throws(() => pickUserSetting('k', { globalValue: 'a', workspaceValue: 'b' }, 'd'), /workspace level/);
-  assert.throws(() => pickUserSetting('k', { workspaceFolderValue: 'b' }, 'd'), /workspace level/);
+export function testPickUserSettingIgnoresWorkspace(): void {
+  assert.strictEqual(pickUserSetting('k', { globalValue: 'a', workspaceValue: 'b' }, 'd'), 'a');
+  assert.strictEqual(pickUserSetting('k', { globalValue: 'a', workspaceValue: 'b', workspaceFolderValue: 'c' }, 'd'), 'a');
+  assert.strictEqual(pickUserSetting('k', { workspaceValue: 'b' }, 'd'), 'd');
+  assert.strictEqual(pickUserSetting('k', { workspaceFolderValue: 'b' }, 'd'), 'd');
 }
 
 export function testServerIdentityKeyStableAndDistinct(): void {

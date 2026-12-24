@@ -15,6 +15,8 @@ export class MissionState {
   private activeMissionId: string | null = null;
   private dernierAppel: DernierAppel | null = null;
   private historyIncomplete = false;
+  private detailsEnEchec: string[] = [];
+  private a0Atteignable = false;
 
   setServerStatus(status: ServerStatus): void {
     this.serverStatus = status;
@@ -52,6 +54,14 @@ export class MissionState {
     this.detailsMissions.set(details.id, details);
   }
 
+  purgerDetailsHors(idsGardes: Set<string>): void {
+    for (const id of [...this.detailsMissions.keys()]) {
+      if (!idsGardes.has(id)) {
+        this.detailsMissions.delete(id);
+      }
+    }
+  }
+
   getDetailMission(id: string): MissionDetails | undefined {
     return this.detailsMissions.get(id);
   }
@@ -74,6 +84,22 @@ export class MissionState {
 
   setHistoryIncomplete(v: boolean): void {
     this.historyIncomplete = v;
+  }
+
+  setDetailsEnEchec(ids: string[]): void {
+    this.detailsEnEchec = ids;
+  }
+
+  getDetailsEnEchec(): string[] {
+    return this.detailsEnEchec;
+  }
+
+  setA0Atteignable(v: boolean): void {
+    this.a0Atteignable = v;
+  }
+
+  getA0Atteignable(): boolean {
+    return this.a0Atteignable;
   }
 
   getHistoryIncomplete(): boolean {

@@ -70,8 +70,33 @@ is shown before any transfer when the identity changes.
 - The A0 gateway is strictly read-only; mission writes go through the native
   CNET/TCC/Lang transport only.
 - A cut before or after the admission receipt is reported as
-  `UNKNOWN`/`indetermine` with the `requestId` kept; there is no automatic
-  retry, only an idempotent replay (same requester + `request_id`).
+  `UNKNOWN`/`indetermine` with the `requestId` and the original parameters
+  kept and displayed. There is no automatic retry and explicit replay stays
+  disabled until the server contract guarantees business idempotence
+  (Lang v0.6 clause r2 only guarantees id/empreinte/payload identity):
+  consulting the call state (`coord.lang.call.state.v1`) is the preferred
+  resolution path.
+- The last business call and the last state consultation are tracked
+  separately; a refresh never overwrites the business call.
+- On identity change, a secret transfer is proposed only if the destination
+  identity has no secret yet; the destination secret is re-checked
+  immediately before the write and is always preserved, as are the secrets of
+  other identities.
+- Mission details beyond the first 20 are loaded on demand via A0
+  (`coord.missionDetail`, command palette and context menu); a failed detail
+  is isolated per mission and reported as unavailable while the list is kept;
+  a list failure is distinguished from a genuinely empty list.
+- The truncation indicator is kept even when proofs are present.
+- Server settings are `application`-scoped; workspace-level overrides are
+  ignored on read even if legacy workspace settings exist.
+- A0 gateway: strictly read-only HTTP(S) on `coord.server.gatewayPort`
+  (default 8090, same host). The extension sends no application credential;
+  outside loopback TLS with server name is required **and certificate
+  fingerprint pinning is mandatory** (an empty fingerprint is rejected by
+  the A0 client). Responses are capped at 1 MiB and stream errors/aborts are
+  surfaced as errors.
+- `coord.consultState` explicitly consults the state of a call via its real
+  `request_id` (last business call by default) — no automatic replay.
 - The mission detail webview is read-only: scripts disabled, CSP
   `default-src 'none'`, HTML escaped.
 - vsce does not produce bit-identical VSIX files across builds (zip entry

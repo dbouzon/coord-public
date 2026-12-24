@@ -120,6 +120,7 @@ export interface DernierAppel {
   operation: string;
   statut: string;
   code?: string;
+  params?: unknown;
 }
 
 export type MissionNodeKind = 'server' | 'mission' | 'section' | 'item';
