@@ -37,12 +37,10 @@
     if (observer) observer.disconnect();
     observer = new MutationObserver(() => ensureButton());
     observer.observe(document.body, {childList: true, subtree: true});
-    if (browser.permissions && browser.permissions.onRemoved) {
-      browser.permissions.onRemoved.addListener(perms => {
-        if (perms.origins && perms.origins.includes("https://github.com/*")) stop();
-      });
-    }
   }
+  browser.runtime.onMessage.addListener(msg => {
+    if (msg && msg.type === "github-revoked") stop();
+  });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
 })();
