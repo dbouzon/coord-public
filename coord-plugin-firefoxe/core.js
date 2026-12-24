@@ -61,7 +61,7 @@
   }
   function isExtensionSender(url, extensionOrigin) {
     return typeof url === "string" && typeof extensionOrigin === "string" &&
-      url.startsWith(extensionOrigin);
+      extensionOrigin.length > 0 && url.startsWith(extensionOrigin);
   }
   function apiPath(path) {
     if (typeof path !== "string" || path.length === 0 || path.length > 2048 || !path.startsWith("/"))
