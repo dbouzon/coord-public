@@ -8,7 +8,9 @@ from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-FILES = ("manifest.json", "background.js", "core.js", "client.html", "client.css", "client.js", "LICENSE", "LICENSE-COMMERCIALE.md")
+FILES = ("manifest.json", "background.js", "core.js", "client.html", "client.css", "client.js",
+         "github-content.js", "documents.js", "hash-worker.js", "schemas/coord-manifest.schema.json",
+         "LICENSE", "LICENSE-COMMERCIALE.md")
 out = ROOT / "dist"
 out.mkdir(exist_ok=True)
 version = json.loads((ROOT / "manifest.json").read_text(encoding="utf-8"))["version"]

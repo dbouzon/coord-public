@@ -4,36 +4,35 @@
 "use strict";
 const $ = id => document.getElementById(id);
 let server = null, base = null, cursor = null, busy = false, timer = null, failures = 0, selected = "", lastSnapshot = 0;
+let pendingGithub = null, manifest = null, manifestMission = null, manifestSchema = null, schemaLoading = null;
+const sourceFiles = new Map();
+function ensureSchema() {
+  if (manifestSchema) return Promise.resolve(manifestSchema);
+  if (!schemaLoading) {
+    schemaLoading = fetch(browser.runtime.getURL("schemas/coord-manifest.schema.json"))
+      .then(r => { if (!r.ok) throw new Error("Schéma indisponible (HTTP " + r.status + ")"); return r.json(); })
+      .then(s => { manifestSchema = s; schemaLoading = null; return s; })
+      .catch(e => { schemaLoading = null; throw e; });
+  }
+  return schemaLoading;
+}
+function validateNow() {
+  if (!manifestSchema) throw new Error("Schéma JSON non chargé : opération refusée (fail-closed).");
+  return CoordDocs.validateAgainstSchema(manifest, manifestSchema);
+}
 const text = (id, value) => { $(id).textContent = value; };
 const state = value => text("state", value);
 const pretty = value => JSON.stringify(value, null, 2);
-async function get(path) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 10000);
-  try {
-    const response = await fetch(server + path, {method:"GET", redirect:"error", cache:"no-store",
-      credentials:"omit", signal:controller.signal});
-    if (!response.ok) {
-      const error = new Error("HTTP " + response.status);
-      error.status = response.status;
-      error.retry = response.headers.get("Retry-After");
-      throw error;
-    }
-    const reader = response.body.getReader(), chunks = [];
-    let size = 0;
-    while (true) {
-      const {done, value} = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      if (size > 1048576) { await reader.cancel(); throw new Error("Réponse trop grande"); }
-      chunks.push(value);
-    }
-    const bytes = new Uint8Array(size);
-    let offset = 0;
-    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
-    return JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
-  } finally { clearTimeout(timeout); }
+async function api(path) {
+  const r = await browser.runtime.sendMessage({type: "api", path});
+  if (!r || !r.ok) {
+    const e = new Error(r && r.error ? r.error : "API indisponible");
+    if (r) { e.status = r.status; e.retry = r.retry; }
+    throw e;
+  }
+  return r.data;
 }
+async function get(path) { return api(path); }
 function stopTimer() { if (timer !== null) clearTimeout(timer); timer = null; }
 function schedule(delay = 1000) {
   stopTimer();
@@ -117,14 +116,187 @@ async function flow() {
   while (list.children.length > 100) list.lastChild.remove();
   text("flowstate", (page.truncated ? "Flux tronqué · " : "") + "Dernier relevé " + new Date().toLocaleTimeString());
 }
-browser.storage.local.get("address").then(v => { if (v.address) $("address").value = v.address; });
+async function hashFile(file) {
+  const worker = new Worker(browser.runtime.getURL("hash-worker.js"));
+  return new Promise((resolve, reject) => {
+    worker.onmessage = e => {
+      if (e.data && e.data.type === "digest") { worker.terminate(); resolve(e.data.hex); }
+    };
+    worker.onerror = e => { worker.terminate(); reject(new Error("Hachage indisponible")); };
+    worker.postMessage({type: "init"});
+    const reader = file.stream().getReader();
+    (async () => {
+      while (true) {
+        const {done, value} = await reader.read();
+        if (done) { worker.postMessage({type: "final"}); break; }
+        worker.postMessage({type: "update", data: value}, [value.buffer]);
+      }
+    })().catch(err => { worker.terminate(); reject(err); });
+  });
+}
+async function persistManifest() {
+  const keys = CoordDocs.storageKeys(manifestMission);
+  await browser.storage.local.set({[keys.manifest]: manifest, [keys.pieces]: manifest.pieces, [keys.extraits]: manifest.extraits});
+}
+function refreshPieceSelect() {
+  const sel = $("extraitpiece");
+  sel.replaceChildren();
+  if (manifest) for (const p of manifest.pieces) sel.add(new Option(p.id.slice(0, 8) + "…", p.id));
+}
+async function loadMissionDoc() {
+  sourceFiles.clear();
+  manifest = null; manifestMission = null;
+  if (!selected) { text("docpreview", ""); text("docstate", ""); return; }
+  const keys = CoordDocs.storageKeys(selected);
+  const s = await browser.storage.local.get(keys.manifest);
+  if (s[keys.manifest]) {
+    manifest = s[keys.manifest]; manifestMission = selected;
+    text("docpreview", pretty(manifest));
+    text("docstate", "Manifeste restauré pour " + selected + ".");
+  } else { text("docpreview", ""); text("docstate", ""); }
+  refreshPieceSelect();
+}
+async function buildManifest() {
+  if (!selected) { text("docstate", "Sélectionner une mission d'abord."); return; }
+  const files = Array.from($("files").files);
+  if (files.length === 0) { text("docstate", "Aucun fichier sélectionné."); return; }
+  text("docstate", "Hachage en cours…");
+  manifest = CoordDocs.newManifest($("domaine").value);
+  sourceFiles.clear();
+  for (const f of files) {
+    const sha = await hashFile(f);
+    const pid = CoordDocs.newPieceId();
+    CoordDocs.addPiece(manifest, {id: pid, taille_octets: f.size, sha256: sha, role: $("role").value});
+    sourceFiles.set(pid, f);
+  }
+  await ensureSchema();
+  validateNow();
+  manifestMission = selected;
+  await persistManifest();
+  refreshPieceSelect();
+  text("docpreview", pretty(manifest));
+  text("docstate", manifest.pieces.length + " pièce(s) enregistrée(s) localement pour " + selected + ".");
+}
+async function verifySources() {
+  for (const p of manifest.pieces) {
+    const f = sourceFiles.get(p.id);
+    if (!f) throw new Error("INDISPONIBLE : source " + p.id.slice(0, 8) + " non resélectionnée.");
+    let sha;
+    try { sha = await hashFile(f); }
+    catch (e) { throw new Error("INDISPONIBLE : lecture impossible de la source."); }
+    if (sha !== p.sha256) throw new Error("Erreur d'intégrité sur la pièce " + p.id.slice(0, 8) + " : export bloqué.");
+  }
+  return true;
+}
+async function downloadChecked(blob, name, timeoutMs = 120000) {
+  const cur = v => (v && typeof v === "object" && "current" in v) ? v.current : v;
+  const idRef = {current: null};
+  const p = new Promise(resolve => {
+    let done = false;
+    const finish = s => {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      browser.downloads.onChanged.removeListener(onChanged);
+      resolve(s);
+    };
+    const onChanged = delta => {
+      if (!delta) return;
+      if (idRef.current !== null && delta.id !== idRef.current) return;
+      if (idRef.current === null && cur(delta.filename) !== name) return;
+      let s;
+      try { s = CoordDocs.exportState(delta); } catch (e) { return; }
+      if (s !== "INDISPONIBLE") finish(s);
+    };
+    const t = setTimeout(() => finish("INDISPONIBLE"), timeoutMs);
+    browser.downloads.onChanged.addListener(onChanged);
+  });
+  const id = await browser.downloads.download({url: URL.createObjectURL(blob), filename: name, saveAs: true, conflictAction: "uniquify"});
+  idRef.current = id;
+  const etat = await p;
+  const found = await browser.downloads.search({id});
+  const finalName = found && found[0] && found[0].filename ? found[0].filename : name;
+  return {etat, finalName};
+}
+async function exportLivrable() {
+  if (!manifest || !selected) { text("docstate", "Aucun manifeste à exporter."); return; }
+  if (manifestMission !== selected) { text("docstate", "Manifeste d'une autre mission : export refusé."); return; }
+  if (!$("consent").checked) { text("docstate", "Confirmation requise : relisez l'aperçu puis cochez la case."); return; }
+  text("docstate", "Vérification des sources…");
+  await verifySources();
+  await ensureSchema();
+  validateNow();
+  CoordDocs.checkPlafonds(new TextEncoder().encode(pretty(manifest)).length, 0);
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\..*$/, "").replace("T", "-");
+  const name = CoordDocs.exportName(selected, "0", stamp, "analyse");
+  const provenance = "Mission COORD " + selected + " · révision 0\nOrigine : locale (mode A)\nSHA-256 des sources et extraits : voir manifeste.\nCorrespondance avec la source non vérifiée.\n";
+  const octets = new TextEncoder().encode(provenance + "\n```json\n" + pretty(manifest) + "\n```\n");
+  const empreinte = new CoordHash.Sha256().update(octets).hex();
+  const blob = new Blob([octets], {type: "text/markdown;charset=utf-8"});
+  const r1 = await downloadChecked(blob, name);
+  let msg = "Sources vérifiées. Export " + r1.finalName + " : " + r1.etat + " · SHA-256 du livrable : " + empreinte.slice(0, 16) + "…";
+  if (r1.etat === "SUCCES") {
+    const shaBlob = new Blob([empreinte + "  " + r1.finalName + "\n"], {type: "text/plain;charset=utf-8"});
+    const r2 = await downloadChecked(shaBlob, r1.finalName + ".sha256");
+    msg += " · compagnon .sha256 : " + r2.etat + (r2.etat === "SUCCES" ? "" : " (export interrompu, signalé)");
+  } else {
+    msg += " — aucune relance automatique.";
+  }
+  text("docstate", msg);
+}
+async function addExtrait() {
+  if (!manifest || manifestMission !== selected) { text("docstate", "Construire ou restaurer un manifeste d'abord."); return; }
+  const texte = $("extraittexte").value;
+  const pieceId = $("extraitpiece").value;
+  if (!texte || !pieceId) { text("docstate", "Texte et pièce requis."); return; }
+  if (!$("consent").checked) { text("docstate", "Consentement requis : aperçu relu et case cochée."); return; }
+  const piece = manifest.pieces.find(p => p.id === pieceId);
+  CoordDocs.addExtrait(manifest, {piece_id: pieceId, source_sha256: piece.sha256,
+    extrait_sha256: CoordDocs.extraitSha256(texte), methode: "copie manuelle", producteur: $("producteur").value, texte});
+  await ensureSchema();
+  validateNow();
+  await persistManifest();
+  text("docpreview", pretty(manifest));
+  text("docstate", "Extrait ajouté (" + manifest.extraits.length + " au total). Mention : correspondance avec la source non vérifiée.");
+}
+async function effacerMission() {
+  if (!selected) { text("docstate", "Sélectionner une mission d'abord."); return; }
+  const keys = CoordDocs.storageKeys(selected);
+  await browser.storage.local.remove([keys.manifest, keys.pieces, keys.extraits]);
+  manifest = null; manifestMission = null; sourceFiles.clear();
+  $("extraittexte").value = ""; $("consent").checked = false;
+  refreshPieceSelect();
+  text("docpreview", ""); text("docstate", "Mission " + selected + " effacée localement.");
+}
+async function showGithub() {
+  const s = await browser.storage.session.get("pending_github");
+  pendingGithub = s.pending_github || null;
+  if (!pendingGithub) { text("gh", ""); $("ghsection").hidden = true; return; }
+  $("ghsection").hidden = false;
+  text("gh", "Contexte GitHub : " + pendingGithub.owner + "/" + pendingGithub.repo + " #" + pendingGithub.num + " (" + pendingGithub.kind + ")");
+  const key = server ? CoordDocs.assocKey(server, pendingGithub) : null;
+  if (key) {
+    const a = await browser.storage.local.get(key);
+    text("ghassoc", a[key] ? "Associée à la mission : " + a[key] : "Non associée.");
+  }
+}
+$("ghgrant").addEventListener("click", async () => {
+  const r = await browser.runtime.sendMessage({type: "grant-github"});
+  text("ghperm", r && r.ok ? "Permission GitHub accordée." : "Permission GitHub refusée.");
+});
+$("ghassoc").addEventListener("click", async () => {
+  if (!pendingGithub || !server || !selected) { text("ghassoc", "Sélectionner une mission d'abord."); return; }
+  await browser.storage.local.set({[CoordDocs.assocKey(server, pendingGithub)]: selected});
+  text("ghassoc", "Associée à la mission : " + selected);
+  await browser.storage.session.remove("pending_github");
+  pendingGithub = null;
+});
 $("connection").addEventListener("submit", async event => {
   event.preventDefault();
   if (busy) return;
   let address;
   try { address = CoordCore.origin($("address").value); }
   catch (e) { state(e.message); return; }
-  // Request directly from the user gesture, before any network request.
   try {
     const u = new URL(address);
     const granted = await browser.permissions.request({origins:[u.protocol + "//" + u.hostname + "/*"]});
@@ -132,6 +304,7 @@ $("connection").addEventListener("submit", async event => {
   } catch (e) { state("Permission indisponible"); return; }
   stopTimer(); server = address; base = null; cursor = null; selected = ""; lastSnapshot = 0;
   $("events").replaceChildren(); clearView();
+  await browser.runtime.sendMessage({type: "set-server", address});
   await run(async () => {
     try {
       const d = CoordCore.discovery(await get("/.well-known/coord.json"));
@@ -147,8 +320,16 @@ $("missions").addEventListener("change", () => {
   if (busy || !server || !base) { $("missions").value = selected; return; }
   selected = $("missions").value; cursor = null; lastSnapshot = 0; $("events").replaceChildren();
   run(snapshot);
+  loadMissionDoc();
 });
 $("live").addEventListener("change", () => { stopTimer(); if ($("live").checked) schedule(0); else text("flowstate", "Arrêté"); });
+$("buildman").addEventListener("click", () => { run(buildManifest); });
+$("exportdoc").addEventListener("click", () => { run(exportLivrable); });
+$("addextrait").addEventListener("click", () => { run(addExtrait); });
+$("effacermission").addEventListener("click", () => { run(effacerMission); });
+browser.storage.local.get("address").then(v => { if (v.address) $("address").value = v.address; });
+ensureSchema().catch(() => { state("Schéma JSON non chargé : opérations documentaires bloquées (fail-closed)."); });
+showGithub();
 document.addEventListener("visibilitychange", () => {
   stopTimer();
   if (document.hidden) text("flowstate", "Suspendu · vue masquée");

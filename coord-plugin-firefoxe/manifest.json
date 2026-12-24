@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "COORD Client",
-  "version": "0.1.1",
-  "description": "Consultation en lecture seule des missions et compteurs COORD.",
+  "version": "0.2.0",
+  "description": "Consultation en lecture seule des missions et compteurs COORD, avec bouton GitHub et mission documentaire locale.",
   "browser_specific_settings": {
     "gecko": {
       "id": "coord-client@coord.local",
@@ -15,14 +15,18 @@
     }
   },
   "permissions": [
-    "storage"
+    "storage",
+    "scripting",
+    "downloads"
   ],
   "optional_host_permissions": [
     "https://127.0.0.1/*",
-    "http://127.0.0.1/*"
+    "http://127.0.0.1/*",
+    "https://github.com/*"
   ],
   "background": {
     "scripts": [
+      "core.js",
       "background.js"
     ]
   },

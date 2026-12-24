@@ -39,7 +39,41 @@
   function refreshDue(last, now = Date.now()) {
     return !last || now - last >= 5000 || now < last;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue};
+  function isHex64(value) {
+    return typeof value === "string" && /^[0-9a-f]{64}$/.test(value);
+  }
+  function githubContext(value) {
+    if (typeof value !== "string") throw new Error("URL GitHub invalide.");
+    const u = new URL(value);
+    if (u.protocol !== "https:" || u.hostname !== "github.com" || u.username || u.password || u.search || u.hash)
+      throw new Error("Seules les pages https://github.com sont prises en charge.");
+    const m = u.pathname.match(/^\/([A-Za-z0-9._-]{1,39})\/([A-Za-z0-9._-]{1,100})\/(issues|pull)\/(\d{1,10})\/?$/);
+    if (!m) throw new Error("Chemin GitHub hors périmètre.");
+    const num = Number(m[4]);
+    if (!Number.isSafeInteger(num) || num < 1) throw new Error("Numéro GitHub invalide.");
+    return {owner: m[1], repo: m[2], kind: m[3] === "issues" ? "issue" : "pull", num};
+  }
+  function contentMessage(msg) {
+    if (!msg || typeof msg !== "object" || msg.type !== "github-context" ||
+        typeof msg.url !== "string" || Object.keys(msg).some(k => k !== "type" && k !== "url"))
+      throw new Error("Message de contenu invalide.");
+    return msg;
+  }
+  function apiPath(path) {
+    if (typeof path !== "string" || path.length === 0 || path.length > 2048 || !path.startsWith("/"))
+      throw new Error("Chemin d'API invalide.");
+    let decoded;
+    try { decoded = decodeURIComponent(path); }
+    catch (e) { throw new Error("Chemin d'API invalide."); }
+    if (decoded.includes("..") || decoded.startsWith("//") || /[\x00-\x1f]/.test(decoded))
+      throw new Error("Traversée de chemin refusée.");
+    if (!/^\/(api\/client\/v1(\/|$)|\.well-known\/coord\.json$)/.test(path))
+      throw new Error("Route non autorisée.");
+    if (!/^[A-Za-z0-9._\-\/:?=&%]*$/.test(path))
+      throw new Error("Chemin d'API invalide.");
+    return path;
+  }
+  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, contentMessage, apiPath};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);
