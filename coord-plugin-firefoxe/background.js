@@ -49,11 +49,15 @@ async function ensureGithubScript() {
   return true;
 }
 
+const githubTabIds = new Set();
 async function revokeGithub() {
   const existing = await browser.scripting.getRegisteredContentScripts({ids: [GH_SCRIPT_ID]});
   if (existing.length > 0) await browser.scripting.unregisterContentScripts({ids: [GH_SCRIPT_ID]});
   const tabs = await browser.tabs.query({});
-  await Promise.all(tabs.map(t => browser.tabs.sendMessage(t.id, {type: "github-revoked"}).catch(() => {})));
+  const ids = new Set(tabs.map(t => t.id));
+  for (const id of githubTabIds) ids.add(id);
+  await Promise.all([...ids].map(id => browser.tabs.sendMessage(id, {type: "github-revoked"}).catch(() => {})));
+  githubTabIds.clear();
   return {ok: true};
 }
 
@@ -91,6 +95,7 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     return;
   }
   if (sender.tab) {
+    if (sender.tab.id != null) githubTabIds.add(sender.tab.id);
     return handleContentMessage(msg, sender)
       .then(r => r)
       .catch(e => ({ok: false, error: e.message}));
