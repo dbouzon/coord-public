@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.1 — correctifs suivi des téléchargements et consentement (issue #256)
+
+- `downloads.download()` rejeté : distinction ANNULE (annulation explicite) vs ERREUR (rejet technique, fail-closed) via `CoordDocs.downloadRejectionState` — la regex est dépendante de la langue Firefox (hors anglais, une annulation est classée ERREUR, sûr).
+- Delta `onChanged` avec `interrupted` sans détail d'erreur : relecture de l'état complet via `downloads.search()` (`CoordDocs.inspectDownload`).
+- Changement de `extraitpiece`, `producteur` ou saisie `extraittexte` : consentement décoché, saisie conservée (`resetConsent`).
+- Tests : 34/34 (`node --test tests/*.test.js`, +3 scénarios correctifs-021).
+
+## 0.2.0 — proposition
+
+- Réseau déplacé dans l'arrière-plan : seul `background.js` contacte le serveur COORD, `client.js` passe par messages internes.
+- Bouton GitHub (lot 1a, spec v0.4) : permission `https://github.com/*` à la demande, content script enregistré/retiré avec la permission, validation stricte de l'expéditeur et de l'URL.
+- Mission documentaire mode A (issue #250) : manifeste `coord-manifest.json` schema 0.4 avec JSON Schema 2020-12 versionné (`schemas/coord-manifest.schema.json`), pièces avec SHA-256 incrémental en Web Worker, extraits avec `extrait_sha256` vérifié sur les octets UTF-8 exacts et consentement explicite, relecture et recalcul SHA-256 des sources avant tout export, effacement et restauration par mission, stockage local namespacé, export du livrable avec nom horodaté UTC et `conflictAction: "uniquify"`.
+- `apiPath()` restreint aux routes COORD (`/api/client/v1/…`, `/.well-known/coord.json`), traversées décodées refusées.
+- Nouveaux modules : `github-content.js`, `documents.js`, `hash-worker.js` ; tests étendus incl. recette mode A simulée (9 scénarios).
+
 ## 0.1.1 — proposition
 
 - Rafraîchissement du budget toutes les cinq secondes pendant le suivi visible et à la reprise.

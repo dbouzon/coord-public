@@ -1,5 +1,11 @@
 # CHANGELOG — COORD
 
+## COORD Client Firefox 0.2.1 — 24/12/2026
+
+- Suivi des téléchargements : distinction ANNULE (annulation explicite) vs ERREUR (rejet technique, fail-closed) et relecture de l'état complet via `downloads.search()` quand le delta `onChanged` porte `interrupted` sans détail d'erreur.
+- Consentement : décoché au changement de pièce, de producteur ou de la saisie, texte conservé.
+- 34/34 tests (`node --test`), build ZIP OK ; recette Firefox réelle validée (texte conservé, consentement décoché). Recette native des téléchargements à confirmer avant fusion globale.
+
 ## coord-vscode 0.6.2 — 24/12/2026
 
 - Publication des sources de l'extension VS Code `coord-vscode` 0.6.2 (`interfaces/coord-vscode/`) : consultation et ouverture de mission natives (CNET v2 / TCC / Lang v0.6 sur TLS avec pinning), 6 commandes (`coord.openMission`, `coord.resumeMission`, `coord.refresh`, `coord.missionDetail`, `coord.consultState`, `coord.setSecret`), secrets scopés par identité serveur, détails A0 chargés à la demande.

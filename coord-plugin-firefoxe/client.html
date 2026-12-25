@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COORD Client</title><link rel="stylesheet" href="client.css">
-<script defer src="core.js"></script><script defer src="client.js"></script></head>
+<script defer src="core.js"></script><script defer src="hash-worker.js"></script><script defer src="documents.js"></script><script defer src="client.js"></script></head>
 <body><main><h1>COORD Client</h1>
 <p>Console de consultation · lecture seule</p>
 <form id="connection"><label for="address">Adresse du serveur COORD</label>
@@ -15,4 +15,28 @@
 <section><h2>Budget</h2><p id="tokens">INDISPONIBLE</p><pre id="budget"></pre></section>
 <section><h2>Flux</h2><label><input id="live" type="checkbox"> Suivi en direct (vue visible)</label>
 <p id="flowstate">Arrêté</p><ul id="events"></ul></section>
+<section id="ghsection" hidden><h2>GitHub</h2>
+<p id="gh"></p><p id="ghperm"></p>
+<button id="ghgrant" type="button">Autoriser github.com</button>
+<button id="ghassoc" type="button">Associer la mission</button>
+<p id="ghassoc"></p></section>
+<section><h2>Mission documentaire (mode A)</h2>
+<label for="domaine">Domaine</label>
+<select id="domaine"><option value="administratif">administratif</option><option value="juridique">juridique</option><option value="historique">historique</option><option value="autre">autre</option></select>
+<label for="role">Rôle des pièces</label>
+<select id="role"><option value="source_primaire">source primaire</option><option value="source_secondaire">source secondaire</option><option value="annexe">annexe</option></select>
+<input id="files" type="file" multiple>
+<button id="buildman" type="button">Construire le manifeste</button>
+<button id="reselect" type="button" hidden>Resélectionner les sources</button>
+<label for="extraittexte">Extrait (texte)</label>
+<textarea id="extraittexte" rows="4"></textarea>
+<label for="producteur">Producteur</label>
+<select id="producteur"><option value="humain">humain</option><option value="ia-locale">IA locale</option></select>
+<label for="extraitpiece">Pièce référencée</label>
+<select id="extraitpiece"></select>
+<label><input id="consent" type="checkbox"> J'ai relu l'aperçu complet du contenu transmis et je confirme l'envoi.</label>
+<button id="addextrait" type="button">Ajouter l'extrait</button>
+<button id="exportdoc" type="button">Vérifier les sources puis exporter</button>
+<button id="effacermission" type="button">Effacer la mission</button>
+<p id="docstate"></p><pre id="docpreview"></pre></section>
 </main></body></html>
