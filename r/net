@@ -1,0 +1,5 @@
+COORD NET CNET v2 / TCC v0.2 — carte de lecture
+Transport TCP des trames LANG et RAIL par TCC. Le chemin réseau Python couvre LANG.
+TCC : cadrage, CRC-32 IEEE, négociation HELLO CBOR/HMAC, contrôle des identifiants de message.
+Traitement applicatif fourni par callback.
+Référence : https://github.com/dbouzon/coord-public/blob/main/coord-net/python/README.md
