@@ -1,0 +1,6 @@
+COORD LANG v0.6 — carte de lecture
+Paquet JSON : id, lang_version, tour, depart, arrivee, intention, horodatage, empreinte, payload.
+Intentions : CONTRIBUTION VERDICT DEMANDE INFO ECHEC_TECHNIQUE GOUVERNANCE.
+Empreinte : sha256-jcs du tableau [id,tour,depart,arrivee,intention,payload], payload normalisé LF.
+Taille maximale : 1 Mio. Décision humaine obligatoire pour la gouvernance.
+Spécification : https://github.com/dbouzon/coord-public/blob/main/coord-lang/v0.6/coord-lang-v0.6.md
