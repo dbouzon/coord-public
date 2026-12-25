@@ -1,5 +1,11 @@
 # CHANGELOG — COORD
 
+## coord-vscode 0.6.2 — 24/12/2026
+
+- Publication des sources de l'extension VS Code `coord-vscode` 0.6.2 (`interfaces/coord-vscode/`) : consultation et ouverture de mission natives (CNET v2 / TCC / Lang v0.6 sur TLS avec pinning), 6 commandes (`coord.openMission`, `coord.resumeMission`, `coord.refresh`, `coord.missionDetail`, `coord.consultState`, `coord.setSecret`), secrets scopés par identité serveur, détails A0 chargés à la demande.
+- Recette : 54 tests OK (`tsc` + suite node), qualification sur banc VPS (VS Code 1.151.1 headless) distincte de celle de 0.6.1.
+- Artefact VSIX 0.6.2 (44 fichiers), SHA-256 `8770b862faeca79b2c8a4886d372d092ffee89459d50904f37731af4325ba88e` (rebuild VPS au contenu identique : `a00ee6a11edd0615c35c9771320eb9e6346eca55ed64f37eb2d91f9923ae4cb1`). Tag `coord-vscode-v0.6.2`. Licence AGPL-3.0-only. Aucune publication Marketplace.
+
 ## COORD Client Firefox 0.1.1 — 22/12/2026
 
 - Publication des sources du client Firefox en lecture seule pour la passerelle client v1.
