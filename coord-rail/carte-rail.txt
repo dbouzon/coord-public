@@ -1,0 +1,9 @@
+COORD RAIL v1.1 — moteur v1.2.2 — SHA-256 coord_rail11.py: 508c1f917d4ac91207063fd5e9d687df4741b69156e727c36a372ef4838a3684
+Trame : 'n| VERBE #ref args...'   (présentation numérotée 'n| ')
+Verbes v1.1 : REQ ANS INFO ADD PATCH VOTE END
+Legacy v1.0 (NACK cross-version) : DEM REP INFO COMP CORR AVIS FIN
+Refs : #n  #n.m  #n.m-m     Marques : + ? -
+Bornes : RAIL_MAX=5710 o filaires, PRES_MAX=11420, ADD_MAX=3, REQ_MAX=3
+Ex. valide   : 1| ANS #1 conforme
+Ex. invalide : 2| FOO #1  -> rejet E_FORMAT
+Moteur complet disponible sur REQ explicite (fichier unique, transmis une seule fois).
