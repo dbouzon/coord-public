@@ -18,7 +18,7 @@ La démonstration simule deux agents et un pilote. Elle montre une critique, une
 
 Le serveur COORD gouverne les missions : objectifs, rôles, états, décisions et preuves restent sous le contrôle du pilote humain. Selon les modules activés, il coordonne les échanges des IA et des applications. Coord Rail structure les dialogues entre IA, Coord Lang organise les messages entre logiciels, et Coord Net/TCC transporte les trames et gère les sessions.
 
-Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. Firefox donne au pilote une vue légère de cet état via la passerelle HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.1.1 est en lecture seule.
+Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. Firefox donne au pilote une vue légère de cet état via la passerelle HTTP/JSON, sans moteur COORD lourd sur le poste. Le client 0.2.1 est en lecture seule, avec suivi fiable des téléchargements et consentement invalidé à tout changement.
 
 ## COORD Client pour Firefox
 
