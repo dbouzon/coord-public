@@ -197,7 +197,7 @@ async function downloadChecked(blob, name, timeoutMs = 120000) {
   try {
     id = await browser.downloads.download({url: URL.createObjectURL(blob), filename: name, saveAs: true, conflictAction: "uniquify"});
   } catch (e) {
-    return {etat: "ANNULE", finalName: name};
+    return {etat: CoordDocs.downloadRejectionState(e), finalName: name};
   }
   const p = new Promise(resolve => {
     let done = false;
@@ -214,6 +214,14 @@ async function downloadChecked(blob, name, timeoutMs = 120000) {
       if (idRef.current === null && cur(delta.filename) !== name) return;
       let s;
       try { s = CoordDocs.exportState(delta); } catch (e) { return; }
+      if (s === "ANNULE" && cur(delta.state) === "interrupted" && !delta.error) {
+        browser.downloads.search({id: idRef.current}).then(found => {
+          if (found && found[0]) {
+            try { finish(CoordDocs.exportState(found[0])); } catch (e) {}
+          }
+        }, () => {});
+        return;
+      }
       if (s !== "INDISPONIBLE") finish(s);
     };
     const t = setTimeout(() => finish("INDISPONIBLE"), timeoutMs);
@@ -362,6 +370,10 @@ $("missions").addEventListener("change", () => {
   loadMissionDoc();
 });
 $("live").addEventListener("change", () => { stopTimer(); if ($("live").checked) schedule(0); else text("flowstate", "Arrêté"); });
+function resetConsent() { $("consent").checked = false; }
+$("extraittexte").addEventListener("input", resetConsent);
+$("extraitpiece").addEventListener("change", resetConsent);
+$("producteur").addEventListener("change", resetConsent);
 $("buildman").addEventListener("click", () => { run(buildManifest); });
 $("exportdoc").addEventListener("click", () => { run(exportLivrable); });
 $("addextrait").addEventListener("click", () => { run(addExtrait); });

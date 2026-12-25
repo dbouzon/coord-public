@@ -170,6 +170,11 @@
     }
     return "INDISPONIBLE";
   }
+  function downloadRejectionState(error) {
+    const message = typeof error === "string" ? error : error && error.message;
+    return typeof message === "string" && /^(USER_CANCELED|Download canceled|Download cancelled)\.?$/i.test(message)
+      ? "ANNULE" : "ERREUR";
+  }
   function checkPlafonds(bodyLen, respLen) {
     if (!Number.isSafeInteger(bodyLen) || bodyLen < 0 || !Number.isSafeInteger(respLen) || respLen < 0)
       throw new Error("Tailles invalides.");
@@ -186,7 +191,7 @@
     return manifest.extraits.some(e => e.piece_id === pieceId);
   }
   const api = {DOMAINES, ROLES, newManifest, newPieceId, addPiece, addExtrait, validateManifest, validateSchema, validateAgainstSchema,
-    extraitSha256, matchPieceBySizeHash, checkSeparation, exportState, checkPlafonds, canSendRevision, isAnalysee,
+    extraitSha256, matchPieceBySizeHash, checkSeparation, exportState, downloadRejectionState, checkPlafonds, canSendRevision, isAnalysee,
     storageKeys, assocKey, exportName, baseName};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordDocs = api;
