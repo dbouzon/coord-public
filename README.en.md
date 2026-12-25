@@ -18,11 +18,11 @@ The demonstration simulates two agents and a pilot. It shows review, correction,
 
 The COORD server governs missions: objectives, roles, states, decisions and evidence remain under human supervision. Depending on the enabled modules, it coordinates exchanges between AI agents and applications. Coord Rail structures dialogue between AI agents, Coord Lang organizes application messages, and Coord Net/TCC transports frames and manages sessions.
 
-Coordination runs without MCP. Firefox provides a lightweight view of server state through the HTTP/JSON gateway without a heavy local COORD engine. The 0.1.1 client is read-only.
+Coordination runs without MCP. Firefox provides a lightweight view of server state through the HTTP/JSON gateway without a heavy local COORD engine. The 0.2.1 client is read-only, with reliable download tracking (USER_CANCEL vs technical error) and consent revoked on any piece, producer or text change.
 
 ## COORD Client for Firefox
 
-[COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.md) is a read-only client for missions, budgets and the event feed exposed by the v1 gateway. Permissions and counters remain on the server. Connections are restricted to `127.0.0.1`; use an SSH tunnel to an authorized VPS gateway.
+[COORD Client Firefox 0.2.1](coord-plugin-firefoxe/README.md) is a read-only client for missions, budgets and the event feed exposed by the v1 gateway. Permissions and counters remain on the server. Connections are restricted to `127.0.0.1`; use an SSH tunnel to an authorized VPS gateway.
 
 The source is published here. Temporary installation on Firefox 140 or later is documented in the guide. Mozilla signing and AMO publication remain to be qualified.
 

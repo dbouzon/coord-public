@@ -22,7 +22,7 @@ Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. 
 
 ## COORD Client pour Firefox
 
-[COORD Client Firefox 0.1.1](coord-plugin-firefoxe/README.fr.md) affiche les missions, le budget et le flux de la passerelle `/api/client/v1` en lecture seule. Les droits et compteurs restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
+[COORD Client Firefox 0.2.1](coord-plugin-firefoxe/README.fr.md) affiche les missions, le budget et le flux de la passerelle `/api/client/v1` en lecture seule, avec suivi fiable des téléchargements (ANNULE vs ERREUR) et consentement invalidé à tout changement de pièce, producteur ou saisie. Les droits et compteurs restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
 
 Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
 

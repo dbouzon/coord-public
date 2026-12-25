@@ -21,6 +21,12 @@ node --test tests/*.test.js
 
 Pour la validation Firefox, installer `web-ext` dans un environnement de développement puis lancer `web-ext lint --source-dir .`. Tester avec un serveur COORD réel, une origine refusée, un curseur expiré et une vue masquée. Consigner version Firefox et SHA.
 
+## À qualifier (réserves de réception)
+
+- Permissions Firefox : `storage`, `scripting`, `downloads` + origines optionnelles `127.0.0.1` et `https://github.com/*` — à valider par `web-ext lint` et sur Firefox réel.
+- Réception réelle Firefox : expéditeurs des messages, révocation des permissions (désenregistrement du content script), téléchargements (`downloads.onChanged` : SUCCES/ANNULE/ERREUR/INDISPONIBLE).
+- Recette du mode A : les 9 scénarios de l'annexe v0.4 sont couverts en simulation (`tests/recette-mode-a.test.js`) ; la recette sur navigateur réel reste à exécuter par le pilote.
+
 ## Limites
 
 Le navigateur utilise le contrat HTTP/JSON de la passerelle existante. Il ne parle pas directement TCP/TCC. Le spike #231 a testé une page Firefox avec un pont WebSocket↔TCP et un portage JS ; l’intégration directe de ce transport reste une évolution distincte. Aucune action de mutation, facturation ou authentification distante dans ce lot. Le suivi se suspend lorsque la vue est masquée. Les données reçues sont affichées comme texte.
