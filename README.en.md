@@ -26,6 +26,10 @@ Coordination runs without MCP. Firefox provides a lightweight view of server sta
 
 The source is published here. Temporary installation on Firefox 140 or later is documented in the guide. Mozilla signing and AMO publication remain to be qualified.
 
+## COORD for VS Code
+
+[coord-vscode 0.6.2](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`). 54 tests passing; qualified on a VPS bench (VS Code 1.151.1 headless). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
+
 ## Architecture
 
 | Function | Module | Role |

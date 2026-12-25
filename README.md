@@ -26,6 +26,10 @@ Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. 
 
 Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
 
+## COORD pour VS Code
+
+[coord-vscode 0.6.2](interfaces/coord-vscode/README.md) ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec pinning d'empreinte, passerelle A0 en lecture seule, secrets scopés par identité serveur (commande `coord.setSecret`), consultation explicite de l'état d'un appel (`coord.consultState`). 54 tests réussis ; qualification sur banc VPS (VS Code 1.151.1 headless). Voir le [guide anglais](interfaces/coord-vscode/README.md) et le [journal de l'extension](interfaces/coord-vscode/CHANGELOG.md). Licence AGPL-3.0-only ; aucune publication Marketplace.
+
 ## Architecture
 
 | Fonction | Module | Rôle |
