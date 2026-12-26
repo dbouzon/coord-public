@@ -1,9 +1,47 @@
-COORD RAIL v1.1 — moteur v1.2.2 — SHA-256 coord_rail11.py: 508c1f917d4ac91207063fd5e9d687df4741b69156e727c36a372ef4838a3684
-Trame : 'n| VERBE #ref args...'   (présentation numérotée 'n| ')
-Verbes v1.1 : REQ ANS INFO ADD PATCH VOTE END
-Legacy v1.0 (NACK cross-version) : DEM REP INFO COMP CORR AVIS FIN
-Refs : #n  #n.m  #n.m-m     Marques : + ? -
-Bornes : RAIL_MAX=5710 o filaires, PRES_MAX=11420, ADD_MAX=3, REQ_MAX=3
-Ex. valide   : 1| ANS #1 conforme
-Ex. invalide : 2| FOO #1  -> rejet E_FORMAT
-Moteur complet disponible sur REQ explicite (fichier unique, transmis une seule fois).
+COORD RAIL v1.1 — grammaire de dialogue (spec v3.9, moteur v1.2.2)
+Moteur : SHA-256 508c1f917d4ac91207063fd5e9d687df4741b69156e727c36a372ef4838a3684
+Source : https://github.com/dbouzon/coord-public/blob/main/coord-rail/spec/coord-rail-v3-9-integrale.md
+
+Émets uniquement des trames UTF-8. Intention en anglais, corps en langue libre.
+Forme : INTENTION [marque] [#ref] [VIA] [NATURE] [annotation libre] LF
+        lignes de corps (une par ligne) LF
+        . LF
+Les crochets indiquent des champs facultatifs selon l'intention. Un seul espace entre champs.
+Le point seul sur une ligne ferme la trame. Dans le corps, préfixer toute ligne commençant par un point d'un point supplémentaire (.. donne .).
+Plusieurs trames par tour sont possibles, chacune fermée par un point. Le moteur fournit FIN_TOUR à la fin de la génération. Une sortie coupée sans point ni FIN_TOUR donne E_TRONQUE.
+Ne pas écrire de commentaire hors trame. Les numéros de présentation « 1| » et l'en-tête « #n longueur crc v1.1 » sont fournis par le moteur, jamais à recopier dans le fil. Le préfixe >TO est une métadonnée hors trame.
+Références : #n = trame, #n.l = ligne de corps, #n.l-m = plage. Lignes numérotées à partir de 1. NATURE = 2 à 12 lettres majuscules. L'annotation libre de la ligne d'intention ne porte aucune commande. VIA vient après la référence, notamment ANS #n VIA.
+
+Intentions
+REQ [#n] [NATURE] : demander. Corps obligatoire sauf demande d'extrait référencé. Réponses ANS ou INFO. Trois demandes parallèles au plus en Phase 1.
+ANS #n [VIA] [NATURE] : répondre à REQ ou VOTE ?/- ; corps obligatoire. Par défaut répond à la cible ; VIA permet le retour à l'auteur.
+INFO [#n] [NATURE] : signaler une information, corps obligatoire, autorisé à tout moment.
+ADD #n : compléter sa propre trame, corps obligatoire. Trois compléments au plus, références #n.1, #n.2, #n.3.
+PATCH #n : corriger sa propre trame par une nouvelle version. Corps de diff : 2= nouveau texte ; 3+ texte inséré après ligne 3 (0+ en tête) ; 3- supprime ligne 3 ; 2~ ancien -> nouveau remplace une occurrence unique. PATCH #n PARTIEL transmet le diff seul. Une trame fermée reste immuable.
+VOTE + #n : accepter. VOTE ? #n : réserve. VOTE - #n : refuser. Marque obligatoire uniquement pour VOTE. Corps facultatif pour +, obligatoire pour ? et -. Ne jamais accepter sa propre trame par VOTE +.
+END [#n] : proposer la fin. Un autre acteur confirme par VOTE + #n (référence de END). VOTE ? maintient la discussion. Silence après TIMEOUT_FIN (30 s par défaut) : clôture implicite.
+Composition : ANS puis REQ sur deux lignes d'intention et deux trames closes, jamais deux intentions sur une ligne.
+
+États : OUVERTE → FIN_PROPOSE par END → CLOSE par confirmation ou silence. Après CLOSE : E_CLOS. REQ sans réponse après 30 s : EXPIRE ; ANS tardif accepté et archivé sans rouvrir REQ.
+Limites : charge filaire 5710 octets UTF-8 ; présentation 11420 octets ; 3 ADD par trame ; 3 demandes de précision par REQ ; 6 rappels par session.
+Erreurs : E_FORMAT syntaxe ; E_INTENTION intention inconnue ; E_REF référence invalide ; E_DROIT permission ; E_TAILLE dépassement ; E_TRONQUE sortie incomplète ; E_CLOS session close ; E_SESSION session incohérente ; E_REPLAY rejeu ; E_UTF8 encodage invalide. Suivre le retour du moteur, sans inventer de référence.
+Exemple de séquence (chaque point ferme une trame)
+REQ PLAN
+secure the API
+.
+ANS #1 PLAN
+enable mTLS
+test the certificates
+deploy
+.
+VOTE - #2.2
+the expired certificate case is missing
+.
+PATCH #2
+2= test valid and expired certificates
+3+ plan the rollback
+.
+VOTE + #4
+.
+Exemple invalide : VOTE #2 sans marque → E_FORMAT. FOO #1 est une intention inconnue.
+Le moteur coord_rail11.py reste côté serveur. Demander le moteur complet par REQ explicite si nécessaire.
