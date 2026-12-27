@@ -82,7 +82,21 @@
       throw new Error("Chemin d'API invalide.");
     return path;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, githubSameRepo, contentMessage, isExtensionSender, apiPath};
+  function apiPathV2(path) {
+    if (typeof path !== "string" || path.length === 0 || path.length > 2048 || !path.startsWith("/"))
+      throw new Error("Chemin d'API invalide.");
+    let decoded;
+    try { decoded = decodeURIComponent(path); }
+    catch (e) { throw new Error("Chemin d'API invalide."); }
+    if (decoded.includes("..") || decoded.startsWith("//") || /[\x00-\x1f]/.test(decoded))
+      throw new Error("Traversée de chemin refusée.");
+    if (!/^\/api\/client\/v2(\/|$)/.test(path))
+      throw new Error("Route v2 non autorisée.");
+    if (!/^[A-Za-z0-9._\-\/:?=&%]*$/.test(path))
+      throw new Error("Chemin d'API invalide.");
+    return path;
+  }
+  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, githubSameRepo, contentMessage, isExtensionSender, apiPath, apiPathV2};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);

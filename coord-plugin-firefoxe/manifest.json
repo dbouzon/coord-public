@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "COORD Client",
-  "version": "0.2.1",
-  "description": "Consultation en lecture seule des missions et compteurs COORD, avec bouton GitHub et mission documentaire locale.",
+  "version": "0.3.0",
+  "description": "Consultation en lecture seule des missions et compteurs COORD, bouton GitHub, mission documentaire locale et livraison locale v2 des résultats Mission A.",
   "browser_specific_settings": {
     "gecko": {
       "id": "coord-client@coord.local",

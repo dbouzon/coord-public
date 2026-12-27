@@ -5,6 +5,7 @@
 const GH_ORIGIN = "https://github.com/*";
 const GH_SCRIPT_ID = "coord-github-button";
 let server = null;
+let jetonClientV2 = null;
 
 browser.action.onClicked.addListener(() => browser.tabs.create({url: browser.runtime.getURL("client.html")}));
 
@@ -71,6 +72,62 @@ async function handleContentMessage(msg, sender) {
   return {ok: true};
 }
 
+async function apiV2(methode, path, corps, cleIdempotence) {
+  if (!server) throw new Error("Non connecté.");
+  if (!jetonClientV2) throw new Error("Jeton client v2 absent : enrôlement requis.");
+  const p = CoordCore.apiPathV2(path);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  try {
+    const init = {method: methode, redirect: "error", cache: "no-store", credentials: "omit",
+      headers: {"X-Coord-Client-Token": jetonClientV2}, signal: controller.signal};
+    if (typeof cleIdempotence === "string" && cleIdempotence.length > 0)
+      init.headers["Idempotency-Key"] = cleIdempotence;
+    if (corps !== undefined) {
+      init.headers["Content-Type"] = "application/json; charset=utf-8";
+      init.body = JSON.stringify(corps);
+    }
+    const response = await fetch(server + p, init);
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (!response.ok) {
+      let detail = "HTTP " + response.status;
+      try {
+        const j = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        if (j && j.error && j.error.code) detail = j.error.code + " (HTTP " + response.status + ")";
+      } catch (e) { /* corps non JSON : garder le code HTTP */ }
+      const error = new Error(detail);
+      error.status = response.status;
+      throw error;
+    }
+    if (bytes.length === 0) return null;
+    return JSON.parse(new TextDecoder("utf-8", {fatal: true}).decode(bytes));
+  } finally { clearTimeout(timeout); }
+}
+
+async function apiV2Octets(path) {
+  if (!server) throw new Error("Non connecté.");
+  if (!jetonClientV2) throw new Error("Jeton client v2 absent : enrôlement requis.");
+  const p = CoordCore.apiPathV2(path);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 120000);
+  try {
+    const response = await fetch(server + p, {method: "GET", redirect: "error", cache: "no-store",
+      credentials: "omit", headers: {"X-Coord-Client-Token": jetonClientV2}, signal: controller.signal});
+    if (!response.ok) {
+      const error = new Error("HTTP " + response.status);
+      error.status = response.status;
+      throw error;
+    }
+    const tampon = new Uint8Array(await response.arrayBuffer());
+    if (tampon.length > 16777216) throw new Error("Fichier trop grand");
+    let b64 = "";
+    for (let i = 0; i < tampon.length; i += 8192)
+      b64 += String.fromCharCode.apply(null, tampon.subarray(i, Math.min(i + 8192, tampon.length)));
+    return {base64: btoa(b64), contentType: response.headers.get("Content-Type") || "application/octet-stream",
+      contentLength: tampon.length};
+  } finally { clearTimeout(timeout); }
+}
+
 const EXT_ORIGIN = browser.runtime.getURL("");
 browser.runtime.onMessage.addListener((msg, sender) => {
   if (!sender || sender.id !== browser.runtime.id) return;
@@ -79,6 +136,26 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     if (msg.type === "set-server" && typeof msg.address === "string") {
       server = CoordCore.origin(msg.address);
       return Promise.resolve({ok: true});
+    }
+    if (msg.type === "v2-credentials" && typeof msg.jeton === "string" && msg.jeton.length > 0 && msg.jeton.length <= 256) {
+      jetonClientV2 = msg.jeton;
+      return Promise.resolve({ok: true});
+    }
+    if (msg.type === "api-v2" && typeof msg.method === "string" && typeof msg.path === "string") {
+      return apiV2(msg.method, msg.path, msg.body)
+        .then(data => ({ok: true, data}))
+        .catch(e => ({ok: false, error: e.message, status: e.status}));
+    }
+    if (msg.type === "api-v2-key" && typeof msg.method === "string" && typeof msg.path === "string" &&
+        typeof msg.key === "string") {
+      return apiV2(msg.method, msg.path, msg.body, msg.key)
+        .then(data => ({ok: true, data}))
+        .catch(e => ({ok: false, error: e.message, status: e.status}));
+    }
+    if (msg.type === "v2-octets" && typeof msg.path === "string") {
+      return apiV2Octets(msg.path)
+        .then(data => ({ok: true, data}))
+        .catch(e => ({ok: false, error: e.message, status: e.status}));
     }
     if (msg.type === "api" && typeof msg.path === "string") {
       return apiGet(msg.path)

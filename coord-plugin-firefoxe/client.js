@@ -379,6 +379,7 @@ $("producteur").addEventListener("change", resetConsent);
 browser.storage.local.get("address").then(v => { if (v.address) $("address").value = v.address; });
 ensureSchema().catch(() => { state("Schéma JSON non chargé : opérations documentaires bloquées (fail-closed)."); });
 showGithub();
+if (typeof CoordLivraison !== "undefined" && typeof CoordLivraison.init === "function") CoordLivraison.init();
 document.addEventListener("visibilitychange", () => {
   stopTimer();
   if (document.hidden) text("flowstate", "Suspendu · vue masquée");
