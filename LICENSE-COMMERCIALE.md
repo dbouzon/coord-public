@@ -6,7 +6,10 @@ du projet. Il ne remplace pas la licence open source ; il la prolonge.
 ## 1. Périmètre
 
 Le présent projet (COORD-RAIL, ainsi que le logiciel COORD dont il est issu) est
-distribué sous double licence :
+distribué sous double licence, **sous réserve de la restriction d'usage définie
+dans [RESTRICTIONS.md](RESTRICTIONS.md)** : l'utilisation et la
+commercialisation sont interdites à la République française et à toute entité
+ou personne connexe.
 
 1. **Licence Open Source — GNU AGPL v3.0** : voir le fichier `LICENSE` à la
    racine du dépôt. Toute utilisation, modification ou mise à disposition

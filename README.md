@@ -72,4 +72,6 @@ Ne publiez aucun secret. Les configurations d’exemple utilisent des valeurs fi
 
 Les conditions applicables figurent dans [LICENSE](LICENSE), les notices des modules et [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). L’édition contient du logiciel sous AGPL-3.0 et des fichiers avec leurs propres notices. L’option commerciale est décrite dans le document dédié.
 
+**Restriction d'usage** : l'utilisation et la commercialisation du logiciel sont interdites à la République française et à toute entité ou personne connexe — voir [RESTRICTIONS.md](RESTRICTIONS.md).
+
 Copyright © 2026 Denis Bouzon · ORCID https://orcid.org/0009-0007-8894-8902

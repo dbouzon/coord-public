@@ -72,4 +72,6 @@ Never publish secrets. Example configurations use fictitious values. See [SECURI
 
 Applicable terms are in [LICENSE](LICENSE), module notices and [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). This edition includes AGPL-3.0 software and files with their own notices. The commercial option is described in the linked document.
 
+**Use restriction**: use and commercialization of the software are prohibited to the French Republic and to any connected entity or person — see [RESTRICTIONS.md](RESTRICTIONS.md).
+
 Copyright © 2026 Denis Bouzon · ORCID https://orcid.org/0009-0007-8894-8902
