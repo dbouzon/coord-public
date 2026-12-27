@@ -1,5 +1,11 @@
 # CHANGELOG — COORD
 
+## COORD Client Firefox 0.3.0 — 27/12/2026
+
+- Livraison locale v2 (M-COORD-MISSIONS-LIVRAISON-01, PR #267 fusionnée, merge `4915338`) : passerelle `/api/client/v2` avec catalogue, lancement idempotent, statut, manifeste SHA-256, téléchargement, accusé et purge.
+- Client Firefox : `livraison.js` suit les téléchargements v2, vérifie l'état courant après abonnement (`downloads.search`), libère l'URL objet, aucun accusé avant succès vérifié.
+- 39/39 tests Node (`node --test`), `go test -race` OK sur `internal/pilot` et `cmd/coord-manager`, STRIKE adversarial 6 axes PASS (SHA `9698aa1`).
+
 ## COORD Client Firefox 0.2.1 — 24/12/2026
 
 - Suivi des téléchargements : distinction ANNULE (annulation explicite) vs ERREUR (rejet technique, fail-closed) et relecture de l'état complet via `downloads.search()` quand le delta `onChanged` porte `interrupted` sans détail d'erreur.

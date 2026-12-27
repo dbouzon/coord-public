@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0 — livraison locale v2 (PR #267, M-COORD-MISSIONS-LIVRAISON-01)
+
+- `livraison.js` : suivi des téléchargements via la passerelle `/api/client/v2` — manifeste SHA-256 complet, vérification de l'état courant après abonnement (`downloads.search`), libération de l'URL objet, aucun accusé avant succès vérifié.
+- Tests : 39/39 (`node --test tests/*.test.js`), incluant téléchargement déjà terminé avant abonnement et course accusé/purge.
+
 ## 0.2.1 — correctifs suivi des téléchargements et consentement (issue #256)
 
 - `downloads.download()` rejeté : distinction ANNULE (annulation explicite) vs ERREUR (rejet technique, fail-closed) via `CoordDocs.downloadRejectionState` — la regex est dépendante de la langue Firefox (hors anglais, une annulation est classée ERREUR, sûr).
