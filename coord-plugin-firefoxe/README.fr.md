@@ -1,6 +1,6 @@
 # COORD Client pour Firefox
 
-Extension WebExtensions de consultation en lecture seule de la passerelle COORD `/api/client/v1`. Le serveur conserve les droits, les compteurs et les tarifs. Aucun exécutable local ni jeton dans l’extension.
+Extension Firefox COORD. La passerelle v1 est en lecture seule. La livraison v2 permet de lancer Mission A, de télécharger les résultats vérifiés et d’accuser réception, ce qui déclenche la purge côté serveur. Les droits et compteurs restent côté serveur. Aucun exécutable ni secret n’est embarqué.
 
 ## Essayer
 
@@ -10,6 +10,14 @@ Extension WebExtensions de consultation en lecture seule de la passerelle COORD 
 4. Choisir une mission ou la vue globale. Activer le suivi du flux pour rafraîchir la vue visible.
 
 Le chargement temporaire disparaît au redémarrage de Firefox. La signature Mozilla et la publication AMO restent à qualifier. Aucune publication n’est effectuée ici.
+
+## Livraison Mission A (v2)
+
+Connecter une passerelle loopback autorisée avec le jeton client dédié. Renseigner le thème, le maximum de messages et le sous-dossier relatif de téléchargement. Après contrôle SHA-256 et téléchargement terminé, l’extension confirme la livraison. Le serveur purge les fichiers confirmés. Une livraison en attente peut reprendre sans nouvel appel LLM.
+
+Le jeton reste dans le stockage de session Firefox et disparaît au redémarrage de Firefox ou de l’extension. Il n’est pas enregistré dans le stockage local persistant. Le ressaisir pour reconnecter. La mise à niveau supprime l’ancienne entrée locale `v2jeton`.
+
+Pour qualifier le ZIP non signé, extraire son contenu puis charger son `manifest.json` comme module temporaire. La signature AMO reste distincte.
 
 ## Vérifier
 
@@ -29,7 +37,7 @@ Pour la validation Firefox, installer `web-ext` dans un environnement de dévelo
 
 ## Limites
 
-Le navigateur utilise le contrat HTTP/JSON de la passerelle existante. Il ne parle pas directement TCP/TCC. Le spike #231 a testé une page Firefox avec un pont WebSocket↔TCP et un portage JS ; l’intégration directe de ce transport reste une évolution distincte. Aucune action de mutation, facturation ou authentification distante dans ce lot. Le suivi se suspend lorsque la vue est masquée. Les données reçues sont affichées comme texte.
+Le navigateur utilise le contrat HTTP/JSON de la passerelle existante. Il ne parle pas directement TCP/TCC. Le spike #231 a testé une page Firefox avec un pont WebSocket↔TCP et un portage JS ; l’intégration directe de ce transport reste une évolution distincte. V1 reste en lecture seule. V2 autorise la création de Mission A et l’accusé de livraison avec un jeton dédié. La facturation et l’authentification distante sont hors périmètre. Le suivi se suspend lorsque la vue est masquée. Les données reçues sont affichées comme texte.
 
 ## Licence
 
@@ -38,3 +46,4 @@ GNU AGPL v3 pour les fichiers de ce répertoire, voir [LICENSE](LICENSE). Une op
 ## Construire l’archive
 
 `python3 build.py` produit une archive ZIP non signée dans `dist/`. Le workflow CI vérifie les tests et la construction. Le [rapport du spike](RAPPORT-SPIKE-231.md) distingue les résultats du prototype et la qualification de l’extension.
+

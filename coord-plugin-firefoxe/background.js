@@ -6,6 +6,16 @@ const GH_ORIGIN = "https://github.com/*";
 const GH_SCRIPT_ID = "coord-github-button";
 let server = null;
 let jetonClientV2 = null;
+// Le jeton reste dans storage.session, en mémoire pour la durée de Firefox.
+// Supprimer une éventuelle copie persistante laissée par la version 0.3.0.
+const sessionV2Prete = (async () => {
+  await browser.storage.local.remove("v2jeton");
+  const {coordV2Session} = await browser.storage.session.get("coordV2Session");
+  if (coordV2Session && typeof coordV2Session.jeton === "string") {
+    server = CoordCore.origin(coordV2Session.address);
+    jetonClientV2 = coordV2Session.jeton;
+  }
+})();
 
 browser.action.onClicked.addListener(() => browser.tabs.create({url: browser.runtime.getURL("client.html")}));
 
@@ -73,6 +83,7 @@ async function handleContentMessage(msg, sender) {
 }
 
 async function apiV2(methode, path, corps, cleIdempotence) {
+  await sessionV2Prete;
   if (!server) throw new Error("Non connecté.");
   if (!jetonClientV2) throw new Error("Jeton client v2 absent : enrôlement requis.");
   const p = CoordCore.apiPathV2(path);
@@ -105,6 +116,7 @@ async function apiV2(methode, path, corps, cleIdempotence) {
 }
 
 async function apiV2Octets(path) {
+  await sessionV2Prete;
   if (!server) throw new Error("Non connecté.");
   if (!jetonClientV2) throw new Error("Jeton client v2 absent : enrôlement requis.");
   const p = CoordCore.apiPathV2(path);
@@ -134,12 +146,27 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   if (CoordCore.isExtensionSender(sender.url, EXT_ORIGIN)) {
     if (!msg || typeof msg !== "object") return;
     if (msg.type === "set-server" && typeof msg.address === "string") {
-      server = CoordCore.origin(msg.address);
-      return Promise.resolve({ok: true});
+      return sessionV2Prete.then(async () => {
+        const address = CoordCore.origin(msg.address);
+        if (server !== address) {
+          await browser.storage.session.remove("coordV2Session");
+          jetonClientV2 = null;
+        }
+        server = address;
+        return {ok: true};
+      }).catch(e => ({ok: false, error: e.message}));
     }
     if (msg.type === "v2-credentials" && typeof msg.jeton === "string" && msg.jeton.length > 0 && msg.jeton.length <= 256) {
-      jetonClientV2 = msg.jeton;
-      return Promise.resolve({ok: true});
+      return sessionV2Prete.then(async () => {
+        if (!server) throw new Error("Serveur v2 absent.");
+        await browser.storage.session.set({coordV2Session: {address: server, jeton: msg.jeton}});
+        jetonClientV2 = msg.jeton;
+        return {ok: true};
+      }).catch(e => ({ok: false, error: e.message}));
+    }
+    if (msg.type === "v2-session") {
+      return sessionV2Prete.then(() => ({ok: true, connected: !!jetonClientV2}))
+        .catch(e => ({ok: false, error: e.message}));
     }
     if (msg.type === "api-v2" && typeof msg.method === "string" && typeof msg.path === "string") {
       return apiV2(msg.method, msg.path, msg.body)
@@ -183,3 +210,4 @@ browser.permissions.onRemoved.addListener(perms => {
 });
 browser.runtime.onStartup.addListener(() => { ensureGithubScript(); });
 browser.runtime.onInstalled.addListener(() => { ensureGithubScript(); });
+

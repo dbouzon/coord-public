@@ -1,6 +1,6 @@
 # COORD Client for Firefox
 
-Read-only WebExtension for the COORD `/api/client/v1` gateway. The server owns permissions, counters and prices. No local executable or token is embedded in the extension.
+Firefox WebExtension for COORD. The v1 gateway is read-only. The v2 delivery section can launch Mission A, download verified results and acknowledge delivery, triggering server-side purge. The server owns permissions and counters. No local executable or credential is bundled.
 
 ## Try it
 
@@ -10,6 +10,14 @@ Read-only WebExtension for the COORD `/api/client/v1` gateway. The server owns p
 4. Select a mission or the global view. Enable live flow to refresh the visible view.
 
 Temporary installation ends when Firefox restarts. Mozilla signing and AMO publication remain to be qualified.
+
+## Mission A delivery (v2)
+
+Connect to an authorized loopback gateway, enter the dedicated client token, choose a theme, message limit and relative download folder, then launch. The extension verifies SHA-256 and confirms only completed downloads. The server purges the delivery after acknowledgement. Pending deliveries can resume without launching another LLM call.
+
+The token is kept in Firefox session storage and is cleared when Firefox or the extension restarts. It is not stored in persistent local storage. Enter it again to reconnect. On upgrade, the old `v2jeton` local entry is removed.
+
+Load the ZIP contents as a temporary add-on for qualification. The unsigned ZIP is not an AMO-signed release.
 
 ## Verify
 
@@ -23,7 +31,7 @@ For Firefox validation, install `web-ext` in a development environment and run `
 
 ## Scope
 
-The browser uses the existing HTTP/JSON gateway contract. It does not open raw TCP/TCC connections. Spike #231 tested a Firefox page with a WebSocket↔TCP bridge and a JS port; direct integration of that transport remains separate work. This version excludes mutations, billing and remote authentication. Polling stops when the view is hidden. Incoming data is rendered as text.
+The browser uses the existing HTTP/JSON gateway contract. It does not open raw TCP/TCC connections. Spike #231 tested a Firefox page with a WebSocket↔TCP bridge and a JS port; direct integration of that transport remains separate work. V1 excludes mutations. V2 permits Mission A creation and delivery acknowledgement with a dedicated token. Remote authentication and billing are outside this scope. Polling stops when the view is hidden. Incoming data is rendered as text.
 
 ## License
 
@@ -32,3 +40,4 @@ GNU AGPL v3 for files in this directory, see [LICENSE](LICENSE). A commercial op
 ## Build
 
 Run `python3 build.py` to create an unsigned ZIP in `dist/`. The CI workflow checks tests and packaging. See the [spike report](RAPPORT-SPIKE-231.md) for prototype results and limitations.
+

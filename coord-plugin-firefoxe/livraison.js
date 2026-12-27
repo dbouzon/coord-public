@@ -136,10 +136,17 @@
   async function connecter() {
     const address = CORE.origin($("v2address").value);
     const jeton = $("v2jeton").value.trim();
-    if (!jeton) { etat("Jeton client v2 requis."); return; }
-    await browser.runtime.sendMessage({type: "set-server", address});
-    await browser.runtime.sendMessage({type: "v2-credentials", jeton});
-    await browser.storage.local.set({address, v2jeton: jeton});
+    const serveur = await browser.runtime.sendMessage({type: "set-server", address});
+    if (!serveur || !serveur.ok) throw new Error("Connexion serveur impossible.");
+    if (jeton) {
+      const auth = await browser.runtime.sendMessage({type: "v2-credentials", jeton});
+      if (!auth || !auth.ok) throw new Error("Enrôlement v2 impossible.");
+      $("v2jeton").value = "";
+    } else {
+      const session = await browser.runtime.sendMessage({type: "v2-session"});
+      if (!session || !session.ok || !session.connected) { etat("Jeton client v2 requis."); return; }
+    }
+    await browser.storage.local.set({address});
     catalogue = await apiV2("GET", "/api/client/v2/catalogue");
     if (!catalogue || catalogue.contract_version !== "2") throw new Error("Contrat v2 non pris en charge.");
     const m = catalogue.matrices && catalogue.matrices[0];
@@ -285,10 +292,10 @@
     $("v2rafraichir").addEventListener("click", () => {
       garder(rafraichir).catch(e => { etat("Erreur : " + e.message); log("Erreur : " + e.message); });
     });
-    browser.storage.local.get(["address", "v2jeton"]).then(v => {
+    browser.storage.local.get("address").then(v => {
       if (v.address) $("v2address").value = v.address;
-      if (v.v2jeton) $("v2jeton").value = v.v2jeton;
     });
     restaurerPending();
   };
 })(globalThis);
+

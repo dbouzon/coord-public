@@ -1,9 +1,12 @@
 # Changelog
 
-## 0.3.0 — livraison locale v2 (PR #267, M-COORD-MISSIONS-LIVRAISON-01)
+## 0.3.1 — archive et session v2
 
-- `livraison.js` : suivi des téléchargements via la passerelle `/api/client/v2` — manifeste SHA-256 complet, vérification de l'état courant après abonnement (`downloads.search`), libération de l'URL objet, aucun accusé avant succès vérifié.
-- Tests : 39/39 (`node --test tests/*.test.js`), incluant téléchargement déjà terminé avant abonnement et course accusé/purge.
+- Inclut `livraison.js` dans le ZIP et refuse une archive dont un script HTML ou background manque.
+- Ajoute des tests de construction et de session du jeton v2.
+- Conserve le jeton v2 dans la session Firefox, lié à son origine, et supprime l’ancienne copie locale.
+- Actualise les guides français et anglais pour distinguer la lecture v1 et la livraison v2.
+- Recette Firefox réelle et signature AMO à qualifier séparément.
 
 ## 0.2.1 — correctifs suivi des téléchargements et consentement (issue #256)
 
@@ -30,3 +33,4 @@
 - Extension Firefox en lecture seule sur le contrat client v1.
 - Missions, budget, compteurs entrants/sortants et flux avec curseur.
 - Permissions d’origine à la demande et suivi suspendu quand la vue est masquée.
+
