@@ -1,12 +1,6 @@
 # COORD Client pour Firefox
 
-## ZIP Firefox 0.4.1
-
-[Télécharger le ZIP non signé](releases/coord-client-firefox-0.4.1.zip) · [SHA-256](releases/coord-client-firefox-0.4.1.zip.sha256). Reprise de livraison renforcée ; recette Firefox réelle et signature Mozilla à qualifier.
-
-## ZIP Firefox 0.4.0
-
-[Télécharger le ZIP non signé](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). La signature Mozilla et la recette Firefox réelle restent à qualifier.
+Version candidate 0.4.2 — compteurs par serveur, reprise de livraison et suivi des téléchargements par identifiant Firefox. Permissions inchangées.
 
 Extension Firefox COORD. La passerelle v1 est en lecture seule. La livraison v2 permet de lancer Mission A, de télécharger les résultats vérifiés et d’accuser réception, ce qui déclenche la purge côté serveur. Les droits et compteurs restent côté serveur. Aucun exécutable ni secret n’est embarqué.
 
@@ -55,3 +49,11 @@ GNU AGPL v3 pour les fichiers de ce répertoire, voir [LICENSE](LICENSE). Une op
 
 `python3 build.py` produit une archive ZIP non signée dans `dist/`. Le workflow CI vérifie les tests et la construction. Le [rapport du spike](RAPPORT-SPIKE-231.md) distingue les résultats du prototype et la qualification de l’extension.
 
+
+## Reprise 0.4.1
+
+Après une interruption, reconnecter la même origine puis utiliser Actualiser. La clé de lancement, le manifeste et l’accusé restent liés à la livraison. Un téléchargement dont Firefox ne permet plus de déterminer l’identifiant bloque la confirmation. Abandonner le suivi local demande une confirmation et ne stoppe pas une mission serveur déjà lancée. Les anciennes reprises 0.4.0 sans état exploitable sont signalées pour vérification manuelle.
+
+## Compteur par serveur (0.4.2)
+
+Ajouter une origine loopback autorisée ou sélectionner un serveur mémorisé. Le bandeau affiche les tokens entrants et sortants du serveur actif, séparément du budget de mission. Une mesure indisponible reste indiquée comme telle.

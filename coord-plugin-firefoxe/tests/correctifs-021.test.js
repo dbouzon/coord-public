@@ -52,6 +52,7 @@ test("modification de la pièce, du producteur ou du texte invalide le consentem
     fetch: async () => ({ok: false, status: 404}),
     CoordDocs: d,
     CoordCore: require("../core.js"),
+    Option: class { constructor(text, value) { this.textContent = text; this.value = value; } },
     URL, setTimeout, clearTimeout, console
   };
   vm.createContext(ctx);
@@ -64,3 +65,4 @@ test("modification de la pièce, du producteur ou du texte invalide le consentem
     assert.equal(el("extraittexte").value, "quelque chose", id + " : saisie conservée");
   }
 });
+

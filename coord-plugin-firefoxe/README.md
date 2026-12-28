@@ -1,12 +1,6 @@
 # COORD Client for Firefox
 
-## Firefox 0.4.1 ZIP
-
-[Download the unsigned ZIP](releases/coord-client-firefox-0.4.1.zip) · [SHA-256](releases/coord-client-firefox-0.4.1.zip.sha256). Improved delivery recovery; real Firefox acceptance and Mozilla signing remain to be qualified.
-
-## Firefox 0.4.0 ZIP
-
-[Download the unsigned ZIP](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). Mozilla signing and real Firefox acceptance remain to be qualified.
+Candidate 0.4.2 — per-server counters, resumable delivery and Firefox download tracking. Permissions remain unchanged.
 
 Firefox WebExtension for COORD. The v1 gateway is read-only. The v2 delivery section can launch Mission A, download verified results and acknowledge delivery, triggering server-side purge. The server owns permissions and counters. No local executable or credential is bundled.
 
@@ -49,3 +43,11 @@ GNU AGPL v3 for files in this directory, see [LICENSE](LICENSE). A commercial op
 
 Run `python3 build.py` to create an unsigned ZIP in `dist/`. The CI workflow checks tests and packaging. See the [spike report](RAPPORT-SPIKE-231.md) for prototype results and limitations.
 
+
+## 0.4.1 recovery
+
+Reconnect to the same origin and use Refresh after interruption. The launch key and acknowledgement are retained for the same delivery. An uncertain Firefox download ID blocks acknowledgement. Abandoning local tracking requires confirmation and does not stop a running server mission. Legacy pending records without sufficient state require manual review.
+
+## Server counters (0.4.2)
+
+Add an authorized loopback origin or select a saved server. The connection banner shows the active server’s input and output tokens separately from the mission budget. Unavailable measurements remain unavailable.

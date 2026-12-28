@@ -4,6 +4,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 let server = null, base = null, cursor = null, busy = false, timer = null, failures = 0, selected = "", lastSnapshot = 0;
+let connectionEpoch = 0;
 let pendingGithub = null, manifest = null, manifestMission = null, manifestSchema = null, schemaLoading = null;
 const sourceFiles = new Map();
 function ensureSchema() {
@@ -18,19 +19,18 @@ function ensureSchema() {
 }
 function validateNow() {
   if (!manifestSchema) throw new Error("Schéma JSON non chargé : opération refusée (fail-closed).");
-  return CoordDocs.validateAgainstSchema(manifest, manifestSchema);
+  const validation = CoordValidator.validateManifest(manifest, {type: "documentaire"});
+  if (!validation.ok) throw new Error(validation.errors[0].message);
+  return CoordDocs.validateAgainstSchema(validation.normalized, manifestSchema);
 }
 const text = (id, value) => { $(id).textContent = value; };
 const state = value => text("state", value);
 const pretty = value => JSON.stringify(value, null, 2);
 async function api(path) {
-  const r = await browser.runtime.sendMessage({type: "api", path});
-  if (!r || !r.ok) {
-    const e = new Error(r && r.error ? r.error : "API indisponible");
-    if (r) { e.status = r.status; e.retry = r.retry; }
-    throw e;
-  }
-  return r.data;
+  const epoch = connectionEpoch, address = server;
+  const data = await CoordTransport.demander({type: "api", path, address});
+  if (epoch !== connectionEpoch || address !== server) throw new Error("Connexion remplacée.");
+  return data;
 }
 async function get(path) { return api(path); }
 function stopTimer() { if (timer !== null) clearTimeout(timer); timer = null; }
@@ -41,12 +41,16 @@ function schedule(delay = 1000) {
 }
 function clearView() {
   text("tokens", "INDISPONIBLE"); text("budget", ""); text("detail", "");
+  text("serverin", "INDISPONIBLE"); text("serverout", "INDISPONIBLE");
+  text("tokenstamp", "Aucun relevé");
 }
 async function run(fn) {
   if (busy) return;
+  const epoch = connectionEpoch;
   busy = true;
-  try { await fn(); failures = 0; }
+  try { await fn(); if (epoch === connectionEpoch) failures = 0; }
   catch (e) {
+    if (epoch !== connectionEpoch) return;
     failures++;
     lastSnapshot = 0;
     clearView();
@@ -61,6 +65,7 @@ async function run(fn) {
     busy = false;
     return;
   }
+  if (epoch !== connectionEpoch) return;
   busy = false;
   schedule();
 }
@@ -88,12 +93,16 @@ async function refreshMissions() {
 function scope() { return selected ? base + "/missions/" + CoordCore.missionId(selected) : base; }
 async function snapshot() {
   const path = scope();
+  const serveurBudget = await get(base + "/budget");
+  const compteurs = CoordCore.serverTokenText(serveurBudget.tokens);
+  text("serverin", compteurs.entrants); text("serverout", compteurs.sortants);
+  text("tokenstamp", "Relevé · " + (serveurBudget.timestamp || new Date().toLocaleTimeString()));
   if (selected) {
     const m = await get(path);
     text("detail", pretty({mission_id:m.mission_id, status:m.status, arret:m.arret,
       type_mission:m.type_mission, preuves:m.preuves, truncated:m.truncated}));
   } else text("detail", "");
-  const b = await get(path + "/budget");
+  const b = selected ? await get(path + "/budget") : serveurBudget;
   text("tokens", CoordCore.tokenText(b.tokens));
   text("budget", pretty({scope:b.scope, timestamp:b.timestamp, totaux:b.totaux,
     centimes_plafond_global:b.centimes_plafond_global,
@@ -335,29 +344,50 @@ $("ghassoc").addEventListener("click", async () => {
   await browser.storage.session.remove("pending_github");
   pendingGithub = null;
 });
-$("connection").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (busy) return;
+function showServers(values, active = "") {
+  const select = $("servers");
+  select.replaceChildren(new Option("Choisir un serveur", ""));
+  for (const address of CoordCore.serverProfiles(values)) select.add(new Option(address, address));
+  select.value = active;
+}
+async function connectServer(value) {
   let address;
-  try { address = CoordCore.origin($("address").value); }
+  try { address = CoordCore.origin(value); }
   catch (e) { state(e.message); return; }
   try {
     const u = new URL(address);
     const granted = await browser.permissions.request({origins:[u.protocol + "//" + u.hostname + "/*"]});
     if (!granted) { state("Permission refusée"); return; }
   } catch (e) { state("Permission indisponible"); return; }
-  stopTimer(); server = address; base = null; cursor = null; selected = ""; lastSnapshot = 0;
+  const epoch = ++connectionEpoch;
+  stopTimer(); busy = false; failures = 0;
+  server = address; base = null; cursor = null; selected = ""; lastSnapshot = 0;
+  $("address").value = address;
+  text("tokenserver", address);
   $("events").replaceChildren(); clearView();
-  await browser.runtime.sendMessage({type: "set-server", address});
+  const ack = await browser.runtime.sendMessage({type: "set-server", address});
+  if (epoch !== connectionEpoch) return;
+  if (!ack || !ack.ok) { server = null; state("Connexion indisponible"); return; }
   await run(async () => {
     try {
       const d = CoordCore.discovery(await get("/.well-known/coord.json"));
       base = d.api_base;
       await get(base + "/status");
       await refreshMissions(); await snapshot();
-      await browser.storage.local.set({address});
-    } catch (e) { server = null; base = null; throw e; }
+      const saved = await browser.storage.local.get("coordServers");
+      if (epoch !== connectionEpoch) return;
+      const coordServers = CoordCore.serverProfiles([...(Array.isArray(saved.coordServers) ? saved.coordServers : []), address]);
+      await browser.storage.local.set({address, coordServers});
+      if (epoch === connectionEpoch) showServers(coordServers, address);
+    } catch (e) { if (epoch === connectionEpoch) { server = null; base = null; text("tokenserver", "Aucun serveur connecté"); } throw e; }
   });
+}
+$("connection").addEventListener("submit", event => {
+  event.preventDefault();
+  connectServer($("address").value);
+});
+$("servers").addEventListener("change", () => {
+  if ($("servers").value) connectServer($("servers").value);
 });
 $("refresh").addEventListener("click", () => { if (server && base) run(async () => { await refreshMissions(); await snapshot(); }); });
 $("missions").addEventListener("change", () => {
@@ -376,7 +406,11 @@ function resetConsent() { $("consent").checked = false; }
 $("extraittexte").addEventListener("input", resetConsent);
 $("extraitpiece").addEventListener("change", resetConsent);
 $("producteur").addEventListener("change", resetConsent);
-browser.storage.local.get("address").then(v => { if (v.address) $("address").value = v.address; });
+browser.storage.local.get(["address", "coordServers"]).then(v => {
+  const profiles = CoordCore.serverProfiles([...(Array.isArray(v.coordServers) ? v.coordServers : []), v.address]);
+  showServers(profiles);
+  if (v.address) $("address").value = v.address;
+});
 ensureSchema().catch(() => { state("Schéma JSON non chargé : opérations documentaires bloquées (fail-closed)."); });
 showGithub();
 if (typeof CoordLivraison !== "undefined" && typeof CoordLivraison.init === "function") CoordLivraison.init();

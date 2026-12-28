@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "COORD Client",
-  "version": "0.3.1",
+  "version": "0.4.2",
   "description": "Consultation COORD v1, bouton GitHub et lancement avec livraison locale des résultats Mission A via v2.",
   "browser_specific_settings": {
     "gecko": {
@@ -37,4 +37,3 @@
     "extension_pages": "script-src 'self'; object-src 'none'"
   }
 }
-

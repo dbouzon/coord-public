@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>COORD Client</title><link rel="stylesheet" href="client.css">
-<script defer src="core.js"></script><script defer src="hash-worker.js"></script><script defer src="documents.js"></script><script defer src="livraison.js"></script><script defer src="client.js"></script></head>
+<script defer src="core.js"></script><script defer src="hash-worker.js"></script><script defer src="coord-livraison-spec.js"></script><script defer src="validator.js"></script><script defer src="transport.js"></script><script defer src="storage-local.js"></script><script defer src="documents.js"></script><script defer src="livraison.js"></script><script defer src="client.js"></script></head>
 <body><main><h1>COORD Client</h1>
 <p>Console de consultation · lecture seule</p>
 <form id="connection"><label for="address">Adresse du serveur COORD</label>
 <input id="address" type="url" required placeholder="http://127.0.0.1:8790">
 <button>Connecter</button></form>
+<label for="servers">Serveurs mémorisés</label>
+<select id="servers"><option value="">Choisir un serveur</option></select>
+<section aria-label="Compteur du serveur connecté"><h2>Tokens du serveur connecté</h2>
+<p id="tokenserver">Aucun serveur connecté</p>
+<p>Entrants <strong id="serverin">INDISPONIBLE</strong> · Sortants <strong id="serverout">INDISPONIBLE</strong></p>
+<p id="tokenstamp">Aucun relevé</p></section>
 <p id="state" role="status">Déconnecté</p>
 <section><h2>Missions autorisées</h2><label for="missions">Mission</label>
 <select id="missions"><option value="">Toutes les missions</option></select>
 <button id="refresh" type="button">Actualiser</button>
 <pre id="detail"></pre></section>
-<section><h2>Budget</h2><p id="tokens">INDISPONIBLE</p><pre id="budget"></pre></section>
+<section><h2>Budget de la vue sélectionnée</h2><p id="tokens">INDISPONIBLE</p><pre id="budget"></pre></section>
 <section><h2>Flux</h2><label><input id="live" type="checkbox"> Suivi en direct (vue visible)</label>
 <p id="flowstate">Arrêté</p><ul id="events"></ul></section>
 <section id="ghsection" hidden><h2>GitHub</h2>
@@ -53,6 +59,7 @@
 <input id="v2dossier" type="text" value="coord-livraisons">
 <button id="v2lancer" type="button">Lancer la mission</button>
 <button id="v2rafraichir" type="button">Rafraîchir / reprendre la livraison</button>
+<button id="v2annuler" type="button">Abandonner le suivi local</button>
 <p id="v2state" role="status">Non connecté v2</p>
 <pre id="v2log"></pre></section>
 </main></body></html>

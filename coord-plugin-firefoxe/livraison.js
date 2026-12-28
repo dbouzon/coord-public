@@ -10,20 +10,10 @@
   "use strict";
   const CORE = (typeof module !== "undefined" && module.exports) ? require("./core.js") : root.CoordCore;
 
-  // sousDossierRelatif : valide un sous-dossier RELATIF de telechargement.
-  // Jamais de chemin absolu, jamais de traversee (".."), segments sans '\'.
-  function sousDossierRelatif(chemin) {
-    if (typeof chemin !== "string") throw new Error("Sous-dossier invalide.");
-    const brut = chemin.trim();
-    if (brut.length === 0 || brut.length > 200) throw new Error("Sous-dossier invalide.");
-    if (brut.includes("\\") || brut.startsWith("/")) throw new Error("Chemin absolu refuse.");
-    const segments = brut.split("/");
-    for (const s of segments) {
-      if (s === "" || s === "." || s === "..") throw new Error("Segment de chemin invalide.");
-      if (!/^[A-Za-z0-9][A-Za-z0-9._ -]*$/.test(s)) throw new Error("Segment de chemin invalide : " + s);
-    }
-    return segments.join("/");
-  }
+  const STOCKAGE = (typeof module !== "undefined" && module.exports) ? require("./storage-local.js") : root.CoordStorageLocal;
+  const TRANSPORT = (typeof module !== "undefined" && module.exports) ? require("./transport.js") : root.CoordTransport;
+  const VALIDATEUR = (typeof module !== "undefined" && module.exports) ? require("./validator.js") : root.CoordValidator;
+  const sousDossierRelatif = STOCKAGE.sousDossierRelatif;
 
   function nouvelleCle() {
     if (typeof crypto !== "undefined" && crypto.randomUUID) return crypto.randomUUID();
@@ -65,38 +55,86 @@
   const log = msg => { const el = $("v2log"); el.textContent += msg + "\n"; el.scrollTop = el.scrollHeight; };
   const etat = msg => { $("v2state").textContent = msg; };
 
-  let catalogue = null;
-  let pending = null; // {cle, accusantId, instanceId, sousDossier, verifies:{fileId:sha}}
-  let livraisonEnCours = false; // garde anti-concurrence : jamais deux flux de livraison paralleles
-
-  // garder serialise les actions de livraison (double clic, reprise auto +
-  // bouton manuel) : un seul flux a la fois, aucun telechargement concurrent.
-  function garder(fn) {
-    if (livraisonEnCours) return Promise.resolve();
-    livraisonEnCours = true;
-    for (const id of ["v2connecter", "v2lancer", "v2rafraichir"]) {
-      const el = $(id);
-      if (el) el.disabled = true;
-    }
-    return Promise.resolve()
-      .then(fn)
-      .finally(() => {
-        livraisonEnCours = false;
-        for (const id of ["v2connecter", "v2lancer", "v2rafraichir"]) {
-          const el = $(id);
-          if (el) el.disabled = false;
-        }
-      });
+  const SPEC = root.CoordLivraisonSpec;
+  let catalogue = null, pending = null, livraisonEnCours = false, verrouActif = false;
+  function verifierVerrou() {
+    if (!verrouActif) { const e = new Error("Verrou de livraison perdu."); e.code = "REPRISE_VERROU_ACTIF"; throw e; }
   }
 
-  async function apiV2(method, path, body) {
-    const r = await browser.runtime.sendMessage({type: "api-v2", method, path, body});
-    if (!r || !r.ok) {
-      const e = new Error(r && r.error ? r.error : "API v2 indisponible");
-      if (r) e.status = r.status;
+  function afficherErreur(e) {
+    const prefix = pending ? pending.state + (pending.last_error ? " · " + pending.last_error.code : "") + " · " : "";
+    etat(prefix + e.message); log(prefix + e.message);
+  }
+  function ouvrirVerrou() {
+    return new Promise((resolve, reject) => {
+      const port = browser.runtime.connect({name: "coord-livraison-v2"});
+      let acquis = false;
+      const timer = setTimeout(() => { port.disconnect(); reject(new Error("Verrou indisponible.")); }, 5000);
+      port.onMessage.addListener(msg => {
+        clearTimeout(timer);
+        if (!msg || !msg.ok) {
+          port.disconnect();
+          const e = new Error("Une livraison est déjà active.");
+          e.code = "REPRISE_VERROU_ACTIF"; reject(e); return;
+        }
+        acquis = true; verrouActif = true; resolve(port);
+      });
+      port.onDisconnect.addListener(() => {
+        clearTimeout(timer);
+        if (acquis) verrouActif = false;
+        if (!acquis) reject(new Error("Verrou indisponible."));
+      });
+    });
+  }
+  async function chargerPending() {
+    const s = await browser.storage.local.get(api.cleStockagePending());
+    pending = s[api.cleStockagePending()] || null;
+    if (pending && !pending.state)
+      throw new Error("Ancienne livraison en attente : vérifier son état avant migration.");
+  }
+  async function persisterPending() {
+    verifierVerrou();
+    if (pending) await browser.storage.local.set({[api.cleStockagePending()]: pending});
+    else await browser.storage.local.remove(api.cleStockagePending());
+  }
+  async function marquer(state, error = null) {
+    pending = SPEC.transition(pending, state, error);
+    await persisterPending();
+    etat(state + (error ? " · " + error.code : ""));
+  }
+  async function garder(fn) {
+    if (livraisonEnCours) return;
+    livraisonEnCours = true;
+    const boutons = ["v2connecter", "v2lancer", "v2rafraichir", "v2annuler"];
+    for (const id of boutons) if ($(id)) $(id).disabled = true;
+    let port;
+    try {
+      port = await ouvrirVerrou();
+      await chargerPending();
+      // Une exécution interrompue reprend depuis son état durable.
+      if (pending && ["MANIFEST_VALIDATED","HASHING","DOWNLOADING","FAILED_HASH"].includes(pending.state))
+        await marquer("RESUME_PENDING", SPEC.erreur("REPRISE_TELECHARGEMENT_INCOMPLET", pending.state));
+      return await fn();
+    } catch (e) {
+      if (port && verrouActif && pending && !SPEC.terminal(pending.state) && pending.state !== "FAILED_HASH" && e.code !== "REPRISE_ORIGINE_DIFFERENTE") {
+        const code = e.code || (e.status === 409 && String(e.message).includes("CONFLIT") ? "REPRISE_CLE_CONFLIT" :
+          e.status === 429 ? "REPRISE_QUOTA_LIMITE" :
+          e.status >= 500 ? "REPRISE_SERVEUR_5XX" :
+          e.network ? "REPRISE_RESEAU_INDISPO" : "REPRISE_CONTRAT_REJETE");
+        const permanent = e.code === "REPRISE_CLE_CONFLIT" ||
+          (e.status === 400 || e.status === 409 || e.status === 410 || e.status === 422) &&
+          !String(e.message).includes("RESULTAT_NON_PRET");
+        const target = permanent ? "FAILED_PERMANENT" : "RESUME_PENDING";
+        if (SPEC.canTransition(pending.state, target))
+          await marquer(target, SPEC.erreur(code, pending.state, e.status));
+      }
       throw e;
+    } finally {
+      verrouActif = false;
+      if (port) port.disconnect();
+      livraisonEnCours = false;
+      for (const id of boutons) if ($(id)) $(id).disabled = false;
     }
-    return r.data;
   }
 
   async function hasher(blob) {
@@ -118,23 +156,35 @@
     });
   }
 
-  async function persisterPending() {
-    if (pending) await browser.storage.local.set({[api.cleStockagePending()]: pending});
-    else await browser.storage.local.remove(api.cleStockagePending());
+  function requete(message) {
+    verifierVerrou();
+    return TRANSPORT.demanderAvecReprise(Object.assign({}, message, pending ? {address: pending.address} : {}));
   }
-
-  async function restaurerPending() {
-    const s = await browser.storage.local.get(api.cleStockagePending());
-    pending = s[api.cleStockagePending()] || null;
-    if (pending) {
-      etat("Reprise de la livraison " + pending.instanceId + "…");
-      log("Instance en attente : " + pending.instanceId);
-      try { await garder(rafraichir); } catch (e) { log("Reprise : " + e.message); }
+  function apiV2(method, path, body) {
+    return requete({type: "api-v2", method, path, body});
+  }
+  function apiV2Key(method, path, body, key) {
+    return requete({type: "api-v2-key", method, path, body, key});
+  }
+  function verifierOrigine() {
+    if (pending && pending.address !== CORE.origin($("v2address").value)) {
+      const e = new Error("Cette livraison appartient à une autre origine COORD.");
+      e.code = "REPRISE_ORIGINE_DIFFERENTE"; throw e;
     }
   }
-
+  async function restaurerPending() {
+    try {
+      await chargerPending();
+      if (pending) etat(pending.state + (pending.last_error ? " · " + pending.last_error.code : "") +
+        " · reconnecter le serveur pour reprendre.");
+    } catch (e) { etat(e.message); }
+  }
   async function connecter() {
     const address = CORE.origin($("v2address").value);
+    if (pending && !SPEC.terminal(pending.state) && pending.address !== address) {
+      const e = new Error("Reconnecter l’origine de la livraison en attente.");
+      e.code = "REPRISE_ORIGINE_DIFFERENTE"; throw e;
+    }
     const jeton = $("v2jeton").value.trim();
     const serveur = await browser.runtime.sendMessage({type: "set-server", address});
     if (!serveur || !serveur.ok) throw new Error("Connexion serveur impossible.");
@@ -147,113 +197,178 @@
       if (!session || !session.ok || !session.connected) { etat("Jeton client v2 requis."); return; }
     }
     await browser.storage.local.set({address});
-    catalogue = await apiV2("GET", "/api/client/v2/catalogue");
+    catalogue = await TRANSPORT.demander({type: "api-v2", method: "GET", path: "/api/client/v2/catalogue", address});
     if (!catalogue || catalogue.contract_version !== "2") throw new Error("Contrat v2 non pris en charge.");
     const m = catalogue.matrices && catalogue.matrices[0];
     if (m && m.valeurs_par_defaut && m.valeurs_par_defaut.max_messages && !$("v2max").value)
       $("v2max").value = m.valeurs_par_defaut.max_messages;
-    etat("Connecté v2 · contrat " + catalogue.contract_version + " · matrice " + (m ? m.id : "?"));
-    log("Catalogue v2 reçu. Execution disponible : " + (m ? m.execution_disponible : "?"));
+    etat("Connecté v2 · matrice " + (m ? m.id : "?"));
+    if (pending && !SPEC.terminal(pending.state)) {
+      verifierOrigine();
+      log("Livraison en attente : utiliser Actualiser pour reprendre.");
+    }
   }
-
   function configurationCourante() {
     const m = catalogue && catalogue.matrices && catalogue.matrices[0];
     const defaut = (m && m.valeurs_par_defaut) || {};
-    const max = parseInt($("v2max").value, 10);
-    if (!Number.isSafeInteger(max) || max <= 0) throw new Error("max_messages entier positif requis.");
-    return Object.assign({}, defaut, {theme: $("v2theme").value.trim(), max_messages: max});
+    const max = Number($("v2max").value), theme = $("v2theme").value.trim();
+    if (!theme || !Number.isSafeInteger(max) || max <= 0) throw new Error("Thème et maximum positif requis.");
+    return Object.assign({}, defaut, {theme, max_messages: max});
   }
-
   async function lancer() {
-    if (!catalogue) { etat("Connecter v2 d'abord."); return; }
-    const sousDossier = api.sousDossierRelatif($("v2dossier").value || "coord-livraisons");
-    if (!pending) {
-      pending = {cle: api.nouvelleCle(), accusantId: api.nouvelleCle(), sousDossier,
-        verifies: {}, instanceId: null};
-      await persisterPending();
-    }
-    pending.sousDossier = sousDossier;
+    if (!catalogue) throw new Error("Connecter v2 d'abord.");
+    if (pending && !SPEC.terminal(pending.state))
+      throw new Error("Une livraison existe déjà. Utiliser Actualiser pour la reprendre.");
+    const address = CORE.origin($("v2address").value);
+    const sousDossier = sousDossierRelatif($("v2dossier").value || "coord-livraisons");
     const body = {matrice_id: "mission-a", matrice_version: "1", configuration: configurationCourante()};
-    // Idempotence : on envoie TOUJOURS la meme cle pour cette action, y compris
-    // si la reponse precedente s'est perdue (jamais de nouvelle cle alors).
-    const rep = await apiV2Key("POST", "/api/client/v2/instances", body, pending.cle);
-    pending.instanceId = rep.instance_id;
+    pending = {state: "DRAFT", address, cle: SPEC.generateServerId("idem"),
+      accusantId: SPEC.generateServerId("ack"), body, sousDossier,
+      instanceId: null, verifies: {}, downloads: {}, history: [], attempt: 0};
     await persisterPending();
-    etat("Instance " + pending.instanceId + " · état " + rep.etat);
-    log("Lancement accepté (cle " + pending.cle.slice(0, 8) + "…)");
+    await marquer("VALIDATED");
+    await marquer("LAUNCH_PENDING");
+    await reprendreLancement();
     await rafraichir();
   }
-
-  async function apiV2Key(method, path, body, cle) {
-    const r = await browser.runtime.sendMessage({type: "api-v2-key", method, path, body, key: cle});
-    if (!r || !r.ok) {
-      const e = new Error(r && r.error ? r.error : "API v2 indisponible");
-      if (r) e.status = r.status;
-      throw e;
-    }
-    return r.data;
+  async function reprendreLancement() {
+    verifierOrigine();
+    if (!pending.body || !pending.cle) throw new Error("Configuration de lancement absente.");
+    if (pending.state === "DRAFT") await marquer("VALIDATED");
+    if (pending.state === "VALIDATED" || pending.state === "RESUME_PENDING") await marquer("LAUNCH_PENDING");
+    if (pending.state !== "LAUNCH_PENDING") throw new Error("État de lancement invalide.");
+    pending.attempt++;
+    await persisterPending();
+    const rep = await apiV2Key("POST", "/api/client/v2/instances", pending.body, pending.cle);
+    SPEC.assertValidServerId(rep.instance_id);
+    pending.instanceId = rep.instance_id;
+    await marquer("RESULT_PENDING");
+    log("Instance " + pending.instanceId + " confirmée.");
   }
-
   async function rafraichir() {
-    if (!pending || !pending.instanceId) return;
-    const inst = await apiV2("GET", "/api/client/v2/instances/" + pending.instanceId);
-    etat("Instance " + pending.instanceId + " · " + inst.etat +
-      (inst.livraison_etat ? " · livraison " + inst.livraison_etat : ""));
-    if (inst.etat === "ECHEC" || inst.etat === "INTERROMPUE") {
-      log("État terminal " + inst.etat + " : aucune relance automatique (aucun appel LLM).");
-      return;
+    if (!pending || SPEC.terminal(pending.state)) return;
+    verifierOrigine();
+    if (!catalogue) throw new Error("Connecter v2 d'abord.");
+    if (pending.ack) { await envoyerAccuse(); return; }
+    if (!pending.instanceId) await reprendreLancement();
+    if (pending.state !== "RESULT_PENDING") {
+      if (pending.state !== "RESUME_PENDING")
+        await marquer("RESUME_PENDING");
+      await marquer("RESULT_PENDING");
     }
-    if (!inst.resultats_disponibles) { log("Résultat non prêt."); return; }
+    const inst = await apiV2("GET", "/api/client/v2/instances/" + pending.instanceId);
+    if (inst.livraison_etat === "EXPIREE") {
+      const e = new Error("Livraison expirée."); e.status = 410; throw e;
+    }
+    if (!inst.resultats_disponibles) {
+      if (["ECHEC","INTERROMPUE"].includes(inst.etat)) {
+        const e = new Error("Mission terminée sans résultat disponible."); e.status = 409; throw e;
+      }
+      etat("RESULT_PENDING · " + inst.etat); return;
+    }
     await livrer();
   }
-
+  async function envoyerAccuse() {
+    verifierOrigine();
+    if (!pending.ack) throw new Error("Accusé persistant absent.");
+    if (pending.state !== "ACK_PENDING") await marquer("ACK_PENDING");
+    // Ne jamais reconstruire un autre accusé après une réponse perdue.
+    const rep = await apiV2("POST", "/api/client/v2/instances/" + pending.instanceId + "/ack", pending.ack);
+    if (!rep || !rep.confirme) throw new Error("Accusé non confirmé.");
+    await marquer("DELIVERED");
+    log("Livraison confirmée · reçu " + rep.recu_id);
+  }
+  async function verifierDownload(f) {
+    const d = pending.downloads && pending.downloads[f.id];
+    if (!d) return false;
+    if (!Number.isInteger(d.id)) {
+      const e = new Error("Téléchargement de statut incertain. Vérifier Firefox avant une nouvelle livraison.");
+      e.code = "REPRISE_TELECHARGEMENT_INCOMPLET"; throw e;
+    }
+    const items = await browser.downloads.search({id: d.id});
+    let etatDl = SPEC.repriseTelechargement(items[0]);
+    if (etatDl === "EN_COURS") {
+      await suivreTelechargement(d.id);
+      const suivants = await browser.downloads.search({id: d.id});
+      etatDl = SPEC.repriseTelechargement(suivants[0]);
+    }
+    if (etatDl === "COMPLETE" && d.sha256 === f.sha256) {
+      pending.verifies[f.id] = f.sha256;
+      await persisterPending();
+      return true;
+    }
+    if (etatDl === "EN_COURS") {
+      const e = new Error("Téléchargement encore actif."); e.code = "REPRISE_TELECHARGEMENT_INCOMPLET"; throw e;
+    }
+    delete pending.verifies[f.id];
+    delete pending.downloads[f.id];
+    await persisterPending();
+    return false;
+  }
   async function livrer() {
     const inst = pending.instanceId;
-    let man;
-    try {
-      man = await apiV2("GET", "/api/client/v2/instances/" + inst + "/manifest");
-    } catch (e) {
-      if (e.status === 410) {
-        log("Livraison expirée ou confirmée (410) : purge côté serveur. Nouvelle mission = nouvelle action.");
-        pending = null; await persisterPending(); etat("Expiré/confirmé");
-        return;
-      }
+    const man = await apiV2("GET", "/api/client/v2/instances/" + inst + "/manifest");
+    const validation = VALIDATEUR.validateManifest(man, {type: "mission-a-v2"});
+    if (!validation.ok || man.instance_id !== inst) {
+      const e = new Error("Manifeste de livraison invalide.");
+      e.code = "REPRISE_CONTRAT_REJETE";
+      await marquer("FAILED_SCHEMA", SPEC.erreur(e.code, "MANIFEST_VALIDATED"));
       throw e;
     }
-    const restants = man.fichiers.filter(f => !pending.verifies[f.id]);
-    for (const f of restants) {
-      log("Téléchargement de " + f.nom + " (" + f.taille_octets + " o)…");
-      const r = await browser.runtime.sendMessage({type: "v2-octets",
-        path: "/api/client/v2/instances/" + inst + "/files/" + f.id});
-      if (!r || !r.ok) throw new Error(r && r.error ? r.error : "Téléchargement interrompu");
-      const binaire = atob(r.data.base64);
+    const manifeste = validation.normalized;
+    const contentKey = await hasher(new Blob([SPEC.contenuCanonique(manifeste)]));
+    if (pending.contentKey && pending.contentKey !== contentKey) {
+      const e = new Error("Le manifeste a changé pour cette livraison.");
+      e.code = "REPRISE_CLE_CONFLIT"; throw e;
+    }
+    pending.contentKey = contentKey;
+    pending.downloads = pending.downloads || {};
+    await persisterPending();
+    await marquer("MANIFEST_VALIDATED");
+    await marquer("HASHING");
+    for (const f of manifeste.fichiers) {
+      if (await verifierDownload(f)) continue;
+      if (pending.verifies[f.id] && !pending.downloads[f.id]) {
+        const e = new Error("Ancien téléchargement sans identifiant vérifiable.");
+        e.code = "REPRISE_TELECHARGEMENT_INCOMPLET"; throw e;
+      }
+      await marquer("HASHING");
+      const data = await requete({type: "v2-octets", path: "/api/client/v2/instances/" + inst + "/files/" + f.id});
+      const binaire = atob(data.base64);
       const octets = new Uint8Array(binaire.length);
       for (let i = 0; i < binaire.length; i++) octets[i] = binaire.charCodeAt(i);
-      if (octets.length !== f.taille_octets) throw new Error("Taille reçue divergente pour " + f.nom);
       const sha = await hasher(new Blob([octets]));
-      if (sha !== f.sha256) throw new Error("Intégrité SHA-256 rompue pour " + f.nom + " : accusé bloqué.");
-      const nomRelatif = pending.sousDossier + "/" + f.nom;
-      const url = URL.createObjectURL(new Blob([octets], {type: f.type_mime || "application/octet-stream"}));
-      try {
-        const dlId = await browser.downloads.download({url, filename: nomRelatif, conflictAction: "uniquify"});
-        const fin = await suivreTelechargement(dlId);
-        if (fin !== "complete") throw new Error("Téléchargement " + f.nom + " non terminé (" + fin + ") : accusé bloqué.");
-      } finally {
-        URL.revokeObjectURL(url);
+      if (octets.length !== f.taille_octets || sha !== f.sha256) {
+        const e = new Error("Empreinte ou taille divergente : accusé bloqué.");
+        e.code = "REPRISE_HASH_DISCORDANT";
+        await marquer("FAILED_HASH", SPEC.erreur(e.code, "HASHING"));
+        throw e;
       }
-      pending.verifies[f.id] = sha;
-      await persisterPending();
-      log(f.nom + " vérifié (SHA-256 ok) et enregistré.");
+      await marquer("DOWNLOADING");
+      verifierVerrou();
+      const url = URL.createObjectURL(new Blob([octets], {type: f.type_mime}));
+      try {
+        // Si Firefox s'arrête avant le retour de download(), l'issue est incertaine.
+        pending.downloads[f.id] = {etat: "DEMANDE", sha256: sha};
+        await persisterPending();
+        verifierVerrou();
+        const id = await browser.downloads.download({url, filename: pending.sousDossier + "/" + f.nom,
+          conflictAction: "uniquify"});
+        pending.downloads[f.id].id = id;
+        await persisterPending();
+        const fin = await suivreTelechargement(id);
+        if (fin !== "complete") {
+          const e = new Error("Téléchargement incomplet : accusé bloqué.");
+          e.code = "REPRISE_TELECHARGEMENT_INCOMPLET"; throw e;
+        }
+        if (!(await verifierDownload(f))) throw new Error("Téléchargement absent.");
+      } finally { URL.revokeObjectURL(url); }
     }
-    // Accusé complet (même identifiant d'accusé en cas de réponse perdue).
-    const ack = api.corpsAccuse(man, pending.verifies, pending.accusantId);
-    const rep = await apiV2("POST", "/api/client/v2/instances/" + inst + "/ack", ack);
-    if (rep && rep.confirme) {
-      log("Accusé accepté : livraison confirmée, fichiers purgés côté serveur.");
-      etat("Livré et confirmé · " + man.fichiers.length + " fichier(s)");
-      pending = null;
-      await persisterPending();
-    }
+    if (pending.state === "HASHING") await marquer("DOWNLOADING");
+    pending.ack = corpsAccuse(manifeste, pending.verifies, pending.accusantId);
+    // L'accusé complet est durable avant le premier POST.
+    await marquer("ACK_PENDING");
+    await envoyerAccuse();
   }
 
   function suivreTelechargement(id) {
@@ -284,13 +399,22 @@
   api.init = function() {
     if (!$("v2section")) return;
     $("v2connecter").addEventListener("click", () => {
-      garder(connecter).catch(e => { etat("Erreur : " + e.message); log("Erreur : " + e.message); });
+      garder(connecter).catch(afficherErreur);
     });
     $("v2lancer").addEventListener("click", () => {
-      garder(lancer).catch(e => { etat("Erreur : " + e.message); log("Erreur : " + e.message); });
+      garder(lancer).catch(afficherErreur);
+    });
+    if ($("v2annuler")) $("v2annuler").addEventListener("click", () => {
+      garder(async () => {
+        if (!pending || SPEC.terminal(pending.state)) return;
+        if (pending.ack) throw new Error("Résoudre l’accusé en attente avant annulation.");
+        if (!confirm("Abandonner le suivi local ? La mission serveur peut continuer.")) return;
+        if (!SPEC.canTransition(pending.state, "ABORTED")) await marquer("RESUME_PENDING");
+        await marquer("ABORTED");
+      }).catch(afficherErreur);
     });
     $("v2rafraichir").addEventListener("click", () => {
-      garder(rafraichir).catch(e => { etat("Erreur : " + e.message); log("Erreur : " + e.message); });
+      garder(rafraichir).catch(afficherErreur);
     });
     browser.storage.local.get("address").then(v => {
       if (v.address) $("v2address").value = v.address;

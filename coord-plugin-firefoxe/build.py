@@ -12,6 +12,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parent
 FILES = ("manifest.json", "background.js", "core.js", "client.html", "client.css", "client.js",
          "github-content.js", "documents.js", "hash-worker.js", "livraison.js",
+         "coord-livraison-spec.js", "validator.js", "transport.js", "storage-local.js", "schemas/mission-a-v2.schema.json",
          "schemas/coord-manifest.schema.json", "LICENSE", "LICENSE-COMMERCIALE.md")
 
 

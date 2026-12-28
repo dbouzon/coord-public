@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.2 — compteur par serveur
+
+- Sélection des serveurs mémorisés et compteurs entrants/sortants du serveur actif.
+- Budget serveur distinct du budget de mission ; réponses périmées ignorées.
+- Permissions inchangées.
+
+## 0.4.1 — reprise de livraison
+
+- États de livraison et identifiants séparés, journal local borné.
+- Exclusion entre onglets, suivi des téléchargements et accusé conservé avant envoi.
+- Reprises réseau bornées, Retry-After respecté, aucun nouveau lancement LLM pour réparer une livraison.
+- Permissions Firefox inchangées.
+
+## 0.4.0 — candidate
+
+- Validation structurelle séparée des manifestes documentaire et Mission A v2.
+- Transport des messages et règles de chemins locaux isolés.
+- Livraison v2 bloquée si le manifeste est invalide ou concerne une autre instance.
+- Packaging reproductible et permissions Firefox inchangées.
+
 ## 0.3.1 — archive et session v2
 
 - Inclut `livraison.js` dans le ZIP et refuse une archive dont un script HTML ou background manque.

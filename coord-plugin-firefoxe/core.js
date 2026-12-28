@@ -27,6 +27,25 @@
       return "INDISPONIBLE";
     return "Entrants : " + tokens.entrants + " · Sortants : " + tokens.sortants;
   }
+  function serverProfiles(values) {
+    if (!Array.isArray(values)) return [];
+    const result = [];
+    for (const value of values) {
+      try {
+        const address = origin(value);
+        if (!result.includes(address)) result.push(address);
+      } catch (_) { /* ignorer les anciennes adresses invalides */ }
+    }
+    return result;
+  }
+  function serverTokenText(tokens) {
+    if (!tokens || tokens.etat !== "DISPONIBLE") return {entrants: "INDISPONIBLE", sortants: "INDISPONIBLE"};
+    const format = n => Number.isSafeInteger(n) && n >= 0 ? new Intl.NumberFormat("fr-FR").format(n) : "INDISPONIBLE";
+    return {entrants: format(tokens.entrants), sortants: format(tokens.sortants)};
+  }
+  function sameConnection(requested, active) {
+    return typeof requested === "string" && requested === active;
+  }
   function retryDelay(header, failures, now = Date.now()) {
     let ms = Math.min(60000, 1000 * 2 ** Math.min(failures, 6));
     if (header) {
@@ -96,7 +115,7 @@
       throw new Error("Chemin d'API invalide.");
     return path;
   }
-  const api = {origin, missionId, discovery, tokenText, retryDelay, refreshDue, isHex64, githubContext, githubSameRepo, contentMessage, isExtensionSender, apiPath, apiPathV2};
+  const api = {origin, missionId, discovery, tokenText, serverProfiles, serverTokenText, sameConnection, retryDelay, refreshDue, isHex64, githubContext, githubSameRepo, contentMessage, isExtensionSender, apiPath, apiPathV2};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CoordCore = api;
 })(globalThis);

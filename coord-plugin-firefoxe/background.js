@@ -98,7 +98,9 @@ async function apiV2(methode, path, corps, cleIdempotence) {
       init.headers["Content-Type"] = "application/json; charset=utf-8";
       init.body = JSON.stringify(corps);
     }
-    const response = await fetch(server + p, init);
+    let response;
+    try { response = await fetch(server + p, init); }
+    catch (e) { e.network = true; throw e; }
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (!response.ok) {
       let detail = "HTTP " + response.status;
@@ -108,6 +110,7 @@ async function apiV2(methode, path, corps, cleIdempotence) {
       } catch (e) { /* corps non JSON : garder le code HTTP */ }
       const error = new Error(detail);
       error.status = response.status;
+      error.retry = response.headers.get("Retry-After");
       throw error;
     }
     if (bytes.length === 0) return null;
@@ -123,11 +126,14 @@ async function apiV2Octets(path) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 120000);
   try {
-    const response = await fetch(server + p, {method: "GET", redirect: "error", cache: "no-store",
-      credentials: "omit", headers: {"X-Coord-Client-Token": jetonClientV2}, signal: controller.signal});
+    let response;
+    try { response = await fetch(server + p, {method: "GET", redirect: "error", cache: "no-store",
+      credentials: "omit", headers: {"X-Coord-Client-Token": jetonClientV2}, signal: controller.signal}); }
+    catch (e) { e.network = true; throw e; }
     if (!response.ok) {
       const error = new Error("HTTP " + response.status);
       error.status = response.status;
+      error.retry = response.headers.get("Retry-After");
       throw error;
     }
     const tampon = new Uint8Array(await response.arrayBuffer());
@@ -145,14 +151,16 @@ browser.runtime.onMessage.addListener((msg, sender) => {
   if (!sender || sender.id !== browser.runtime.id) return;
   if (CoordCore.isExtensionSender(sender.url, EXT_ORIGIN)) {
     if (!msg || typeof msg !== "object") return;
+    if (msg.address && msg.address !== server && ["api-v2","api-v2-key","v2-octets"].includes(msg.type))
+      return Promise.resolve({ok: false, error: "Origine de livraison différente.", status: 409});
     if (msg.type === "set-server" && typeof msg.address === "string") {
       return sessionV2Prete.then(async () => {
         const address = CoordCore.origin(msg.address);
         if (server !== address) {
-          await browser.storage.session.remove("coordV2Session");
           jetonClientV2 = null;
+          server = address;
+          await browser.storage.session.remove("coordV2Session");
         }
-        server = address;
         return {ok: true};
       }).catch(e => ({ok: false, error: e.message}));
     }
@@ -171,20 +179,22 @@ browser.runtime.onMessage.addListener((msg, sender) => {
     if (msg.type === "api-v2" && typeof msg.method === "string" && typeof msg.path === "string") {
       return apiV2(msg.method, msg.path, msg.body)
         .then(data => ({ok: true, data}))
-        .catch(e => ({ok: false, error: e.message, status: e.status}));
+        .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry, network: e.network === true}));
     }
     if (msg.type === "api-v2-key" && typeof msg.method === "string" && typeof msg.path === "string" &&
         typeof msg.key === "string") {
       return apiV2(msg.method, msg.path, msg.body, msg.key)
         .then(data => ({ok: true, data}))
-        .catch(e => ({ok: false, error: e.message, status: e.status}));
+        .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry, network: e.network === true}));
     }
     if (msg.type === "v2-octets" && typeof msg.path === "string") {
       return apiV2Octets(msg.path)
         .then(data => ({ok: true, data}))
-        .catch(e => ({ok: false, error: e.message, status: e.status}));
+        .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry, network: e.network === true}));
     }
     if (msg.type === "api" && typeof msg.path === "string") {
+      if (!CoordCore.sameConnection(msg.address, server))
+        return Promise.resolve({ok: false, error: "Connexion remplacée.", status: 409});
       return apiGet(msg.path)
         .then(data => ({ok: true, data}))
         .catch(e => ({ok: false, error: e.message, status: e.status, retry: e.retry}));
@@ -211,3 +221,24 @@ browser.permissions.onRemoved.addListener(perms => {
 browser.runtime.onStartup.addListener(() => { ensureGithubScript(); });
 browser.runtime.onInstalled.addListener(() => { ensureGithubScript(); });
 
+
+// Un seul panneau de livraison Mission A à la fois. Le port appartient à
+// l'onglet : sa fermeture libère le verrou même si le client est interrompu.
+const verrousLivraison = new Map();
+if (browser.runtime.onConnect) browser.runtime.onConnect.addListener(port => {
+  if (port.name !== "coord-livraison-v2") return;
+  const sender = port.sender;
+  if (!sender || sender.id !== browser.runtime.id ||
+      !CoordCore.isExtensionSender(sender.url, EXT_ORIGIN)) {
+    port.disconnect(); return;
+  }
+  const cle = "mission-a";
+  if (verrousLivraison.has(cle)) {
+    port.postMessage({ok: false, code: "REPRISE_VERROU_ACTIF"}); return;
+  }
+  verrousLivraison.set(cle, port);
+  port.onDisconnect.addListener(() => {
+    if (verrousLivraison.get(cle) === port) verrousLivraison.delete(cle);
+  });
+  port.postMessage({ok: true});
+});
