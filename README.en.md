@@ -34,7 +34,7 @@ The source is published here. Temporary installation on Firefox 140 or later is 
 
 ## COORD for VS Code
 
-[coord-vscode 0.8.0](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`), durable call journal before send with no replay after a cut. 74 tests executed (node), full vscode-test suite in CI. Install from the published [VSIX or ZIP](interfaces/coord-vscode/releases/). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
+[coord-vscode 0.8.0](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`), durable call journal before send with no replay after a cut. The changelog reports 74 passing Node tests for version 0.8.0. Install from the published [VSIX or ZIP](interfaces/coord-vscode/releases/). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
 
 ## Architecture
 
