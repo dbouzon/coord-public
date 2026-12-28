@@ -70,8 +70,8 @@ This repository is the public edition, published as versioned modules and dated 
 
 Never publish secrets. Example configurations use fictitious values. See [SECURITY](SECURITY.md) and [CONTRIBUTING](CONTRIBUTING.md).
 
-Applicable terms are in [LICENSE](LICENSE), module notices and [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). This edition includes AGPL-3.0 software and files with their own notices. The commercial option is described in the linked document.
+COORD is offered under two licensing options. [AGPL-3.0](LICENSE) permits private and commercial use subject to its copyleft terms. Distribution and, for modified versions, network access can trigger corresponding-source obligations. A separate [commercial licence](LICENSE-COMMERCIALE.md) may be agreed for proprietary integration without those copyleft obligations, on the terms of the contract. Module notices also apply.
 
-**Use restriction**: use and commercialization of the software are prohibited to the French Republic and to any connected entity or person — see [RESTRICTIONS.md](RESTRICTIONS.md).
+[RESTRICTIONS.md](RESTRICTIONS.md) describes the rights holder’s exclusion policy. It cannot narrow rights already granted under AGPL-3.0; the scope of any commercial authorisation depends on the applicable contract.
 
 Copyright © 2026 Denis Bouzon · ORCID https://orcid.org/0009-0007-8894-8902
