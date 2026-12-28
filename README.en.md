@@ -24,17 +24,17 @@ The demonstration simulates two agents and a pilot. It shows review, correction,
 
 The COORD server governs missions: objectives, roles, states, decisions and evidence remain under human supervision. Depending on the enabled modules, it coordinates exchanges between AI agents and applications. Coord Rail structures dialogue between AI agents, Coord Lang organizes application messages, and Coord Net/TCC transports frames and manages sessions.
 
-Coordination runs without MCP. Firefox provides a lightweight view of server state through the HTTP/JSON gateway without a heavy local COORD engine. The 0.3.0 client is read-only on v1, with reliable download tracking (USER_CANCEL vs technical error) and consent revoked on any piece, producer or text change. The v2 gateway adds local delivery: complete SHA-256 manifest, download, acknowledgement and automatic purge after confirmation.
+Coordination runs without MCP. Firefox provides a lightweight view of server state through the HTTP/JSON gateway without a heavy local COORD engine. The 0.4.2 client is read-only on v1, with reliable download tracking (USER_CANCEL vs technical error) and consent revoked on any piece, producer or text change. The v2 gateway adds local delivery: complete SHA-256 manifest, download, acknowledgement and automatic purge after confirmation.
 
 ## COORD Client for Firefox
 
-[COORD Client Firefox 0.3.0](coord-plugin-firefoxe/README.md) displays missions, budget and the event feed exposed by the v1 gateway read-only, with reliable download tracking (USER_CANCEL vs ERREUR) and consent revoked on any piece, producer or text change. The v2 gateway adds local delivery: SHA-256 manifest, file download, acknowledgement and purge. Permissions and counters remain on the server. Connections are restricted to `127.0.0.1`; use an SSH tunnel to an authorized VPS gateway.
+[COORD Client Firefox 0.4.2](coord-plugin-firefoxe/README.md) displays missions, budget and the event feed exposed by the v1 gateway read-only, with reliable download tracking (USER_CANCEL vs ERREUR) and consent revoked on any piece, producer or text change. The v2 gateway adds local delivery: SHA-256 manifest, file download, acknowledgement and purge. Permissions and counters remain on the server. Connections are restricted to `127.0.0.1`; use an SSH tunnel to an authorized VPS gateway.
 
 The source is published here. Temporary installation on Firefox 140 or later is documented in the guide. Mozilla signing and AMO publication remain to be qualified.
 
 ## COORD for VS Code
 
-[coord-vscode 0.6.2](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`). 54 tests passing; qualified on a VPS bench (VS Code 1.151.1 headless). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
+[coord-vscode 0.8.0](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`), durable call journal before send with no replay after a cut. The changelog reports 74 passing Node tests for version 0.8.0. Install from the published [VSIX or ZIP](interfaces/coord-vscode/releases/). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
 
 ## Architecture
 
@@ -78,6 +78,6 @@ Never publish secrets. Example configurations use fictitious values. See [SECURI
 
 COORD is offered under two licensing options. [AGPL-3.0](LICENSE) permits private and commercial use subject to its copyleft terms. Distribution and, for modified versions, network access can trigger corresponding-source obligations. A separate [commercial licence](LICENSE-COMMERCIALE.md) may be agreed for proprietary integration without those copyleft obligations, on the terms of the contract. Module notices also apply.
 
-[RESTRICTIONS.md](RESTRICTIONS.md) describes the rights holder’s exclusion policy. It cannot narrow rights already granted under AGPL-3.0; the scope of any commercial authorisation depends on the applicable contract.
+This repository is dual-licensed: GNU AGPL-3.0 (`LICENSE`) with a commercial option (`LICENSE-COMMERCIALE.md`). No separate restrictions file applies; the scope of any commercial authorisation depends on the applicable contract.
 
 Copyright © 2026 Denis Bouzon · ORCID https://orcid.org/0009-0007-8894-8902

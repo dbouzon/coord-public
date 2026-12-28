@@ -43,6 +43,10 @@ La référence annonce 25 vecteurs conformes. Consigner le SHA, la commande et l
 
 Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
 
+## COORD pour VS Code
+
+[coord-vscode 0.8.0](interfaces/coord-vscode/README.fr.md) ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec épinglage d'empreinte, passerelle A0 en lecture seule, secrets par identité serveur (commande `coord.setSecret`), consultation d'état explicite (`coord.consultState`), journal d'appel durable avant envoi sans rejeu après coupure. Le changelog rapporte 74 tests Node réussis pour la version 0.8.0. Installer depuis le [VSIX ou ZIP publié](interfaces/coord-vscode/releases/). Voir le [journal de l'extension](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0 uniquement ; aucune publication Marketplace.
+
 ## Contenu du dépôt
 
 | Dossier | Rôle |

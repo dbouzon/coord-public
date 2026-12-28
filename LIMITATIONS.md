@@ -8,8 +8,8 @@ Cette page dit ce que COORD **ne sait pas faire** ou **ne sait pas encore prouve
 
 ## Déploiement et installation
 
-- **Aucun paquet d'installation publié.** Ni PyPI, ni image Docker, ni binaire téléchargeable : le code se vérifie depuis ce dépôt (batteries, démonstration sans clé API), mais le déploiement serveur suit la procédure interne du VPS de production. Le parcours « machine vierge → serveur opérationnel en 10 minutes » n'existe pas encore.
-- **COORD Client Firefox 0.4.2** est disponible en source pour la consultation des missions, budgets et flux via v1 et la livraison Mission A via v2. Les connexions restent limitées à 127.0.0.1. La signature Mozilla et la distribution restent à qualifier. Les compteurs de tokens sont affichés par serveur lorsque la mesure est disponible. Voir le [guide](coord-plugin-firefoxe/README.fr.md).
+- **Paquets publiés : clients uniquement.** Le VSIX/ZIP de coord-vscode 0.8.0 (`interfaces/coord-vscode/releases/`) et le ZIP de COORD Client Firefox 0.4.2 (`coord-plugin-firefoxe/releases/`) sont publiés avec empreintes SHA-256. Ni PyPI, ni image Docker, ni binaire serveur : le code se vérifie depuis ce dépôt (batteries, démonstration sans clé API), mais le déploiement serveur suit la procédure interne du VPS de production. Le parcours « machine vierge → serveur opérationnel en 10 minutes » n'existe pas encore.
+- **COORD Client Firefox 0.4.2** est disponible en source pour la consultation des missions, budgets et flux via v1 et la livraison Mission A via v2. coord-vscode 0.8.0 est publié en VSIX/ZIP pour VS Code (ouverture et suivi de missions), 74 tests exécutés côté extension. Les connexions restent limitées à 127.0.0.1. La signature Mozilla et la distribution restent à qualifier. Les compteurs de tokens sont affichés par serveur lorsque la mesure est disponible. Voir le [guide](coord-plugin-firefoxe/README.fr.md).
 - **Routage inter-serveurs (Coord Net, ~30 %)** : transport local ou déporté (MCP) en place ; rien entre deux serveurs COORD distants.
 
 ## Interopérabilité A2A
