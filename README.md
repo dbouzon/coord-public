@@ -1,4 +1,4 @@
-# COORD — protocole de dialogue et de collaboration gouvernée entre IA
+# COORD — coordination basse couche des IA et des applications
 
 COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différents — Mistral (exécutant) et OpenAI (évaluateur indépendant), avec des connecteurs réels vers Mistral, OpenAI/Anthropic/Gemini — autour d'un même dépôt GitHub, **sans jamais qu'une IA valide son propre travail**. Chaque mission suit un cycle gouverné par un pilote humain : plan critiqué, exécution, réception indépendante ancrée au SHA, fusion réservée au pilote.
 
@@ -6,9 +6,16 @@ COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différen
 
 ## Coordination sur le serveur
 
+COORD fournit des protocoles légers de coordination basse couche pour les échanges entre IA et logiciels. Les missions produisent des livrables issus de propositions, de critiques et de révisions, avec réception indépendante et décision du pilote.
+
+
 Le serveur COORD gouverne les missions : objectifs, rôles, états, décisions et preuves restent sous le contrôle du pilote humain. Selon les modules activés, il coordonne les échanges des IA et des applications. Coord Rail structure les dialogues entre IA, Coord Lang organise les messages entre logiciels, et Coord Net/TCC transporte les trames et gère les sessions.
 
 Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. Firefox donne au pilote une vue légère de cet état via la passerelle HTTP/JSON, sans moteur COORD lourd sur le poste. La consultation v1 est en lecture seule. La livraison v2 permet de lancer Mission A et de confirmer les résultats téléchargés.
+
+## Performances mesurées
+
+Sur le banc historique Rail sur Net/TCC, les échanges atteignent **2,14 à 2,87 fois** le débit du témoin HTTP/JSON/TCP selon la taille des messages, en boucle locale sur un VPS à un vCPU. Il s’agit du débit du protocole mesuré, sans le temps de génération des modèles. Les garanties des transports diffèrent. Voir le [rapport et ses limites](rapport-stress-coord-lang-c-rail.md).
 
 ## Essayer COORD
 
