@@ -1,5 +1,9 @@
 # COORD Client for Firefox
 
+## Firefox 0.4.0 ZIP
+
+[Download the unsigned ZIP](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). Mozilla signing and real Firefox acceptance remain to be qualified.
+
 Firefox WebExtension for COORD. The v1 gateway is read-only. The v2 delivery section can launch Mission A, download verified results and acknowledge delivery, triggering server-side purge. The server owns permissions and counters. No local executable or credential is bundled.
 
 ## Try it
