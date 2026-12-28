@@ -1,7 +1,7 @@
 # COORD pour VS Code (coord-vscode)
 
 Extension VS Code autonome permettant d'ouvrir une mission sur un serveur
-COORD, de retrouver une mission et de suivre les échanges des IA depuis
+COORD, de retrouver une mission et de suivre son état depuis
 VS Code. COORD reste responsable de la coordination, des droits, des états,
 des décisions et de la persistance. MCP reste facultatif.
 
