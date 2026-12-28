@@ -112,5 +112,7 @@ Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTI
 
 COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), reproduite dans [`LICENSE`](LICENSE), autorise les usages privés et commerciaux sous ses conditions de copyleft. La distribution et, pour une version modifiée, l’accès par réseau peuvent entraîner des obligations de fourniture du code source. Une [licence commerciale distincte](LICENSE-COMMERCIALE.md) peut être accordée par contrat pour une intégration propriétaire sans ces obligations de copyleft, selon les conditions convenues. Contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
+[RESTRICTIONS.md](RESTRICTIONS.md) décrit la politique d’exclusion du titulaire. Elle ne réduit pas les droits accordés sous AGPL-3.0. Les autorisations commerciales dépendent du contrat applicable.
+
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licences : AGPL-3.0 et commerciale.
 
