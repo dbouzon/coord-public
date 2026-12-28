@@ -51,3 +51,9 @@ prouvant l'expurgation fail-closed).
 
 ## Statut
 Dépôt de pré-publication : le push vers GitHub est réservé au pilote humain.
+
+## Suivi de consolidation
+
+La source de développement COORD a regroupé le code vivant dans `coord-a2a/` et retiré son ancien arbre `a2a/`. Le dossier `a2a/` de ce dépôt public reste historique. Les empreintes et méthodes d’extraction ci-dessus décrivent les releases déjà publiées.
+
+Le module vivant du monorepo utilise l’API du moteur par un remplacement local. Sa distribution autonome exige de résoudre cette dépendance et celles du socle commun. La qualification de l’extraction reste ouverte. Aucune nouvelle release de code autonome n’est annoncée par cette mise à jour documentaire.

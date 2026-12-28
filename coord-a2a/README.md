@@ -17,3 +17,9 @@ Chaque nouvelle version du module coord-a2a est publiée dans un sous-répertoir
 ## Licence
 
 **AGPL-3.0-only + option commerciale** (détenteur des droits : Denis Bouzon, ORCID 0009-0007-8894-8902). Voir [v1.1.0-raccord/LICENSE](v1.1.0-raccord/LICENSE).
+
+## État de la consolidation
+
+Le développement COORD utilise désormais `coord-a2a/` comme arbre vivant et a retiré l’ancien arbre `a2a/` de son monorepo. Le dossier `a2a/` de cette édition publique reste une archive historique. Les versions publiques figées restent inchangées.
+
+La consolidation du monorepo ne constitue pas une nouvelle release autonome. Le code vivant utilise le moteur COORD ; la qualification hors monorepo et la résolution de `coord-commun` restent nécessaires. Voir [la provenance](PROVENANCE.md).
