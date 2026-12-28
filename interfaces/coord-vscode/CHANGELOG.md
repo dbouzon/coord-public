@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.0 — 2026-12-28 (code source, #275)
+
+- Nouvelle commande `coord.openMissionVscode` (« COORD : Ouvrir une mission VS Code ») : saisie des paramètres `tache` (obligatoire), `depot`, `branche`, `consigne` (optionnels), confirmation explicite, appel Lang `mission-vscode.open` avec `params.type = "mission-vscode"` (`src/commands/openMissionVscode.ts`, `src/mission/client.ts`, `src/mission/controller.ts`, `src/protocol/types.ts`, `src/protocol/validation.ts`).
+- Validation stricte de la demande côté client (`validateOpenMissionVscodeRequest`) : champs inconnus refusés, aucune valeur par défaut silencieuse.
+- Règle de coupure inchangée : aucun rejeu automatique, résolution par `call.state.v1` (`resoudreInconnu` réutilisé via `appeler`).
+- Tests : validation, commande (déclenchement/annulation), interop natif avec serveur mock (58 tests au total).
+- Recette : `npm ci` OK, `npx tsc -p ./` OK, `node out/tests/extension.test.js` → ALL TESTS PASS.
+
+- Rejeu VPS rapporté sur #276/#277 avec le client TypeScript et le harnais Go. Au palier 50, 972/1000 appels réussis et 28 refus de connexion. Le plafond de sessions est de 50 par port. L’exécution métier Manager reste désactivée (503).
+
 ## 0.6.2 — 2026-12-24 (release `coord-vscode-v0.6.2`)
 
 - Fusion de la PR #254 (issue #253, SHA `7812cfae1a4447735976428b5b6183926063ea38`, commit de fusion `f31e4c7415eca03e95d9f9c014ce68af72d2283f`).

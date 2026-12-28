@@ -4,6 +4,12 @@ Autonomous VS Code extension to open a mission on a COORD server, retrieve a
 mission and follow AI exchanges from VS Code. COORD remains responsible for
 coordination, rights, states, decisions and persistence. MCP stays optional.
 
+## Version 0.7.0
+
+`coord.openMissionVscode` sends `mission-vscode.open` over CNET/TCC and Coord Lang after confirmation. The task is required; repository, branch and instructions are optional. Coord Rail remains on the server.
+
+The Manager definition is a draft and business execution remains disabled (`503 EXECUTION_NON_CONFIGUREE`). The reported VPS replay used the TypeScript client and Go harness. At 50 clients, 972/1000 calls succeeded and 28 connections were refused. See the [strike report](https://github.com/dbouzon/coord/pull/276#issuecomment-8147580631).
+
 ## Status
 
 Lots P0–P5 of M-COORD-VSCODE-01 (#246) are implemented and received as

@@ -5,6 +5,12 @@ COORD, de retrouver une mission et de suivre les échanges des IA depuis
 VS Code. COORD reste responsable de la coordination, des droits, des états,
 des décisions et de la persistance. MCP reste facultatif.
 
+## Version 0.7.0
+
+La commande « COORD : Ouvrir une mission VS Code » (`coord.openMissionVscode`) transmet `mission-vscode.open` via CNET/TCC et Coord Lang. La tâche est obligatoire ; dépôt, branche et consigne sont facultatifs. Une confirmation précède l’envoi. Coord Rail reste côté serveur.
+
+La matrice est disponible dans Manager en brouillon. Son exécution métier reste désactivée et renvoie `503 EXECUTION_NON_CONFIGUREE`. Le rejeu VPS a qualifié le client TypeScript avec le harnais Go. Au palier 50, 972/1000 appels ont réussi et 28 connexions ont été refusées. Voir le [rapport de strike](https://github.com/dbouzon/coord/pull/276#issuecomment-8147580631).
+
 ## État
 
 Les lots P0 à P5 de M-COORD-VSCODE-01 (#246) sont implémentés et reçus
