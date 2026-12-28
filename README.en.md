@@ -1,8 +1,14 @@
-# COORD — human-governed multi-agent coordination
+# COORD — low-level coordination for AI agents and applications
 
 COORD organizes missions involving AI agents and applications. A human pilot sets the objective and decides on acceptance. An executor submits work and a separate evaluator reviews it. Decisions refer to a code revision and a fingerprint of the evidence.
 
 [Français](README.md) · [HTML overview](index.html) · [Specification 1.0](docs/spec/coord-spec-1.0.md) · [Changelog](CHANGELOG.md)
+
+COORD provides lightweight low-level coordination protocols. Missions produce deliverables through proposals, criticism and revision, with independent review and a human decision.
+
+## Measured performance
+
+On the historical Rail over Net/TCC loopback benchmark on a single-vCPU VPS, throughput was **2.14–2.87×** that of the HTTP/JSON/TCP control, depending on payload size. This measures protocol throughput and excludes model generation time. Transport guarantees differ. See the [report and limitations](rapport-stress-coord-lang-c-rail.md).
 
 ## Try it locally
 

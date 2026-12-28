@@ -32,8 +32,8 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <body>
 <header>
 <p class="muted">COORD · Édition publique · 21 décembre 2026</p>
-<h1>Coordonner les IA et les applications</h1>
-<p>Une mission définit l’objectif et les rôles. Un pilote humain décide de la réception. Les échanges et les preuves restent liés à une révision du travail.</p>
+<h1>Coordination basse couche des IA et des applications</h1>
+<p>Des protocoles légers structurent les échanges sur le serveur. Les missions produisent des livrables coordonnés, critiqués et révisés. Le pilote humain décide de leur réception.</p>
 <nav aria-label="Navigation principale">
 <a href="#essayer">Essayer</a><a href="#architecture">Architecture</a><a href="#preuves">Preuves</a><a href="#limites">Limites</a>
 <a href="README.en.md" lang="en">English</a><a href="https://github.com/dbouzon/coord-public">Dépôt GitHub</a>
@@ -85,9 +85,9 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <tr><td>Net/TCC</td><td>CNET v2, TCC v0.2</td><td><a href="coord-net/python/README.md">Tests Python</a></td></tr>
 <tr><td>Annuaire, Manager, Mission</td><td>Services applicatifs, disponibilité selon version</td><td><a href="PROVENANCE.md">Provenance</a> · <a href="LIMITATIONS.md">Limites</a></td></tr>
 </tbody></table></div>
-<h3>Comparer avec HTTP/JSON/TCP</h3>
-<p>Le <a href="rapport-stress-coord-lang-c-rail.md">rapport comparatif</a> présente les mesures historiques sur un VPS à un vCPU, en boucle locale. À 5 710 octets, Rail natif a atteint 2 186 conversations/s contre 763 pour le témoin HTTP. Lang C en lot de 8 a atteint 1 526 messages/s contre 1 178 pour son témoin HTTP.</p>
-<p>Les deux essais mesurent des travaux différents. Les garanties des transports diffèrent. Ces valeurs ne prédisent pas le débit en production.</p>
+<h3>Débit basse couche mesuré</h3>
+<p>Rail sur Net/TCC a atteint 2,14 à 2,87 fois le débit du témoin HTTP/JSON/TCP selon la taille des messages. Le <a href="rapport-stress-coord-lang-c-rail.md">rapport comparatif</a> présente les mesures historiques sur un VPS à un vCPU, en boucle locale. À 5 710 octets, Rail natif a atteint 2 186 conversations/s contre 763 pour le témoin HTTP. Lang C en lot de 8 a atteint 1 526 messages/s contre 1 178 pour son témoin HTTP.</p>
+<p>Les deux essais mesurent des travaux différents. Les garanties des transports diffèrent. Ces valeurs excluent le temps de génération des modèles et ne prédisent pas le débit en production.</p>
 <p><a href="spikes/rail/README.md">Banc Rail et données historiques</a> · Le lanceur public Rail présente une incompatibilité d’API Net sur l’essai réalisé lors de cette mise à jour. Les chiffres historiques restent associés à leur banc d’origine.</p>
 </section>
 <section id="limites">

@@ -2,7 +2,7 @@
 
 [Français](README.md) · [Changelog](CHANGELOG.md) · [License](LICENSE.md)
 
-Orchestration language for addressed COORD packets, intentions, canonical fingerprints, replay handling and participant discovery.
+Low-level messaging protocol for addressed COORD packets, intentions, canonical fingerprints, replay handling and participant discovery.
 
 ## References
 

@@ -1,5 +1,12 @@
 # CHANGELOG — COORD
 
+## Présentation publique — 28/12/2026
+
+- README FR/EN et index HTML : coordination basse couche des IA et applications, livrables issus de propositions, critiques et révisions.
+- Débit Rail sur Net/TCC : rapport historique de 2,14 à 2,87× face au témoin HTTP/JSON/TCP sur VPS en boucle locale. Conditions et limites liées au rapport ; temps de génération des modèles exclu.
+- Guides Coord Lang FR/EN : terminologie de messagerie basse couche.
+
+
 ## COORD Client Firefox 0.3.0 — 27/12/2026
 
 - Livraison locale v2 (M-COORD-MISSIONS-LIVRAISON-01, PR #267 fusionnée, merge `4915338`) : passerelle `/api/client/v2` avec catalogue, lancement idempotent, statut, manifeste SHA-256, téléchargement, accusé et purge.

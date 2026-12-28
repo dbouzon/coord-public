@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [Changelog](CHANGELOG.md) · [Licence](LICENSE.md)
 
-**Coord Lang** est le langage d'orchestration du bus des IA de COORD by COORD : des paquets adressés (role@process), une intention à vocabulaire fermé (CONTRIBUTION, VERDICT, DEMANDE, INFO, ECHEC_TECHNIQUE, GOUVERNANCE), une empreinte canonique sha256-jcs anti-replay, une monotonie du tour — et une gouvernance humaine obligatoire par architecture (SEC-01). Voir le README racine.
+**Coord Lang** est le protocole de messagerie basse couche du bus des IA et applications de COORD : des paquets adressés (role@process), une intention à vocabulaire fermé (CONTRIBUTION, VERDICT, DEMANDE, INFO, ECHEC_TECHNIQUE, GOUVERNANCE), une empreinte canonique sha256-jcs anti-replay, une monotonie du tour — et une gouvernance humaine obligatoire par architecture (SEC-01). Voir le README racine.
 
 Ce répertoire est le **répertoire module unique** de Coord Lang sur `main` : spécifications, implémentation de référence, notes de release, recettes et rapports.
 
