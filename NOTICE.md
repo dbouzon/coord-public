@@ -11,6 +11,3 @@ Option de licence commerciale : COORD peut être intégré dans un produit
 fermé sans obligation de publier vos sources, sous licence négociée.
 Contact : Denis Bouzon (ORCID 0009-0007-8894-8902).
 
-**Restriction** : l'usage et la commercialisation sont interdits à la
-République française et à toute entité ou personne connexe — voir
-[RESTRICTIONS.md](RESTRICTIONS.md).
