@@ -1,5 +1,9 @@
 # COORD Client for Firefox
 
+## Firefox 0.4.1 ZIP
+
+[Download the unsigned ZIP](releases/coord-client-firefox-0.4.1.zip) · [SHA-256](releases/coord-client-firefox-0.4.1.zip.sha256). Improved delivery recovery; real Firefox acceptance and Mozilla signing remain to be qualified.
+
 ## Firefox 0.4.0 ZIP
 
 [Download the unsigned ZIP](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). Mozilla signing and real Firefox acceptance remain to be qualified.

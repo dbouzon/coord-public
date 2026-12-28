@@ -1,5 +1,9 @@
 # COORD Client pour Firefox
 
+## ZIP Firefox 0.4.1
+
+[Télécharger le ZIP non signé](releases/coord-client-firefox-0.4.1.zip) · [SHA-256](releases/coord-client-firefox-0.4.1.zip.sha256). Reprise de livraison renforcée ; recette Firefox réelle et signature Mozilla à qualifier.
+
 ## ZIP Firefox 0.4.0
 
 [Télécharger le ZIP non signé](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). La signature Mozilla et la recette Firefox réelle restent à qualifier.
