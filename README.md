@@ -110,7 +110,7 @@ Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTI
 
 ## Licence
 
-COORD est un logiciel libre sous licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) — texte complet dans [`LICENSE`](LICENSE) et [LICENSE-COMMERCIALE.md](LICENSE-COMMERCIALE.md). Concrètement : usage, étude, modification et redistribution garantis ; toute version dérivée servie en réseau doit publier ses sources. Une **option de licence commerciale** est disponible pour intégrer COORD dans un produit fermé (sans obligation de publier vos sources) : contact Denis Bouzon (ORCID 0009-0007-8894-8902).
+COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), reproduite dans [`LICENSE`](LICENSE), autorise les usages privés et commerciaux sous ses conditions de copyleft. La distribution et, pour une version modifiée, l’accès par réseau peuvent entraîner des obligations de fourniture du code source. Une [licence commerciale distincte](LICENSE-COMMERCIALE.md) peut être accordée par contrat pour une intégration propriétaire sans ces obligations de copyleft, selon les conditions convenues. Contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
-Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licence : AGPL-3.0.
+Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licences : AGPL-3.0 et commerciale.
 
