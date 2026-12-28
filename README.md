@@ -2,7 +2,7 @@
 
 COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différents — Mistral (exécutant) et OpenAI (évaluateur indépendant), avec des connecteurs réels vers Mistral, OpenAI/Anthropic/Gemini — autour d'un même dépôt GitHub, **sans jamais qu'une IA valide son propre travail**. Chaque mission suit un cycle gouverné par un pilote humain : plan critiqué, exécution, réception indépendante ancrée au SHA, fusion réservée au pilote.
 
-> **Ce dépôt est la racine canonique du code COORD** depuis le 29/11/2026 (migration vérifiée octet par octet depuis `osnias-clearing/coord/`). Le dossier public `osnias-clearing/coord/` reste servi à titre historique : [page COORD](https://www.osnias-clearing.com/coord/) et [archive coord-v1.0-v1.5.zip](https://www.osnias-clearing.com/coord-v1.0-v1.5.zip).
+> **Ce dépôt est l’édition publique de COORD.** Il contient un cliché historique et des publications versionnées. Le développement se poursuit dans le dépôt privé `dbouzon/coord`, sans synchronisation automatique. Voir [la provenance](PROVENANCE.md). Le dossier `osnias-clearing/coord/` reste servi à titre historique : [page COORD](https://www.osnias-clearing.com/coord/) et [archive coord-v1.0-v1.5.zip](https://www.osnias-clearing.com/coord-v1.0-v1.5.zip).
 
 ## Coordination sur le serveur
 
@@ -17,19 +17,29 @@ Le travail de coordination est déporté sur le serveur et fonctionne sans MCP. 
 
 Sur le banc historique Rail sur Net/TCC, les échanges atteignent **2,14 à 2,87 fois** le débit du témoin HTTP/JSON/TCP selon la taille des messages, en boucle locale sur un VPS à un vCPU. Il s’agit du débit du protocole mesuré, sans le temps de génération des modèles. Les garanties des transports diffèrent. Voir le [rapport et ses limites](rapport-stress-coord-lang-c-rail.md).
 
-## Essayer COORD
-
-Cloner le dépôt, puis depuis la racine :
+## Essayer COORD sans clé API
 
 ```sh
+git clone https://github.com/dbouzon/coord-public.git
+cd coord-public
 sh run_demo_v15.sh
 ```
 
 Python 3 suffit (stdlib uniquement) : aucun compte, aucune clé API. La démonstration rejoue une mission simulée complète, décrite dans `demo/demo_v15.py` : soumission, **refus d'auto-réception**, demande de correction, nouvelle soumission, réception humaine et contrôle d'empreinte. Résultat attendu : scénario conforme, code de sortie 0, sortie à consigner telle quelle en cas de réclamation.
 
+## Vérifier sa propre implémentation
+
+Commencer par la [spécification COORD 1.0](docs/spec/coord-spec-1.0.md), puis consulter les vecteurs et les règles de réception dans [les tests de conformité v1.5](docs/conformite-v15/). Pour rejouer la comparaison de référence depuis la racine :
+
+```sh
+python3 docs/conformite-v15/runner_conformite.py docs/conformite-v15
+```
+
+La référence annonce 25 vecteurs conformes. Consigner le SHA, la commande et la sortie obtenue pour toute comparaison. La démonstration utilise des identités simulées et ne prouve pas l’authentification de production. Une mission réelle exige des connecteurs configurés et l’autorisation du pilote.
+
 ## COORD Client pour Firefox
 
-[COORD Client Firefox 0.3.1](coord-plugin-firefoxe/README.fr.md) affiche les missions, le budget et le flux via v1 en lecture seule. Via v2, il lance Mission A et livre les résultats vérifiés sur le poste du pilote. Les droits restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
+[COORD Client Firefox 0.4.2](coord-plugin-firefoxe/README.fr.md) affiche les missions, le budget et le flux via v1 en lecture seule. Via v2, il lance Mission A et livre les résultats vérifiés sur le poste du pilote. Les droits restent côté serveur. Les connexions sont limitées à `127.0.0.1` ; pour un VPS, utiliser un tunnel SSH vers une passerelle autorisée.
 
 Le code source est publié dans ce dépôt. Le chargement temporaire est documenté pour Firefox 140 ou ultérieur. La signature Mozilla et la publication sur AMO restent à qualifier. Voir aussi le [guide anglais](coord-plugin-firefoxe/README.md) et le [journal du client](coord-plugin-firefoxe/CHANGELOG.md).
 
@@ -112,14 +122,13 @@ Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTI
 
 ## Édition publique et gouvernance
 
-- **Édition publique** : https://github.com/dbouzon/coord-public — vitrine et publications versionnées (Coord Lang, Coord Rail, Coord Pivot, Coord A2A, catalogue des API). Ce dépôt est la **source de vérité** ; le flux est à sens unique privé → public, **sans synchronisation automatique**.
-- **Gouvernance du projet** : [`PROVENANCE.md`](PROVENANCE.md) (paternité, cliché figé de l'édition publique), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`NOTICE.md`](NOTICE.md), [`TRADEMARK.md`](TRADEMARK.md), [`DOI.md`](DOI.md) — ancrés ici côté source de vérité, publiés dans l'édition publique.
+- **Édition publique** : https://github.com/dbouzon/coord-public — vitrine et publications versionnées (Coord Lang, Coord Rail, Coord Pivot, Coord A2A, catalogue des API). Le dépôt privé est la source de développement. Les versions publiques sont des publications figées, sans synchronisation automatique.
+- **Gouvernance du projet** : [`PROVENANCE.md`](PROVENANCE.md) (paternité, cliché figé de l'édition publique), [`SECURITY.md`](SECURITY.md), [`CONTRIBUTING.md`](CONTRIBUTING.md), [`NOTICE.md`](NOTICE.md), [`TRADEMARK.md`](TRADEMARK.md), [`DOI.md`](DOI.md) — publiés avec cette édition.
 
 ## Licence
 
 COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), reproduite dans [`LICENSE`](LICENSE), autorise les usages privés et commerciaux sous ses conditions de copyleft. La distribution et, pour une version modifiée, l’accès par réseau peuvent entraîner des obligations de fourniture du code source. Une [licence commerciale distincte](LICENSE-COMMERCIALE.md) peut être accordée par contrat pour une intégration propriétaire sans ces obligations de copyleft, selon les conditions convenues. Contact Denis Bouzon (ORCID 0009-0007-8894-8902).
 
-[RESTRICTIONS.md](RESTRICTIONS.md) décrit la politique d’exclusion du titulaire. Elle ne réduit pas les droits accordés sous AGPL-3.0. Les autorisations commerciales dépendent du contrat applicable.
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licences : AGPL-3.0 et commerciale.
 
