@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.0 — 2026-12-28 (correctifs ticket de relecture, PR #280, audit #279)
+
+- Journalisation du `request_id` avant l'envoi, persistée (`globalState` `coord.dernierAppel`) et restaurée au démarrage ; si la journalisation échoue, rien n'est envoyé (`src/mission/client.ts`, `src/extension.ts`).
+- Toute erreur postérieure à l'envoi (JSON illisible, trame inattendue) devient une issue indéterminée résolue par `call.state.v1`, sans rejeu.
+- `mission_id` repris depuis `call.state.v1` quand le succès est retrouvé après coupure (`ChargeEtatAppel.mission_id`).
+- Un succès sans `missionId` n'efface plus la mission active (`src/mission/controller.ts`).
+- `AppelNonConfirme` : avertissement « ne relancez pas » au lieu d'une erreur (`src/commands/openMission*.ts`).
+- Description corrigée : « suivre son état » (package.json, README EN/FR).
+- Tests : 5 nouveaux (`tests/coupure.test.ts`), 74 tests exécutés en node, tous PASS. Audit sécurité #279 : PASS (rapport #8149222754).
+
 ## 0.7.0 — 2026-12-28 (code source, #275)
 
 - Nouvelle commande `coord.openMissionVscode` (« COORD : Ouvrir une mission VS Code ») : saisie des paramètres `tache` (obligatoire), `depot`, `branche`, `consigne` (optionnels), confirmation explicite, appel Lang `mission-vscode.open` avec `params.type = "mission-vscode"` (`src/commands/openMissionVscode.ts`, `src/mission/client.ts`, `src/mission/controller.ts`, `src/protocol/types.ts`, `src/protocol/validation.ts`).
