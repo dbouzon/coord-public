@@ -23,6 +23,7 @@ Ce fichier rassemble les éléments de preuve de paternité et d'antériorité d
 - Tout le code publié dans ce dépôt est distribué sous double licence : GNU AGPL-3.0 (`LICENSE`) avec option commerciale (`LICENSE-COMMERCIALE.md`). Les versions jusqu'à v1.0.0 incluse avaient été publiées sous AGPL-3.0 seul ; la mention Business Source License 1.1 est obsolète.
 - L'infrastructure de production (déploiement VPS, secrets, builds épinglés, historique complet de développement) reste privée ; seul le contenu publié dans ce dépôt est couvert par la double licence.
 - Versions publiées : COORD v1.5 (activée le 25/11/2026), COORD-RAIL moteur v1.2.2 (dictionnaire v1.1, spécification v3.9 figée ; voir `coord-rail/CHANGELOG.md`).
+- Artefacts clients publiés dans ce dépôt (empreintes SHA-256 dans les fichiers `.sha256` voisins) : COORD Client Firefox 0.4.2 (`coord-plugin-firefoxe/releases/`), coord-vscode 0.8.0 VSIX + ZIP (`interfaces/coord-vscode/releases/`, 45 fichiers, arbre source `009a8b7` du dépôt privé).
 
 ## Cliché historique du code racine
 
