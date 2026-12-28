@@ -1,5 +1,9 @@
 # COORD Client pour Firefox
 
+## ZIP Firefox 0.4.0
+
+[Télécharger le ZIP non signé](releases/coord-client-firefox-0.4.0.zip) · [SHA-256](releases/coord-client-firefox-0.4.0.zip.sha256). La signature Mozilla et la recette Firefox réelle restent à qualifier.
+
 Extension Firefox COORD. La passerelle v1 est en lecture seule. La livraison v2 permet de lancer Mission A, de télécharger les résultats vérifiés et d’accuser réception, ce qui déclenche la purge côté serveur. Les droits et compteurs restent côté serveur. Aucun exécutable ni secret n’est embarqué.
 
 ## Essayer
