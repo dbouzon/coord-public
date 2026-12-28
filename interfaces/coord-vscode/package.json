@@ -1,7 +1,7 @@
 {
   "name": "coord-vscode",
   "displayName": "COORD",
-  "description": "Ouvrir une mission sur le serveur COORD et suivre les échanges des IA depuis VS Code.",
+  "description": "Ouvrir une mission sur le serveur COORD et suivre son état depuis VS Code.",
   "version": "0.7.0",
   "publisher": "coord",
   "license": "AGPL-3.0-only",
