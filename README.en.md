@@ -1,5 +1,21 @@
 # COORD — low-level coordination for AI agents and applications
 
+## Why COORD?
+
+**A2A delegates. MCP connects tools. LangGraph orchestrates. COORD governs acceptance.**
+
+Agents can communicate, call tools and chain tasks. A mission raises another question **who may accept a deliverable, and on what evidence?**
+
+COORD governs the mission around these exchanges, independently of models and providers.
+
+- **Separation of roles** — An executor cannot accept its own work. An independent evaluator reviews the deliverable.
+- **Anchored verdict** — The verdict refers to the deliverable SHA and evidence fingerprint. A change makes the previous acceptance obsolete.
+- **Human authority** — Closure, merging and activation remain the human pilot’s decisions.
+- **Budget control** — A billable call subject to budget control requires a prior reservation. Without one, the call is refused.
+
+COORD can govern missions using A2A, MCP, LangGraph or conventional applications. Available guarantees depend on the modules and their qualification. The [local demonstration](#try-it-locally) shows rejection of self-validation and fingerprint checking with simulated identities.
+
+
 COORD organizes missions involving AI agents and applications. A human pilot sets the objective and decides on acceptance. An executor submits work and a separate evaluator reviews it. Decisions refer to a code revision and a fingerprint of the evidence.
 
 [Français](README.md) · [HTML overview](index.html) · [Specification 1.0](docs/spec/coord-spec-1.0.md) · [Changelog](CHANGELOG.md)
