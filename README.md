@@ -1,5 +1,21 @@
 # COORD — coordination basse couche des IA et des applications
 
+## Pourquoi COORD ?
+
+**A2A délègue. MCP outille. LangGraph orchestre. COORD réceptionne.**
+
+Les agents peuvent communiquer, appeler des outils et enchaîner des tâches. Une mission pose une autre question **qui a le droit de déclarer un livrable recevable, et sur quelles preuves ?**
+
+COORD gouverne la mission autour de ces échanges, indépendamment des modèles et des fournisseurs.
+
+- **Séparation des rôles** — L’exécutant ne réceptionne pas son propre travail. Un évaluateur indépendant examine le livrable.
+- **Verdict ancré** — Le verdict est lié au SHA du livrable et à l’empreinte des preuves. Une modification rend la réception précédente obsolète.
+- **Pilote humain** — La décision de clôture, de fusion ou d’activation appartient au pilote.
+- **Budget contrôlé** — Lorsqu’un appel facturable est soumis au contrôle budgétaire, une réservation préalable est requise. Sans réservation, l’appel est refusé.
+
+COORD peut gouverner des missions utilisant A2A, MCP, LangGraph ou des applications classiques. Les garanties effectivement disponibles dépendent des modules et de leur qualification. La [démonstration locale](#essayer-coord-sans-clé-api) permet de vérifier le refus d’auto-réception et le contrôle d’empreinte avec des identités simulées.
+
+
 COORD est le logiciel qui fait dialoguer des agents IA de laboratoires différents — Mistral (exécutant) et OpenAI (évaluateur indépendant), avec des connecteurs réels vers Mistral, OpenAI/Anthropic/Gemini — autour d'un même dépôt GitHub, **sans jamais qu'une IA valide son propre travail**. Chaque mission suit un cycle gouverné par un pilote humain : plan critiqué, exécution, réception indépendante ancrée au SHA, fusion réservée au pilote.
 
 > **Ce dépôt est l’édition publique de COORD.** Il contient un cliché historique et des publications versionnées. Le développement se poursuit dans le dépôt privé `dbouzon/coord`, sans synchronisation automatique. Voir [la provenance](PROVENANCE.md). Le dossier `osnias-clearing/coord/` reste servi à titre historique : [page COORD](https://www.osnias-clearing.com/coord/) et [archive coord-v1.0-v1.5.zip](https://www.osnias-clearing.com/coord-v1.0-v1.5.zip).
