@@ -53,6 +53,46 @@ jobs:
             exit 1
           fi
 
+  coord-linear:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+      - name: Connecteur Python (recette et syntaxe)
+        run: |
+          set -euo pipefail
+          python3 -m py_compile connecteur/coord-linear/coord_linear.py connecteur/coord-linear/test_coord_linear.py
+          sh connecteur/coord-linear/run.sh | tee "$RUNNER_TEMP/coord-linear.log"
+          grep -Ex 'RESUME: [1-9][0-9]* PASS, 0 FAIL, (0|1) BLOCKED' "$RUNNER_TEMP/coord-linear.log"
+          # Seul le renvoi explicite vers le banc integre est admis.
+          if grep -q '^\[BLOCKED\]' "$RUNNER_TEMP/coord-linear.log"; then
+            test "$(grep -c '^\[BLOCKED\]' "$RUNNER_TEMP/coord-linear.log")" -eq 1
+            grep -Fx '[BLOCKED] interop_python_go_288 - exécuter le banc Manager séparé' "$RUNNER_TEMP/coord-linear.log"
+          fi
+      - name: Mission Linear (vet, race et stress x20)
+        working-directory: go
+        run: |
+          go vet ./cmd/coord-manager ./internal/manager/mission
+          go test -race -count=1 ./cmd/coord-manager ./internal/manager/mission
+          go test -race -count=20 -run Linear ./cmd/coord-manager ./internal/manager/mission
+      - name: Compiler le vrai Manager
+        working-directory: go
+        run: go build -o "$RUNNER_TEMP/coord-manager-linear" ./cmd/coord-manager
+      - name: Banc integre Python-Go Net/TCC/Lang (crash, reprise, ACK)
+        run: |
+          set -euo pipefail
+          python3 recette/banc-290/qualif_manager.py "$RUNNER_TEMP/coord-manager-linear" 18790 | tee "$RUNNER_TEMP/qualif-linear.log"
+          test "$(grep -c '^\[QUALIF-290\] PASS ' "$RUNNER_TEMP/qualif-linear.log")" -eq 12
+          grep -F 'PHASE1_DONE ECHECS=0' "$RUNNER_TEMP/qualif-linear.log"
+          grep -F 'PHASE2_DONE ECHECS=0' "$RUNNER_TEMP/qualif-linear.log"
+
   pivot:
     runs-on: ubuntu-latest
     steps:

@@ -15,6 +15,7 @@ import (
 	"log"
 	"net"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 )
@@ -54,7 +55,9 @@ func main() {
 	app.missionlinear = mls
 	if chemin := os.Getenv("COORD_LINEAR_TRANSPORT_CONFIG"); chemin != "" {
 		arreter, err := mls.demarrerTransportLinear(chemin)
-		if err != nil { log.Fatal("transport Linear invalide : ", err) }
+		if err != nil {
+			log.Fatal("transport Linear invalide : ", err)
+		}
 		defer arreter()
 	}
 	handler := app.handler(http.FileServer(http.FS(ui)))

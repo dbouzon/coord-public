@@ -8,9 +8,7 @@
   "kind": "python-library",
   "binary": "",
   "assets": [
-    "coord_rail11.py",
-    "coord_rail_grammar.py",
-    "tests/test_coord_rail11.py"
+    "coord_rail11.py"
   ],
   "tcp": [],
   "role": "library",
