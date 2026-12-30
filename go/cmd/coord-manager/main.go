@@ -48,6 +48,11 @@ func main() {
 	}
 	app := newApp(token, *inventory)
 	app.apiCatalogue = *apiCatalogue
+	mvs, err := nouveauMissionVscodeService()
+	if err != nil {
+		log.Fatal("définition mission-vscode invalide : ", err)
+	}
+	app.missionvscode = mvs
 	mls, err := nouveauMissionLinearService()
 	if err != nil {
 		log.Fatal("définition mission-linear invalide : ", err)
