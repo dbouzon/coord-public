@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "demande",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,128}$"
+    },
+    "instance_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,128}$"
+    },
+    "organisation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issue": {
+      "type": "string",
+      "minLength": 1
+    },
+    "titre": {
+      "type": "string"
+    },
+    "texte": {
+      "type": "string",
+      "minLength": 1
+    },
+    "echeance_s": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "request_id",
+    "instance_id",
+    "organisation",
+    "session",
+    "issue",
+    "titre",
+    "texte",
+    "echeance_s"
+  ],
+  "additionalProperties": false,
+  "$comment": "Copyright © 2026 Denis Bouzon | ORCID https://orcid.org/0009-0007-8894-8902 | SPDX-License-Identifier: AGPL-3.0-only"
+}

@@ -47,6 +47,16 @@ func main() {
 	}
 	app := newApp(token, *inventory)
 	app.apiCatalogue = *apiCatalogue
+	mls, err := nouveauMissionLinearService()
+	if err != nil {
+		log.Fatal("définition mission-linear invalide : ", err)
+	}
+	app.missionlinear = mls
+	if chemin := os.Getenv("COORD_LINEAR_TRANSPORT_CONFIG"); chemin != "" {
+		arreter, err := mls.demarrerTransportLinear(chemin)
+		if err != nil { log.Fatal("transport Linear invalide : ", err) }
+		defer arreter()
+	}
 	handler := app.handler(http.FileServer(http.FS(ui)))
 	srv := &http.Server{
 		Handler: handler, ReadHeaderTimeout: 5 * time.Second,
@@ -72,4 +82,5 @@ func loopbackHost(host string) bool {
 	h = strings.Trim(h, "[]")
 	return h == "localhost" || (net.ParseIP(h) != nil && net.ParseIP(h).IsLoopback())
 }
+
 

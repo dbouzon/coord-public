@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/coord-linear/demande-lang.schema.json",
+  "title": "Demande Lang déposée par coord-linear vers la mission (contrat synchronisé avec #288)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["identifiant", "espace", "session", "issue", "titre", "texte", "echeance"],
+  "properties": {
+    "identifiant": {"type": "string", "minLength": 1, "description": "identifiant stable de la demande (request_id), réutilisé pour le rejou idempotent"},
+    "espace": {"type": "string", "minLength": 1, "description": "organisation Linear autorisée"},
+    "session": {"type": "string", "minLength": 1},
+    "issue": {"type": "string", "minLength": 1, "description": "identifiant de l'issue Linear"},
+    "titre": {"type": "string"},
+    "texte": {"type": "string", "description": "contenu brut reçu ; texte non fiable, sans choix de destinataire ni action"},
+    "echeance": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$", "description": "échéance UTC de la réponse (annoncee_at + 180 s)"}
+  }
+}

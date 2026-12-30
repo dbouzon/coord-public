@@ -21,6 +21,7 @@ import (
 )
 
 type app struct {
+ missionlinear *missionLinearService
 	token string
 	inventory string
 	apiCatalogue string
@@ -76,6 +77,10 @@ func (a *app) handler(ui http.Handler) http.Handler {
 			return
 		}
 		switch {
+        case (r.URL.Path == "/api/missions/mission-linear" || strings.HasPrefix(r.URL.Path, "/api/missions/mission-linear/")) && a.missionlinear != nil:
+            a.missionlinear.servir(w,r)
+        case r.URL.Path == "/api/missions" && r.Method == http.MethodGet:
+            a.missions(w)
 		case r.URL.Path == "/api/openapi/catalogue" && r.Method == http.MethodGet:
 			c, ok := readPublicCatalogue(a.apiCatalogue)
 			if !ok {
@@ -185,3 +190,10 @@ func probePort(port int) PortStatus {
 	return s
 }
 
+
+
+func (a *app) missions(w http.ResponseWriter) {
+ if a.missionlinear == nil { writeJSON(w,200,map[string]any{"missions":[]any{}}); return }
+ _, st, _ := a.missionlinear.catalogue.Obtenir(a.missionlinear.definition.ID,a.missionlinear.definition.Version)
+ writeJSON(w,200,map[string]any{"missions":[]any{map[string]any{"id":a.missionlinear.definition.ID,"version":a.missionlinear.definition.Version,"disponibilite":string(st.Statut),"execution_disponible":a.missionlinear.execution}}})
+}

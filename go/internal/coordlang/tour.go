@@ -25,18 +25,17 @@ type Livre struct {
 	Statut string `json:"statut"`
 }
 
-// Membre : une adresse d'un process.
+// Membre : une adresse d'un process. La file de livraison n'est plus
+// volatile : elle vit dans la boite durable du registre (livraisons),
+// persistante jusqu'a ACK et relisable apres crash (décision pilote #288).
 type Membre struct {
-	Adresse  string
-	Statut   string // ACTIF ou ABSENTE
-	Silence  int    // tours consecutifs sans signalement
-	aTraiter []Livre
-	enAck    map[string]Livre // livrés, acquittement attendu
-	ackFait  map[string]bool
+	Adresse string
+	Statut  string // ACTIF ou ABSENTE
+	Silence int    // tours consecutifs sans signalement
 }
 
 func nouveauMembre(adresse string) *Membre {
-	return &Membre{Adresse: adresse, Statut: MembreActif, enAck: map[string]Livre{}, ackFait: map[string]bool{}}
+	return &Membre{Adresse: adresse, Statut: MembreActif}
 }
 
 // Process : un atelier et ses membres.
@@ -89,60 +88,7 @@ func (pr *Process) Reactiver(adresse string) {
 	}
 }
 
-// livrer depose une copie dans la file d'une adresse.
-func (pr *Process) livrer(adresse string, l Livre) {
-	if m, ok := pr.Membres[adresse]; ok {
-		m.aTraiter = append(m.aTraiter, l)
-	}
-}
-
-// boite : le prochain paquet de l'adresse, ou rien (200/204).
-func (pr *Process) boite(adresse string) (Livre, bool) {
-	m, ok := pr.Membres[adresse]
-	if !ok {
-		return Livre{}, false
-	}
-	if len(m.aTraiter) == 0 {
-		return Livre{}, false
-	}
-	l := m.aTraiter[0]
-	m.aTraiter = m.aTraiter[1:]
-	m.enAck[l.Paquet.ID] = l
-	return l, true
-}
-
-// ack : accuse la reception d'un id par une adresse (§5, r3).
-func (pr *Process) ack(adresse, id string) *Rejet {
-	m, ok := pr.Membres[adresse]
-	if !ok {
-		return RejetAdresseInconnue()
-	}
-	if _, attendu := m.enAck[id]; attendu {
-		delete(m.enAck, id)
-		m.ackFait[id] = true
-		return nil
-	}
-	if m.ackFait[id] {
-		return RejetAckDejaFait()
-	}
-	return RejetAckIdInconnu()
-}
-
-// reproposer : les paquets non acquittes repassent en tete de file (§5).
-func (pr *Process) reproposer() {
-	for _, m := range pr.Membres {
-		if len(m.enAck) == 0 {
-			continue
-		}
-		var tete []Livre
-		for _, l := range m.aTraiter {
-			tete = append(tete, l)
-		}
-		m.aTraiter = nil
-		for _, l := range m.enAck {
-			m.aTraiter = append(m.aTraiter, l)
-		}
-		m.aTraiter = append(m.aTraiter, tete...)
-		m.enAck = map[string]Livre{}
-	}
-}
+// La livraison, la lecture de boite et l'acquittement sont desormais assurees
+// par le registre SQLite (Registre.Livrer / ProchaineLivraison / Acquitter) :
+// lecture repetable jusqu'a ACK, ACK idempotent, persistance au redemarrage
+// (décision pilote #288). Process ne garde que la presence des membres.

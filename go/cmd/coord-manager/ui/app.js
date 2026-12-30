@@ -102,6 +102,7 @@ function render() {
     navItem(nav, "mission-pending", "COORD Mission");
   }
   group(nav, "Administration");
+  navItem(nav, "linear-connection", "Connexion Linear");
   navItem(nav, "network", "Réseau TCP");
   navItem(nav, "session", "Session");
   const m = state.catalog.find(x => "module:" + x.id === selected);
@@ -169,6 +170,8 @@ function render() {
     const c = card(root, "Connexion au serveur");
     row(c, "État", "Non exposé par le catalogue Manager");
     c.append(node("p", "La connexion et les paramètres seront disponibles lorsque COORD Mission sera déclaré par le serveur Manager.", "sub"));
+  } else if (selected === "linear-connection") {
+    renderLinearConnection(root);
   } else if (selected === "network") {
     heading(root, "Administration", "Réseau TCP", "Contrôle ponctuel des ports IPv4 sur 127.0.0.1.");
     const c = card(root, "Ports loopback");
@@ -215,4 +218,48 @@ el("menu").addEventListener("click", () => {
 });
 document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
 render();
+
+
+
+function renderLinearConnection(root) {
+  heading(root, "Administration", "Connexion Linear", "Associer coord-linear à une instance de mission-linear.");
+  const c = card(root, "Mission sélectionnée");
+  const select = node("select");
+  select.setAttribute("aria-label", "Instance mission-linear");
+  c.append(select);
+  const base = "/api/missions/mission-linear";
+  const save = button("Enregistrer l’association", () => perform(async () => {
+    if (!select.value) throw new Error("Sélectionner une instance.");
+    await api(base + "/association", "POST", {
+      connecteur: "coord-linear", instance_id: select.value, type: "mission-linear", version: "1.0.0"
+    });
+    message("Association enregistrée.");
+  }), "primary");
+  save.disabled = true;
+  c.append(save);
+  const create = card(root, "Créer une instance");
+  const input = node("input");
+  input.placeholder = "Identifiant de l’instance";
+  input.setAttribute("aria-label", "Identifiant de l’instance");
+  create.append(input, button("Créer", () => perform(async generation => {
+    const id = input.value.trim();
+    await api(base + "/instances", "POST", {id, type: "mission-linear", version: "1.0.0"});
+    if (generation !== sessionGeneration) return;
+    if (selected === "linear-connection") render();
+    message("Instance créée.");
+  }), "primary"));
+  perform(async generation => {
+    const [instances, association] = await Promise.all([api(base + "/instances"), api(base + "/association")]);
+    if (generation !== sessionGeneration || selected !== "linear-connection" || !select.isConnected) return;
+    const empty = node("option", "Sélectionner une instance"); empty.value = ""; select.append(empty);
+    for (const i of instances) {
+      const option = node("option", i.id + " · " + i.type + " " + i.version);
+      option.value = i.id; select.append(option);
+    }
+    select.value = association.instance_id || "";
+    save.disabled = !select.value;
+    select.addEventListener("change", () => { save.disabled = !select.value; });
+  });
+}
+
 

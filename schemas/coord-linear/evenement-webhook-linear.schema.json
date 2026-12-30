@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/coord-linear/evenement-webhook-linear.schema.json",
+  "title": "Événement webhook Linear (sous-ensemble traité par coord-linear, lot 1)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["action", "type", "organizationId", "webhookTimestamp", "data"],
+  "properties": {
+    "action": {"type": "string", "enum": ["created", "updated", "removed"]},
+    "type": {"type": "string", "description": "ex. Comment, Issue ; les types non gérés rendent 200 sans traitement"},
+    "organizationId": {"type": ["string", "null"]},
+    "webhookTimestamp": {"type": "integer", "description": "ms UTC ; refus 401 si écart > 60 s avec l'horloge locale (NTP actif)"},
+    "data": {"type": "object"},
+    "actor": {"type": ["object", "null"]}
+  }
+}

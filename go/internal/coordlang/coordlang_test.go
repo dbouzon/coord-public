@@ -272,7 +272,9 @@ func TestDiffusion(t *testing.T) {
 	}
 }
 
-// TestAck : 403 hors jeton, 404 id inconnu, 409 deja fait (r3).
+// TestAck : 403 hors jeton, 404 id jamais livré, ACK idempotent (décision
+// pilote #288 : un paquet deja acquitte repond succes, 200, meme si le
+// premier retour reseau de l'ACK a ete perdu).
 func TestAck(t *testing.T) {
 	db := filepath.Join(t.TempDir(), "reg.db")
 	b := busDeTest(t, db)
@@ -287,23 +289,82 @@ func TestAck(t *testing.T) {
 	if _, r := b.Deposer(signer(t, p), "secret-critique", "0.6"); r != nil {
 		t.Fatalf("depot : %+v", r)
 	}
-	// Pas encore livré : id inconnu pour l'adresse.
-	if r := b.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r == nil || r.Code != CodeAckIdInconnu || r.HTTP != 404 {
-		t.Fatalf("ack avant livraison : %+v", r)
+	// Jamais livre a cette adresse : id inconnu -> 404.
+	if r := b.Ack("ia_critique@atelier-01", p.ID, "secret-critique"); r == nil || r.Code != CodeAckIdInconnu || r.HTTP != 404 {
+		t.Fatalf("ack adresse sans livraison : %+v", r)
 	}
-	// Livraison puis ack, puis ack again -> 409.
-	if _, rj := b.Boite("ia_verif@atelier-01", "secret-verif"); rj != nil {
-		t.Fatalf("boite : %+v", rj)
+	// La livraison est consignee dans la boite durable des le depot : la
+	// lecture est repetable et l'ACK est accepte meme avant toute lecture.
+	l1, rj := b.Boite("ia_verif@atelier-01", "secret-verif")
+	if rj != nil || l1.Paquet.ID != p.ID {
+		t.Fatalf("boite : %+v %+v", l1, rj)
+	}
+	l2, _ := b.Boite("ia_verif@atelier-01", "secret-verif")
+	if l2.Paquet.ID != p.ID {
+		t.Fatalf("lecture non repetable avant ACK : %+v", l2)
 	}
 	if r := b.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r != nil {
 		t.Fatalf("ack : %+v", r)
 	}
-	if r := b.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r == nil || r.Code != CodeAckDejaFait || r.HTTP != 409 {
-		t.Fatalf("ack 2 : %+v", r)
+	// ACK idempotent : second ACK -> succes (plus de 409).
+	if r := b.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r != nil {
+		t.Fatalf("ack 2 doit etre idempotent (succes) : %+v", r)
+	}
+	// Apres ACK, la boite ne rend plus le paquet.
+	if l, rj := b.Boite("ia_verif@atelier-01", "secret-verif"); rj != nil || l.Paquet.ID != "" {
+		t.Fatalf("boite apres ACK doit etre vide : %+v %+v", l, rj)
 	}
 	// Jeton d'un autre emetteur -> 403.
 	if r := b.Ack("ia_verif@atelier-01", p.ID, "secret-critique"); r == nil || r.HTTP != 403 {
 		t.Fatalf("ack jeton tiers : %+v", r)
+	}
+}
+
+// TestBoiteDurable : la boite survit au redemarrage (simule par
+// fermeture/reouverture du registre) jusqu'a ACK ; rejoue sans doublon.
+func TestBoiteDurable(t *testing.T) {
+	db := filepath.Join(t.TempDir(), "reg.db")
+	b := busDeTest(t, db)
+	p := Paquet{
+		ID: "aaaaaaaa-bbbb-cccc-dddd-eeeeeeee0001", LangVersion: "0.6",
+		Tour: 0, Depart: "ia_critique@atelier-01", Arrivee: "ia_verif@atelier-01",
+		Intention: IntentionVerdict, Horodatage: "2026-12-11T01:00:00Z",
+		Payload: "reponse mission",
+	}
+	if _, r := b.Deposer(signer(t, p), "secret-critique", "0.6"); r != nil {
+		t.Fatalf("depot : %+v", r)
+	}
+	// "Crash" : fermeture du bus (le registre SQLite ferme).
+	if err := b.Fermer(); err != nil {
+		t.Fatal(err)
+	}
+	// Redemarrage sur la meme base : la lecture redevient possible et
+	// retourne la meme livraison (repeatable apres crash).
+	b2 := busDeTest(t, db)
+	defer b2.Fermer()
+	l, rj := b2.Boite("ia_verif@atelier-01", "secret-verif")
+	if rj != nil || l.Paquet.ID != p.ID {
+		t.Fatalf("reprise apres crash : %+v %+v", l, rj)
+	}
+	// ACK persiste : nouveau "crash" puis relecture -> plus rien.
+	if r := b2.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r != nil {
+		t.Fatalf("ack : %+v", r)
+	}
+	if err := b2.Fermer(); err != nil {
+		t.Fatal(err)
+	}
+	b3 := busDeTest(t, db)
+	defer b3.Fermer()
+	if l, rj := b3.Boite("ia_verif@atelier-01", "secret-verif"); rj != nil || l.Paquet.ID != "" {
+		t.Fatalf("apres ACK persiste, boite vide attendue : %+v %+v", l, rj)
+	}
+	// ACK repete apres redemarrage -> toujours idempotent.
+	if r := b3.Ack("ia_verif@atelier-01", p.ID, "secret-verif"); r != nil {
+		t.Fatalf("ack repete apres redemarrage doit reussir : %+v", r)
+	}
+	// Rejeu du meme paquet (meme id, meme empreinte) : aucun doublon.
+	if _, r := b3.Deposer(signer(t, p), "secret-critique", "0.6"); r == nil || r.Code != CodeDuplicateID {
+		t.Fatalf("rejeu meme id : DUPLICATE attendu, %+v", r)
 	}
 }
 
@@ -393,29 +454,33 @@ func TestServeurDepot(t *testing.T) {
 	if code != 202 || corps != "" {
 		t.Fatalf("202 : %d %q", code, corps)
 	}
-	// Boite : 200 {paquet,statut}.
+	// Boite : 200 {paquet,statut} ; lecture REPEATABLE jusqu'a ACK (#288).
 	code, corps = GET(s, "/v1/boite?adresse=ia_verif@atelier-01", "secret-verif")
 	if code != 200 || !strings.Contains(corps, `"statut":"NORMAL"`) {
 		t.Fatalf("boite : %d %s", code, corps)
 	}
-	// Boite vide -> 204.
 	code, corps = GET(s, "/v1/boite?adresse=ia_verif@atelier-01", "secret-verif")
-	if code != 204 {
-		t.Fatalf("boite vide : %d %s", code, corps)
+	if code != 200 || !strings.Contains(corps, p.ID) {
+		t.Fatalf("boite : lecture repetable attendue avant ACK : %d %s", code, corps)
 	}
 	// Boite d'un autre jeton -> 403.
 	code, _ = GET(s, "/v1/boite?adresse=ia_verif@atelier-01", "secret-critique")
 	if code != 403 {
 		t.Fatalf("boite jeton tiers : %d", code)
 	}
-	// Ack -> 200, puis 409.
+	// Ack -> 200, puis ACK idempotent -> 200 aussi (#288).
 	code, _ = POSTVIDE(s, "/v1/paquets/"+p.ID+"/ack?adresse=ia_verif@atelier-01", "secret-verif")
 	if code != 200 {
 		t.Fatalf("ack : %d", code)
 	}
-	code, corps = POSTVIDE(s, "/v1/paquets/"+p.ID+"/ack?adresse=ia_verif@atelier-01", "secret-verif")
-	if code != 409 || !strings.Contains(corps, CodeAckDejaFait) {
-		t.Fatalf("ack 2 : %d %s", code, corps)
+	code, _ = POSTVIDE(s, "/v1/paquets/"+p.ID+"/ack?adresse=ia_verif@atelier-01", "secret-verif")
+	if code != 200 {
+		t.Fatalf("ack 2 idempotent : %d", code)
+	}
+	// Apres ACK, boite vide -> 204.
+	code, corps = GET(s, "/v1/boite?adresse=ia_verif@atelier-01", "secret-verif")
+	if code != 204 {
+		t.Fatalf("boite vide apres ACK : %d %s", code, corps)
 	}
 	// Metrics : handler separe, sans id ni adresse.
 	reqM := httptest.NewRequest("GET", "/metrics", nil)
@@ -461,4 +526,31 @@ func GET(s *Serveur, chemin, secret string) (int, string) {
 	rec := httptest.NewRecorder()
 	s.ServeHTTP(rec, req)
 	return rec.Code, rec.Body.String()
+}
+
+// TestLang08AdmissionExplicite verifie que 0.8 reste reservee a l'atelier.
+func TestLang08AdmissionExplicite(t *testing.T) {
+    for _, tc := range []struct {
+        nom string
+        production bool
+        versions map[string]string
+        admis bool
+    }{
+        {"absente", false, nil, false},
+        {"draft", false, map[string]string{LangVersion08: "draft"}, true},
+        {"production", true, map[string]string{LangVersion08: "draft"}, false},
+        {"non_figee", false, map[string]string{LangVersion08: "pending"}, false},
+    } {
+        t.Run(tc.nom, func(t *testing.T) {
+            b, err := NouveauBus(Config{DB: filepath.Join(t.TempDir(), "bus.db"), Production: tc.production, Versions: tc.versions})
+            if err != nil { t.Fatal(err) }
+            defer b.Fermer()
+            if got := b.versionAdmise(LangVersion08) == nil; got != tc.admis {
+                t.Fatalf("admission 0.8 = %v, attendu %v", got, tc.admis)
+            }
+        })
+    }
+    p := vecteur()
+    p.LangVersion = LangVersion08
+    if r := p.ValiderForme(); r != nil { t.Fatalf("forme 0.8 : %v", r) }
 }

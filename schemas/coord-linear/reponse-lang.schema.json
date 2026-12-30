@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.anhydra.fr/schemas/coord-linear/reponse-lang.schema.json",
+  "title": "Réponse Lang de la mission vers coord-linear (contrat synchronisé avec #288)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["identifiant", "etat", "texte"],
+  "properties": {
+    "identifiant": {"type": "string", "minLength": 1, "description": "identifiant de la demande d'origine"},
+    "etat": {"type": "string", "enum": ["ok", "erreur"]},
+    "texte": {"type": "string", "description": "contenu de la réponse ; jamais publié tel quel sans relecture du marqueur"}
+  }
+}

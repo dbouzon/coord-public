@@ -133,12 +133,12 @@ func (b *Bus) RevoquerJeton(secret string) {
 // versionAdmise : header absent/inconnu -> VERSION_LANG_INCONNUE ;
 // en production, non frozen -> VERSION_LANG_NON_FIGEE (r3, §6/§14).
 func (b *Bus) versionAdmise(header string) *Rejet {
-	if header != LangVersion && header != LangVersion07 {
+	if header != LangVersion && header != LangVersion07 && header != LangVersion08 {
 		return RejetVersionLangInconnue()
 	}
-	if header == LangVersion07 {
-		// v0.7 draft : atelier uniquement, jamais en production (SPEC v0.7 §0).
-		if b.cfg.Versions[LangVersion07] != "draft" || b.cfg.Production {
+	if header == LangVersion07 || header == LangVersion08 {
+		// Versions de travail : activation explicite en atelier uniquement.
+		if b.cfg.Versions[header] != "draft" || b.cfg.Production {
 			return RejetVersionLangNonFigee()
 		}
 		return nil
@@ -192,58 +192,51 @@ func (b *Bus) Deposer(p Paquet, secret, headerVersion string) (string, *Rejet) {
 	if r := b.limiteDiffusion(&p); r != nil {
 		return "", r
 	}
+    admis := false
+    if p.EstDiffusion() {
+        defer func() {
+            if !admis { delete(b.diffusions,p.Arrivee+"|"+p.Depart+"|"+strconv.FormatInt(p.Tour,10)) }
+        }()
+    }
 	statut, rejet := b.controlerTour(&p)
 	if rejet != nil {
 		return "", rejet
 	}
-	// Acceptation : registre atomique puis livraison.
-	if _, err := b.reg.Ajouter(p.ID, p.Empreinte, AlgoEmpreinte, p.Horodatage); err != nil {
-		log.Printf("[REGISTRE] ecriture id=%s : %v", p.ID, err)
-		return "", RejetFormatInvalide()
-	}
-	if b.dir != nil && p.Intention == IntentionDemande && p.Arrivee == AdresseTour {
-		if rep, ok := b.dir.TraiterDemande(p.Payload, p.ID, p.Depart); ok {
-			b.repondreAnnuaire(&p, rep, statut)
-			b.compteurs.Incr("depots", p.ProcessArrivee(), p.Tour, "", p.Intention)
-			return statut, nil
-		}
-	}
-	b.livrer(&p, statut)
-	b.compteurs.Incr("depots", p.ProcessArrivee(), p.Tour, "", p.Intention)
-	if statut == StatutEnRetard {
-		b.compteurs.Incr("en_retard", p.ProcessArrivee(), p.Tour, "", p.Intention)
-	}
-	return statut, nil
+    paquets := []Paquet{p}
+    maintenant := time.Now().UTC().Format("2006-01-02T15:04:05Z")
+    var livraisons []livraison
+    if b.dir != nil && p.Intention == IntentionDemande && p.Arrivee == AdresseTour {
+        if payload, ok := b.dir.TraiterDemande(p.Payload,p.ID,p.Depart); ok {
+            rep := Paquet{ID:NouvelID(),LangVersion:p.LangVersion,Tour:p.Tour,
+                Depart:AdresseTour,Arrivee:p.Depart,Intention:IntentionInfo,
+                Horodatage:maintenant,Payload:payload}
+            emp, err := EmpreinteJCS(rep)
+            if err != nil { return "", RejetStockage() }
+            rep.Empreinte = emp
+            paquets = append(paquets,rep)
+            if _, ok := b.annuaire[rep.Arrivee]; ok {
+                livraisons = append(livraisons,livraison{rep.Arrivee,Livre{Paquet:rep,Statut:statut},maintenant})
+            }
+            if err := b.reg.admettre(paquets,livraisons); err != nil { return "",RejetStockage() }
+            admis = true
+            b.compteurs.Incr("depots",p.ProcessArrivee(),p.Tour,"",p.Intention)
+            return statut,nil
+        }
+    }
+    for _, adresse := range b.destinations(&p) {
+        livraisons = append(livraisons,livraison{adresse,Livre{Paquet:p,Statut:statut},maintenant})
+    }
+    if err := b.reg.admettre(paquets,livraisons); err != nil {
+        log.Printf("[REGISTRE] admission id=%s : %v",p.ID,err)
+        return "",RejetStockage()
+    }
+    admis = true
+    if nom, ok := b.annuaire[p.Depart]; ok { b.procs[nom].toucher(p.Depart) }
+    b.compteurs.Incr("depots",p.ProcessArrivee(),p.Tour,"",p.Intention)
+    if statut == StatutEnRetard { b.compteurs.Incr("en_retard",p.ProcessArrivee(),p.Tour,"",p.Intention) }
+    return statut,nil
 }
 
-// repondreAnnuaire : la tour emet la reponse INFO corroboree par request_id
-// (SPEC v0.7 §2, §4.6) et la livre a l'emetteur authentifie. Aucune donnee de
-// mission, aucun secret dans le payload d'annuaire (§8).
-func (b *Bus) repondreAnnuaire(req *Paquet, repPayload, statut string) {
-	rep := Paquet{
-		ID:          NouvelID(),
-		LangVersion: req.LangVersion,
-		Tour:        req.Tour,
-		Depart:      AdresseTour,
-		Arrivee:     req.Depart,
-		Intention:   IntentionInfo,
-		Horodatage:  time.Now().UTC().Format(time.RFC3339),
-		Payload:     repPayload,
-	}
-	emp, err := EmpreinteJCS(rep)
-	if err != nil {
-		log.Printf("[ANNUAIRE] empreinte reponse : %v", err)
-		return
-	}
-	rep.Empreinte = emp
-	if _, err := b.reg.Ajouter(rep.ID, rep.Empreinte, AlgoEmpreinte, rep.Horodatage); err != nil {
-		log.Printf("[ANNUAIRE] registre reponse : %v", err)
-		return
-	}
-	if nom, ok := b.annuaire[rep.Arrivee]; ok {
-		b.procs[nom].livrer(rep.Arrivee, Livre{Paquet: rep, Statut: statut})
-	}
-}
 
 // verifierJeton : 401 absent/expire/revoque, 403 depart non couvert (§6).
 func (b *Bus) verifierJeton(secret, depart string) *Rejet {
@@ -336,42 +329,29 @@ func (b *Bus) membre(adresse string) (*Membre, bool) {
 	return m, ok
 }
 
-// livrer : GOUVERNANCE vers le pilote sans file d'attente (§8) ;
-// DEMANDE annuaire vers la tour ; diffusion aux pairs non ABSENTE (§7).
-func (b *Bus) livrer(p *Paquet, statut string) {
-	l := Livre{Paquet: *p, Statut: statut}
-	switch {
-	case p.Intention == IntentionGouvernance:
-		if pr, ok := b.procs["coord"]; ok {
-			pr.livrer(AdressePilote, l)
-		}
-	case p.Intention == IntentionDemande && p.Arrivee == AdresseTour:
-		if pr, ok := b.procs["systeme"]; ok {
-			pr.livrer(AdresseTour, l)
-		}
-	case p.EstDiffusion():
-		pr := b.procs[p.Arrivee]
-		if pr != nil {
-			b.compteurs.Incr("diffusions_par_tour", pr.Nom, pr.Tour, "", p.Intention)
-			for _, m := range pr.Membres {
-				if m.Statut == MembreAbsent || m.Adresse == p.Depart {
-					continue
-				}
-				pr.livrer(m.Adresse, l)
-			}
-		}
-	default:
-		if pr, ok := b.procs[b.annuaire[p.Arrivee]]; ok {
-			pr.livrer(p.Arrivee, l)
-		}
-	}
-	// Activite de l'emetteur pour le decompte de silence (§7).
-	if nomDep, ok := b.annuaire[p.Depart]; ok {
-		b.procs[nomDep].toucher(p.Depart)
-	}
+// destinations calcule les destinataires avant la transaction d'admission.
+func (b *Bus) destinations(p *Paquet) []string {
+    dest := []string{}
+    switch {
+    case p.Intention == IntentionGouvernance:
+        if _, ok := b.procs["coord"]; ok { dest = append(dest,AdressePilote) }
+    case p.Intention == IntentionDemande && p.Arrivee == AdresseTour:
+        if _, ok := b.procs["systeme"]; ok { dest = append(dest,AdresseTour) }
+    case p.EstDiffusion():
+        if pr := b.procs[p.Arrivee]; pr != nil {
+            for _, m := range pr.Membres {
+                if m.Statut != MembreAbsent && m.Adresse != p.Depart { dest = append(dest,m.Adresse) }
+            }
+        }
+    default:
+        if _, ok := b.procs[b.annuaire[p.Arrivee]]; ok { dest = append(dest,p.Arrivee) }
+    }
+    return dest
 }
 
-// Boite : le destinataire retire son prochain paquet (200) ou rien (204).
+// Boite : lecture REPEATABLE de la tete de boite non acquittee (200) ou rien
+// (204). La lecture ne supprime rien : apres crash, la meme livraison est
+// relue jusqu'a ACK (décision pilote #288).
 func (b *Bus) Boite(adresse, secret string) (Livre, *Rejet) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
@@ -379,44 +359,44 @@ func (b *Bus) Boite(adresse, secret string) (Livre, *Rejet) {
 		return Livre{}, RejetEmetteurNonAutorise403()
 	}
 	if nom, ok := b.annuaire[adresse]; ok {
-		if l, dispo := b.procs[nom].boite(adresse); dispo {
-			b.procs[nom].toucher(adresse)
-			return l, nil
-		}
+		l, dispo, err := b.reg.ProchaineLivraison(adresse)
+		if err != nil { return Livre{},RejetStockage() }
+        if !dispo { return Livre{},nil }
+		b.procs[nom].toucher(adresse)
+		return l, nil
 	}
 	return Livre{}, nil
 }
 
-// Ack : accuse la reception (codes r3 : ACK_ID_INCONNU / ACK_DEJA_FAIT /
-// EMETTEUR_NON_AUTORISE 403).
+// Ack : acquittement metier, AUTHENTIFIE et IDEMPOTENT (décision pilote
+// #288) : un paquet deja acquitte repond succes, meme si le premier retour
+// reseau de l'ACK a ete perdu. Seul un id jamais livre est rejete 404.
 func (b *Bus) Ack(adresse, id, secret string) *Rejet {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	if !b.jetonCouvre(secret, adresse) {
-		return RejetEmetteurNonAutorise403()
-	}
-	if nom, ok := b.annuaire[adresse]; ok {
-		if r := b.procs[nom].ack(adresse, id); r != nil {
-			return r
-		}
-		b.procs[nom].toucher(adresse)
-		return nil
-	}
-	return RejetAdresseInconnue()
+    _, r := b.AckDate(adresse,id,secret)
+    return r
 }
 
-// Reproposer : les paquets non acquittes repassent en tete de file (§5).
-// Appele par la boucle de la tour selon RequeueDelay (defaut 30 s).
-func (b *Bus) Reproposer() {
-	b.mu.Lock()
-	defer b.mu.Unlock()
-	for _, pr := range b.procs {
-		pr.reproposer()
-	}
+// AckDate retourne la date du premier acquittement authentifie.
+func (b *Bus) AckDate(adresse, id, secret string) (string,*Rejet) {
+    b.mu.Lock()
+    defer b.mu.Unlock()
+    if !b.jetonCouvre(secret,adresse) { return "",RejetEmetteurNonAutorise403() }
+    if _, ok := b.annuaire[adresse]; !ok { return "",RejetAdresseInconnue() }
+    date,err := b.reg.AcquitterDate(adresse,id,time.Now().UTC().Format("2006-01-02T15:04:05Z"))
+    if err == ErrAckIdInconnu { return "",RejetAckIdInconnu() }
+    if err != nil { return "",RejetStockage() }
+    b.procs[b.annuaire[adresse]].toucher(adresse)
+    return date,nil
 }
+
+// Reproposer : sans effet desormais — la boite durable rend la lecture
+// repetable jusqu'a ACK, il n'y a plus de file volatile a reordonner (§5,
+// évolution de contrat explicitement validée #288).
+func (b *Bus) Reproposer() {}
 
 // jetonCouvre : un jeton ne lit que ses propres adresses (§5).
 func (b *Bus) jetonCouvre(secret, adresse string) bool {
 	j, ok := b.auth.parHash[EmpreinteJeton(secret)]
 	return ok && !j.Revoque && (j.Exp.IsZero() || time.Now().Before(j.Exp)) && j.Departs[adresse]
 }
+

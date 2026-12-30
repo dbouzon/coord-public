@@ -1,0 +1,110 @@
+{
+  "schema_version": "1",
+  "id": "mission-linear",
+  "version": "1.0.0",
+  "profile": "linear",
+  "objective": "Traiter une demande Linear reçue via Coord Lang par une instance sélectionnée dans Manager et produire une réponse simulée sans IA.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "organisation": {
+        "type": "string"
+      },
+      "session": {
+        "type": "string"
+      },
+      "issue": {
+        "type": "string"
+      },
+      "texte": {
+        "type": "string"
+      },
+      "echeance_s": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 180
+      },
+      "request_id": {
+        "type": "string"
+      },
+      "instance_id": {
+        "type": "string"
+      },
+      "titre": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "organisation",
+      "session",
+      "issue",
+      "texte"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "mission_id": {
+        "type": "string"
+      },
+      "etat": {
+        "type": "string"
+      },
+      "trace": {
+        "type": "string"
+      },
+      "fin": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "mission_id",
+      "etat",
+      "trace",
+      "fin"
+    ],
+    "additionalProperties": false
+  },
+  "roles": [
+    {
+      "id": "mission_linear",
+      "instructions": "Traiter la demande de la mission sélectionnée et produire une réponse simulée persistante et idempotente.",
+      "operations": [
+        "soumettre_livrable",
+        "echanger"
+      ],
+      "capabilities": [
+        "lang",
+        "sqlite"
+      ]
+    }
+  ],
+  "required_contracts": {
+    "lang": "v0.7",
+    "rail": "v1.1"
+  },
+  "context": {
+    "max_events": 64,
+    "order": "chronologique",
+    "mark_truncation": true
+  },
+  "limits": {
+    "max_calls": 25
+  },
+  "acceptance": [
+    "Mention : accusé de réception sous 10 s, une seule response, aucun thought:attente, clôture.",
+    "Signature absente ou fausse : 401, aucune écriture.",
+    "Double livraison : une seule response (idempotence par Linear-Delivery).",
+    "Crash après dépôt : reprise sans doublon ; crash après response acceptée avant commit : relecture du marqueur, clôture sans doublon.",
+    "Mission serveur arrêtée, dépôt admis : thought:attente à 60 s puis error à 180 s depuis annoncee_at ; redémarrage sans changement d'échéance ; acquittement après 180 s journalisé sans publication.",
+    "429/5xx puis succès : une seule response et clôture ; erreurs GraphQL persistantes : échec.",
+    "Organisation inconnue, événement non géré, prompted inconnu/terminal/doublon : 200 sans effet.",
+    "Corps > 1 Mo : 413 ; JSON signé invalide : 400 ; journaux sans secrets ni textes.",
+    "Les 25 tests de recette de l'issue #286 exécutés réellement, chacun avec commande et sortie."
+  ]
+}

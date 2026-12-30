@@ -23,6 +23,7 @@ import (
 // Version du langage (§14) et algorithme d'empreinte (§3.2).
 const (
 	LangVersion     = "0.6"
+	LangVersion08   = "0.8" // Contrat Python 0.8, admis uniquement sur configuration explicite.
 	LangVersion07   = "0.7" // Coord Lang v0.7 draft (annuaire live, SPEC v0.7 §0)
 	AlgoEmpreinte   = "sha256-jcs"
 	TailleMaxPaquet = 1 << 20 // 1 Mio, spec §3
@@ -127,7 +128,7 @@ func (p *Paquet) ValiderForme() *Rejet {
 	if !uuidRe.MatchString(p.ID) {
 		return RejetFormatInvalide()
 	}
-	if p.LangVersion != LangVersion && p.LangVersion != LangVersion07 {
+	if p.LangVersion != LangVersion && p.LangVersion != LangVersion07 && p.LangVersion != LangVersion08 {
 		return RejetFormatInvalide()
 	}
 	if p.Tour < 0 {

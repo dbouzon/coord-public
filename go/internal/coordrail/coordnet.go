@@ -276,6 +276,9 @@ type Enregistrement struct {
 	// AdaptateurAppel : branche le contrat d'appel et reprise (jalon 2,
 	// SPEC-COORD-LANG-APPEL-01) ; prioritaire sur Adaptateur.
 	AdaptateurAppel *AdaptateurAppel
+	// AdaptateurActions : branche le contrat C d'actions Lang
+	// (deposer_lot/boite_lot/ack, #290) ; prioritaire sur les autres.
+	AdaptateurActions *AdaptateurActions
 	// HandlerInfo : hook de test/developpeur pour un paquet INFO reçu
 	// (charge de la demande -> charge du reçu, ok=false ferme sans reçu).
 	// Inutilisé quand Adaptateur est posé.
@@ -663,6 +666,10 @@ func servirÉchange(e *Enregistrement, conn net.Conn) {
 	// et, pour un appel, l'éventuelle trame retour applicative.
 	var traiter func(t TrameTCC) (reçu []byte, rep *RéponseAppel, ok bool)
 	switch {
+	case e.AdaptateurActions != nil:
+		traiter = func(t TrameTCC) ([]byte, *RéponseAppel, bool) {
+			return e.AdaptateurActions.traiter(t, p.Machine)
+		}
 	case e.AdaptateurAppel != nil:
 		traiter = e.AdaptateurAppel.traiter
 	case e.Adaptateur != nil:

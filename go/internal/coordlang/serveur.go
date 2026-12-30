@@ -132,9 +132,12 @@ func (s *Serveur) ack(w http.ResponseWriter, r *http.Request) {
 	}
 	id := morceaux[0]
 	adresse := r.URL.Query().Get("adresse")
-	if rj := s.Bus.Ack(adresse, id, bearer(r)); rj != nil {
+	date,rj := s.Bus.AckDate(adresse,id,bearer(r))
+    if rj != nil {
 		s.repondreRejet(w, rj, adresse, 0)
 		return
 	}
-	w.WriteHeader(http.StatusOK)
+    w.Header().Set("X-Coord-Ack-Le",date)
+    w.WriteHeader(http.StatusOK)
 }
+
