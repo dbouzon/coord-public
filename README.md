@@ -63,6 +63,22 @@ Le code source est publié dans ce dépôt. Le chargement temporaire est documen
 
 [coord-vscode 0.8.0](interfaces/coord-vscode/README.fr.md) ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec épinglage d'empreinte, passerelle A0 en lecture seule, secrets par identité serveur (commande `coord.setSecret`), consultation d'état explicite (`coord.consultState`), journal d'appel durable avant envoi sans rejeu après coupure. Le changelog rapporte 74 tests Node réussis pour la version 0.8.0. Installer depuis le [VSIX ou ZIP publié](interfaces/coord-vscode/releases/). Voir le [journal de l'extension](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0 uniquement ; aucune publication Marketplace.
 
+## COORD Linear et mission-linear
+
+Le [connecteur Python](connecteur/coord-linear/README.md) reçoit les événements Linear authentifiés, conserve leur état et échange avec le Manager via Coord Net/TCC et Lang. La [définition mission-linear](go/internal/manager/mission/missionlinear.json) v1.0.0 est scellée dans le catalogue. Le pilote crée et associe explicitement une instance au connecteur. Le mode simulé doit être configuré.
+
+Le [banc intégré](recette/banc-290/qualif_manager.py) rapporte 12/12 PASS avec Linear simulé. La [PR #107](https://github.com/dbouzon/coord-public/pull/107) documente la qualification et les limites. Aucun appel à Linear réel ni à une IA n’est requis pour ce banc.
+
+Depuis la racine sur Linux, choisir un port HTTP libre et des ports CNET disponibles.
+
+```sh
+sh connecteur/coord-linear/run.sh
+(cd go && go build -o /tmp/coord-manager-linear ./cmd/coord-manager)
+python3 recette/banc-290/qualif_manager.py /tmp/coord-manager-linear 18791
+```
+
+Le test croisé est BLOCKED dans la batterie Python et couvert séparément par le banc Manager. Les secrets restent hors du dépôt.
+
 ## Contenu du dépôt
 
 | Dossier | Rôle |

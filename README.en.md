@@ -52,6 +52,22 @@ The source is published here. Temporary installation on Firefox 140 or later is 
 
 [coord-vscode 0.8.0](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`), durable call journal before send with no replay after a cut. The changelog reports 74 passing Node tests for version 0.8.0. Install from the published [VSIX or ZIP](interfaces/coord-vscode/releases/). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
 
+## COORD Linear and mission-linear
+
+The [Python connector](connecteur/coord-linear/README.md) receives authenticated Linear events, persists their state and exchanges messages with the Manager through Coord Net/TCC and Lang. The [mission-linear definition](go/internal/manager/mission/missionlinear.json) v1.0.0 is sealed in the catalog. The pilot explicitly creates and associates an instance with the connector. Simulated execution requires configuration.
+
+The [integration bench](recette/banc-290/qualif_manager.py) reports 12/12 PASS with simulated Linear. [PR #107](https://github.com/dbouzon/coord-public/pull/107) documents qualification and limitations. The bench needs no real Linear or AI calls.
+
+From the repository root on Linux, select a free HTTP port and available CNET ports.
+
+```sh
+sh connecteur/coord-linear/run.sh
+(cd go && go build -o /tmp/coord-manager-linear ./cmd/coord-manager)
+python3 recette/banc-290/qualif_manager.py /tmp/coord-manager-linear 18791
+```
+
+The Python suite marks the cross-language check BLOCKED; the Manager bench covers it separately. Keep secrets outside the repository.
+
 ## Architecture
 
 | Function | Module | Role |

@@ -1,5 +1,12 @@
 # CHANGELOG — COORD
 
+## Coord Linear et mission-linear — qualification #107
+
+- Connecteur Python et mission type Manager v1.0.0 documentés dans les guides FR/EN.
+- Banc intégré rapporté à 12/12 PASS avec Linear simulé. La batterie Python rapporte 43 PASS et 1 BLOCKED couvert par le banc.
+- Packaging public et CI ciblée corrigés dans la [PR #107](https://github.com/dbouzon/coord-public/pull/107). La suite Go globale du rapport VPS privé conserve deux échecs documentés, dont un timeout en charge et un HTTP 403 externe. Aucun appel Linear réel qualifié.
+
+
 ## Présentation publique — 28/12/2026
 
 - README FR/EN et index HTML : coordination basse couche des IA et applications, livrables issus de propositions, critiques et révisions.
