@@ -168,3 +168,22 @@ COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https:/
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licences : AGPL-3.0 et commerciale.
 
+
+## État du projet & Maintenance
+
+**COORD** est un projet indépendant, conçu et maintenu par Denis Bouzon.
+
+- **Statut actuel** — Phase de qualification active. COORD privilégie des protocoles légers, des comportements déterministes et le refus explicite des opérations non autorisées (*fail-closed*).
+- **Édition publique** — Spécifications, implémentations de référence Python et Go, connecteurs et bancs de qualification publiés.
+- **Développement** — Les évolutions sont conduites dans le dépôt privé de référence. Les publications publiques sont sélectionnées et versionnées.
+- **Licences** — GNU AGPL-3.0 avec une option commerciale négociée.
+- **Maintenance** — Les corrections et retours techniques sont suivis via les [issues GitHub](https://github.com/dbouzon/coord-public/issues).
+
+### Contact
+
+Pour toute demande d’intégration, de licence commerciale ou de partenariat éditeur.
+
+- **Site officiel** — [coord.anhydra.fr](https://coord.anhydra.fr/)
+- **Email** — [coordbycoord@gmail.com](mailto:coordbycoord@gmail.com)
+- **GitHub** — [dbouzon/coord-public](https://github.com/dbouzon/coord-public)
+
