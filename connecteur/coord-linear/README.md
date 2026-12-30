@@ -31,8 +31,8 @@ sh connecteur/coord-linear/run.sh   # fonctionne depuis n'importe quel répertoi
 ## Limites connues (mocks)
 Les tests Linear (HTTP/GraphQL) passent par un transport injecté ; aucune
 limite officielle Linear n'est inventée ici (point 4 de la critique). Le test
-croisé Python ↔ Go avec #288 est marqué EN ATTENTE tant que #288 n'est pas
-disponible (point 2).
+croisé Python ↔ Go est marqué BLOCKED dans cette batterie unitaire : il doit
+être exécuté séparément via le banc Manager ci-dessous.
 
 Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 — AGPL-3.0-only
 
@@ -41,10 +41,12 @@ Copyright © 2026 Denis Bouzon — ORCID: https://orcid.org/0009-0007-8894-8902 
 Les tests Python seuls utilisent des doubles Linear. Le banc `qualif_290.py`
 vérifie le transport. Le banc `qualif_manager.py` lance le véritable Manager,
 crée et associe une instance, puis tue et relance le processus avec les mêmes
-bases. Il nécessite les deux branches de #290 réunies dans un worktree de
-qualification local, sans fusionner les PR.
+bases. Depuis le commit synchronisé contenant les deux modules, la CI Linux
+exécute les tests Python, le vet et le race detector Go, le stress ×20 et le
+banc intégré. Celui-ci doit obtenir 12 PASS avec 0 échec ; aucun appel réel
+à Linear ni à une IA.
 
-Depuis la racine du dépôt, après compilation du Manager de ce worktree.
+Depuis la racine de ce dépôt, sur Linux :
 
 ```sh
 (cd go && go build -o /tmp/coord-manager-linear ./cmd/coord-manager)
