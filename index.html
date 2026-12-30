@@ -65,6 +65,9 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <p><a href="interfaces/coord-vscode/README.md">Guide</a> · <a href="interfaces/coord-vscode/CHANGELOG.md">Changelog</a> · tag <code>coord-vscode-v0.6.2</code>. Licence AGPL-3.0-only, aucune publication Marketplace.</p>
 </section>
 <section id="architecture">
+<h2>COORD Linear et mission-linear</h2>
+<p>Le connecteur Python échange avec le Manager via Net/TCC et Lang. La mission type v1.0.0 est associée explicitement à une instance. Le banc intégré rapporte 12/12 PASS avec Linear simulé.</p>
+<p><a href="connecteur/coord-linear/README.md">Guide du connecteur</a> · <a href="go/internal/manager/mission/missionlinear.json">Définition</a> · <a href="recette/banc-290/qualif_manager.py">Banc intégré</a></p>
 <h2>Architecture</h2>
 <div class="grid">
 <article><h3>Gouvernance</h3><p>Core et Mission structurent les rôles, les décisions et les transitions. Manager configure et supervise les services.</p></article>
