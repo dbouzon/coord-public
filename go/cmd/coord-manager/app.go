@@ -21,6 +21,7 @@ import (
 )
 
 type app struct {
+	missionvscode *missionVscodeService
  missionlinear *missionLinearService
 	token string
 	inventory string
@@ -77,6 +78,8 @@ func (a *app) handler(ui http.Handler) http.Handler {
 			return
 		}
 		switch {
+        case (r.URL.Path == "/api/missions/mission-vscode" || strings.HasPrefix(r.URL.Path, "/api/missions/mission-vscode/")) && a.missionvscode != nil:
+            a.missionvscode.servir(w,r)
         case (r.URL.Path == "/api/missions/mission-linear" || strings.HasPrefix(r.URL.Path, "/api/missions/mission-linear/")) && a.missionlinear != nil:
             a.missionlinear.servir(w,r)
         case r.URL.Path == "/api/missions" && r.Method == http.MethodGet:
@@ -193,7 +196,14 @@ func probePort(port int) PortStatus {
 
 
 func (a *app) missions(w http.ResponseWriter) {
- if a.missionlinear == nil { writeJSON(w,200,map[string]any{"missions":[]any{}}); return }
- _, st, _ := a.missionlinear.catalogue.Obtenir(a.missionlinear.definition.ID,a.missionlinear.definition.Version)
- writeJSON(w,200,map[string]any{"missions":[]any{map[string]any{"id":a.missionlinear.definition.ID,"version":a.missionlinear.definition.Version,"disponibilite":string(st.Statut),"execution_disponible":a.missionlinear.execution}}})
+ liste := []any{}
+ if a.missionlinear != nil {
+  _, st, _ := a.missionlinear.catalogue.Obtenir(a.missionlinear.definition.ID,a.missionlinear.definition.Version)
+  liste = append(liste, map[string]any{"id":a.missionlinear.definition.ID,"version":a.missionlinear.definition.Version,"disponibilite":string(st.Statut),"execution_disponible":a.missionlinear.execution})
+ }
+ if a.missionvscode != nil {
+  _, st, _ := a.missionvscode.catalogue.Obtenir(a.missionvscode.definition.ID,a.missionvscode.definition.Version)
+  liste = append(liste, map[string]any{"id":a.missionvscode.definition.ID,"version":a.missionvscode.definition.Version,"disponibilite":string(st.Statut),"execution_disponible":a.missionvscode.execution})
+ }
+ writeJSON(w,200,map[string]any{"missions":liste})
 }
