@@ -32,7 +32,6 @@ func TestMissionVscodeGetDefinitionScellee(t *testing.T) {
         t.Fatal(err)
     }
     a := newApp("token", "")
-    a.missiona = nouveauMissionAJobs("", "")
     a.missionvscode = s
     h := a.handler(http.NotFoundHandler())
     req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8790/api/missions/mission-vscode", nil)
@@ -61,7 +60,6 @@ func TestMissionVscodePostValidationEt503(t *testing.T) {
         t.Fatal(err)
     }
     a := newApp("token", "")
-    a.missiona = nouveauMissionAJobs("", "")
     a.missionvscode = s
     h := a.handler(http.NotFoundHandler())
     poster := func(body string) *httptest.ResponseRecorder {
@@ -120,7 +118,6 @@ func TestMissionVscodeExecutionSimulee(t *testing.T) {
         t.Fatalf("avec autorisation pilote, la définition doit être approuvée, obtenu %q", statut.Statut)
     }
     a := newApp("token", "")
-    a.missiona = nouveauMissionAJobs("", "")
     a.missionvscode = s
     h := a.handler(http.NotFoundHandler())
     // GET : exécution disponible et définition approuvée.
@@ -201,15 +198,3 @@ func TestMissionVscodeExecutionSimulee(t *testing.T) {
     }
 }
 
-func TestMissionANonRegressionRoute(t *testing.T) {
-    a := newApp("token", "")
-    a.missiona = nouveauMissionAJobs("", "")
-    h := a.handler(http.NotFoundHandler())
-    req := httptest.NewRequest(http.MethodGet, "http://127.0.0.1:8790/api/missions/missiona", nil)
-    req.Header.Set("X-Coord-Manager-Token", "token")
-    w := httptest.NewRecorder()
-    h.ServeHTTP(w, req)
-    if w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "mission-a") {
-        t.Fatalf("route missiona non régressée attendue: %d %s", w.Code, w.Body.String())
-    }
-}
