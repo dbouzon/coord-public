@@ -52,6 +52,18 @@ The source is published here. Temporary installation on Firefox 140 or later is 
 
 [coord-vscode 0.8.0](interfaces/coord-vscode/README.md) opens and tracks missions from VS Code: native CNET/TCC/Lang transport over TLS with fingerprint pinning, read-only A0 gateway, per-server-identity secrets (`coord.setSecret` command), explicit call-state consultation (`coord.consultState`), durable call journal before send with no replay after a cut. The changelog reports 74 passing Node tests for version 0.8.0. Install from the published [VSIX or ZIP](interfaces/coord-vscode/releases/). See the [extension journal](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0-only; no Marketplace publication.
 
+The [experimental Python connector](connecteur/coord-vscode/README.md) exposes a stdio interface and exchanges messages with the Manager through CNET/TCC/Lang. The sealed [mission-vscode definition](go/internal/manager/mission/missionvscode.json) is version 1.0.0. The extension still defaults to the TypeScript transport. Integration of the Python connector into the actual extension remains to be qualified.
+
+The Python suite reports 48 PASS. The Go call harness reports 11 PASS and the Manager API reports 13 PASS with authorized deterministic execution. These are separate benches. Production service jobs remain in memory, non-loopback connections require TLS qualification, and business-level stop is unavailable.
+
+```sh
+sh connecteur/coord-vscode/run.sh
+(cd go && go build -o /tmp/harnais-vscode ./cmd/harnais-vscode-interop)
+python3 connecteur/coord-vscode/qualif_manager_go.py /tmp/harnais-vscode
+(cd go && go build -o /tmp/coord-manager ./cmd/coord-manager)
+python3 connecteur/coord-vscode/qualif_manager_prod.py /tmp/coord-manager
+```
+
 ## COORD Linear and mission-linear
 
 The [Python connector](connecteur/coord-linear/README.md) receives authenticated Linear events, persists their state and exchanges messages with the Manager through Coord Net/TCC and Lang. The [mission-linear definition](go/internal/manager/mission/missionlinear.json) v1.0.0 is sealed in the catalog. The pilot explicitly creates and associates an instance with the connector. Simulated execution requires configuration.
@@ -108,7 +120,7 @@ This repository is the public edition, published as versioned modules and dated 
 
 Never publish secrets. Example configurations use fictitious values. See [SECURITY](SECURITY.md) and [CONTRIBUTING](CONTRIBUTING.md).
 
-COORD is offered under two licensing options. [AGPL-3.0](LICENSE) permits private and commercial use subject to its copyleft terms. Distribution and, for modified versions, network access can trigger corresponding-source obligations. A separate [commercial licence](LICENSE-COMMERCIALE.md) may be agreed for proprietary integration without those copyleft obligations, on the terms of the contract. Module notices also apply.
+COORD is offered under two licensing options. [AGPL-3.0](LICENSE) permits private and commercial use subject to its copyleft terms. Distribution and, for modified versions, network access can trigger corresponding-source obligations. A separate [commercial licence](LICENSE-COMMERCIALE.md) may be agreed for proprietary integration without those copyleft obligations, on the terms of the contract. Module notices also apply. Commercial licensing contact [coordbycoord@gmail.com](mailto:coordbycoord@gmail.com).
 
 This repository is dual-licensed: GNU AGPL-3.0 (`LICENSE`) with a commercial option (`LICENSE-COMMERCIALE.md`). No separate restrictions file applies; the scope of any commercial authorisation depends on the applicable contract.
 

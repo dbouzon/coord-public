@@ -61,8 +61,10 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 </section>
 <section id="vscode">
 <h2>COORD pour VS Code</h2>
-<p>L'extension <code>coord-vscode</code> 0.6.2 ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec pinning d'empreinte, passerelle A0 en lecture seule, secrets scopés par identité serveur. 54 tests réussis, qualification sur banc VPS (VS Code 1.151.1 headless).</p>
-<p><a href="interfaces/coord-vscode/README.md">Guide</a> · <a href="interfaces/coord-vscode/CHANGELOG.md">Changelog</a> · tag <code>coord-vscode-v0.6.2</code>. Licence AGPL-3.0-only, aucune publication Marketplace.</p>
+<p>L'extension <code>coord-vscode</code> 0.8.0 ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec pinning d'empreinte, passerelle A0 en lecture seule et secrets par identité serveur. Le changelog rapporte 74 tests Node réussis.</p>
+<p><a href="interfaces/coord-vscode/README.md">Guide</a> · <a href="interfaces/coord-vscode/CHANGELOG.md">Changelog</a> · version <code>0.8.0</code>. Licence AGPL-3.0-only, aucune publication Marketplace.</p>
+<p>Le <a href="connecteur/coord-vscode/README.md">connecteur Python expérimental</a> échange via Net/TCC/Lang. La <a href="go/internal/manager/mission/missionvscode.json">mission-vscode v1.0.0</a> est scellée dans le catalogue. Le transport TypeScript reste le défaut. L’intégration Python dans VS Code reste à qualifier.</p>
+<p>Qualification rapportée sur VPS, 48 tests Python, 11 tests du harnais Go et 13 tests de l’API Manager. Les bancs Go et API sont distincts. Jobs en mémoire, TLS hors loopback et arrêt métier non qualifié.</p>
 </section>
 <section id="architecture">
 <h2>COORD Linear et mission-linear</h2>
@@ -99,7 +101,7 @@ footer{border-top:1px solid var(--line);color:var(--muted)}
 <p><a href="README.md">Guide français</a> · <a href="README.en.md" lang="en">English guide</a> · <a href="PROVENANCE.md">Provenance</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LIMITATIONS.md">Limites</a></p>
 </section>
 </main>
-<footer>© 2026 Denis Bouzon · <a href="https://orcid.org/0009-0007-8894-8902">ORCID</a> · <a href="LICENSE">Licence</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a></footer>
+<footer>© 2026 Denis Bouzon · <a href="https://orcid.org/0009-0007-8894-8902">ORCID</a> · <a href="LICENSE">Licence</a> · <a href="LICENSE-COMMERCIALE.md">Option commerciale</a> · <a href="mailto:coordbycoord@gmail.com">Contact</a></footer>
 <script async data-goatcounter="https://denis-osnias.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

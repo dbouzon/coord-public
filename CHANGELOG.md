@@ -1,5 +1,12 @@
 # CHANGELOG — COORD
 
+## Coord VS Code et mission-vscode — synchronisation du lot Python, 31/12/2026
+
+- Connecteur stdio Python et définition scellée mission-vscode v1.0.0 ajoutés au dépôt public, avec routes du Manager et harnais.
+- Qualification VPS rapportée au lot de référence : 48 PASS Python, 11 PASS harnais d’appel Go, 13 PASS API Manager. Les bancs Go et API sont distincts.
+- Transport TypeScript conservé par défaut. Intégration du connecteur Python dans VS Code réel, TLS hors loopback et arrêt métier restent à qualifier. Les jobs de l’API mission-vscode restent en mémoire.
+
+
 ## Coord Linear et mission-linear — qualification #107
 
 - Connecteur Python et mission type Manager v1.0.0 documentés dans les guides FR/EN.

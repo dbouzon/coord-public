@@ -58,5 +58,4 @@ responsable de tout dommage résultant de l'utilisation du logiciel.
 ## 6. Contact
 
 Pour toute demande de licence commerciale, devis ou conditions :
-voir la page du projet sur GitHub (`dbouzon/coord`) ou contacter le
-mainteneur via les coordonnées de l'issue de référence du dépôt.
+contacter Denis Bouzon à [coordbycoord@gmail.com](mailto:coordbycoord@gmail.com). Les questions techniques peuvent aussi être suivies dans les issues de ce dépôt.

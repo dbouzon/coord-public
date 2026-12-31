@@ -1,0 +1,85 @@
+{
+  "schema_version": "1",
+  "id": "mission-vscode",
+  "version": "1.0.0",
+  "profile": "vscode",
+  "objective": "Exécuter une tâche de développement demandée depuis VS Code et remettre un livrable structuré au pilote.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "tache": {
+        "type": "string"
+      },
+      "depot": {
+        "type": "string"
+      },
+      "branche": {
+        "type": "string"
+      },
+      "consigne": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "tache"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "mission_id": {
+        "type": "string"
+      },
+      "rapport": {
+        "type": "string"
+      },
+      "trace": {
+        "type": "string"
+      },
+      "fin": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "mission_id",
+      "rapport",
+      "fin"
+    ],
+    "additionalProperties": false
+  },
+  "roles": [
+    {
+      "id": "operateur",
+      "instructions": "Exécuter la tâche demandée et remettre le livrable au pilote.",
+      "operations": [
+        "soumettre_proposition",
+        "soumettre_livrable",
+        "echanger"
+      ],
+      "capabilities": [
+        "llm"
+      ]
+    }
+  ],
+  "required_contracts": {
+    "rail": "v1.1"
+  },
+  "context": {
+    "max_events": 24,
+    "order": "chronologique",
+    "mark_truncation": true
+  },
+  "limits": {
+    "max_calls": 24
+  },
+  "acceptance": [
+    "Le paramètre type vaut \"mission-vscode\" et tache est non vide.",
+    "Le livrable est déposé via soumettre_livrable avant clôture.",
+    "Aucun rejeu automatique après coupure : consultation d'état call.state.v1 seule."
+  ]
+}

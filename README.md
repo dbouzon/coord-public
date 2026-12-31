@@ -63,6 +63,18 @@ Le code source est publié dans ce dépôt. Le chargement temporaire est documen
 
 [coord-vscode 0.8.0](interfaces/coord-vscode/README.fr.md) ouvre et suit les missions depuis VS Code : transport natif CNET/TCC/Lang sur TLS avec épinglage d'empreinte, passerelle A0 en lecture seule, secrets par identité serveur (commande `coord.setSecret`), consultation d'état explicite (`coord.consultState`), journal d'appel durable avant envoi sans rejeu après coupure. Le changelog rapporte 74 tests Node réussis pour la version 0.8.0. Installer depuis le [VSIX ou ZIP publié](interfaces/coord-vscode/releases/). Voir le [journal de l'extension](interfaces/coord-vscode/CHANGELOG.md). AGPL-3.0 uniquement ; aucune publication Marketplace.
 
+Le [connecteur Python expérimental](connecteur/coord-vscode/README.md) fournit une interface stdio et échange avec le Manager via CNET/TCC/Lang. La [définition mission-vscode](go/internal/manager/mission/missionvscode.json) v1.0.0 est scellée dans le catalogue. Le transport TypeScript de l’extension reste la voie par défaut. L’intégration du connecteur Python dans l’extension réelle reste à qualifier.
+
+La batterie Python du lot rapporte 48 PASS. Le harnais d’appel Go rapporte 11 PASS et l’API du Manager 13 PASS avec exécution déterministe autorisée. Ces deux bancs sont distincts. Les jobs du service de production restent en mémoire, les connexions hors loopback exigent une qualification TLS et l’arrêt métier reste indisponible.
+
+```sh
+sh connecteur/coord-vscode/run.sh
+(cd go && go build -o /tmp/harnais-vscode ./cmd/harnais-vscode-interop)
+python3 connecteur/coord-vscode/qualif_manager_go.py /tmp/harnais-vscode
+(cd go && go build -o /tmp/coord-manager ./cmd/coord-manager)
+python3 connecteur/coord-vscode/qualif_manager_prod.py /tmp/coord-manager
+```
+
 ## COORD Linear et mission-linear
 
 Le [connecteur Python](connecteur/coord-linear/README.md) reçoit les événements Linear authentifiés, conserve leur état et échange avec le Manager via Coord Net/TCC et Lang. La [définition mission-linear](go/internal/manager/mission/missionlinear.json) v1.0.0 est scellée dans le catalogue. Le pilote crée et associe explicitement une instance au connecteur. Le mode simulé doit être configuré.
@@ -163,7 +175,7 @@ Version opérationnelle : **v1.5, activée le 25/11/2026** (mission M-COORD-ACTI
 
 ## Licence
 
-COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), reproduite dans [`LICENSE`](LICENSE), autorise les usages privés et commerciaux sous ses conditions de copyleft. La distribution et, pour une version modifiée, l’accès par réseau peuvent entraîner des obligations de fourniture du code source. Une [licence commerciale distincte](LICENSE-COMMERCIALE.md) peut être accordée par contrat pour une intégration propriétaire sans ces obligations de copyleft, selon les conditions convenues. Contact Denis Bouzon (ORCID 0009-0007-8894-8902).
+COORD est distribué sous deux options de licence. La licence [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), reproduite dans [`LICENSE`](LICENSE), autorise les usages privés et commerciaux sous ses conditions de copyleft. La distribution et, pour une version modifiée, l’accès par réseau peuvent entraîner des obligations de fourniture du code source. Une [licence commerciale distincte](LICENSE-COMMERCIALE.md) peut être accordée par contrat pour une intégration propriétaire sans ces obligations de copyleft, selon les conditions convenues. Contact Denis Bouzon (ORCID 0009-0007-8894-8902), [coordbycoord@gmail.com](mailto:coordbycoord@gmail.com).
 
 
 Copyright © 2026 Denis Bouzon · ORCID : https://orcid.org/0009-0007-8894-8902 · Licences : AGPL-3.0 et commerciale.
