@@ -12,7 +12,23 @@ Connecteur stdio expérimental. Le transport TypeScript reste le défaut jusqu�
 
 ## Limites
 
-Python 3.10+ requis. Les connexions hors loopback sont refusées en attendant la qualification TLS. La cible est `coordinatrice@systeme`. La compatibilité avec le Manager Go réel, l’intégration VS Code et la CI VPS restent à qualifier. Le banc de contrat local utilise un répondant simulé sur TCC et ne constitue pas une réception du Manager de production.
+Python 3.10+ requis. Les connexions hors loopback sont refusées en
+attendant la qualification TLS. La cible est `coordinatrice@systeme`.
+
+Le lot de référence a été qualifié sur VPS avec 48 PASS pour la batterie
+unité/banc, 11 PASS pour le harnais Go et 13 PASS pour l’API du Manager de
+production. Le harnais vérifie la coupure incertaine, la reprise par état
+distant et une seule exécution du service. L’API vérifie le livrable conforme
+au schéma scellé et les refus 400/401/404/503. Ces deux bancs sont distincts.
+
+Restent à qualifier la parité mesurable avec le transport TypeScript,
+l’intégration dans VS Code réel, TLS hors loopback, l’arrêt métier
+(`stop` renvoie `ARRET_NON_CONFIGURE`), vscode.dev et les espaces non
+approuvés. Le transport TypeScript reste le défaut jusqu’à qualification
+de parité et décision du pilote. La CI VPS du SHA public reste à confirmer.
+
+Les jobs du Manager restent en mémoire et renvoient 404 après redémarrage.
+La persistance du livrable reste à spécifier.
 
 ## Tests
 
