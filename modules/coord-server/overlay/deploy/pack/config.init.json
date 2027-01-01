@@ -1,0 +1,6 @@
+{
+  "commentaire": "Configuration initiale du pack COORD Server — aucun secret. Les comptes API restent inactifs par défaut ; la clé est saisie et vérifiée via COORD Manager.",
+  "manager": { "addr": "127.0.0.1:8790" },
+  "net": { "decouverte": 49152, "plage_connecteurs": [49153, 49280] },
+  "comptes_api": []
+}
