@@ -1,0 +1,477 @@
+{
+  "catalogue": "coord-api",
+  "version": "1.0.0",
+  "mise_a_jour_utc": "2026-12-15",
+  "devise": "USD",
+  "unite": "dollars par million de jetons",
+  "objet": "Catalogue public des API LLM connues de COORD et de leurs tarifs publics. Source de lecture du module Coord OpenAPI ; aucun tarif de ce fichier n'est une garantie fournisseur, la grille contractuelle du compte fait foi.",
+  "sources_tarifs": [
+    "grilles officielles des fournisseurs, relevées via models.dev/api.json le 2026-12-15",
+    "openrouter.ai pour les modèles routés",
+    "null = tarif public non déterminé"
+  ],
+  "convention_cle": "La clé correspond à l'identifiant moteur COORD (connecteurs.json / console).",
+  "apis": [
+    {
+      "cle": "mistral",
+      "nom": "Mistral Raisonnement Textuel",
+      "type": "raisonnement",
+      "site": "mistral.ai",
+      "endpoint_base": "https://api.mistral.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "mistral-large-latest",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.7,
+        "sortie_usd_par_million_jetons": 2.1
+      },
+      "source_tarif": "mistral.ai (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "mistral_codage",
+      "nom": "Mistral Codage",
+      "type": "codage",
+      "site": "mistral.ai",
+      "endpoint_base": "https://api.mistral.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "codestral-latest",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.3,
+        "sortie_usd_par_million_jetons": 0.9
+      },
+      "source_tarif": "mistral.ai (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "anthropic",
+      "nom": "Anthropic",
+      "type": "generaliste",
+      "site": "anthropic.com",
+      "endpoint_base": "https://api.anthropic.com",
+      "protocole": "anthropic-messages-v1",
+      "chemins": {
+        "messages": "/v1/messages"
+      },
+      "modele_reference": "claude-haiku-5-5",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.1,
+        "sortie_usd_par_million_jetons": 0.5
+      },
+      "source_tarif": "anthropic.com (grille officielle, via models.dev)",
+      "remarque": "Adaptateur dédié (API Messages, pas openai-chat-v1)."
+    },
+    {
+      "cle": "openai",
+      "nom": "OpenAI Raisonnement",
+      "type": "raisonnement",
+      "site": "openai.com",
+      "endpoint_base": "https://api.openai.com",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "gpt-4o-mini",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.15,
+        "sortie_usd_par_million_jetons": 0.6
+      },
+      "source_tarif": "openai.com (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "openai_codage",
+      "nom": "OpenAI Codage",
+      "type": "codage",
+      "site": "openai.com",
+      "endpoint_base": "https://api.openai.com",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "gpt-4o-mini",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.15,
+        "sortie_usd_par_million_jetons": 0.6
+      },
+      "source_tarif": "openai.com (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "gemini",
+      "nom": "Google Gemini",
+      "type": "generaliste",
+      "site": "google.com (AI Studio)",
+      "endpoint_base": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/models",
+        "chat_completions": "/chat/completions"
+      },
+      "modele_reference": "gemini-3.5-flash-lite",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.3,
+        "sortie_usd_par_million_jetons": 2.5
+      },
+      "source_tarif": "Google AI Studio (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "azure-4o",
+      "nom": "Azure GPT-4o",
+      "type": "generaliste",
+      "site": "openai.azure.com (Azure AI Foundry)",
+      "endpoint_base": "https://<votre-ressource>.openai.azure.com/openai/v1",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "gpt-4o",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 2.5,
+        "sortie_usd_par_million_jetons": 10.0
+      },
+      "source_tarif": "Azure OpenAI (grille officielle, via models.dev)",
+      "remarque": "Ressource dédiée ; endpoint défini dans la configuration (url_api)."
+    },
+    {
+      "cle": "azure-mini",
+      "nom": "Azure GPT-4o mini",
+      "type": "generaliste",
+      "site": "openai.azure.com (Azure AI Foundry)",
+      "endpoint_base": "https://<votre-ressource>.openai.azure.com/openai/v1",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "gpt-4o-mini",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.15,
+        "sortie_usd_par_million_jetons": 0.6
+      },
+      "source_tarif": "Azure OpenAI (grille officielle, via models.dev)",
+      "remarque": "Ressource dédiée ; endpoint défini dans la configuration (url_api)."
+    },
+    {
+      "cle": "azure-41",
+      "nom": "Azure GPT-4.1",
+      "type": "generaliste",
+      "site": "openai.azure.com (Azure AI Foundry)",
+      "endpoint_base": "https://<votre-ressource>.openai.azure.com/openai/v1",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "gpt-4.1",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 2.0,
+        "sortie_usd_par_million_jetons": 8.0
+      },
+      "source_tarif": "Azure OpenAI (grille officielle, via models.dev)",
+      "remarque": "Ressource dédiée ; endpoint défini dans la configuration (url_api)."
+    },
+    {
+      "cle": "deepseek",
+      "nom": "DeepSeek Flash",
+      "type": "generaliste",
+      "site": "deepseek.com",
+      "endpoint_base": "https://api.deepseek.com",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "deepseek-flash",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.15,
+        "sortie_usd_par_million_jetons": 0.6
+      },
+      "source_tarif": "deepseek.com (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "deepseek_raisonnement",
+      "nom": "DeepSeek Raisonnement",
+      "type": "raisonnement",
+      "site": "deepseek.com",
+      "endpoint_base": "https://api.deepseek.com",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "deepseek-v4-pro",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.66,
+        "sortie_usd_par_million_jetons": 1.98
+      },
+      "source_tarif": "deepseek.com (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "deepseek_codage",
+      "nom": "DeepSeek Codage",
+      "type": "codage",
+      "site": "deepseek.com",
+      "endpoint_base": "https://api.deepseek.com",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "deepseek-coder",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "tarif public non déterminé (grille officielle non publiée pour ce modèle)"
+    },
+    {
+      "cle": "zai",
+      "nom": "Z.AI",
+      "type": "codage",
+      "site": "z.ai",
+      "endpoint_base": "https://api.z.ai/api/paas/v4",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/models",
+        "chat_completions": "/chat/completions"
+      },
+      "modele_reference": "glm-4.6",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.6,
+        "sortie_usd_par_million_jetons": 2.2
+      },
+      "source_tarif": "z.ai (grille officielle, via models.dev)",
+      "remarque": "Racine /api/paas/v4, chemins sans préfixe /v1."
+    },
+    {
+      "cle": "moonshot",
+      "nom": "Moonshot Kimi",
+      "type": "generaliste",
+      "site": "moonshot.ai",
+      "endpoint_base": "https://api.moonshot.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "moonshot-v1-8k",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "tarif public non déterminé (modèle historique absent de la grille actuelle)"
+    },
+    {
+      "cle": "groq",
+      "nom": "Groq Codage",
+      "type": "codage",
+      "site": "groq.com",
+      "endpoint_base": "https://api.groq.com/openai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "openai/gpt-oss-120b",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.33,
+        "sortie_usd_par_million_jetons": 0.71
+      },
+      "source_tarif": "groq.com (grille officielle, via models.dev)",
+      "remarque": "Base tronquée à /openai, l'adaptateur ajoute /v1/..."
+    },
+    {
+      "cle": "groq_raisonnement",
+      "nom": "Groq Raisonnement",
+      "type": "raisonnement",
+      "site": "groq.com",
+      "endpoint_base": "https://api.groq.com/openai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "openai/gpt-oss-120b",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.33,
+        "sortie_usd_par_million_jetons": 0.71
+      },
+      "source_tarif": "groq.com (grille officielle, via models.dev)"
+    },
+    {
+      "cle": "meta",
+      "nom": "Meta Raisonnement Textuel",
+      "type": "raisonnement",
+      "site": "dev.meta.ai",
+      "endpoint_base": "https://api.meta.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "meta-llama-4-maverick",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "tarif public non déterminé (grille Meta API non publiée dans models.dev)"
+    },
+    {
+      "cle": "meta_codage",
+      "nom": "Meta Codage",
+      "type": "codage",
+      "site": "dev.meta.ai",
+      "endpoint_base": "https://api.meta.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "meta-llama-4-maverick",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "tarif public non déterminé (grille Meta API non publiée dans models.dev)"
+    },
+    {
+      "cle": "xai",
+      "nom": "Grok",
+      "type": "generaliste",
+      "site": "x.ai",
+      "endpoint_base": "https://api.x.ai",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "grok-4",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "tarif public non déterminé (modèle absent de la grille xAI actuelle)"
+    },
+    {
+      "cle": "openrouter",
+      "nom": "OpenRouter",
+      "type": "generaliste",
+      "site": "openrouter.ai",
+      "endpoint_base": "https://openrouter.ai/api",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": null,
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "openrouter.ai (tarifs par modèle, voir /api/v1/models)",
+      "remarque": "Routeur : le tarif dépend du modèle demandé."
+    },
+    {
+      "cle": "ergo_codage",
+      "nom": "Amazon Ergo Codage",
+      "type": "codage",
+      "site": "openrouter.ai",
+      "endpoint_base": "https://openrouter.ai/api",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": "amazon/ergo-1.0",
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 1.0,
+        "sortie_usd_par_million_jetons": 3.0
+      },
+      "source_tarif": "openrouter.ai (grille OpenRouter pour amazon/ergo-1.0)",
+      "remarque": "Servi via OpenRouter."
+    },
+    {
+      "cle": "together",
+      "nom": "Together AI",
+      "type": "generaliste",
+      "site": "together.ai",
+      "endpoint_base": "https://api.together.xyz",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": null,
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "together.ai (tarifs par modèle, voir la grille officielle)",
+      "remarque": "Tarif dépend du modèle configuré."
+    },
+    {
+      "cle": "fireworks",
+      "nom": "Fireworks AI",
+      "type": "codage",
+      "site": "fireworks.ai",
+      "endpoint_base": "https://api.fireworks.ai/inference",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": null,
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "fireworks.ai (tarifs par modèle, voir la grille officielle)",
+      "remarque": "Tarif dépend du modèle configuré."
+    },
+    {
+      "cle": "huggingface",
+      "nom": "Hugging Face Router",
+      "type": "generaliste",
+      "site": "huggingface.co",
+      "endpoint_base": "https://router.huggingface.co",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": null,
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": null,
+        "sortie_usd_par_million_jetons": null
+      },
+      "source_tarif": "huggingface.co (tarifs par modèle, voir la grille officielle)",
+      "remarque": "Routeur : le tarif dépend du modèle demandé."
+    },
+    {
+      "cle": "ollama",
+      "nom": "Ollama Local",
+      "type": "generaliste",
+      "site": "ollama.com",
+      "endpoint_base": "http://127.0.0.1:11434",
+      "protocole": "openai-chat-v1",
+      "chemins": {
+        "modeles": "/v1/models",
+        "chat_completions": "/v1/chat/completions"
+      },
+      "modele_reference": null,
+      "tarifs_publics": {
+        "entree_usd_par_million_jetons": 0.0,
+        "sortie_usd_par_million_jetons": 0.0
+      },
+      "source_tarif": "local (aucun coût d'API)",
+      "remarque": "Serveur local ; aucun appel facturable. Ping affiche -1 sans serveur local."
+    }
+  ]
+}
