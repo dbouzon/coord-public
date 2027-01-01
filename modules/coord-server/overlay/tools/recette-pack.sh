@@ -17,7 +17,24 @@ for outil in go curl ss sha256sum; do
     exit 1
   fi
 done
-if ss -H -ltn "sport = :8790" | grep -q .; then
+# Certaines versions de ss signalent un refus netlink sur stderr avec exit 0.
+inspect_sockets() {
+  local err output status=0
+  err=$(mktemp) || return 1
+  output=$(ss -H -ltn 2>"$err") || status=$?
+  if [ "$status" -ne 0 ] || [ -s "$err" ]; then
+    cat "$err" >&2
+    rm -f "$err"
+    return 1
+  fi
+  rm -f "$err"
+  printf '%s\n' "$output"
+}
+if ! sockets_initial=$(inspect_sockets); then
+  echo "Inspection réseau indisponible" >&2
+  exit 1
+fi
+if echo "$sockets_initial" | grep -qE ':8790[[:space:]]'; then
   echo "Port 8790 déjà occupé : recette isolée requise" >&2
   exit 1
 fi
@@ -123,7 +140,7 @@ else
   ec "jeton de session lisible dans le journal du Manager"
 fi
 
-if ! sockets=$(ss -H -ltn); then
+if ! sockets=$(inspect_sockets); then
   echo "Inspection des sockets impossible" >&2
   exit 1
 elif echo "$sockets" | grep -qE '0.0.0.0:8790|\[::\]:8790'; then
