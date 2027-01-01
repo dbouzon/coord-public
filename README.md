@@ -203,3 +203,7 @@ Pour toute demande d’intégration, de licence commerciale ou de partenariat é
 ## Module Firefox
 
 Le [module COORD Firefox](modules/coord-firefox/README.md) regroupe le serveur Go/SQLite, le pont Python et l’extension 0.4.2. Les instructions et les limites de qualification figurent dans son README.
+
+## COORD Server Pack
+
+Le [pack COORD Server](modules/coord-server/README.md) fournit les sources de construction Linux et Windows, les services, les guides FR/EN et les licences AGPL-3.0 et commerciale. Le pilote administre les API et les missions dans Manager. Les instructions précisent les limites de qualification.
