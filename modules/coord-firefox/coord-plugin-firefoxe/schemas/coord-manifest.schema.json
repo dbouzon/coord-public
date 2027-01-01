@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://coord.local/schemas/coord-manifest.schema.json",
+  "title": "Manifeste COORD — analyse documentaire",
+  "version": "0.4",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "type_mission", "domaine", "pieces", "extraits"],
+  "properties": {
+    "schema_version": {"const": "0.4"},
+    "type_mission": {"const": "analyse_documentaire"},
+    "domaine": {"enum": ["administratif", "juridique", "historique", "autre"]},
+    "pieces": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/piece"}
+    },
+    "extraits": {
+      "type": "array",
+      "items": {"$ref": "#/definitions/extrait"}
+    }
+  },
+  "definitions": {
+    "piece": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "taille_octets", "sha256", "role"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f-]{36}$"},
+        "taille_octets": {"type": "integer", "minimum": 0},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "role": {"enum": ["source_primaire", "source_secondaire", "annexe"]},
+        "nom_affiche": {"type": "string", "minLength": 1, "maxLength": 200}
+      }
+    },
+    "extrait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["piece_id", "source_sha256", "extrait_sha256", "methode", "producteur", "texte"],
+      "properties": {
+        "piece_id": {"type": "string", "pattern": "^[0-9a-f-]{36}$"},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "extrait_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "methode": {"type": "string", "minLength": 1, "maxLength": 100},
+        "producteur": {"type": "string", "minLength": 1, "maxLength": 100},
+        "texte": {"type": "string", "minLength": 1},
+        "page": {"type": "string", "maxLength": 50},
+        "section": {"type": "string", "maxLength": 200}
+      }
+    }
+  }
+}

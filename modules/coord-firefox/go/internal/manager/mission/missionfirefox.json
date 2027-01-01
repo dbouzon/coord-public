@@ -1,0 +1,86 @@
+{
+  "schema_version": "1",
+  "id": "mission-firefox",
+  "version": "1.0.0",
+  "profile": "mission-a",
+  "objective": "Déléguer à l'unique exécution Mission A la demande lancée depuis l'extension Firefox (client HTTP léger) et remettre la synthèse au pilote.",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string"
+      },
+      "theme": {
+        "type": "string"
+      },
+      "modeles": {
+        "type": "object"
+      },
+      "gateway": {
+        "type": "string"
+      },
+      "max_messages": {
+        "type": "integer"
+      }
+    },
+    "required": [
+      "type",
+      "theme"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "mission_id": {
+        "type": "string"
+      },
+      "rapport": {
+        "type": "string"
+      },
+      "trace": {
+        "type": "string"
+      },
+      "fin": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "mission_id",
+      "rapport",
+      "fin"
+    ],
+    "additionalProperties": false
+  },
+  "roles": [
+    {
+      "id": "operateur",
+      "instructions": "Déléguer la demande à l'unique exécution Mission A (moteur partagé) et remettre le livrable au pilote. Aucun second moteur.",
+      "operations": [
+        "soumettre_proposition",
+        "soumettre_livrable",
+        "echanger"
+      ],
+      "capabilities": [
+        "llm"
+      ]
+    }
+  ],
+  "required_contracts": {
+    "rail": "v1.1"
+  },
+  "context": {
+    "max_events": 24,
+    "order": "chronologique",
+    "mark_truncation": true
+  },
+  "limits": {
+    "max_calls": 24
+  },
+  "acceptance": [
+    "Le paramètre type vaut \"mission-firefox\" et theme est non vide.",
+    "La délégation vise mission-a 1.0.0 : aucun moteur dupliqué.",
+    "La recherche métier mission-firefox.lookup est en lecture seule : aucun lancement, aucun appel LLM.",
+    "Aucun rejeu automatique après coupure : consultation d'état call.state.v1 ou lookup métier seul."
+  ]
+}

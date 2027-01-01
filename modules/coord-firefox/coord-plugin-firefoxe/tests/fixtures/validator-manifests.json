@@ -1,0 +1,48 @@
+{
+  "documentaire": {
+    "schema_version": "0.4",
+    "type_mission": "analyse_documentaire",
+    "domaine": "historique",
+    "pieces": [
+      {
+        "id": "12345678-1234-1234-1234-123456789abc",
+        "taille_octets": 3,
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "role": "source_primaire"
+      }
+    ],
+    "extraits": [
+      {
+        "piece_id": "12345678-1234-1234-1234-123456789abc",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "extrait_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "methode": "copie",
+        "producteur": "pilote",
+        "texte": "abc"
+      }
+    ]
+  },
+  "mission-a-v2": {
+    "contract_version": "2",
+    "instance_id": "11111111111111111111111111111111",
+    "livraison_etat": "DISPONIBLE",
+    "available_at": "2026-12-28T10:00:00Z",
+    "expires_at": "2026-12-29T10:00:00Z",
+    "fichiers": [
+      {
+        "id": "22222222222222222222222222222222",
+        "nom": "livrable.txt",
+        "type_mime": "text/plain; charset=utf-8",
+        "taille_octets": 3,
+        "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+      },
+      {
+        "id": "33333333333333333333333333333333",
+        "nom": "trace.json",
+        "type_mime": "application/json; charset=utf-8",
+        "taille_octets": 2,
+        "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ]
+  }
+}

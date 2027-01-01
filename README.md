@@ -199,3 +199,7 @@ Pour toute demande d’intégration, de licence commerciale ou de partenariat é
 - **Email** — [coordbycoord@gmail.com](mailto:coordbycoord@gmail.com)
 - **GitHub** — [dbouzon/coord-public](https://github.com/dbouzon/coord-public)
 
+
+## Module Firefox
+
+Le [module COORD Firefox](modules/coord-firefox/README.md) regroupe le serveur Go/SQLite, le pont Python et l’extension 0.4.2. Les instructions et les limites de qualification figurent dans son README.

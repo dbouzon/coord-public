@@ -1,0 +1,14 @@
+{
+  "theme": "Thème à choisir par le pilote",
+  "modeles": {
+    "proposant": "mistral/mistral-small-latest",
+    "ameliorateur": "deepseek/deepseek-flash",
+    "evaluateur": "anthropic/claude-haiku-5-5"
+  },
+  "gateway": "http://127.0.0.1:8788/v1/chat/completions",
+  "timeout_s": 5,
+  "timeout_acteur1_s": 60,
+  "silence_s": 5,
+  "critique_s": 5,
+  "max_messages": 24
+}

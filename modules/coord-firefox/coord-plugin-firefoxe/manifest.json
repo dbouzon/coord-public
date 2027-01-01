@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "COORD Client",
+  "version": "0.4.2",
+  "description": "Consultation COORD v1, bouton GitHub et lancement avec livraison locale des résultats Mission A via v2.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "coord-client@coord.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "downloads"
+  ],
+  "optional_host_permissions": [
+    "https://127.0.0.1/*",
+    "http://127.0.0.1/*",
+    "https://github.com/*"
+  ],
+  "background": {
+    "scripts": [
+      "core.js",
+      "background.js"
+    ]
+  },
+  "action": {
+    "default_title": "COORD Client"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}
