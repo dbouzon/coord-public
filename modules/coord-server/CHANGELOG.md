@@ -1,9 +1,14 @@
 # COORD Server Pack — Changelog
 
-## Source a7244e6 — M-COORD-SERVER-01
+## P0 — binaire autonome · source 8f636be
 
-- Linux amd64 and Windows amd64 packaging, SHA-256 manifests.
-- systemd unit and Windows service host with initial provisioning.
-- Manager HTTP address configuration, API catalogue and mission definitions.
-- Tests for simulated mission, directory HELLO and registry recovery.
-- French and English installation guides. AGPL-3.0 + commercial license.
+- Lanceur Linux/Windows amd64, configuration et registre SQLite locaux, jeton persistant.
+- Routes /health, / et /missions/demo, arrêt gracieux et archives SHA256SUMS.
+- Guides FR/EN et scripts de recette.
+- Recette Linux rapportée sur VPS en 670 ms depuis le téléchargement. Windows réel et essai README indépendant restent à qualifier.
+- AGPL-3.0-only + licence commerciale.
+
+## M-COORD-SERVER-01 — source a7244e6
+
+- Pack de service Linux/Windows, configuration Manager, catalogue et registre.
+- Manifestes SHA256 et guides d’installation.

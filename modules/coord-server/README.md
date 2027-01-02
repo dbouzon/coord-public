@@ -1,14 +1,14 @@
-# COORD Server Pack
+# COORD Server P0 — pack autonome
 
 Copyright © 2026 Denis Bouzon  
 ORCID: https://orcid.org/0009-0007-8894-8902  
 SPDX-License-Identifier: AGPL-3.0-only
 
-Publication du pack de la fusion source `a7244e652c5425d5fc9c333334f3a1db7378156c`.
+Serveur COORD auto-hébergeable. Go + SQLite, un binaire, zéro cloud.
 
-## Construire
+## Démarrage
 
-Depuis la racine du dépôt public, avec Git, Go 1.27, Bash, tar et zip :
+Construire les archives depuis un clone complet du dépôt public avec Git, Go, Bash, tar et zip.
 
 ```sh
 bash modules/coord-server/build.sh
@@ -16,17 +16,19 @@ cd modules/coord-server/dist
 sha256sum -c SHA256SUMS
 ```
 
-Le script assemble la base Go du module Firefox au commit public `c44a6c18cc8f89179c651ebf61742e1c73b04047` et les sources du pack dans `overlay/`. Un clone avec cet historique est nécessaire. Les archives sont produites localement.
+Extraire l’archive de votre OS puis lancer `./coord-server` sous Linux ou `.\coord-server.exe` sous Windows. Le binaire crée sa configuration et son registre locaux. Ouvrir l’URL affichée dans le terminal.
 
-- [Installation française](overlay/deploy/pack/README-pack.md)
-- [English installation guide](overlay/deploy/pack/README-pack.en.md)
+- [Démarrage FR](overlay/deploy/pack/README-DEMARRAGE.md) · [English quick start](overlay/deploy/pack/README-START.md)
+- [Guide du pack](overlay/deploy/pack/README-COORD-SERVER-P0.md)
 - [Changelog](CHANGELOG.md)
-- [Licence AGPL-3.0](overlay/LICENSE) et [licence commerciale](overlay/LICENSE-COMMERCIALE.md)
+- [AGPL-3.0](overlay/LICENSE) et [licence commerciale](overlay/LICENSE-COMMERCIALE.md)
 
-## Qualification
+## Provenance et qualification
 
-Le rapport de la branche source mentionne la CI du SHA `8365281` et le succès de COORD Server Pack. La fusion et la documentation ont suivi. La qualification VPS complète reste à documenter. L’arrêt du processus Manager Windows est forcé. Vérifier les travaux en cours avant arrêt. Aucune clé privée ni base de production n’est incluse.
+Sources du pack issues de la fusion `8f636be23901da8b0364c5d42d22d59d52052d51`. Le script assemble la base Go du module Firefox au commit public `c44a6c18cc8f89179c651ebf61742e1c73b04047` et les sources de `overlay/`. Les binaires sont construits localement.
+
+La recette Linux rapportée sur VPS a atteint /health en 670 ms depuis le téléchargement. Windows réel et essai du README par un tiers restent à qualifier. Les résultats rapportés concernent les archives de la branche source avant les derniers changements documentaires. Aucune certification Windows complète à ce stade.
 
 ## English
 
-Build the Linux and Windows archives using the command above. The package uses the published Firefox Go source snapshot and the Server overlay. See the English installation guide for configuration and service requirements. Full reference VPS qualification remains outstanding.
+Build with the command above, verify SHA256SUMS, extract the archive and run the binary. See the English quick start for details. Linux qualification was reported on VPS. Real Windows and independent README testing remain pending.

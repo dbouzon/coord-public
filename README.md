@@ -1,5 +1,7 @@
 # COORD — coordination basse couche des IA et des applications
 
+**COORD Server P0** · [Pack autonome, démarrage et qualification](modules/coord-server/README.md) · [Changelog](modules/coord-server/CHANGELOG.md)
+
 ## Pourquoi COORD ?
 
 **A2A délègue. MCP outille. LangGraph orchestre. COORD réceptionne.**
